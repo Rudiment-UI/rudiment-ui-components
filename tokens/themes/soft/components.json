@@ -32,6 +32,9 @@
       "popover-bg": { "$value": "{color.background.surface-raised}" },
       "option-hover-bg": { "$value": "{color.background.control}" }
     },
+    "textarea": {
+      "border": { "$value": "{color.border.default}" }
+    },
     "checkbox": {
       "control-radius": { "$value": "{radius.md}" },
       "control-border": { "$value": "transparent", "$type": "color" },

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-11-24
+
+### Fixed
+
+- **Textarea border in Soft and Compressed:** these themes drop the outline from text fields and selects, but `RudiTextarea` kept the darker `border-control` outline, so it was the heaviest border on a form. It now uses `border-default`, the hairline the date picker and number field use in these themes. Soft Dark and Compressed Dark change too. Other themes are unchanged.
+
 ## [0.10.0] - 2026-11-24
 
 ### Changed

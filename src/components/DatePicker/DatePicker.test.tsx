@@ -200,6 +200,26 @@ describe('RudiDatePicker', () => {
     )
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('puts a custom id on the field group and keeps the label wired to it', () => {
+    const { container } = render(<RudiDatePicker id="pickup" label="Pickup date" />)
+    const group = screen.getByRole('group', { name: 'Pickup date' })
+    expect(group).toHaveAttribute('id', 'pickup')
+    expect(container.querySelectorAll('#pickup')).toHaveLength(1)
+    expect(within(group).getAllByRole('spinbutton')[0]).toHaveAccessibleName(/Pickup date/)
+  })
+
+  it('exposes hover and read-only state on the field group for the hover style', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<RudiDatePicker label="Pickup date" />)
+    const group = screen.getByRole('group', { name: 'Pickup date' })
+    expect(group).not.toHaveAttribute('data-readonly')
+    await user.hover(group)
+    expect(group).toHaveAttribute('data-hovered')
+    unmount()
+    render(<RudiDatePicker label="Pickup date" isReadOnly />)
+    expect(screen.getByRole('group', { name: 'Pickup date' })).toHaveAttribute('data-readonly')
+  })
 })
 
 describe('RudiDateRangePicker', () => {
@@ -271,5 +291,17 @@ describe('RudiDateRangePicker', () => {
       />,
     )
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('puts a custom id on the field group and keeps the label wired to it', () => {
+    const { container } = render(<RudiDateRangePicker id="stay" label="Stay" />)
+    const group = screen.getByRole('group', { name: 'Stay' })
+    expect(group).toHaveAttribute('id', 'stay')
+    expect(container.querySelectorAll('#stay')).toHaveLength(1)
+  })
+
+  it('marks the field group read-only when isReadOnly', () => {
+    render(<RudiDateRangePicker label="Stay" isReadOnly />)
+    expect(screen.getByRole('group', { name: 'Stay' })).toHaveAttribute('data-readonly')
   })
 })

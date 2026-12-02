@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { RudiButton } from './Button'
 import { RudiIconButton } from '@/components/IconButton/IconButton'
@@ -246,6 +246,39 @@ export const Disabled: Story = {
       <RudiButton variant="secondary" isDisabled>
         Cancel
       </RudiButton>
+    </RudiCluster>
+  ),
+}
+
+export const HoverBorder: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Secondary buttons change their fill on hover. Set `--rudi-component-button-secondary-hover-border` (and `--rudi-component-icon-button-secondary-hover-border` for icon buttons) when your design also darkens the outline. Both default to the resting border, so nothing changes until a theme sets them. Hover the buttons below to see it.',
+      },
+      source: {
+        code: `:root {
+  --rudi-component-button-secondary-hover-border: var(--rudi-color-border-control);
+  --rudi-component-icon-button-secondary-hover-border: var(--rudi-color-border-control);
+}`,
+      },
+    },
+  },
+  render: () => (
+    <RudiCluster
+      space="inline"
+      style={
+        {
+          '--rudi-component-button-secondary-hover-border': 'var(--rudi-color-border-control)',
+          '--rudi-component-icon-button-secondary-hover-border': 'var(--rudi-color-border-control)',
+        } as CSSProperties
+      }
+    >
+      <RudiButton variant="secondary">Cancel</RudiButton>
+      <RudiIconButton variant="secondary" aria-label="Edit">
+        <RudiIcon icon="mdi:pencil" />
+      </RudiIconButton>
     </RudiCluster>
   ),
 }

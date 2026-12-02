@@ -6,6 +6,10 @@ import './checkbox.css'
 
 /** Props for `RudiCheckboxGroup`. */
 export interface RudiCheckboxGroupProps {
+  /**
+   * `id` for the group element (`role="group"`); `RudiForm` focuses its first checkbox. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Group legend and accessible name. Required. */
   label: string
   /** Help text under the group. Hidden while `errorMessage` is shown. */

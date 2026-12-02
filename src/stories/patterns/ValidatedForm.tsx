@@ -41,7 +41,7 @@ function validate(data: FormData): Errors {
  * Validated form with an error summary. Validation runs on submit: each field
  * shows its own message, and `RudiForm` lists every message in a summary at
  * the top and moves focus there, so keyboard and screen-reader users hear
- * what to fix. Needs one `RudiToastRegion` mounted near the app root.
+ * what to fix. Each summary entry links to its field by `id`. Needs one `RudiToastRegion` mounted near the app root.
  */
 export function ValidatedForm() {
   const [errors, setErrors] = useState<Errors>({})
@@ -75,8 +75,12 @@ export function ValidatedForm() {
         </RudiText>
       </RudiStack>
 
-      <RudiForm onSubmit={handleSubmit} errors={Object.values(errors)}>
+      <RudiForm
+        onSubmit={handleSubmit}
+        errors={Object.entries(errors).map(([field, message]) => ({ message, fieldId: field }))}
+      >
         <RudiInput
+          id="name"
           label="Full name"
           name="name"
           autoComplete="name"
@@ -84,6 +88,7 @@ export function ValidatedForm() {
           errorMessage={errors.name}
         />
         <RudiInput
+          id="email"
           label="Work email"
           name="email"
           type="email"
@@ -91,7 +96,7 @@ export function ValidatedForm() {
           isRequired
           errorMessage={errors.email}
         />
-        <RudiSelect label="Team" name="team" items={teams} isRequired errorMessage={errors.team}>
+        <RudiSelect id="team" label="Team" name="team" items={teams} isRequired errorMessage={errors.team}>
           {(team) => <RudiOption key={team.id}>{team.name}</RudiOption>}
         </RudiSelect>
         <RudiTextarea
@@ -100,7 +105,7 @@ export function ValidatedForm() {
           description="Optional. Helps an admin approve the request faster."
           rows={3}
         />
-        <RudiCheckbox name="terms" value="accepted" errorMessage={errors.terms}>
+        <RudiCheckbox id="terms" name="terms" value="accepted" errorMessage={errors.terms}>
           I've read the data-handling policy
         </RudiCheckbox>
         <RudiCluster>

@@ -6,6 +6,10 @@ import './input.css'
 
 /** Props for `RudiInput`. */
 export interface RudiInputProps {
+  /**
+   * `id` for the `<input>`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
   /**
@@ -64,6 +68,7 @@ export interface RudiInputProps {
 export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
   function RudiInput(
     {
+      id,
       label,
       type = 'text',
       placeholder,
@@ -94,6 +99,7 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
       isInvalid,
     } = useTextField(
       {
+        id,
         label,
         type,
         placeholder,

@@ -15,6 +15,10 @@ import './select.css'
 
 /** Props for `RudiSelect`. */
 export interface RudiSelectProps<T extends object> {
+  /**
+   * `id` for the trigger `<button>`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
   /**

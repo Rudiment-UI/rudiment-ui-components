@@ -6,6 +6,10 @@ import './textarea.css'
 
 /** Props for `RudiTextarea`. */
 export interface RudiTextareaProps {
+  /**
+   * `id` for the `<textarea>`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
   /** Hint text shown while the field is empty. Not a substitute for `label`. */
@@ -67,6 +71,7 @@ export const RudiTextarea = React.forwardRef<
   RudiTextareaProps
 >(function RudiTextarea(
   {
+    id,
     label,
     placeholder,
     description,
@@ -96,6 +101,7 @@ export const RudiTextarea = React.forwardRef<
     isInvalid,
   } = useTextField(
     {
+      id,
       label,
       placeholder,
       description,

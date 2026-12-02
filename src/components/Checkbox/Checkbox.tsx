@@ -9,6 +9,10 @@ import './checkbox.css'
 
 /** Props for `RudiCheckbox`. */
 export interface RudiCheckboxProps {
+  /**
+   * `id` for the `<input type="checkbox">`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Visible label, rendered next to the box. */
   children: React.ReactNode
   /**

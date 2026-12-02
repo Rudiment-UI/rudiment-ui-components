@@ -109,4 +109,15 @@ describe('RadioGroup', () => {
     )
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('puts a custom id on the group element and keeps the label wired to it', () => {
+    render(
+      <RudiRadioGroup id="service" label="Shipping" description="Pick one.">
+        {options}
+      </RudiRadioGroup>,
+    )
+    const group = screen.getByRole('radiogroup', { name: 'Shipping' })
+    expect(group).toHaveAttribute('id', 'service')
+    expect(group).toHaveAccessibleDescription('Pick one.')
+  })
 })

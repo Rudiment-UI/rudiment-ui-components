@@ -61,6 +61,7 @@
 }
 .rudi-button--secondary:hover:not(:is(:disabled, [aria-disabled='true'])) {
   background-color: var(--rudi-component-button-secondary-hover-bg);
+  border-color: var(--rudi-component-button-secondary-hover-border);
 }
 
 .rudi-button--destructive {

@@ -130,6 +130,28 @@ export const NumberedSteps: Story = {
   ),
 }
 
+export const ErrorStep: Story = {
+  name: 'Error step',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `status: \'error\'` on the step where progress has stopped: a pickup that is overdue, a payment that failed. It takes the place of the current step, so it gets `aria-current="step"`. Color and icon are not announced, so say what went wrong in `description`.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStepper
+      orientation="vertical"
+      steps={[
+        { label: 'Booked', description: 'Nov 20, 9:14 AM', status: 'complete' },
+        { label: 'Picked up', description: 'Overdue: was due Nov 21, 10:00 AM', status: 'error' },
+        { label: 'Delivered', description: 'Requested Nov 22' },
+      ]}
+    />
+  ),
+}
+
 export const Sizes: Story = {
   parameters: {
     docs: {

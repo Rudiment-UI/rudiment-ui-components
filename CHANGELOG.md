@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `RudiStepper` steps take `status: 'error'` for the step where progress has stopped (overdue, failed, rejected). The node is filled in the error color with an alert icon (`lucide:circle-alert`) unless the step sets its own `icon`, the label uses the error text color, and the step gets `aria-current="step"` like a current step. Tokens: `--rudi-component-stepper-node-error-bg`, `--rudi-component-stepper-node-error-color`, `--rudi-component-stepper-label-error-color`.
+- `RudiRadioGroup`'s `value` accepts `null` for a controlled group with nothing selected.
+
+### Fixed
+
+- A controlled `RudiRadioGroup` with `value=""` took every option out of the Tab order, so keyboard users couldn't reach the group until they clicked an option. React Aria reads any string as a selection; `''` now means nothing is selected, like `null`.
+
 ## [0.12.0] - 2026-12-01
 
 ### Added

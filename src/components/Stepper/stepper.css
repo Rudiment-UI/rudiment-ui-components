@@ -30,6 +30,12 @@
   border-color: var(--rudi-component-stepper-node-filled-bg);
 }
 
+.rudi-stepper__node--error {
+  background-color: var(--rudi-component-stepper-node-error-bg);
+  color: var(--rudi-component-stepper-node-error-color);
+  border-color: var(--rudi-component-stepper-node-error-bg);
+}
+
 .rudi-stepper__number {
   font-size: var(--rudi-component-stepper-number-font-size);
   font-weight: var(--rudi-component-stepper-number-font-weight);
@@ -50,9 +56,14 @@
 }
 
 .rudi-stepper__step--current .rudi-stepper__label,
-.rudi-stepper__step--complete .rudi-stepper__label {
+.rudi-stepper__step--complete .rudi-stepper__label,
+.rudi-stepper__step--error .rudi-stepper__label {
   color: var(--rudi-component-stepper-label-active-color);
   font-weight: var(--rudi-component-stepper-label-active-font-weight);
+}
+
+.rudi-stepper__step--error .rudi-stepper__label {
+  color: var(--rudi-component-stepper-label-error-color);
 }
 
 .rudi-stepper__description {

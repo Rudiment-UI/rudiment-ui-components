@@ -18,8 +18,10 @@ export interface RudiRadioGroupProps {
   label: string
   /** Help text under the group. Hidden while `errorMessage` is shown. */
   description?: string
-  /** Controlled value of the selected `RudiRadio`. Pair with `onChange`. */
-  value?: string
+  /**
+   * Controlled value of the selected `RudiRadio`. Pair with `onChange`. Pass `null` or `''` when nothing is selected; either keeps every option in the Tab order, so keyboard users can reach the group. (An option whose `value` is `''` can't be shown as selected.)
+   */
+  value?: string | null
   /** Initial selected value for an uncontrolled group. */
   defaultValue?: string
   /** Called with the selected option's `value` (a string, not an event). */
@@ -50,7 +52,12 @@ export interface RudiRadioGroupProps {
  */
 export function RudiRadioGroup(props: RudiRadioGroupProps) {
   // isInvalid links the error message to the group and marks it invalid for assistive tech.
-  const ariaProps = { ...props, isInvalid: !!props.errorMessage }
+  // React Aria treats any string, '' included, as a selection and drops the other radios from the Tab order.
+  const ariaProps = {
+    ...props,
+    ...(props.value === '' && { value: null }),
+    isInvalid: !!props.errorMessage,
+  }
   const state = useRadioGroupState(ariaProps)
   const { radioGroupProps, labelProps, descriptionProps, errorMessageProps } =
     useRadioGroup(ariaProps, state)

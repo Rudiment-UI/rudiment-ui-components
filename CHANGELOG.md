@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-01
+
 ### Added
 
 - `RudiSkipLink`: a skip-to-content link (WCAG 2.4.1), hidden until focused. Tokens: `--rudi-component-skip-link-{bg,text,font-size,font-weight,padding-x,padding-y,offset,radius,focus-outline-color,z}`.

@@ -17,16 +17,12 @@
     },
     "input": {
       "radius": { "$value": "{radius.lg}" },
-      "border": { "$value": "transparent", "$type": "color" },
-      "error-border": { "$value": "transparent", "$type": "color" },
       "bg": { "$value": "{color.background.control}" }
     },
     "select": {
       "trigger-radius": { "$value": "{radius.lg}" },
       "popover-radius": { "$value": "{radius.lg}" },
       "option-radius": { "$value": "{radius.md}" },
-      "trigger-border": { "$value": "transparent", "$type": "color" },
-      "trigger-error-border": { "$value": "transparent", "$type": "color" },
       "popover-border": { "$value": "transparent", "$type": "color" },
       "trigger-bg": { "$value": "{color.background.control}" },
       "popover-bg": { "$value": "{color.background.surface-raised}" },
@@ -34,14 +30,17 @@
     },
     "checkbox": {
       "control-radius": { "$value": "{radius.md}" },
-      "control-border": { "$value": "transparent", "$type": "color" },
-      "checked-border": { "$value": "transparent", "$type": "color" },
       "control-bg": { "$value": "{color.background.control}" }
     },
     "radio": {
-      "control-border": { "$value": "transparent", "$type": "color" },
-      "selected-border": { "$value": "transparent", "$type": "color" },
       "control-bg": { "$value": "{color.background.control}" }
+    },
+    "date-picker": {
+      "field-border": { "$value": "{color.border.control}" }
+    },
+    "number-field": {
+      "field-border": { "$value": "{color.border.control}" },
+      "stepper-border": { "$value": "{color.border.control}" }
     },
     "tag": {
       "default-border": { "$value": "transparent", "$type": "color" },

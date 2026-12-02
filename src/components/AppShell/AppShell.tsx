@@ -2,6 +2,7 @@ import React, { createContext, forwardRef, useContext, useEffect, useId, useRef,
 import { cn } from '@/utils/cn'
 import { RudiIconButton } from '@/components/IconButton/IconButton'
 import { RudiIcon } from '@/components/Icon/Icon'
+import { RudiSkipLink } from '@/components/SkipLink/SkipLink'
 import './app-shell.css'
 
 interface AppShellContextValue {
@@ -9,6 +10,7 @@ interface AppShellContextValue {
   setSidebarOpen: (open: boolean) => void
   toggleSidebar: () => void
   sidebarId: string
+  mainId: string
   menuButtonRef: React.RefObject<HTMLSpanElement | null>
 }
 
@@ -35,6 +37,12 @@ export interface RudiAppShellProps extends React.HTMLAttributes<HTMLDivElement> 
    * @default false
    */
   defaultSidebarOpen?: boolean
+  /**
+   * Text of the skip link rendered as the shell's first focusable element; it moves focus to `RudiAppShell.Main`. Pass `false` to omit the link when the page provides its own.
+   *
+   * @default 'Skip to content'
+   */
+  skipLinkLabel?: string | false
   /** `RudiAppShell.Sidebar` and `RudiAppShell.Content`, plus any other layout children. */
   children: React.ReactNode
   /** Extra class names, merged with the built-in classes. */
@@ -65,8 +73,9 @@ export interface RudiAppShellContentProps
   className?: string
 }
 
+/** Props for `RudiAppShell.Main`. Other DOM props go on the `main` element, except `id`, which the shell sets so the skip link can find it. */
 export interface RudiAppShellMainProps
-  extends React.HTMLAttributes<HTMLElement> {
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'id'> {
   /** Max width of the centered content column; any CSS length. Falls back to the `--rudi-component-app-shell-main-max-width` token. */
   maxWidth?: string
   /** Padding around the content column; any CSS length. Falls back to the `--rudi-component-app-shell-main-padding` token. */
@@ -101,6 +110,7 @@ const AppShellRoot = forwardRef<HTMLDivElement, RudiAppShellProps>(
       isSidebarOpen,
       onSidebarOpenChange,
       defaultSidebarOpen = false,
+      skipLinkLabel = 'Skip to content',
       className,
       children,
       ...props
@@ -112,6 +122,7 @@ const AppShellRoot = forwardRef<HTMLDivElement, RudiAppShellProps>(
     const open = isControlled ? isSidebarOpen : uncontrolledOpen
 
     const sidebarId = useId()
+    const mainId = useId()
     const menuButtonRef = useRef<HTMLSpanElement>(null)
 
     const setSidebarOpen = (next: boolean) => {
@@ -139,6 +150,7 @@ const AppShellRoot = forwardRef<HTMLDivElement, RudiAppShellProps>(
           setSidebarOpen,
           toggleSidebar: () => setSidebarOpen(!open),
           sidebarId,
+          mainId,
           menuButtonRef,
         }}
       >
@@ -151,6 +163,9 @@ const AppShellRoot = forwardRef<HTMLDivElement, RudiAppShellProps>(
           )}
           {...props}
         >
+          {skipLinkLabel !== false && (
+            <RudiSkipLink href={`#${mainId}`}>{skipLinkLabel}</RudiSkipLink>
+          )}
           {children}
         </div>
       </AppShellContext.Provider>
@@ -216,11 +231,15 @@ function AppShellMain({
   if (maxWidth) customProperties['--app-shell-main-max-width'] = maxWidth
   if (padding) customProperties['--app-shell-main-padding'] = padding
 
+  const { mainId } = useAppShell()
+
   return (
     <main
+      {...props}
+      id={mainId}
+      tabIndex={-1}
       className={cn('rudi-app-shell__main', className)}
       style={{ ...customProperties, ...style } as React.CSSProperties}
-      {...props}
     >
       <div className="rudi-app-shell__main-inner">{children}</div>
     </main>
@@ -249,7 +268,7 @@ function AppShellMenuButton({
 }
 
 /**
- * Application frame with a sidebar and a content area; below 900px the sidebar becomes a drawer that Escape and the backdrop close. Compose it from `RudiAppShell.Sidebar` and `RudiAppShell.Content` (put `RudiTopBar` and `RudiAppShell.Main` inside Content). Use `RudiSidebar` for a simple two-panel layout inside a page instead. The parts throw if rendered outside it. Open state is uncontrolled unless `isSidebarOpen` is set. Other DOM props go on the root `div`.
+ * Application frame with a sidebar and a content area; below 900px the sidebar becomes a drawer that Escape and the backdrop close. Compose it from `RudiAppShell.Sidebar` and `RudiAppShell.Content` (put `RudiTopBar` and `RudiAppShell.Main` inside Content). Use `RudiSidebar` for a simple two-panel layout inside a page instead. The parts throw if rendered outside it. It renders a skip link (`skipLinkLabel`) as its first focusable element. Open state is uncontrolled unless `isSidebarOpen` is set. Other DOM props go on the root `div`.
  *
  * @example
  * <RudiAppShell>
@@ -267,7 +286,7 @@ export const RudiAppShell = Object.assign(AppShellRoot, {
   Sidebar: AppShellSidebar,
   /** Column beside the sidebar that holds the top bar and the main area. */
   Content: AppShellContent,
-  /** The page's `main` landmark; centers its children in a padded column with a max width. */
+  /** The page's `main` landmark and the skip link's target (it takes programmatic focus but is not a tab stop); centers its children in a padded column with a max width. */
   Main: AppShellMain,
   /** Hamburger button that toggles the sidebar drawer; place it in the top bar's `start` slot. Escape returns focus to it. */
   MenuButton: AppShellMenuButton,

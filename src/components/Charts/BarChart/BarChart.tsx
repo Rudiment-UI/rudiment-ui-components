@@ -10,6 +10,7 @@ import {
 } from 'recharts'
 import { useChartTheme } from '@/hooks/useChartTheme'
 import { cn } from '@/utils/cn'
+import { ChartDataTable } from '../ChartDataTable'
 import '../charts.css'
 
 /** Props for `RudiBarChart`. */
@@ -53,7 +54,7 @@ export interface RudiBarChartProps {
 
 /**
  * Bar chart with one series per data key, built on Recharts and the library chart theme. Use `RudiLineChart` for trends over time.
- * `label` is required; the chart is exposed as a single `role="img"` with that name, so summarize the data in it. It fills its container's width.
+ * `label` is required; the graphic is exposed as a single `role="img"` with that name, so summarize the data in it. A visually hidden table (captioned with `label`, one row per data point) carries the exact values for screen readers. It fills its container's width.
  * @example
  * ```tsx
  * <RudiBarChart
@@ -89,14 +90,13 @@ export function RudiBarChart({
     : undefined
 
   return (
-    <div
-      className={cn('rudi-chart', className)}
-      role="img"
-      aria-label={label}
-    >
+    <div className={cn('rudi-chart', className)}>
+      <div role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height={height}>
         <RechartsBarChart
           data={data}
+          // The data table below carries the numbers; the layer's live tooltip would announce on every hover.
+          accessibilityLayer={false}
           layout={isHorizontal ? 'vertical' : 'horizontal'}
         >
           {showGrid && (
@@ -151,6 +151,12 @@ export function RudiBarChart({
           ))}
         </RechartsBarChart>
       </ResponsiveContainer>
+      </div>
+      <ChartDataTable
+        caption={label}
+        columns={[indexKey, ...dataKeys]}
+        rows={data.map((row) => [row[indexKey], ...dataKeys.map((key) => row[key])])}
+      />
     </div>
   )
 }

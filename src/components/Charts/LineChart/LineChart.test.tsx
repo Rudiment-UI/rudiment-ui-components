@@ -1,5 +1,5 @@
 import { cloneElement } from 'react'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { RudiLineChart } from './LineChart'
@@ -91,5 +91,19 @@ describe('LineChart', () => {
     expect(container.querySelector('.recharts-reference-line')).toBeInTheDocument()
     expect(screen.getByText('Set-point')).toBeInTheDocument()
     expect(screen.getByText('-150°C')).toBeInTheDocument()
+  })
+
+  it('exposes the data as a hidden table captioned with the label', () => {
+    render(<RudiLineChart data={sampleData} dataKeys={['revenue', 'profit']} indexKey="month" label="Revenue trend" />)
+    const table = screen.getByRole('table', { name: 'Revenue trend' })
+    expect(table).toHaveClass('rudi-chart__data')
+    expect(within(table).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['month', 'revenue', 'profit'])
+    expect(within(table).getAllByRole('row')).toHaveLength(4)
+    expect(within(table).getAllByRole('rowheader')[0]).toHaveTextContent('Jan')
+  })
+
+  it('does not render a live region for hover tooltips', () => {
+    const { container } = render(<RudiLineChart data={sampleData} dataKeys={['revenue', 'profit']} indexKey="month" label="Revenue trend" />)
+    expect(container.querySelector('[aria-live]')).toBeNull()
   })
 })

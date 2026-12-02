@@ -1,0 +1,13 @@
+{
+  "component": {
+    "input": {
+      "placeholder-color": { "$value": "{color.neutral.300}" }
+    },
+    "textarea": {
+      "placeholder-color": { "$value": "{color.neutral.300}" }
+    },
+    "number-field": {
+      "placeholder-color": { "$value": "{color.neutral.300}" }
+    }
+  }
+}

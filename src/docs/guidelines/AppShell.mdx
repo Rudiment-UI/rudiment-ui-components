@@ -1,2 +1,3 @@
 - **Do** render one `RudiAppShell` per page, with `RudiAppShell.Sidebar` for navigation and `RudiAppShell.Main` for the page body, so the page gets `aside` and `main` landmarks
 - **Don't** nest `RudiAppShell`, or put page content in the sidebar
+- **Do** keep the built-in skip link (it is the shell's first tab stop and moves focus to `RudiAppShell.Main`); change its text with `skipLinkLabel`, or pass `false` only if the page provides its own

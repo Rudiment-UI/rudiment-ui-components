@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { RudiDonutChart } from './DonutChart'
@@ -47,5 +47,19 @@ describe('DonutChart', () => {
       <RudiDonutChart data={sampleData} label="Device breakdown" />,
     )
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('exposes the data as a hidden table captioned with the label', () => {
+    render(<RudiDonutChart data={sampleData} label="Device breakdown" />)
+    const table = screen.getByRole('table', { name: 'Device breakdown' })
+    expect(table).toHaveClass('rudi-chart__data')
+    expect(within(table).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['Name', 'Value'])
+    expect(within(table).getAllByRole('row')).toHaveLength(4)
+    expect(within(table).getAllByRole('rowheader')[0]).toHaveTextContent('Desktop')
+  })
+
+  it('does not render a live region for hover tooltips', () => {
+    const { container } = render(<RudiDonutChart data={sampleData} label="Device breakdown" />)
+    expect(container.querySelector('[aria-live]')).toBeNull()
   })
 })

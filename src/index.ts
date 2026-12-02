@@ -111,6 +111,8 @@ export type { RudiDividerProps } from './components/Divider/Divider'
 export { RudiDot } from './components/Dot/Dot'
 export type { RudiDotProps } from './components/Dot/Dot'
 
+export { RudiSkipLink } from './components/SkipLink/SkipLink'
+export type { RudiSkipLinkProps } from './components/SkipLink/SkipLink'
 export { RudiLink } from './components/Link/Link'
 export type { RudiLinkProps } from './components/Link/Link'
 

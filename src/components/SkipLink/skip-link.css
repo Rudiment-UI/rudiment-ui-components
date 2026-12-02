@@ -1,0 +1,33 @@
+/* Visually hidden until focused, then pinned to the top left of the viewport. */
+.rudi-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rudi-skip-link:focus {
+  position: fixed;
+  inset-block-start: var(--rudi-component-skip-link-offset);
+  inset-inline-start: var(--rudi-component-skip-link-offset);
+  z-index: var(--rudi-component-skip-link-z);
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  padding: var(--rudi-component-skip-link-padding-y) var(--rudi-component-skip-link-padding-x);
+  background-color: var(--rudi-component-skip-link-bg);
+  color: var(--rudi-component-skip-link-text);
+  font-size: var(--rudi-component-skip-link-font-size);
+  font-weight: var(--rudi-component-skip-link-font-weight);
+  border-radius: var(--rudi-component-skip-link-radius);
+  text-decoration: none;
+  outline: 2px solid var(--rudi-component-skip-link-focus-outline-color);
+  outline-offset: 2px;
+}

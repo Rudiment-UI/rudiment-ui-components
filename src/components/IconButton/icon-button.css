@@ -3,6 +3,10 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 1;
+  /* Never shrink below the WCAG 2.5.8 target size, whatever the visible size or flex container. */
+  flex-shrink: 0;
+  min-inline-size: var(--rudi-component-icon-button-min-target);
+  min-block-size: var(--rudi-component-icon-button-min-target);
   border-radius: var(--rudi-component-icon-button-radius);
   border: 1px solid transparent;
   cursor: pointer;

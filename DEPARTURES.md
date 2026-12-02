@@ -434,6 +434,9 @@ A craft review of Vitrea found three library defects, fixed together:
 - ~~**Z-index mixed tokens with literals.**~~ ✅ Popovers, dialog/drawer overlays and panels and tooltips use `--rudi-z-popover|overlay|modal|tooltip` (50/50/51/60). The older per-component tokens (top bar 10, app shell 20/30, toast region 70) are unchanged and not yet folded into the scale.
 - ~~**Chart font-size tokens were never applied.**~~ ✅ `charts.css` applies them to Recharts' own classes under `.rudi-chart`. Recharts text can only be sized through its class names, so a Recharts upgrade that renames them would silently regress; `charts.css.test.ts` guards the CSS side only because jsdom does no layout.
 - ~~**`RudiButton`/`RudiIconButton` accepted `href` and silently ignored it.**~~ ✅ The link props are omitted from the prop types, so it is a compile error. There is still no button-styled link: navigation that should look like a button has no component (`RudiLink` is text-styled).
+- ~~**No skip link.**~~ ✅ `RudiSkipLink`, built into `RudiAppShell`. Pages that don't use the shell have to render it themselves.
+- ~~**Charts exposed only `role="img"`.**~~ ✅ Hidden data table beside the graphic. Recharts' own keyboard navigation (`accessibilityLayer`) is switched off, so keyboard users now get the table rather than arrow-key tooltips. There is no shared visually-hidden utility: the clip rule is repeated in each stylesheet (dot, brand, checkbox, radio group, skip link, charts).
+- ~~**Button and IconButton target size, placeholder contrast, Soft field borders.**~~ ✅ See the changelog. `RudiDatePicker` and `RudiNumberField` still default `field-border` to `--rudi-color-border-default` (about 1.2:1) outside the Soft themes; that fails 1.4.11 in the default theme and is not fixed here.
 
 ## Recommended remediation order
 

@@ -9,11 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `RudiSkipLink`: a skip-to-content link (WCAG 2.4.1), hidden until focused. Tokens: `--rudi-component-skip-link-{bg,text,font-size,font-weight,padding-x,padding-y,offset,radius,focus-outline-color,z}`.
+- `RudiAppShell` renders a skip link as its first focusable element and `RudiAppShell.Main` is its target (the shell sets `Main`'s `id` and `tabIndex={-1}`). New `skipLinkLabel` prop (default `'Skip to content'`; `false` omits it). **Behavior change:** `RudiAppShell.Main` no longer accepts an `id` prop.
+- `--rudi-component-button-min-target` and `--rudi-component-icon-button-min-target` (1.5rem): minimum width and height for every `RudiButton` and `RudiIconButton` size (WCAG 2.5.8). Visible sizes are unchanged; icon buttons also stop shrinking inside flex containers.
 - Z-index scale: `--rudi-z-popover` (50), `--rudi-z-overlay` (50), `--rudi-z-modal` (51) and `--rudi-z-tooltip` (60). Menu, Select, ComboBox and DatePicker popovers, the Dialog and Drawer overlays and panels, and Tooltip now read these instead of literal `z-index` values. Stacking order is unchanged. Override them from `:root`; they are theme-invariant, so no per-theme repeat is needed.
 - `--rudi-component-switch-thumb-shadow`, the shadow under the `RudiSwitch` thumb. Dark themes use a stronger shadow.
 
 ### Fixed
 
+- `RudiBarChart`, `RudiLineChart` and `RudiDonutChart` now include a visually hidden data table (captioned with `label`, one row per data point) so screen reader users get the values (WCAG 1.1.1, 1.3.1). The `role="img"` now sits on an inner element around the graphic, with the table beside it, so `.rudi-chart` is no longer the element with the `img` role. The charts also set Recharts' `accessibilityLayer` off, which removes the `aria-live="assertive"` tooltip that announced on every hover, and the chart SVG's `role="application"` tab stop.
+- Placeholder text failed 1.4.3 (2.31:1). `--rudi-component-{input,textarea,number-field}-placeholder-color` now default to `--rudi-color-text-subtle`, and Soft Dark uses `--rudi-color-neutral-300`, because subtle measures 4.2:1 on its field fill. All themes now clear 4.5:1.
+- Soft and Soft Dark fields had transparent borders (about 1.1:1, failing 1.4.11). Input, select, textarea, combo box, checkbox and radio controls now use `--rudi-color-border-control`, error borders use the error color again, and the date picker and number field set `field-border` (and the number field `stepper-border`) to `--rudi-color-border-control`. Each clears 3:1 on both surfaces. `src/theme-contrast.test.ts` checks the ratios against the built tokens for every theme.
 - `RudiButton` and `RudiIconButton` no longer accept `href`, `target`, `rel` or `elementType` (inherited from React Aria's `AriaButtonProps`). They always render a `<button>`, so `<RudiButton href="/x">` type-checked and did nothing. It is now a type error; use `RudiLink` to navigate.
 - Chart text now uses the chart font-size tokens. Axis ticks, axis and pie labels, the legend and the tooltip rendered at the inherited page size (16px) because `--rudi-component-chart-{axis,label,legend,tooltip}-font-size` were declared but never applied.
 - `RudiSwitch` thumb slides in 150ms (`--rudi-motion-duration-base`) instead of 300ms.

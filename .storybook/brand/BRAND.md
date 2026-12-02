@@ -53,7 +53,7 @@ in the chrome. Use it sparingly, as a single point in each view.
 - **Geist** for UI, headings and body. Headings use weight 600 with tight
   tracking (−0.03 to −0.055em).
 - **Geist Mono** for eyebrows, labels, table heads and code. Labels are set
-  in uppercase at 10.5–11px with 0.08–0.16em tracking.
+  in uppercase at 11px with 0.08–0.16em tracking.
 
 ## Motion
 

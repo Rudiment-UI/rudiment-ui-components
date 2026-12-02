@@ -30,12 +30,12 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0 0 1.75rem;
-  padding: 0.35rem 0.8rem 0.35rem 0.6rem;
+  padding: 4px 12px 4px 8px;
   border-radius: 999px;
   background: rgba(20, 20, 20, 0.04);
   box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.07);
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -47,7 +47,6 @@
   height: 6px;
   border-radius: 999px;
   background: var(--sbb-signal);
-  box-shadow: 0 0 0 3px rgba(229, 50, 45, 0.16);
 }
 
 .sbb-title {
@@ -76,7 +75,7 @@
 .sbb-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.625rem;
+  gap: 12px;
   margin-top: 2.25rem;
 }
 
@@ -84,7 +83,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  padding: 6px 6px 6px 20px;
   border-radius: 999px;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -94,12 +93,12 @@
   background: rgba(20, 20, 20, 0.04);
   box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.08);
   transition:
-    transform 500ms var(--sbb-ease),
-    background-color 500ms var(--sbb-ease);
+    transform 160ms var(--sbb-ease),
+    background-color 160ms ease-out;
 }
 
 .sbb-btn:hover {
-  background: rgba(20, 20, 20, 0.07);
+  background: rgba(20, 20, 20, 0.09);
 }
 
 .sbb-btn:active {
@@ -114,13 +113,11 @@
 .sbb-btn--primary {
   color: var(--sbb-canvas);
   background: var(--sbb-ink);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 10px 30px -12px rgba(20, 20, 20, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .sbb-btn--primary:hover {
-  background: #000;
+  background: var(--sbb-ink-soft);
 }
 
 .sbb-btn-icon {
@@ -130,7 +127,7 @@
   height: 2rem;
   border-radius: 999px;
   background: rgba(20, 20, 20, 0.06);
-  transition: transform 500ms var(--sbb-ease);
+  transition: transform 200ms var(--sbb-ease);
 }
 
 .sbb-btn--primary .sbb-btn-icon {
@@ -162,7 +159,7 @@
 
 .sbb-facts dt {
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--sbb-muted);
@@ -190,12 +187,8 @@
   position: relative;
   overflow: hidden;
   border-radius: calc(2rem - 0.5rem);
-  background:
-    radial-gradient(120% 80% at 85% 10%, rgba(229, 50, 45, 0.14), transparent 55%),
-    linear-gradient(160deg, #1d1d1d 0%, var(--sbb-ink) 60%);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.1),
-    0 30px 60px -30px rgba(20, 20, 20, 0.35);
+  background: var(--sbb-ink);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
 }
 
 .sbb-mark {
@@ -236,7 +229,7 @@
 }
 
 .sbb-caption {
-  padding: 0.875rem 1rem 0.5rem;
+  padding: 12px 16px 8px;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.02em;
@@ -248,8 +241,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .sbb-copy > *,
   .sbb-plate {
-    animation: sbb-rise 900ms var(--sbb-ease) both;
-    animation-delay: calc(var(--i, 0) * 90ms);
+    animation: sbb-rise 600ms var(--sbb-ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
   }
 
   .sbb-bar,
@@ -277,7 +270,7 @@
 
   .sbb-guide,
   .sbb-labels {
-    animation: sbb-fade 1200ms var(--sbb-ease) 900ms both;
+    animation: sbb-fade 400ms var(--sbb-ease) 600ms both;
   }
 }
 
@@ -285,12 +278,10 @@
   from {
     opacity: 0;
     transform: translateY(1.5rem);
-    filter: blur(8px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 

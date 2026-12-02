@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Docs typography and the Introduction hero:** body text on docs pages is capped at 33rem. The old `70ch` cap came out at about 706px in Geist, so lines averaged 89 characters; they now average 71. Body links get a red focus ring instead of the browser's blue one. On the Introduction hero, hover and press animations take 160–200ms instead of 500ms, the entrance animation settles in about 1s with no blur, the mark's card and the primary button lose their gradient and drop shadows, and "Get started" respects reduced motion when it scrolls. This only changes the Storybook site. The published package is unchanged.
+
 ## [0.10.1] - 2026-11-24
 
 ### Fixed

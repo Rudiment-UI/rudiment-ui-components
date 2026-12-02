@@ -120,4 +120,26 @@ describe('RadioGroup', () => {
     expect(group).toHaveAttribute('id', 'service')
     expect(group).toHaveAccessibleDescription('Pick one.')
   })
+
+  it.each([null, ''])('keeps every option tabbable when the controlled value is %j', (value) => {
+    render(
+      <RudiRadioGroup label="Shipping" value={value} onChange={() => {}}>
+        {options}
+      </RudiRadioGroup>,
+    )
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio).not.toBeChecked()
+      expect(radio).toHaveAttribute('tabindex', '0')
+    }
+  })
+
+  it('takes only the selected option into the Tab order once a value is set', () => {
+    render(
+      <RudiRadioGroup label="Shipping" value="express" onChange={() => {}}>
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(screen.getByRole('radio', { name: 'Express' })).toHaveAttribute('tabindex', '0')
+    expect(screen.getByRole('radio', { name: 'Standard' })).toHaveAttribute('tabindex', '-1')
+  })
 })

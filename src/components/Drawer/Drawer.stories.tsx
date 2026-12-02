@@ -13,7 +13,7 @@ type DrawerStoryArgs = Omit<RudiDrawerProps, 'isOpen' | 'onClose' | 'children'>
 const meta: Meta<DrawerStoryArgs> = {
   title: 'Components/Overlays/Drawer',
   component: RudiDrawer as any,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {

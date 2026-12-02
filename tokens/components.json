@@ -780,7 +780,7 @@
       "error-font-size": { "$value": "{font.size.xs}" },
       "field-bg": { "$value": "{color.background.surface}" },
       "field-text": { "$value": "{color.text.default}" },
-      "field-border": { "$value": "{color.border.default}" },
+      "field-border": { "$value": "{color.border.control}" },
       "field-radius": { "$value": "{radius.sm}" },
       "field-height": { "$value": "{component.input.height}" },
       "field-padding-y": { "$value": "{component.input.padding-y}" },
@@ -842,7 +842,7 @@
       "error-font-size": { "$value": "{font.size.xs}" },
       "field-bg": { "$value": "{color.background.surface}" },
       "field-text": { "$value": "{color.text.default}" },
-      "field-border": { "$value": "{color.border.default}" },
+      "field-border": { "$value": "{color.border.control}" },
       "field-radius": { "$value": "{radius.sm}" },
       "field-height": { "$value": "{component.input.height}" },
       "field-padding-y": { "$value": "{component.input.padding-y}" },
@@ -857,7 +857,7 @@
       "stepper-color": { "$value": "{color.text.subtle}" },
       "stepper-hover-bg": { "$value": "{color.background.surface-raised}" },
       "stepper-pressed-bg": { "$value": "{color.background.surface-sunken}" },
-      "stepper-border": { "$value": "{color.border.default}" },
+      "stepper-border": { "$value": "{color.border.control}" },
       "stepper-disabled-text": { "$value": "{color.text.disabled}" }
     },
     "image": {

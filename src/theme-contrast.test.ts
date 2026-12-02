@@ -65,27 +65,47 @@ describe('placeholder contrast (WCAG 1.4.3)', () => {
   })
 })
 
+const CONTROL_BORDERS = [
+  'input-border',
+  'input-error-border',
+  'select-trigger-border',
+  'select-trigger-error-border',
+  'checkbox-control-border',
+  'radio-control-border',
+  'date-picker-field-border',
+  'date-picker-error-border',
+  'number-field-field-border',
+  'number-field-stepper-border',
+  'number-field-error-border',
+  'textarea-border',
+  'textarea-error-border',
+]
+
 describe('field borders (WCAG 1.4.11)', () => {
-  it.each(['soft', 'soft-dark'])('%s: control borders clear 3:1 on the surfaces they sit on', (theme) => {
+  it.each(['default', 'dark', 'roomy', 'roomy-dark', 'soft', 'soft-dark'])('%s: control borders clear 3:1 on the surfaces they sit on', (theme) => {
     for (const surface of ['surface', 'surface-raised']) {
       const bg = color(theme, `--rudi-color-background-${surface}`)
-      for (const token of [
-        'input-border',
-        'input-error-border',
-        'select-trigger-border',
-        'select-trigger-error-border',
-        'checkbox-control-border',
-        'radio-control-border',
-        'date-picker-field-border',
-        'number-field-field-border',
-        'textarea-border',
-        'textarea-error-border',
-      ]) {
+      for (const token of CONTROL_BORDERS) {
         expect(
           ratio(color(theme, `--rudi-component-${token}`), bg),
           `${token} on ${surface}`,
         ).toBeGreaterThanOrEqual(3)
       }
     }
+  })
+})
+
+describe('field consistency in Soft', () => {
+  it.each(['soft', 'soft-dark'])('%s: field-like controls share one radius and background', (theme) => {
+    const t = THEMES[theme]
+    const val = (token: string) => {
+      let v = t[`--rudi-component-${token}`]
+      for (let i = 0; i < 20 && v?.startsWith('var('); i++) v = t[v.slice(4, -1).split(',')[0].trim()]
+      return v
+    }
+    const radii = ['input-radius', 'select-trigger-radius', 'combo-box-radius', 'textarea-radius', 'date-picker-field-radius', 'number-field-field-radius'].map(val)
+    const fills = ['input-bg', 'select-trigger-bg', 'combo-box-bg', 'textarea-bg', 'date-picker-field-bg', 'number-field-field-bg'].map(val)
+    expect(new Set(radii).size).toBe(1)
+    expect(new Set(fills).size).toBe(1)
   })
 })

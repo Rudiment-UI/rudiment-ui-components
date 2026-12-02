@@ -18,7 +18,6 @@ export default {
     'tokens/themes/dark/components.json',
     'tokens/themes/soft/tokens.json',
     'tokens/themes/soft/components.json',
-    'tokens/themes/soft-dark/components.json',
   ],
   platforms: {
     css: {

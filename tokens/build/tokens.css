@@ -900,7 +900,7 @@
   --rudi-component-date-picker-description-color: var(--rudi-color-text-subtle);
   --rudi-component-date-picker-error-text-color: var(--rudi-color-feedback-error-text);
   --rudi-component-date-picker-field-text: var(--rudi-color-text-default);
-  --rudi-component-date-picker-field-border: var(--rudi-color-border-default);
+  --rudi-component-date-picker-field-border: var(--rudi-color-border-control);
   --rudi-component-date-picker-field-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-date-picker-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-date-picker-disabled-bg: var(--rudi-color-background-disabled);
@@ -931,7 +931,7 @@
   --rudi-component-number-field-description-color: var(--rudi-color-text-subtle);
   --rudi-component-number-field-error-text-color: var(--rudi-color-feedback-error-text);
   --rudi-component-number-field-field-text: var(--rudi-color-text-default);
-  --rudi-component-number-field-field-border: var(--rudi-color-border-default);
+  --rudi-component-number-field-field-border: var(--rudi-color-border-control);
   --rudi-component-number-field-field-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-number-field-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-number-field-placeholder-color: var(--rudi-color-text-subtle);
@@ -941,7 +941,7 @@
   --rudi-component-number-field-stepper-color: var(--rudi-color-text-subtle);
   --rudi-component-number-field-stepper-hover-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-number-field-stepper-pressed-bg: var(--rudi-color-background-surface-sunken);
-  --rudi-component-number-field-stepper-border: var(--rudi-color-border-default);
+  --rudi-component-number-field-stepper-border: var(--rudi-color-border-control);
   --rudi-component-number-field-stepper-disabled-text: var(--rudi-color-text-disabled);
   --rudi-component-image-placeholder-bg: var(--rudi-color-background-surface-sunken);
   --rudi-component-image-fallback-color: var(--rudi-color-text-subtle);

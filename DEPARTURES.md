@@ -436,7 +436,7 @@ A craft review of Vitrea found three library defects, fixed together:
 - ~~**`RudiButton`/`RudiIconButton` accepted `href` and silently ignored it.**~~ ✅ The link props are omitted from the prop types, so it is a compile error. There is still no button-styled link: navigation that should look like a button has no component (`RudiLink` is text-styled).
 - ~~**No skip link.**~~ ✅ `RudiSkipLink`, built into `RudiAppShell`. Pages that don't use the shell have to render it themselves.
 - ~~**Charts exposed only `role="img"`.**~~ ✅ Hidden data table beside the graphic. Recharts' own keyboard navigation (`accessibilityLayer`) is switched off, so keyboard users now get the table rather than arrow-key tooltips. There is no shared visually-hidden utility: the clip rule is repeated in each stylesheet (dot, brand, checkbox, radio group, skip link, charts).
-- ~~**Button and IconButton target size, placeholder contrast, Soft field borders.**~~ ✅ See the changelog. `RudiDatePicker` and `RudiNumberField` still default `field-border` to `--rudi-color-border-default` (about 1.2:1) outside the Soft themes; that fails 1.4.11 in the default theme and is not fixed here.
+- ~~**Button and IconButton target size, placeholder contrast, Soft field borders.**~~ ✅ See the changelog. `RudiDatePicker` and `RudiNumberField` borders now use `--rudi-color-border-control` in every theme. **Still open:** the Compressed themes make the input, select, checkbox and radio borders transparent while the textarea, date picker and number field keep visible ones, so fields differ there, and the transparent ones fail 1.4.11.
 
 ## Recommended remediation order
 

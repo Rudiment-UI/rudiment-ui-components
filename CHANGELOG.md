@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Default, Roomy and their dark themes: `--rudi-component-date-picker-field-border`, `--rudi-component-number-field-field-border` and `--rudi-component-number-field-stepper-border` now use `--rudi-color-border-control` instead of `--rudi-color-border-default` (about 1.2:1), so they clear 3:1 like the input, select and textarea.
+- Soft and Soft Dark: the textarea outline is `--rudi-color-border-control` again. 0.10.1 moved it to `--rudi-color-border-default` (about 1.2:1) to match the date picker and number field; those now use the 3:1 control border too, so all fields match and clear 1.4.11. Compressed keeps the 0.10.1 hairline.
 - Soft and Soft Dark: every field-like control (input, select, combo box, textarea, date picker, number field) now shares `--rudi-radius-md` and the surface background. The input and select pills (`radius-lg`, control fill) lose that look so all fields match; with a 3:1 border they no longer need the fill to be found.
 - `RudiBarChart`, `RudiLineChart` and `RudiDonutChart` now include a visually hidden data table (captioned with `label`, one row per data point) so screen reader users get the values (WCAG 1.1.1, 1.3.1). The `role="img"` now sits on an inner element around the graphic, with the table beside it, so `.rudi-chart` is no longer the element with the `img` role. The charts also set Recharts' `accessibilityLayer` off, which removes the `aria-live="assertive"` tooltip that announced on every hover, and the chart SVG's `role="application"` tab stop.
 - Placeholder text failed 1.4.3 (2.31:1). `--rudi-component-{input,textarea,number-field}-placeholder-color` now default to `--rudi-color-text-subtle`. All themes now clear 4.5:1 on the field fill.
@@ -25,6 +26,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RudiButton` and `RudiIconButton` no longer accept `href`, `target`, `rel` or `elementType` (inherited from React Aria's `AriaButtonProps`). They always render a `<button>`, so `<RudiButton href="/x">` type-checked and did nothing. It is now a type error; use `RudiLink` to navigate.
 - Chart text now uses the chart font-size tokens. Axis ticks, axis and pie labels, the legend and the tooltip rendered at the inherited page size (16px) because `--rudi-component-chart-{axis,label,legend,tooltip}-font-size` were declared but never applied.
 - `RudiSwitch` thumb slides in 150ms (`--rudi-motion-duration-base`) instead of 300ms.
+
+### Changed
+
+- **Docs typography and the Introduction hero:** body text on docs pages is capped at 33rem. The old `70ch` cap came out at about 706px in Geist, so lines averaged 89 characters; they now average 71. Body links get a red focus ring instead of the browser's blue one. On the Introduction hero, hover and press animations take 160–200ms instead of 500ms, the entrance animation settles in about 1s with no blur, the mark's card and the primary button lose their gradient and drop shadows, and "Get started" respects reduced motion when it scrolls. This only changes the Storybook site. The published package is unchanged.
+
+## [0.10.1] - 2026-11-24
+
+### Fixed
+
+- **Textarea border in Soft and Compressed:** these themes drop the outline from text fields and selects, but `RudiTextarea` kept the darker `border-control` outline, so it was the heaviest border on a form. It now uses `border-default`, the hairline the date picker and number field use in these themes. Soft Dark and Compressed Dark change too. Other themes are unchanged.
 
 ## [0.10.0] - 2026-11-24
 

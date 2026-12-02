@@ -47,7 +47,8 @@
     font-size: 15px !important;
     line-height: 1.7 !important;
     color: var(--sb-brand-ink-soft) !important;
-    max-width: 70ch;
+    /* rem, not ch: Geist's wide zero makes 70ch ≈ 706px, about 90 characters a line. 33rem ≈ 68. */
+    max-width: 33rem;
   }
   /* app.css's Tailwind preflight strips list markers; restore them for prose. */
   .sbdocs-content > ol { list-style: decimal !important; padding-left: 1.5rem !important; }
@@ -82,6 +83,11 @@
   }
   .sbdocs-content > :is(p, ul, ol, table, blockquote) a:hover {
     text-decoration-color: var(--sb-brand-signal) !important;
+  }
+  .sbdocs-content > :is(p, ul, ol, table, blockquote) a:focus-visible {
+    outline: 2px solid var(--sb-brand-signal);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   .sbdocs-content > :is(p, ul, ol, table) code {

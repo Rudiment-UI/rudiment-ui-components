@@ -126,4 +126,9 @@ describe('Checkbox', () => {
     expect(container.firstChild).toHaveClass('x')
     expect(container.querySelector('label')).not.toHaveClass('x')
   })
+
+  it('puts a custom id on the input and keeps its label', () => {
+    render(<RudiCheckbox id="terms">I agree</RudiCheckbox>)
+    expect(screen.getByRole('checkbox', { name: 'I agree' })).toHaveAttribute('id', 'terms')
+  })
 })

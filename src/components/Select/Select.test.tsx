@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { describe, it, expect } from 'vitest'
 import { RudiSelect } from './Select'
@@ -36,5 +36,13 @@ describe('Select', () => {
   it('has no axe violations when required', async () => {
     const { container } = render(field({ isRequired: true, name: 'fruit' }))
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('puts a custom id on the trigger button and keeps the label and error wired to it', () => {
+    const { container } = render(field({ id: 'fruit', errorMessage: 'Choose a fruit.' }))
+    const trigger = screen.getByRole('button', { name: /Fruit/ })
+    expect(trigger).toHaveAttribute('id', 'fruit')
+    expect(trigger).toHaveAccessibleDescription('Choose a fruit.')
+    expect(container.querySelectorAll('#fruit')).toHaveLength(1)
   })
 })

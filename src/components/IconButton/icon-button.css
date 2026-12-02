@@ -59,6 +59,7 @@
 
 .rudi-icon-button--secondary:hover:not(:is(:disabled, [aria-disabled='true'])) {
   background-color: var(--rudi-component-icon-button-secondary-hover-bg);
+  border-color: var(--rudi-component-icon-button-secondary-hover-border);
 }
 
 .rudi-icon-button--destructive {

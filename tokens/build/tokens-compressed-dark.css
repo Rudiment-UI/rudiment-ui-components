@@ -219,15 +219,18 @@
   --rudi-component-button-font-size-sm: var(--rudi-font-size-sm);
   --rudi-component-button-font-size-md: var(--rudi-font-size-sm);
   --rudi-component-button-font-size-lg: var(--rudi-font-size-base);
+  --rudi-component-button-secondary-hover-border: var(--rudi-component-button-secondary-border);
   --rudi-component-button-destructive-bg: var(--rudi-color-red-600);
   --rudi-component-button-destructive-text: var(--rudi-color-neutral-0);
   --rudi-component-icon-button-radius: var(--rudi-radius-sm);
   --rudi-component-icon-button-font-size-sm: var(--rudi-font-size-sm);
   --rudi-component-icon-button-font-size-md: var(--rudi-font-size-base);
   --rudi-component-icon-button-font-size-lg: var(--rudi-font-size-lg);
+  --rudi-component-icon-button-secondary-hover-border: var(--rudi-component-icon-button-secondary-border);
   --rudi-component-icon-button-destructive-bg: var(--rudi-color-red-600);
   --rudi-component-icon-button-destructive-text: var(--rudi-color-neutral-0);
   --rudi-component-input-padding-x: var(--rudi-spacing-3);
+  --rudi-component-input-hover-border: var(--rudi-component-input-border);
   --rudi-component-input-radius: var(--rudi-radius-sm);
   --rudi-component-input-font-size: var(--rudi-font-size-sm);
   --rudi-component-input-line-height: var(--rudi-font-line-height-normal);
@@ -242,6 +245,7 @@
   --rudi-component-select-trigger-gap: var(--rudi-spacing-2);
   --rudi-component-select-trigger-font-size: var(--rudi-font-size-sm);
   --rudi-component-select-trigger-line-height: var(--rudi-font-line-height-normal);
+  --rudi-component-select-trigger-hover-border: var(--rudi-component-select-trigger-border);
   --rudi-component-select-popover-radius: var(--rudi-radius-md);
   --rudi-component-select-popover-padding: var(--rudi-spacing-1);
   --rudi-component-select-option-padding-y: var(--rudi-component-input-padding-y);
@@ -805,6 +809,7 @@
   --rudi-component-tabs-pill-selected-bg: var(--rudi-color-brand-primary);
   --rudi-component-tabs-pill-selected-text: var(--rudi-color-text-on-brand);
   --rudi-component-empty-state-icon-color: var(--rudi-color-text-subtle);
+  --rudi-component-combo-box-hover-border: var(--rudi-component-input-hover-border);
   --rudi-component-combo-box-radius: var(--rudi-component-input-radius);
   --rudi-component-combo-box-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-combo-box-font-size: var(--rudi-component-input-font-size);
@@ -993,11 +998,20 @@
   --rudi-component-table-checkbox-checked-bg: var(--rudi-component-checkbox-checked-bg);
   --rudi-component-table-checkbox-check-color: var(--rudi-component-checkbox-check-color);
   --rudi-component-date-picker-field-bg: var(--rudi-color-background-surface);
+  --rudi-component-date-picker-field-hover-border: var(--rudi-component-date-picker-field-border);
   --rudi-component-date-picker-popover-bg: var(--rudi-color-background-surface);
   --rudi-component-number-field-field-bg: var(--rudi-color-background-surface);
+  --rudi-component-number-field-field-hover-border: var(--rudi-component-number-field-field-border);
   --rudi-component-textarea-bg: var(--rudi-color-background-surface);
+  --rudi-component-textarea-hover-border: var(--rudi-component-textarea-border);
   --rudi-typography-prose-caption-color: var(--rudi-typography-caption-color);
+  --rudi-component-input-hover-bg: var(--rudi-component-input-bg);
+  --rudi-component-select-trigger-hover-bg: var(--rudi-component-select-trigger-bg);
   --rudi-component-combo-box-bg: var(--rudi-component-input-bg);
   --rudi-component-combo-box-popover-bg: var(--rudi-component-select-popover-bg);
   --rudi-component-table-checkbox-bg: var(--rudi-component-checkbox-control-bg);
+  --rudi-component-date-picker-field-hover-bg: var(--rudi-component-date-picker-field-bg);
+  --rudi-component-number-field-field-hover-bg: var(--rudi-component-number-field-field-bg);
+  --rudi-component-textarea-hover-bg: var(--rudi-component-textarea-bg);
+  --rudi-component-combo-box-hover-bg: var(--rudi-component-input-hover-bg);
 }

@@ -27,6 +27,10 @@ import './date-picker.css'
 
 /** Props for `RudiDatePicker`. Values are plain strings, not date objects. */
 export interface RudiDatePickerProps {
+  /**
+   * `id` for the field group (`role="group"`) around the date segments; `RudiForm` focuses its first segment. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
   /**
@@ -87,6 +91,7 @@ export interface RudiDatePickerProps {
 export const RudiDatePicker = React.forwardRef<HTMLDivElement, RudiDatePickerProps>(
   function RudiDatePicker(
     {
+      id,
       label,
       value,
       defaultValue,
@@ -136,6 +141,7 @@ export const RudiDatePicker = React.forwardRef<HTMLDivElement, RudiDatePickerPro
     return (
       <DatePicker<DateValue>
         ref={ref}
+        id={id}
         className={cn('rudi-date-picker', className)}
         value={parsedValue}
         defaultValue={parsedDefault}
@@ -156,7 +162,7 @@ export const RudiDatePicker = React.forwardRef<HTMLDivElement, RudiDatePickerPro
         {({ isInvalid }) => (
           <>
             <RudiFieldLabel label={label} isRequired={isRequired} />
-            <Group className="rudi-date-picker__field">
+            <Group className="rudi-date-picker__field" isReadOnly={isReadOnly}>
               <DateInput className="rudi-date-picker__input">
                 {(segment) => (
                   <DateSegment

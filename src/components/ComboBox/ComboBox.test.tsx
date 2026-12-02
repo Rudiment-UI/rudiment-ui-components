@@ -214,4 +214,15 @@ describe('RudiComboBox', () => {
     renderComboBox({ name: 'clinic' })
     expect(screen.getByRole('combobox')).toHaveAttribute('name', 'clinic')
   })
+
+  it('puts a custom id on the input and keeps the label and description wired to it', () => {
+    render(
+      <RudiComboBox id="city" label="City" description="Where it ships from." items={[{ id: 'a', name: 'Austin' }]}>
+        {(c) => <RudiOption key={c.id}>{c.name}</RudiOption>}
+      </RudiComboBox>,
+    )
+    const input = screen.getByRole('combobox', { name: 'City' })
+    expect(input).toHaveAttribute('id', 'city')
+    expect(input).toHaveAccessibleDescription('Where it ships from.')
+  })
 })

@@ -144,6 +144,18 @@ describe('RudiNumberField', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
+  it('exposes hover and read-only state on the field group for the hover style', async () => {
+    const user = userEvent.setup()
+    const { container, unmount } = render(<RudiNumberField label="Distance" />)
+    const field = container.querySelector('.rudi-number-field__field')!
+    expect(field).not.toHaveAttribute('data-readonly')
+    await user.hover(field)
+    expect(field).toHaveAttribute('data-hovered')
+    unmount()
+    const readOnly = render(<RudiNumberField label="Distance" isReadOnly />)
+    expect(readOnly.container.querySelector('.rudi-number-field__field')).toHaveAttribute('data-readonly')
+  })
+
   it('forwards ref to the input', () => {
     const ref = createRef<HTMLInputElement>()
     render(<RudiNumberField label="Distance" ref={ref} />)
@@ -166,5 +178,13 @@ describe('RudiNumberField', () => {
     expect(screen.getByRole('textbox', { name: 'Rate per mile' })).toBeInTheDocument()
     expect(container.querySelector('.rudi-number-field__label')).toBeNull()
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('puts a custom id on the input and keeps the label and description wired to it', () => {
+    const { container } = render(<RudiNumberField id="quantity" label="Quantity" description="Whole boxes." />)
+    const input = screen.getByRole('textbox', { name: 'Quantity' })
+    expect(input).toHaveAttribute('id', 'quantity')
+    expect(input).toHaveAccessibleDescription('Whole boxes.')
+    expect(container.querySelectorAll('#quantity')).toHaveLength(1)
   })
 })

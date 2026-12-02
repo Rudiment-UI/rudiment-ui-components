@@ -99,4 +99,11 @@ describe('Input', () => {
     await userEvent.tab()
     expect(onBlur).toHaveBeenCalledTimes(1)
   })
+
+  it('puts a custom id on the input and keeps the label and description wired to it', () => {
+    render(<RudiInput id="reference" label="Reference" description="On the label." />)
+    const input = screen.getByRole('textbox', { name: 'Reference' })
+    expect(input).toHaveAttribute('id', 'reference')
+    expect(input).toHaveAccessibleDescription('On the label.')
+  })
 })

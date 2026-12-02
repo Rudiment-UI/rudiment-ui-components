@@ -26,6 +26,13 @@ describe('ValidatedForm recipe', () => {
     expect(screen.getByLabelText(/Full name/)).toHaveAttribute('aria-invalid', 'true')
   })
 
+  it('links each summary entry to its field', async () => {
+    render(<ValidatedForm />)
+    await userEvent.click(screen.getByRole('button', { name: 'Send request' }))
+    await userEvent.click(screen.getByRole('link', { name: 'Choose the team you work in' }))
+    expect(screen.getByRole('button', { name: /Team/ })).toHaveFocus()
+  })
+
   it('explains how to fix a malformed email', async () => {
     render(<ValidatedForm />)
     await userEvent.type(screen.getByLabelText(/Work email/), 'ada')

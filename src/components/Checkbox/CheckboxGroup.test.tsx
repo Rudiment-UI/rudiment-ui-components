@@ -149,4 +149,13 @@ describe('CheckboxGroup', () => {
     const group = screen.getByRole('group', { name: 'Tissue' })
     expect(group).toHaveAccessibleDescription('Choose at least one.')
   })
+
+  it('puts a custom id on the group element and keeps the label wired to it', () => {
+    render(
+      <RudiCheckboxGroup id="toppings" label="Toppings">
+        <RudiCheckbox value="cheese">Cheese</RudiCheckbox>
+      </RudiCheckboxGroup>,
+    )
+    expect(screen.getByRole('group', { name: 'Toppings' })).toHaveAttribute('id', 'toppings')
+  })
 })

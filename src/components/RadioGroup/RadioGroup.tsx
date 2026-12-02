@@ -10,6 +10,10 @@ export const RadioGroupContext = createContext<RadioGroupState | null>(null)
 
 /** Props for `RudiRadioGroup`. */
 export interface RudiRadioGroupProps {
+  /**
+   * `id` for the group element (`role="radiogroup"`); `RudiForm` focuses its selected (or first) radio. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Group legend and accessible name. Required. */
   label: string
   /** Help text under the group. Hidden while `errorMessage` is shown. */

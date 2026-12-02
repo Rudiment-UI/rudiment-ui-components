@@ -26,6 +26,7 @@ const meta = {
   argTypes: {
     isSidebarOpen: { control: false, table: { category: 'State' } },
     defaultSidebarOpen: { control: false, table: { category: 'State' } },
+    skipLinkLabel: { control: 'text', table: { category: 'Content' } },
     onSidebarOpenChange: { table: { category: 'Events' } },
     children: { control: false, table: { category: 'Content' } },
     className: { control: 'text', table: { category: 'Appearance' } },

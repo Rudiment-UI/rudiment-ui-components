@@ -94,3 +94,11 @@ describe('Button', () => {
     expect(button.matches(":is(:disabled, [aria-disabled='true'])")).toBe(true)
   })
 })
+
+describe('Button link props', () => {
+  it('rejects href at the type level (use RudiLink to navigate)', () => {
+    // @ts-expect-error RudiButton always renders a <button>, so href is not accepted
+    const button = <RudiButton href="/x">Go</RudiButton>
+    expect(button).toBeTruthy()
+  })
+})

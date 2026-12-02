@@ -5,6 +5,9 @@
   gap: var(--rudi-component-button-gap);
   font-weight: var(--rudi-component-button-font-weight);
   border-radius: var(--rudi-component-button-radius);
+  /* WCAG 2.5.8 target size for every size; the visible size is unchanged. */
+  min-inline-size: var(--rudi-component-button-min-target);
+  min-block-size: var(--rudi-component-button-min-target);
   cursor: pointer;
   transition:
     background-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),

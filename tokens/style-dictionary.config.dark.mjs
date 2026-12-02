@@ -2,7 +2,7 @@ import { withoutResponsive } from './responsive-categories.mjs'
 
 // Primitive token groups that are theme-invariant and should be excluded from dark output
 const PRIMITIVE_GROUPS = new Set(['blue', 'neutral', 'red', 'green', 'amber'])
-const PRIMITIVE_CATEGORIES = new Set(['spacing', 'radius', 'font', 'motion'])
+const PRIMITIVE_CATEGORIES = new Set(['spacing', 'radius', 'font', 'motion', 'z'])
 
 const darkFilter = (token) => {
   const category = token.path[0]

@@ -79,3 +79,11 @@ describe('IconButton', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('IconButton link props', () => {
+  it('rejects href at the type level (use RudiLink to navigate)', () => {
+    // @ts-expect-error RudiIconButton always renders a <button>, so href is not accepted
+    const button = <RudiIconButton aria-label="Go" icon="mdi:close" href="/x" />
+    expect(button).toBeTruthy()
+  })
+})

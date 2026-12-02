@@ -148,4 +148,34 @@ describe('AppShell', () => {
     const { container } = render(<Shell />)
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  describe('skip link', () => {
+    it('is the first tab stop and focuses main when activated', async () => {
+      const user = userEvent.setup()
+      render(<Shell />)
+      await user.tab()
+      const link = screen.getByRole('link', { name: 'Skip to content' })
+      expect(link).toHaveFocus()
+      await user.keyboard('{Enter}')
+      const main = screen.getByRole('main')
+      expect(main).toHaveFocus()
+      expect(main).toHaveAttribute('tabindex', '-1')
+      expect(link.getAttribute('href')).toBe(`#${main.id}`)
+    })
+
+    it('takes a custom label and can be omitted', () => {
+      const { rerender } = render(
+        <RudiAppShell skipLinkLabel="Jump to page">
+          <RudiAppShell.Main>x</RudiAppShell.Main>
+        </RudiAppShell>,
+      )
+      expect(screen.getByRole('link', { name: 'Jump to page' })).toBeInTheDocument()
+      rerender(
+        <RudiAppShell skipLinkLabel={false}>
+          <RudiAppShell.Main>x</RudiAppShell.Main>
+        </RudiAppShell>,
+      )
+      expect(screen.queryByRole('link')).not.toBeInTheDocument()
+    })
+  })
 })

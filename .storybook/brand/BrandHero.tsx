@@ -78,7 +78,8 @@ function HeroLink({
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     if (href.startsWith('#')) {
-      document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      document.getElementById(href.slice(1))?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
     } else {
       context.channel.emit(NAVIGATE_URL, href)
     }

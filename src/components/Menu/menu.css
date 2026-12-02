@@ -1,6 +1,6 @@
 .rudi-menu__popover {
   position: absolute;
-  z-index: 50;
+  z-index: var(--rudi-z-popover);
   background-color: var(--rudi-component-menu-popover-bg);
   border: 1px solid var(--rudi-component-menu-popover-border);
   border-radius: var(--rudi-component-menu-popover-radius);

@@ -80,6 +80,10 @@
   --rudi-font-line-height-tight: 1.25;
   --rudi-font-line-height-normal: 1.5;
   --rudi-font-line-height-relaxed: 1.75;
+  --rudi-z-popover: 50; /** Dropdown surfaces: menu, select, combo box and date picker popovers. */
+  --rudi-z-overlay: 50; /** Full-screen backdrops behind a dialog or drawer. */
+  --rudi-z-modal: 51; /** Dialog and drawer panels, above their overlay. */
+  --rudi-z-tooltip: 60; /** Tooltips, above modals so they work inside dialogs. */
   --rudi-motion-duration-fast: 100ms;
   --rudi-motion-duration-base: 150ms;
   --rudi-motion-duration-slow: 300ms;
@@ -96,6 +100,7 @@
   --rudi-component-switch-track-width: 2.75rem;
   --rudi-component-switch-track-height: 1.5rem;
   --rudi-component-switch-track-padding: 0.125rem;
+  --rudi-component-switch-thumb-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.15);
   --rudi-component-dialog-max-width-sm: 24rem;
   --rudi-component-dialog-max-width-md: 32rem;
   --rudi-component-dialog-max-width-lg: 48rem;

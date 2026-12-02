@@ -90,7 +90,7 @@
 /* Popover + listbox: same token references as RudiSelect */
 .rudi-combo-box__popover {
   position: absolute;
-  z-index: 50;
+  z-index: var(--rudi-z-popover);
   width: var(--trigger-width, auto);
   min-width: 8rem;
   max-height: var(--rudi-component-combo-box-popover-max-height);

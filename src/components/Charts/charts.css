@@ -47,3 +47,22 @@
   stroke-width: 1;
   stroke-dasharray: 4 3;
 }
+
+/* Recharts renders its own SVG text and HTML legend/tooltip, which inherit the page font
+   size unless sized here. All of it lives inside .rudi-chart (tooltips are not portaled). */
+.rudi-chart .recharts-cartesian-axis-tick-value {
+  font-size: var(--rudi-component-chart-axis-font-size);
+}
+
+.rudi-chart .recharts-label,
+.rudi-chart .recharts-pie-label-text {
+  font-size: var(--rudi-component-chart-label-font-size);
+}
+
+.rudi-chart .recharts-legend-wrapper {
+  font-size: var(--rudi-component-chart-legend-font-size);
+}
+
+.rudi-chart .recharts-default-tooltip {
+  font-size: var(--rudi-component-chart-tooltip-font-size);
+}

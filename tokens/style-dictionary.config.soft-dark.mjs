@@ -31,6 +31,8 @@ export default {
           options: { selector: '[data-theme="soft-dark"]', outputReferences: true },
           filter: (token) => {
             if (RESPONSIVE_CATEGORIES.has(token.path[0])) return false
+            // z-index tokens are theme-invariant, so they cascade from :root.
+            if (token.path[0] === 'z') return false
             const category = token.path[0]
             if (category === 'spacing' || category === 'motion') return false
             if (category === 'font') return token.path[1] === 'family'

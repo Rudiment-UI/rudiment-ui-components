@@ -426,6 +426,15 @@ The **Patterns** section in Storybook (`src/stories/patterns/`) has five recipes
 - **`rudiToast` has no action button.** Toasts can't offer **Undo**, which is the usual alternative to a confirm dialog for reversible actions.
 - **`RudiOption` docs say "key (or id)", but `id` doesn't type-check.** It's react-stately's `Item`, which takes only `key`.
 
+## Part 8 — Craft review of Vitrea (Unreleased)
+
+A craft review of Vitrea found three library defects, fixed together:
+
+- ~~**`RudiSwitch` thumb shadow was a hard-coded untinted black and its slide took 300ms.**~~ ✅ Now `--rudi-component-switch-thumb-shadow` (themeable, stronger in dark themes), animating over `--rudi-motion-duration-base`. There is still no shared shadow ramp: each component declares its own shadow token (card, menu popover, kanban, switch).
+- ~~**Z-index mixed tokens with literals.**~~ ✅ Popovers, dialog/drawer overlays and panels and tooltips use `--rudi-z-popover|overlay|modal|tooltip` (50/50/51/60). The older per-component tokens (top bar 10, app shell 20/30, toast region 70) are unchanged and not yet folded into the scale.
+- ~~**Chart font-size tokens were never applied.**~~ ✅ `charts.css` applies them to Recharts' own classes under `.rudi-chart`. Recharts text can only be sized through its class names, so a Recharts upgrade that renames them would silently regress; `charts.css.test.ts` guards the CSS side only because jsdom does no layout.
+- ~~**`RudiButton`/`RudiIconButton` accepted `href` and silently ignored it.**~~ ✅ The link props are omitted from the prop types, so it is a compile error. There is still no button-styled link: navigation that should look like a button has no component (`RudiLink` is text-styled).
+
 ## Recommended remediation order
 
 1. ~~**Add typography props** — `weight`, `color`/`tone`, `align`, `noMargin` on `RudiText`/`RudiHeading`.

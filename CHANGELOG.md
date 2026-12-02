@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Z-index scale: `--rudi-z-popover` (50), `--rudi-z-overlay` (50), `--rudi-z-modal` (51) and `--rudi-z-tooltip` (60). Menu, Select, ComboBox and DatePicker popovers, the Dialog and Drawer overlays and panels, and Tooltip now read these instead of literal `z-index` values. Stacking order is unchanged. Override them from `:root`; they are theme-invariant, so no per-theme repeat is needed.
+- `--rudi-component-switch-thumb-shadow`, the shadow under the `RudiSwitch` thumb. Dark themes use a stronger shadow.
+
+### Fixed
+
+- `RudiButton` and `RudiIconButton` no longer accept `href`, `target`, `rel` or `elementType` (inherited from React Aria's `AriaButtonProps`). They always render a `<button>`, so `<RudiButton href="/x">` type-checked and did nothing. It is now a type error; use `RudiLink` to navigate.
+- Chart text now uses the chart font-size tokens. Axis ticks, axis and pie labels, the legend and the tooltip rendered at the inherited page size (16px) because `--rudi-component-chart-{axis,label,legend,tooltip}-font-size` were declared but never applied.
+- `RudiSwitch` thumb slides in 150ms (`--rudi-motion-duration-base`) instead of 300ms.
+
 ## [0.10.0] - 2026-11-24
 
 ### Changed

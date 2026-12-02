@@ -54,6 +54,7 @@
   --rudi-component-switch-track-width: 2.75rem;
   --rudi-component-switch-track-height: 1.5rem;
   --rudi-component-switch-track-padding: 0.125rem;
+  --rudi-component-switch-thumb-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.15);
   --rudi-component-dialog-max-width-sm: 24rem;
   --rudi-component-dialog-max-width-md: 32rem;
   --rudi-component-dialog-max-width-lg: 48rem;

@@ -39,8 +39,8 @@
   height: calc(var(--rudi-component-switch-track-height) - var(--rudi-spacing-1));
   border-radius: var(--rudi-component-switch-track-radius);
   background-color: var(--rudi-component-switch-thumb-bg);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
-  transition: transform var(--rudi-motion-duration-slow) var(--rudi-motion-easing-standard);
+  box-shadow: var(--rudi-component-switch-thumb-shadow);
+  transition: transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
 }
 
 .rudi-switch__track--on .rudi-switch__thumb {

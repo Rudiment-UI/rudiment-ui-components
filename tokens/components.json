@@ -161,6 +161,7 @@
       "track-radius": { "$value": "{radius.full}" },
       "track-padding": { "$value": "0.125rem" },
       "thumb-bg": { "$value": "{color.background.surface}" },
+      "thumb-shadow": { "$value": "0 1px 2px 0 rgb(0 0 0 / 0.15)" },
       "focus-outline-color": { "$value": "{color.border.focus}" },
       "gap": { "$value": "{spacing.2}" },
       "label-font-size": { "$value": "{font.size.sm}" },

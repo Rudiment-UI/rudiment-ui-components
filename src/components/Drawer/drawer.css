@@ -1,7 +1,7 @@
 .rudi-drawer__overlay {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: var(--rudi-z-overlay);
   display: flex;
   justify-content: flex-end;
   background-color: var(--rudi-component-drawer-overlay-bg);
@@ -17,7 +17,7 @@
   /* Off-canvas offset for the slide: end-placed panels enter from the inline end. */
   --rudi-drawer-offset: 100%;
   position: relative;
-  z-index: 51;
+  z-index: var(--rudi-z-modal);
   inline-size: 100%;
   block-size: 100%;
   background-color: var(--rudi-component-drawer-bg);

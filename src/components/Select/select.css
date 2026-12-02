@@ -54,7 +54,7 @@
 
 .rudi-select__popover {
   position: absolute;
-  z-index: 50;
+  z-index: var(--rudi-z-popover);
   background-color: var(--rudi-component-select-popover-bg);
   border: 1px solid var(--rudi-component-select-popover-border);
   border-radius: var(--rudi-component-select-popover-radius);

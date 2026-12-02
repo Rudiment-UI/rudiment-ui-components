@@ -8,6 +8,7 @@ import {
 } from 'recharts'
 import { useChartTheme } from '@/hooks/useChartTheme'
 import { cn } from '@/utils/cn'
+import { ChartDataTable } from '../ChartDataTable'
 import '../charts.css'
 
 /** One slice of a `RudiDonutChart`. */
@@ -50,7 +51,7 @@ export interface RudiDonutChartProps {
 
 /**
  * Donut chart showing parts of a whole, built on Recharts and the library chart theme. Slice colors come from the chart theme in order.
- * `label` is required; the chart is exposed as a single `role="img"` with that name, so summarize the data in it.
+ * `label` is required; the graphic is exposed as a single `role="img"` with that name, so summarize the data in it. A visually hidden table (captioned with `label`, one row per data point) carries the exact values for screen readers.
  * @example
  * ```tsx
  * <RudiDonutChart label="Tickets by status" data={[{ name: 'Open', value: 14 }, { name: 'Closed', value: 52 }]} />
@@ -68,13 +69,13 @@ export function RudiDonutChart({
   const theme = useChartTheme()
 
   return (
-    <div
-      className={cn('rudi-chart', className)}
-      role="img"
-      aria-label={label}
-    >
+    <div className={cn('rudi-chart', className)}>
+      <div role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height={height}>
-        <PieChart>
+        <PieChart
+          // The data table below carries the numbers; the layer's live tooltip would announce on every hover.
+          accessibilityLayer={false}
+        >
           <Pie
             data={data}
             dataKey="value"
@@ -111,6 +112,12 @@ export function RudiDonutChart({
           )}
         </PieChart>
       </ResponsiveContainer>
+      </div>
+      <ChartDataTable
+        caption={label}
+        columns={['Name', 'Value']}
+        rows={data.map((slice) => [slice.name, slice.value])}
+      />
     </div>
   )
 }

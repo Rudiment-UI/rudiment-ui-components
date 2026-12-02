@@ -50,12 +50,16 @@
   flex-direction: column;
 }
 
-/* Main scroll region */
+/* Main scroll region. It is a skip-link target, focused by script only, so no ring. */
 .rudi-app-shell__main {
   --app-shell-main-max-width: var(--rudi-component-app-shell-main-max-width);
   --app-shell-main-padding: var(--rudi-component-app-shell-main-padding);
   flex: 1;
   padding: var(--app-shell-main-padding);
+}
+
+.rudi-app-shell__main:focus {
+  outline: none;
 }
 
 .rudi-app-shell__main-inner {

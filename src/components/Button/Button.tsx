@@ -6,8 +6,12 @@ import { RudiIcon } from '@/components/Icon/Icon'
 import { useLoadingButton } from '@/hooks/useLoadingButton'
 import './button.css'
 
-/** Props for `RudiButton`. Also accepts React Aria's `AriaButtonProps` (`onPress`, `isDisabled`, `type`, `aria-label`, ...). */
-export interface RudiButtonProps extends AriaButtonProps {
+/**
+ * Props for `RudiButton`. Also accepts React Aria's `AriaButtonProps` (`onPress`, `isDisabled`, `type`, `aria-label`, ...), minus the link props (`href`, `target`, `rel`, `elementType`):
+ * it always renders a `<button>`, so those would do nothing. Use `RudiLink` to navigate.
+ */
+export interface RudiButtonProps
+  extends Omit<AriaButtonProps, 'href' | 'target' | 'rel' | 'elementType'> {
   /**
    * Visual emphasis: `primary` for the main action, `destructive` for irreversible actions, `ghost` for low-emphasis ones.
    * @default 'primary'

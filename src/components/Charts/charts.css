@@ -1,7 +1,21 @@
 .rudi-chart {
+  position: relative;
   background: var(--rudi-component-chart-bg);
   padding: var(--rudi-component-chart-padding);
   border-radius: var(--rudi-component-card-radius);
+}
+
+/* The data table for assistive technology: present in the accessibility tree, not on screen. */
+.rudi-chart__data {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Sparkline */
@@ -46,4 +60,23 @@
   stroke: var(--rudi-component-sparkline-threshold-color);
   stroke-width: 1;
   stroke-dasharray: 4 3;
+}
+
+/* Recharts renders its own SVG text and HTML legend/tooltip, which inherit the page font
+   size unless sized here. All of it lives inside .rudi-chart (tooltips are not portaled). */
+.rudi-chart .recharts-cartesian-axis-tick-value {
+  font-size: var(--rudi-component-chart-axis-font-size);
+}
+
+.rudi-chart .recharts-label,
+.rudi-chart .recharts-pie-label-text {
+  font-size: var(--rudi-component-chart-label-font-size);
+}
+
+.rudi-chart .recharts-legend-wrapper {
+  font-size: var(--rudi-component-chart-legend-font-size);
+}
+
+.rudi-chart .recharts-default-tooltip {
+  font-size: var(--rudi-component-chart-tooltip-font-size);
 }

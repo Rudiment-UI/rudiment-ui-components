@@ -5,8 +5,12 @@ import { cn } from '@/utils/cn'
 import { useLoadingButton } from '@/hooks/useLoadingButton'
 import './icon-button.css'
 
-/** Props for `RudiIconButton`. Also accepts React Aria's `AriaButtonProps` (`onPress`, `isDisabled`, `type`, ...). */
-export interface RudiIconButtonProps extends AriaButtonProps {
+/**
+ * Props for `RudiIconButton`. Also accepts React Aria's `AriaButtonProps` (`onPress`, `isDisabled`, `type`, ...), minus the link props (`href`, `target`, `rel`, `elementType`):
+ * it always renders a `<button>`, so those would do nothing. Use `RudiLink` to navigate.
+ */
+export interface RudiIconButtonProps
+  extends Omit<AriaButtonProps, 'href' | 'target' | 'rel' | 'elementType'> {
   /** Accessible name. Required because the button has no visible text. */
   'aria-label': string
   /**

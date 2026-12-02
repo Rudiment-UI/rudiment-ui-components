@@ -1,0 +1,4 @@
+- **Do** make it the first focusable element on the page, before any navigation, and point it at a `main` (or equivalent) element with `tabIndex={-1}`
+- **Do** keep the default "Skip to content" label unless the page needs a more specific one
+- **Don't** point it at an element that can't take focus: without `tabIndex={-1}` the link only scrolls
+- **Don't** add one inside `RudiAppShell`, which already renders its own

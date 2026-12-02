@@ -52,6 +52,37 @@ describe('Stepper', () => {
     expect(screen.getByText('2')).toBeInTheDocument()
   })
 
+  it('shows an error step in the error style with an alert icon, as the current step', () => {
+    const blocked: RudiStepperStep[] = [
+      { label: 'Booked', status: 'complete' },
+      { label: 'Picked up', status: 'error', description: 'Overdue' },
+      { label: 'Delivered' },
+    ]
+    const { container } = render(<RudiStepper steps={blocked} />)
+    const step = screen.getByText('Picked up').closest('li')
+    expect(step).toHaveClass('rudi-stepper__step--error')
+    expect(step).toHaveAttribute('aria-current', 'step')
+    const node = step?.querySelector('.rudi-stepper__node')
+    expect(node).toHaveClass('rudi-stepper__node--filled', 'rudi-stepper__node--error')
+    expect(node?.querySelector('.rudi-icon')).toBeInTheDocument()
+    expect(screen.queryByText('2')).not.toBeInTheDocument()
+    // The connector into the blocked step is filled: it was reached.
+    expect(container.querySelectorAll('.rudi-stepper__connector--filled')).toHaveLength(2)
+  })
+
+  it('has no accessibility violations with an error step', async () => {
+    const { container } = render(
+      <RudiStepper
+        orientation="vertical"
+        steps={[
+          { label: 'Booked', status: 'complete' },
+          { label: 'Picked up', status: 'error', description: 'Overdue' },
+        ]}
+      />,
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
   it('merges a custom className', () => {
     const { container } = render(
       <RudiStepper steps={steps} className="my-stepper" />,

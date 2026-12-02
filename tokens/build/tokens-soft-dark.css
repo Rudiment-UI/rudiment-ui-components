@@ -922,10 +922,13 @@
   --rudi-component-stepper-node-border: var(--rudi-color-border-default);
   --rudi-component-stepper-node-filled-bg: var(--rudi-color-brand-primary);
   --rudi-component-stepper-node-filled-color: var(--rudi-color-text-on-brand);
+  --rudi-component-stepper-node-error-bg: var(--rudi-color-feedback-error);
+  --rudi-component-stepper-node-error-color: var(--rudi-color-text-on-brand);
   --rudi-component-stepper-connector-color: var(--rudi-color-border-default);
   --rudi-component-stepper-connector-filled-color: var(--rudi-color-brand-primary);
   --rudi-component-stepper-label-color: var(--rudi-color-text-subtle);
   --rudi-component-stepper-label-active-color: var(--rudi-color-text-default);
+  --rudi-component-stepper-label-error-color: var(--rudi-color-feedback-error-text);
   --rudi-component-stepper-description-color: var(--rudi-color-text-subtle);
   --rudi-component-textarea-text: var(--rudi-color-text-default);
   --rudi-component-textarea-border: var(--rudi-color-border-control);

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { RudiInput } from './Input'
 import { RudiStack } from '@/layouts/Stack/Stack'
@@ -196,4 +196,36 @@ export const Controlled: Story = {
     },
   },
   render: () => <EmailField />,
+}
+
+export const HoverStyle: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Fields keep their resting look on hover until a theme sets `--rudi-component-input-hover-bg` and `--rudi-component-input-hover-border`. Set them once (repeated per theme, like any token override) rather than styling `:hover` yourself, so the guards stay: a focused, read-only, disabled or invalid field never takes the hover style. The textarea, select trigger, combo box, date picker and number field have matching tokens. Hover the first field below to see it.',
+      },
+      source: {
+        code: `:root {
+  --rudi-component-input-hover-bg: var(--rudi-color-background-surface-raised);
+  --rudi-component-input-hover-border: var(--rudi-color-border-focus);
+}`,
+      },
+    },
+  },
+  render: () => (
+    <RudiStack
+      space="content"
+      style={
+        {
+          '--rudi-component-input-hover-bg': 'var(--rudi-color-background-surface-raised)',
+          '--rudi-component-input-hover-border': 'var(--rudi-color-border-focus)',
+        } as CSSProperties
+      }
+    >
+      <RudiInput label="Full name" placeholder="Jane Smith" />
+      <RudiInput label="Account ID" defaultValue="usr_1234567890" isReadOnly />
+      <RudiInput label="Email address" defaultValue="jane@" errorMessage="Enter a full email address." />
+    </RudiStack>
+  ),
 }

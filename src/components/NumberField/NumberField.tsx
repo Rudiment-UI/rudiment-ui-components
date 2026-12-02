@@ -148,7 +148,7 @@ export const RudiNumberField = React.forwardRef<HTMLInputElement, RudiNumberFiel
                 )}
               </Label>
             )}
-            <Group className="rudi-number-field__field">
+            <Group className="rudi-number-field__field" isReadOnly={isReadOnly}>
               <Input
                 ref={ref}
                 placeholder={placeholder}

@@ -162,7 +162,7 @@ export const RudiDatePicker = React.forwardRef<HTMLDivElement, RudiDatePickerPro
         {({ isInvalid }) => (
           <>
             <RudiFieldLabel label={label} isRequired={isRequired} />
-            <Group className="rudi-date-picker__field">
+            <Group className="rudi-date-picker__field" isReadOnly={isReadOnly}>
               <DateInput className="rudi-date-picker__input">
                 {(segment) => (
                   <DateSegment

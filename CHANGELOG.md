@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-01
+
 ### Added
 
 - `RudiStepper` steps take `status: 'error'` for the step where progress has stopped (overdue, failed, rejected). The node is filled in the error color with an alert icon (`lucide:circle-alert`) unless the step sets its own `icon`, the label uses the error text color, and the step gets `aria-current="step"` like a current step. Tokens: `--rudi-component-stepper-node-error-bg`, `--rudi-component-stepper-node-error-color`, `--rudi-component-stepper-label-error-color`.

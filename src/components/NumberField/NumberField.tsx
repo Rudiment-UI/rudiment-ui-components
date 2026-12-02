@@ -15,6 +15,10 @@ import './number-field.css'
 
 /** Props for `RudiNumberField`. */
 export interface RudiNumberFieldProps {
+  /**
+   * `id` for the `<input>`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
   /**
@@ -87,6 +91,7 @@ const toInternal = (v: number | null | undefined) =>
 export const RudiNumberField = React.forwardRef<HTMLInputElement, RudiNumberFieldProps>(
   function RudiNumberField(
     {
+      id,
       label,
       labelHidden = false,
       value,
@@ -110,6 +115,7 @@ export const RudiNumberField = React.forwardRef<HTMLInputElement, RudiNumberFiel
   ) {
     return (
       <NumberField
+        id={id}
         className={cn('rudi-number-field', className)}
         value={toInternal(value)}
         defaultValue={toInternal(defaultValue)}

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-01
+
+### Added
+
+- `RudiForm` error summary entries can link to their fields (the GOV.UK error summary pattern). `errors` now takes `Array<string | RudiFormError>`; a `RudiFormError` is `{ message, fieldId? }`. An entry with a `fieldId` renders as a link to `#<fieldId>`. Activating it (click or Enter) focuses that element, or the first focusable control inside it when the element isn't focusable (a radio group, a date picker's field group), and scrolls it to the middle of the viewport, smoothly unless the user prefers reduced motion. The link doesn't change the URL and isn't handed to a `RudiRouterProvider`. A `fieldId` that matches nothing does nothing. Plain strings render as before. `RudiFormError` is exported.
+- An `id` prop on `RudiInput`, `RudiTextarea`, `RudiNumberField` and `RudiComboBox` (on the input or textarea), `RudiSelect` (on the trigger button), `RudiCheckbox` (on the input), `RudiDatePicker` and `RudiDateRangePicker` (on the field group), and `RudiRadioGroup` and `RudiCheckboxGroup` (on the group element). Labels, descriptions and error messages stay wired to the custom id.
+
+### Fixed
+
+- `RudiForm` keyed summary items by message, so two identical messages produced a duplicate-key warning. Items are now keyed by position and message.
+
 ## [0.11.0] - 2026-12-01
 
 ### Added

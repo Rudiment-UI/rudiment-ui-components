@@ -34,6 +34,10 @@ export interface RudiDateRange {
 
 /** Props for `RudiDateRangePicker`. Values are plain strings, not date objects. */
 export interface RudiDateRangePickerProps {
+  /**
+   * `id` for the field group (`role="group"`) around the date segments; `RudiForm` focuses its first segment. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   */
+  id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
   /** Controlled range of `YYYY-MM-DD` strings. `null` clears the field. */
@@ -95,6 +99,7 @@ export const RudiDateRangePicker = React.forwardRef<
   RudiDateRangePickerProps
 >(function RudiDateRangePicker(
   {
+    id,
     label,
     value,
     defaultValue,
@@ -143,6 +148,7 @@ export const RudiDateRangePicker = React.forwardRef<
   return (
     <DateRangePicker<DateValue>
       ref={ref}
+      id={id}
       className={cn('rudi-date-picker', className)}
       value={parsedValue}
       defaultValue={parsedDefault}

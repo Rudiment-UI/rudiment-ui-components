@@ -167,4 +167,12 @@ describe('RudiNumberField', () => {
     expect(container.querySelector('.rudi-number-field__label')).toBeNull()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('puts a custom id on the input and keeps the label and description wired to it', () => {
+    const { container } = render(<RudiNumberField id="quantity" label="Quantity" description="Whole boxes." />)
+    const input = screen.getByRole('textbox', { name: 'Quantity' })
+    expect(input).toHaveAttribute('id', 'quantity')
+    expect(input).toHaveAccessibleDescription('Whole boxes.')
+    expect(container.querySelectorAll('#quantity')).toHaveLength(1)
+  })
 })

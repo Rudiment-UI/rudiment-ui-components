@@ -10,6 +10,10 @@ import { RudiDatePicker } from '../DatePicker/DatePicker'
 import { RudiSelect } from '../Select/Select'
 import { RudiOption } from '../Select/Option'
 import { RudiComboBox } from '../ComboBox/ComboBox'
+import { RudiRadioGroup } from '../RadioGroup/RadioGroup'
+import { RudiRadio } from '../RadioGroup/Radio'
+import { RudiTextarea } from '../Textarea/Textarea'
+import type { RudiFormError } from './Form'
 
 const meta = {
   title: 'Components/Forms/Form',
@@ -129,6 +133,88 @@ export const Validation: Story = {
     },
   },
   render: () => <ContactForm />,
+}
+
+const LINKED_SOURCE = `function ShipmentForm() {
+  const [errors, setErrors] = useState<RudiFormError[]>([])
+  const [service, setService] = useState('')
+  const errorFor = (id: string) => errors.find((e) => e.fieldId === id)?.message
+
+  function validate(data: FormData) {
+    setErrors([
+      ...(data.get('reference') ? [] : [{ message: 'Enter a reference.', fieldId: 'reference' }]),
+      ...(service ? [] : [{ message: 'Choose a service.', fieldId: 'service' }]),
+      ...(data.get('pickup') ? [] : [{ message: 'Choose a pickup date.', fieldId: 'pickup' }]),
+    ])
+  }
+
+  return (
+    <RudiForm aria-label="Shipment" errors={errors} onSubmit={validate}>
+      <RudiInput id="reference" label="Reference" name="reference" errorMessage={errorFor('reference')} />
+      <RudiRadioGroup
+        id="service"
+        label="Service"
+        value={service}
+        onChange={setService}
+        errorMessage={errorFor('service')}
+      >
+        <RudiRadio value="air">Air</RudiRadio>
+        <RudiRadio value="ground">Ground</RudiRadio>
+      </RudiRadioGroup>
+      <RudiDatePicker id="pickup" label="Pickup date" name="pickup" errorMessage={errorFor('pickup')} />
+      <RudiTextarea id="notes" label="Notes" name="notes" />
+      <RudiButton type="submit">Book</RudiButton>
+    </RudiForm>
+  )
+}`
+
+function ShipmentForm() {
+  const [errors, setErrors] = useState<RudiFormError[]>([])
+  const [service, setService] = useState('')
+  const errorFor = (id: string) => errors.find((e) => e.fieldId === id)?.message
+
+  function validate(data: FormData) {
+    setErrors([
+      ...(data.get('reference') ? [] : [{ message: 'Enter a reference.', fieldId: 'reference' }]),
+      ...(service ? [] : [{ message: 'Choose a service.', fieldId: 'service' }]),
+      ...(data.get('pickup') ? [] : [{ message: 'Choose a pickup date.', fieldId: 'pickup' }]),
+    ])
+  }
+
+  return (
+    <RudiForm aria-label="Shipment" errors={errors} onSubmit={validate}>
+      <RudiInput id="reference" label="Reference" name="reference" errorMessage={errorFor('reference')} />
+      <RudiRadioGroup
+        id="service"
+        label="Service"
+        value={service}
+        onChange={setService}
+        errorMessage={errorFor('service')}
+      >
+        <RudiRadio value="air">Air</RudiRadio>
+        <RudiRadio value="ground">Ground</RudiRadio>
+      </RudiRadioGroup>
+      <RudiDatePicker id="pickup" label="Pickup date" name="pickup" errorMessage={errorFor('pickup')} />
+      <RudiTextarea id="notes" label="Notes" name="notes" />
+      <RudiCluster justify="flex-end">
+        <RudiButton type="submit">Book</RudiButton>
+      </RudiCluster>
+    </RudiForm>
+  )
+}
+
+export const LinkedErrors: Story = {
+  name: 'Linked errors',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `{ message, fieldId }` entries and give each field the matching `id`, and every problem in the summary becomes a link that focuses its field and scrolls it into view. Use it on long forms, where a problem\'s field may be off screen. A group (radio group, date picker) is linked by its own `id`, and the link focuses the first control inside it. Press Book with empty fields to try it.',
+      },
+      source: { code: LINKED_SOURCE },
+    },
+  },
+  render: () => <ShipmentForm />,
 }
 
 const services = [

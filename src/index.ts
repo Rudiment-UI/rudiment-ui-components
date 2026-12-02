@@ -250,7 +250,7 @@ export { RudiBrand } from './components/Brand/Brand'
 export type { RudiBrandProps } from './components/Brand/Brand'
 
 export { RudiForm } from './components/Form/Form'
-export type { RudiFormProps } from './components/Form/Form'
+export type { RudiFormProps, RudiFormError } from './components/Form/Form'
 
 export { RudiTabs } from './components/Tabs/Tabs'
 export type { RudiTabsProps } from './components/Tabs/Tabs'

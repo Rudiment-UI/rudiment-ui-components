@@ -82,4 +82,12 @@ describe('Textarea', () => {
     render(<RudiTextarea label="Bio" autoFocus />)
     expect(screen.getByRole('textbox')).toHaveFocus()
   })
+
+  it('puts a custom id on the textarea and keeps the label and description wired to it', () => {
+    render(<RudiTextarea id="notes" label="Notes" description="Optional." />)
+    const field = screen.getByRole('textbox', { name: 'Notes' })
+    expect(field.tagName).toBe('TEXTAREA')
+    expect(field).toHaveAttribute('id', 'notes')
+    expect(field).toHaveAccessibleDescription('Optional.')
+  })
 })

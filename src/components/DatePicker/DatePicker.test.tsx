@@ -200,6 +200,14 @@ describe('RudiDatePicker', () => {
     )
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('puts a custom id on the field group and keeps the label wired to it', () => {
+    const { container } = render(<RudiDatePicker id="pickup" label="Pickup date" />)
+    const group = screen.getByRole('group', { name: 'Pickup date' })
+    expect(group).toHaveAttribute('id', 'pickup')
+    expect(container.querySelectorAll('#pickup')).toHaveLength(1)
+    expect(within(group).getAllByRole('spinbutton')[0]).toHaveAccessibleName(/Pickup date/)
+  })
 })
 
 describe('RudiDateRangePicker', () => {
@@ -271,5 +279,12 @@ describe('RudiDateRangePicker', () => {
       />,
     )
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('puts a custom id on the field group and keeps the label wired to it', () => {
+    const { container } = render(<RudiDateRangePicker id="stay" label="Stay" />)
+    const group = screen.getByRole('group', { name: 'Stay' })
+    expect(group).toHaveAttribute('id', 'stay')
+    expect(container.querySelectorAll('#stay')).toHaveLength(1)
   })
 })

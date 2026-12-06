@@ -205,7 +205,10 @@
       "body-font-size": { "$value": "{font.size.sm}" },
       "body-color": { "$value": "{color.text.subtle}" },
       "body-line-height": { "$value": "{font.lineHeight.normal}" },
-      "footer-gap": { "$value": "{spacing.2}" }
+      "footer-gap": { "$value": "{spacing.2}" },
+      "icon-gap": { "$value": "{spacing.2}" },
+      "icon-color": { "$value": "{color.text.subtle}" },
+      "header-actions-gap": { "$value": "{spacing.1}" }
     },
     "drawer": {
       "bg": { "$value": "{color.background.surface}" },
@@ -467,7 +470,31 @@
       "section-header-font-weight": { "$value": "{font.weight.semibold}" },
       "section-header-color": { "$value": "{color.text.subtle}" },
       "section-header-padding-y": { "$value": "{spacing.1}" },
-      "section-header-padding-x": { "$value": "{component.input.padding-x}" }
+      "section-header-padding-x": { "$value": "{component.input.padding-x}" },
+      "header-padding-y": { "$value": "{spacing.2}" },
+      "header-padding-x": { "$value": "{component.input.padding-x}" },
+      "header-font-size": { "$value": "{font.size.sm}" },
+      "header-color": { "$value": "{color.text.subtle}" }
+    },
+    "popover": {
+      "bg": { "$value": "{color.background.surface}" },
+      "text": { "$value": "{color.text.default}" },
+      "border": { "$value": "{color.border.default}" },
+      "radius": { "$value": "{radius.md}" },
+      "shadow": { "$value": "{component.menu.popover-shadow}" },
+      "font-size": { "$value": "{font.size.sm}" },
+      "line-height": { "$value": "{font.lineHeight.normal}" },
+      "gap": { "$value": "{spacing.3}" },
+      "padding-sm": { "$value": "{spacing.2}" },
+      "padding-md": { "$value": "{spacing.4}" },
+      "padding-lg": { "$value": "{spacing.6}" },
+      "min-width": { "$value": "10rem" },
+      "max-width": { "$value": "24rem" },
+      "viewport-margin": { "$value": "{spacing.2}" },
+      "title-font-size": { "$value": "{font.size.base}" },
+      "title-font-weight": { "$value": "{font.weight.semibold}" },
+      "title-line-height": { "$value": "{font.lineHeight.tight}" },
+      "title-color": { "$value": "{color.text.default}" }
     },
     "kanban": {
       "board-gap": { "$value": "{spacing.4}" },
@@ -740,6 +767,8 @@
       "error-bg": { "$value": "{component.alert.error-bg}" },
       "error-border": { "$value": "{component.alert.error-border}" },
       "error-text": { "$value": "{component.alert.error-text}" },
+      "action-margin": { "$value": "{spacing.1}" },
+      "action-min-size": { "$value": "1.5rem" },
       "region-gap": { "$value": "{spacing.2}" },
       "region-offset": { "$value": "{spacing.4}" },
       "region-z": { "$value": "70" },

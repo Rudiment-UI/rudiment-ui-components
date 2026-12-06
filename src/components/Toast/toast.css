@@ -137,3 +137,31 @@
     animation: none;
   }
 }
+
+/* Action: inherits the variant's text color, so it keeps that contrast in every theme. */
+.rudi-toast__action {
+  justify-self: start;
+  padding: 0;
+  margin-block-start: var(--rudi-component-toast-action-margin);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--rudi-component-toast-title-font-weight);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  min-block-size: var(--rudi-component-toast-action-min-size);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--rudi-radius-sm);
+}
+
+.rudi-toast__action[data-hovered] {
+  text-decoration-thickness: 2px;
+}
+
+.rudi-toast__action[data-focus-visible] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

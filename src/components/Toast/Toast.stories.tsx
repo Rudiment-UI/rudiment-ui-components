@@ -169,3 +169,64 @@ export const Timeouts: Story = {
     </>
   ),
 }
+
+function ActionButtons() {
+  return (
+    <RudiCluster>
+      <RudiButton
+        variant="secondary"
+        onPress={() => {
+          rudiToast.success('Note archived', {
+            action: { label: 'Undo', onPress: () => rudiToast.info('Note restored') },
+          })
+        }}
+      >
+        Toast with a button
+      </RudiButton>
+      <RudiButton
+        variant="secondary"
+        onPress={() => {
+          rudiToast.warning('Note moved to the archive', {
+            action: { label: 'View archived notes', href: '#archive' },
+          })
+        }}
+      >
+        Toast with a link
+      </RudiButton>
+      <RudiButton
+        variant="secondary"
+        onPress={() => {
+          rudiToast.error('Upload failed', { action: { label: 'Try again', onPress: () => {} } })
+        }}
+      >
+        Error with a button
+      </RudiButton>
+      <RudiButton
+        variant="secondary"
+        onPress={() => {
+          rudiToast.info('Sync paused', { action: { label: 'Resume', onPress: () => {} } })
+        }}
+      >
+        Info with a button
+      </RudiButton>
+    </RudiCluster>
+  )
+}
+
+export const WithAnAction: Story = {
+  name: 'With an action',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Add `action` for a follow-up such as "Undo". With `onPress` it renders a button, with `href` a link that routes client-side under `RudiRouterProvider`. Pressing it runs `onPress`, then closes the toast. A toast with an action stays until closed unless you set `timeout`.',
+      },
+    },
+  },
+  render: (args) => (
+    <>
+      <ActionButtons />
+      <RudiToastRegion {...args} />
+    </>
+  ),
+}

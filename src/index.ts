@@ -58,6 +58,9 @@ export type { RudiSubmenuTriggerProps } from './components/Menu/SubmenuTrigger'
  */
 export { Separator as RudiSeparator } from 'react-aria-components'
 
+export { RudiPopoverTrigger, RudiPopover } from './components/Popover/Popover'
+export type { RudiPopoverTriggerProps, RudiPopoverProps } from './components/Popover/Popover'
+
 export { RudiDialog } from './components/Dialog/Dialog'
 export type { RudiDialogProps } from './components/Dialog/Dialog'
 
@@ -270,7 +273,7 @@ export type { RudiComboBoxProps } from './components/ComboBox/ComboBox'
 export { RudiToastRegion } from './components/Toast/Toast'
 export type { RudiToastRegionProps } from './components/Toast/Toast'
 export { rudiToast } from './components/Toast/toastQueue'
-export type { RudiToastVariant, RudiToastOptions, RudiToastAddOptions } from './components/Toast/toastQueue'
+export type { RudiToastVariant, RudiToastOptions, RudiToastAddOptions, RudiToastAction } from './components/Toast/toastQueue'
 
 export { RudiTable } from './components/Table/Table'
 export type { RudiTableProps } from './components/Table/Table'

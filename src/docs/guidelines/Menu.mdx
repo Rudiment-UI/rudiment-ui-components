@@ -1,2 +1,3 @@
 - **Do** use `MenuTrigger` with a `Button` to open the menu. This ensures proper keyboard and focus handling.
 - **Don't** use Menu for navigation between pages. Use **NavItem** for that. Menus are for contextual actions.
+- **Do** use `header` for context such as the signed-in name and email. Don't use a disabled item for it, because screen readers announce that as an unavailable action. Put no controls in it.

@@ -75,3 +75,29 @@
   justify-content: flex-end;
   gap: var(--rudi-component-dialog-footer-gap);
 }
+
+/* Optional header parts: an icon above the title, and actions beside the close button. */
+.rudi-dialog__header > .rudi-dialog__title,
+.rudi-dialog__heading {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rudi-dialog__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--rudi-component-dialog-icon-gap);
+}
+
+.rudi-dialog__icon {
+  color: var(--rudi-component-dialog-icon-color);
+}
+
+.rudi-dialog__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--rudi-component-dialog-header-actions-gap);
+}

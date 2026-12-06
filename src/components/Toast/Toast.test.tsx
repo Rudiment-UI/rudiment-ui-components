@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { afterEach, describe, it, expect, vi } from 'vitest'
 import { RudiToastRegion } from './Toast'
-import { rudiToast } from './toastQueue'
+import { rudiToast, type RudiToastOptions } from './toastQueue'
 
 afterEach(() => {
   act(() => rudiToast.clear())
@@ -143,5 +143,93 @@ describe('RudiToastRegion', () => {
     expect(screen.getAllByRole('button', { name: 'Fermer' })).toHaveLength(2)
     expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument()
     expect(await axe(baseElement)).toHaveNoViolations()
+  })
+
+  describe('action', () => {
+    it('renders a button that runs onPress, then closes the toast', async () => {
+      const user = userEvent.setup()
+      const onPress = vi.fn()
+      render(<RudiToastRegion />)
+      act(() => {
+        rudiToast.success('Archived', { action: { label: 'Undo', onPress } })
+      })
+      await user.click(screen.getByRole('button', { name: 'Undo' }))
+      expect(onPress).toHaveBeenCalledTimes(1)
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
+
+    it('renders a link when href is given and closes after it is pressed', async () => {
+      const user = userEvent.setup()
+      const onPress = vi.fn()
+      render(<RudiToastRegion />)
+      act(() => {
+        rudiToast.info('Moved', { action: { label: 'View archive', href: '#archive', onPress } })
+      })
+      const link = screen.getByRole('link', { name: 'View archive' })
+      expect(link).toHaveAttribute('href', '#archive')
+      await user.click(link)
+      expect(onPress).toHaveBeenCalledTimes(1)
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
+
+    it('works through rudiToast.add', () => {
+      render(<RudiToastRegion />)
+      act(() => {
+        rudiToast.add({ title: 'Hi', variant: 'warning', action: { label: 'Open', href: '/x' } })
+      })
+      expect(screen.getByRole('link', { name: 'Open' })).toBeInTheDocument()
+    })
+
+    it('does not auto-dismiss a toast with an action', () => {
+      vi.useFakeTimers()
+      render(<RudiToastRegion />)
+      act(() => {
+        rudiToast.success('Archived', { action: { label: 'Undo', onPress: () => {} } })
+      })
+      act(() => {
+        vi.advanceTimersByTime(60_000)
+      })
+      expect(screen.getByRole('alertdialog')).toBeInTheDocument()
+    })
+
+    it('still auto-dismisses a toast without an action', () => {
+      vi.useFakeTimers()
+      render(<RudiToastRegion />)
+      act(() => {
+        rudiToast.success('Saved')
+      })
+      act(() => {
+        vi.advanceTimersByTime(5100)
+      })
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
+
+    it('honors an explicit timeout on a toast with an action', () => {
+      vi.useFakeTimers()
+      render(<RudiToastRegion />)
+      act(() => {
+        rudiToast.success('Archived', { timeout: 2000, action: { label: 'Undo', onPress: () => {} } })
+      })
+      act(() => {
+        vi.advanceTimersByTime(2100)
+      })
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    })
+
+    it('rejects an action with neither onPress nor href at the type level', () => {
+      // @ts-expect-error an action needs onPress or href
+      const options: RudiToastOptions = { action: { label: 'Nothing' } }
+      expect(options).toBeTruthy()
+      const both: RudiToastOptions = { action: { label: 'Both', href: '/x', onPress: () => {} } }
+      expect(both).toBeTruthy()
+    })
+
+    it('has no axe violations with an action', async () => {
+      const { container } = render(<RudiToastRegion />)
+      act(() => {
+        rudiToast.error('Failed', { action: { label: 'Retry', onPress: () => {} } })
+      })
+      expect(await axe(container)).toHaveNoViolations()
+    })
   })
 })

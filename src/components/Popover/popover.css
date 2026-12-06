@@ -1,0 +1,69 @@
+.rudi-popover {
+  z-index: var(--rudi-z-popover);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--popover-panel-width, auto);
+  min-inline-size: var(--rudi-component-popover-min-width);
+  max-inline-size: min(var(--rudi-component-popover-max-width), calc(100vw - 2 * var(--rudi-component-popover-viewport-margin)));
+  background-color: var(--rudi-component-popover-bg);
+  color: var(--rudi-component-popover-text);
+  border: 1px solid var(--rudi-component-popover-border);
+  border-radius: var(--rudi-component-popover-radius);
+  box-shadow: var(--rudi-component-popover-shadow);
+  font-size: var(--rudi-component-popover-font-size);
+  line-height: var(--rudi-component-popover-line-height);
+}
+
+/* An explicit width wins over the content-fit maximum, but never exceeds the viewport. */
+.rudi-popover--fixed-width {
+  max-inline-size: calc(100vw - 2 * var(--rudi-component-popover-viewport-margin));
+}
+
+/* The panel scrolls inside the room React Aria leaves (it sets max-height on the popover). */
+.rudi-popover__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rudi-component-popover-gap);
+  min-block-size: 0;
+  overflow-y: auto;
+  outline: none;
+  border-radius: inherit;
+}
+
+.rudi-popover--padding-none .rudi-popover__dialog {
+  padding: 0;
+}
+
+.rudi-popover--padding-sm .rudi-popover__dialog {
+  padding: var(--rudi-component-popover-padding-sm);
+}
+
+.rudi-popover--padding-md .rudi-popover__dialog {
+  padding: var(--rudi-component-popover-padding-md);
+}
+
+.rudi-popover--padding-lg .rudi-popover__dialog {
+  padding: var(--rudi-component-popover-padding-lg);
+}
+
+.rudi-popover__title {
+  margin: 0;
+  font-size: var(--rudi-component-popover-title-font-size);
+  font-weight: var(--rudi-component-popover-title-font-weight);
+  line-height: var(--rudi-component-popover-title-line-height);
+  color: var(--rudi-component-popover-title-color);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-popover[data-entering] {
+    animation: rudi-popover-in var(--rudi-motion-duration-fast) var(--rudi-motion-easing-standard);
+  }
+}
+
+@keyframes rudi-popover-in {
+  from {
+    opacity: 0;
+  }
+}

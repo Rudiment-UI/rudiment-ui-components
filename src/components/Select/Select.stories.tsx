@@ -261,9 +261,9 @@ export const HiddenLabel: Story = {
 }
 
 const sortOrders = [
-  { id: 'newest', name: 'Newest' },
-  { id: 'oldest', name: 'Oldest' },
-  { id: 'highest', name: 'Highest amount' },
+  { id: 'newest', label: 'Newest' },
+  { id: 'oldest', label: 'Oldest' },
+  { id: 'highest', label: 'Highest amount' },
 ]
 
 export const LabelBesideTheSelect: Story = {

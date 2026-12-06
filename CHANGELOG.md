@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RudiKanbanBoard` takes `renderColumnHeader` to replace a column's heading and count, and `columnsEnd` for content after the last column, such as a "New column" button. `RudiKanbanColumn` takes `renderColumnHeader` too.
 - `RudiKanbanCard` takes `handleVisibility="focus"`: the whole card drags with a mouse or pen, and the drag handle shows only on keyboard focus. Touch screens always show it, so a swipe still scrolls the board.
 - `RudiEmptyState` takes `variant="inline"`: a compact message on a filled background whose title is text, not a heading. Tokens: `--rudi-component-empty-state-inline-{bg,radius,padding-x,padding-y,gap,icon-size}`.
-- `useChartTheme` takes an optional ref to read chart colors from that element, so a `data-theme` or token override on a wrapper applies.
+- `useChartTheme` takes an optional ref to read chart colors from that element instead of `<html>`.
 - A **Patterns/Responsive Tabs** recipe: tabs that become a select on small screens.
 - `RudiPopoverTrigger` and `RudiPopover` (Components/Overlays): a floating panel for interactive content, opened by pressing a `RudiButton` or `RudiIconButton`. Controlled or uncontrolled open state (`isOpen`, `defaultOpen`, `onOpenChange`), `placement`, `offset`, `padding`, `width`, a required `title` or `aria-label`, and `close` passed to a children function. Focus moves in on open and returns on close, Escape and an outside press close it, it flips at viewport edges, and tall content scrolls. It does not open on hover.
 - `action` option on `rudiToast` (`success`, `info`, `warning`, `error` and `add`): a button (`onPress`) or a link (`href`, routed client-side under `RudiRouterProvider`). Pressing it runs `onPress`, then closes the toast. A toast with an action stays until closed unless `timeout` is set. The `RudiToastAction` type is exported and rejects an action with neither `onPress` nor `href`.
@@ -50,6 +50,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `labelSize` (`md`, `lg`, `xl`) and `descriptionPosition` (`top`, `bottom`) on `RudiRadioGroup` and `RudiCheckboxGroup`, for a group that is the main question of a step. Tokens: `--rudi-component-radio-group-label-font-size-{lg,xl}` and `--rudi-component-checkbox-group-label-font-size-{lg,xl}`.
 - `RudiFloatingActionButton`, a round button fixed to the bottom corner of the screen for a view's main action. It moves up to clear a visible `RudiBottomNav`. Tokens: `--rudi-component-floating-action-button-*`.
 - A **Patterns/Multi-Pane App** recipe: navigation, list, detail and actions side by side, and one pane at a time on small screens.
+- `RudiDonutChart` takes `color` per slice, `thickness` (default 30) for the ring width, and `centerContent` for a total or caption in the hole. The content stays centered on the ring with the legend shown or hidden, never blocks slice tooltips, and reaches screen readers once as a visually hidden copy.
+- `RudiBarChart` takes `colors` (by data key) and `getBarColor` (per bar). The tooltip shows the color drawn for the hovered bar. The legend lists a series only while its bars share one color.
+- `RudiLineChart` takes `colors` (by data key), `showArea` for a faint fill under each line, and keeps null gaps and reference lines with it.
+- `RudiLineChart` and `RudiBarChart` take `yTicks`, `formatYTick` and `formatXTick`. `y` is always the value axis and `x` the category axis, so in a horizontal `RudiBarChart` they swap sides. The y axis widens to fit custom labels such as "Very happy". `formatYTick` replaces `unit` on ticks only; tooltips keep the unit and the hidden data table keeps raw values.
+- `RudiLineChart`, `RudiBarChart` and `RudiDonutChart` take `renderTooltip`, which receives a small library-owned payload (`RudiChartTooltipPayload`: `label` and `items` with `name`, `value`, `formattedValue`, `color`). The chart draws the tooltip box from its tokens. `RudiChartTooltipPayload` and `RudiChartTooltipItem` are exported.
+- `RudiProgressBar` takes `labelHidden` (the label stays the accessible name, and no empty row is left when there is no value label) and `color` (any CSS color; it overrides `variant` and `thresholds`).
+- `RudiStackedBar`: one track split between several labelled values, with a legend, `maxValue`, `formatValue`, and default colors from the chart series tokens. Parts are separated by a gap, tiny parts keep a visible minimum width, and zero or invalid values are not drawn. It is a labelled group, not a `progressbar`; the bar is hidden from screen readers while the legend shows, so values are not announced twice.
+- `RudiStepper` takes `variant="segments"`: a compact row of bars with no visible labels. Labels, descriptions and statuses are read by screen readers, `aria-current` stays on the current step, and the error step is striped as well as red. `statusLabels` translates the status words.
+- `RudiStatCard` takes `variant` (`outlined`, `filled`, `inverse`). `inverse` inverts against the page (dark panel on light themes, light panel on dark themes), and its label, value, deltas and `RudiSparkline` child are recolored for contrast on each.
+- New component tokens: `component.chart.area-fill-opacity`, `component.stacked-bar.*`, `component.stepper.segment-*`, `component.stat-card.filled-bg` and `component.stat-card.inverse-*` (with dark theme overrides).
+- The parts of `RudiCard`, `RudiDialog`, `RudiDrawer`, `RudiAppShell` and `RudiCover` are exported by name too (`RudiCardHeader`, `RudiDialogFooter`, `RudiAppShellMain`, `RudiCoverCentered`, …), so a Next.js Server Component can render them. The dotted forms still work.
 
 ### Changed
 
@@ -57,9 +68,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The **Getting Started/Figma** docs page shows the Figma library's Cover page.
 - A long unbroken word in a `RudiDialog` title now wraps instead of overflowing the header.
 - The root of `RudiAppShell` has a class for its breakpoint (`rudi-app-shell--breakpoint-lg` by default).
+- `RudiProgressBar`: the value label is pushed to the inline end on its own, so it stays at the end when the label beside it is hidden. No visible change by default.
 
 ### Fixed
 
+- `RudiLineChart`, `RudiBarChart` and `RudiDonutChart` read their colors from `<html>`, so a `data-theme` or token override on a wrapper element didn't reach them. They now follow the theme around them.
 - `RudiKanbanBoard` caused a hydration mismatch when server-rendered: its `aria-describedby` ids came from a counter that differs between server and client, and its drag overlay rendered only on the client.
 - `RudiIcon` caused a hydration mismatch for icons with internal ids (masks and gradients, such as `circle-flags`). The ids are now stable and unique per icon.
 - A `RudiCheckbox` inside a disabled `RudiCheckboxGroup` now gets the dimmed disabled style, as a checkbox with its own `isDisabled` already did.

@@ -114,7 +114,7 @@ The `sm`, `md`, and `lg` sizes set an icon's width and height, so the surroundin
 
 Every module in the package starts with `'use client'`, so any export can be imported directly from a Server Component. Layout primitives and typography still render to HTML on the server. Their JavaScript is also sent to the browser and hydrated, which adds about 9 kB gzipped for `RudiStack` and `RudiText`.
 
-A Server Component can't render a compound part such as `RudiCard.Header`. The [Next.js guide](?path=/docs/getting-started-installation-next-js--docs) covers the workaround.
+A Server Component can't render a compound part such as `RudiCard.Header`. Import it by name (`RudiCardHeader`) instead, as the [Next.js guide](?path=/docs/getting-started-installation-next-js--docs) shows.
 
 ## Size checks
 

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import {
   PieChart,
   Pie,
@@ -92,10 +93,11 @@ export function RudiDonutChart({
   label,
   className,
 }: RudiDonutChartProps) {
-  const theme = useChartTheme()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const theme = useChartTheme(rootRef)
 
   return (
-    <div className={cn('rudi-chart', className)}>
+    <div ref={rootRef} className={cn('rudi-chart', className)}>
       <div role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height={height}>
         <PieChart

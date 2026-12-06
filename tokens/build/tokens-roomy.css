@@ -86,6 +86,11 @@
   --rudi-component-card-elevated-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   --rudi-component-progress-track-height-sm: 0.25rem;
   --rudi-component-progress-track-height-md: 0.5rem;
+  --rudi-component-stacked-bar-track-height-sm: 0.5rem;
+  --rudi-component-stacked-bar-track-height-md: 0.75rem;
+  --rudi-component-stacked-bar-segment-gap: 2px;
+  --rudi-component-stacked-bar-segment-min-size: 0.25rem;
+  --rudi-component-stacked-bar-swatch-size: 0.625rem;
   --rudi-component-avatar-size-sm: 2rem;
   --rudi-component-avatar-size-md: 2.5rem;
   --rudi-component-avatar-size-lg: 3rem;
@@ -98,6 +103,7 @@
   --rudi-component-avatar-tint-text-amount: 55%;
   --rudi-component-nav-item-icon-size: 1.25rem;
   --rudi-component-nav-item-rail-badge-size: 0.5rem;
+  --rudi-component-chart-area-fill-opacity: 0.15;
   --rudi-component-circular-progress-size-sm: 2.5rem;
   --rudi-component-circular-progress-size-md: 4rem;
   --rudi-component-circular-progress-size-lg: 6rem;
@@ -166,6 +172,8 @@
   --rudi-component-stepper-node-size-sm: 1.75rem;
   --rudi-component-stepper-node-size-md: 2.25rem;
   --rudi-component-stepper-connector-thickness: 2px;
+  --rudi-component-stepper-segment-height-sm: 0.25rem;
+  --rudi-component-stepper-segment-height-md: 0.375rem;
   --rudi-component-textarea-padding-y: 0.375rem;
   --rudi-component-textarea-min-height: 5rem;
   --rudi-component-pagination-size: 2.25rem;
@@ -408,6 +416,11 @@
   --rudi-component-progress-bar-radius: var(--rudi-radius-full);
   --rudi-component-progress-label-font-size: var(--rudi-font-size-sm);
   --rudi-component-progress-value-font-size: var(--rudi-font-size-sm);
+  --rudi-component-stacked-bar-gap: var(--rudi-spacing-2);
+  --rudi-component-stacked-bar-label-font-size: var(--rudi-font-size-sm);
+  --rudi-component-stacked-bar-track-radius: var(--rudi-radius-full);
+  --rudi-component-stacked-bar-legend-gap: var(--rudi-spacing-1);
+  --rudi-component-stacked-bar-legend-font-size: var(--rudi-font-size-sm);
   --rudi-component-avatar-font-size-sm: var(--rudi-font-size-xs);
   --rudi-component-avatar-font-size-md: var(--rudi-font-size-sm);
   --rudi-component-avatar-font-size-lg: var(--rudi-font-size-base);
@@ -420,6 +433,10 @@
   --rudi-component-stat-card-value-font-weight: var(--rudi-font-weight-semibold);
   --rudi-component-stat-card-delta-font-size: var(--rudi-font-size-sm);
   --rudi-component-stat-card-delta-font-weight: var(--rudi-font-weight-medium);
+  --rudi-component-stat-card-inverse-label-color: var(--rudi-color-neutral-300);
+  --rudi-component-stat-card-inverse-delta-up-color: var(--rudi-color-green-400);
+  --rudi-component-stat-card-inverse-delta-down-color: var(--rudi-color-red-100);
+  --rudi-component-stat-card-inverse-delta-neutral-color: var(--rudi-color-neutral-300);
   --rudi-component-nav-item-padding-y: var(--rudi-spacing-2);
   --rudi-component-nav-item-padding-x: var(--rudi-spacing-3);
   --rudi-component-nav-item-radius: var(--rudi-radius-sm);
@@ -647,6 +664,7 @@
   --rudi-component-rating-text-font-size: var(--rudi-font-size-sm);
   --rudi-component-stepper-number-font-size: var(--rudi-font-size-sm);
   --rudi-component-stepper-number-font-weight: var(--rudi-font-weight-semibold);
+  --rudi-component-stepper-segment-gap: var(--rudi-spacing-1);
   --rudi-component-stepper-content-gap: var(--rudi-spacing-2);
   --rudi-component-stepper-label-active-font-weight: var(--rudi-font-weight-semibold);
   --rudi-component-stepper-label-font-size: var(--rudi-font-size-sm);
@@ -901,6 +919,18 @@
   --rudi-component-progress-error-bar-bg: var(--rudi-color-feedback-error);
   --rudi-component-progress-label-color: var(--rudi-color-text-default);
   --rudi-component-progress-value-color: var(--rudi-color-text-subtle);
+  --rudi-component-stacked-bar-label-color: var(--rudi-color-text-default);
+  --rudi-component-stacked-bar-track-bg: var(--rudi-color-background-surface-raised);
+  --rudi-component-stacked-bar-legend-label-color: var(--rudi-color-text-default);
+  --rudi-component-stacked-bar-legend-value-color: var(--rudi-color-text-subtle);
+  --rudi-component-stacked-bar-series-1: var(--rudi-color-dataviz-series-1);
+  --rudi-component-stacked-bar-series-2: var(--rudi-color-dataviz-series-2);
+  --rudi-component-stacked-bar-series-3: var(--rudi-color-dataviz-series-3);
+  --rudi-component-stacked-bar-series-4: var(--rudi-color-dataviz-series-4);
+  --rudi-component-stacked-bar-series-5: var(--rudi-color-dataviz-series-5);
+  --rudi-component-stacked-bar-series-6: var(--rudi-color-dataviz-series-6);
+  --rudi-component-stacked-bar-series-7: var(--rudi-color-dataviz-series-7);
+  --rudi-component-stacked-bar-series-8: var(--rudi-color-dataviz-series-8);
   --rudi-component-avatar-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-avatar-text: var(--rudi-color-text-subtle);
   --rudi-component-avatar-tint-text-base: var(--rudi-color-text-default);
@@ -918,6 +948,9 @@
   --rudi-component-stat-card-delta-up-color: var(--rudi-color-feedback-success-text);
   --rudi-component-stat-card-delta-down-color: var(--rudi-color-feedback-error-text);
   --rudi-component-stat-card-delta-neutral-color: var(--rudi-color-text-subtle);
+  --rudi-component-stat-card-filled-bg: var(--rudi-color-background-surface-raised);
+  --rudi-component-stat-card-inverse-bg: var(--rudi-color-background-inverted);
+  --rudi-component-stat-card-inverse-value-color: var(--rudi-color-text-on-inverted);
   --rudi-component-nav-item-text-color: var(--rudi-color-text-subtle);
   --rudi-component-nav-item-hover-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-nav-item-hover-text: var(--rudi-color-text-default);
@@ -1135,6 +1168,9 @@
   --rudi-component-stepper-node-error-color: var(--rudi-color-text-on-brand);
   --rudi-component-stepper-connector-color: var(--rudi-color-border-default);
   --rudi-component-stepper-connector-filled-color: var(--rudi-color-brand-primary);
+  --rudi-component-stepper-segment-bg: var(--rudi-color-border-default);
+  --rudi-component-stepper-segment-filled-bg: var(--rudi-color-brand-primary);
+  --rudi-component-stepper-segment-error-bg: var(--rudi-color-feedback-error);
   --rudi-component-stepper-label-color: var(--rudi-color-text-subtle);
   --rudi-component-stepper-label-active-color: var(--rudi-color-text-default);
   --rudi-component-stepper-label-error-color: var(--rudi-color-feedback-error-text);
@@ -1277,6 +1313,7 @@
   --rudi-component-date-picker-popover-bg: var(--rudi-color-background-surface);
   --rudi-component-number-field-field-bg: var(--rudi-color-background-surface);
   --rudi-component-number-field-field-hover-border: var(--rudi-component-number-field-field-border);
+  --rudi-component-stepper-segment-error-stripe-bg: var(--rudi-color-background-surface);
   --rudi-component-textarea-bg: var(--rudi-color-background-surface);
   --rudi-component-textarea-hover-border: var(--rudi-component-textarea-border);
   --rudi-layout-sidebar-space: var(--rudi-layout-stack-space-default);

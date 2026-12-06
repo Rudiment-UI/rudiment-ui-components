@@ -75,10 +75,10 @@ export { Separator as RudiSeparator } from 'react-aria-components'
 export { RudiPopoverTrigger, RudiPopover } from './components/Popover/Popover'
 export type { RudiPopoverTriggerProps, RudiPopoverProps } from './components/Popover/Popover'
 
-export { RudiDialog } from './components/Dialog/Dialog'
+export { RudiDialog, RudiDialogFooter } from './components/Dialog/Dialog'
 export type { RudiDialogProps } from './components/Dialog/Dialog'
 
-export { RudiDrawer } from './components/Drawer/Drawer'
+export { RudiDrawer, RudiDrawerFooter } from './components/Drawer/Drawer'
 export type { RudiDrawerProps } from './components/Drawer/Drawer'
 
 export { RudiSwitch } from './components/Switch/Switch'
@@ -113,7 +113,7 @@ export type { RudiTagProps } from './components/Tag/Tag'
 export { RudiIcon, registerRudiIcons } from './components/Icon/Icon'
 export type { RudiIconProps, RudiIconData } from './components/Icon/Icon'
 
-export { RudiCard } from './components/Card/Card'
+export { RudiCard, RudiCardHeader, RudiCardBody, RudiCardFooter } from './components/Card/Card'
 export type {
   RudiCardProps,
   RudiCardHeaderProps,
@@ -246,13 +246,13 @@ export type { RudiSidebarProps } from './layouts/Sidebar/Sidebar'
 export { RudiCenter } from './layouts/Center/Center'
 export type { RudiCenterProps } from './layouts/Center/Center'
 
-export { RudiCover } from './layouts/Cover/Cover'
+export { RudiCover, RudiCoverCentered } from './layouts/Cover/Cover'
 export type { RudiCoverProps, RudiCoverCenteredProps } from './layouts/Cover/Cover'
 
 export { RudiSwitcher } from './layouts/Switcher/Switcher'
 export type { RudiSwitcherProps } from './layouts/Switcher/Switcher'
 
-export { RudiAppShell } from './components/AppShell/AppShell'
+export { RudiAppShell, RudiAppShellSidebar, RudiAppShellContent, RudiAppShellMain, RudiAppShellMenuButton, RudiAppShellCollapseButton, RudiAppShellSidebarSlot } from './components/AppShell/AppShell'
 export type {
   RudiAppShellProps,
   RudiAppShellSidebarProps,

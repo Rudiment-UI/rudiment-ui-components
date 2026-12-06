@@ -238,3 +238,23 @@ export const CustomTooltip: Story = {
     ),
   },
 }
+
+export const InAThemedSection: Story = {
+  name: 'In a themed section',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A chart follows the nearest `data-theme`, so a dark panel on a light page needs no chart props. Bar and donut charts do the same.',
+      },
+    },
+  },
+  render: (args) => (
+    <div
+      data-theme="dark"
+      style={{ padding: 'var(--rudi-spacing-4)', background: 'var(--rudi-color-background-surface)' }}
+    >
+      <RudiLineChart {...args} />
+    </div>
+  ),
+}

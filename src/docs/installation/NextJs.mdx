@@ -59,7 +59,21 @@ export default function Page() {
 }
 ```
 
-A Server Component can render a component but can't reach a part through it, so `<RudiCard.Header>` in a Server Component fails the build with "Element type is invalid". This applies to every component with parts: `RudiCard`, `RudiDialog`, `RudiDrawer`, `RudiAppShell`, `RudiFooter`, `RudiCover`, and `RudiKanbanBoard`. Render these in a `'use client'` file, as below.
+A Server Component can render a component but can't reach a part through it, so `<RudiCard.Header>` in a Server Component fails the build with "Element type is invalid". Import the part by name instead. `RudiCardHeader` is the same component as `RudiCard.Header`, and the parts of `RudiCard`, `RudiDialog`, `RudiDrawer`, `RudiAppShell` and `RudiCover` all have a named export:
+
+```tsx
+// app/page.tsx (a Server Component)
+import { RudiCard, RudiCardBody, RudiCardHeader } from 'rudiment-ui'
+
+export default function Page() {
+  return (
+    <RudiCard>
+      <RudiCardHeader>Order 1042</RudiCardHeader>
+      <RudiCardBody>Ships tomorrow.</RudiCardBody>
+    </RudiCard>
+  )
+}
+```
 
 To merge class names in a Server Component, import `cn` from `rudiment-ui/cn`. The same helper from `rudiment-ui` is client-only, and calling it on the server throws when the page renders:
 

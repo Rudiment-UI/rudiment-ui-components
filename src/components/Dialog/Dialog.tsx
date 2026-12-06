@@ -63,8 +63,13 @@ export interface RudiDialogFooterProps {
   className?: string
 }
 
-/** Action row pinned to the bottom of the dialog (it stays visible while the body scrolls). */
-function DialogFooter({ children, className }: RudiDialogFooterProps) {
+/**
+ * Action row pinned to the bottom of a `RudiDialog`, with the primary action last. It must be a direct child of the dialog. The same component as `RudiDialog.Footer`.
+ *
+ * @example
+ * <RudiDialogFooter><RudiButton onPress={save}>Save</RudiButton></RudiDialogFooter>
+ */
+export function RudiDialogFooter({ children, className }: RudiDialogFooterProps) {
   return <div className={cn('rudi-dialog__footer', className)}>{children}</div>
 }
 
@@ -118,8 +123,8 @@ function RudiDialogPanel({
 
   // RudiDialog.Footer children render after the scrolling body.
   const parts = Children.toArray(children)
-  const footer = parts.filter((child) => isValidElement(child) && child.type === DialogFooter)
-  const body = parts.filter((child) => !(isValidElement(child) && child.type === DialogFooter))
+  const footer = parts.filter((child) => isValidElement(child) && child.type === RudiDialogFooter)
+  const body = parts.filter((child) => !(isValidElement(child) && child.type === RudiDialogFooter))
 
   const closeButton = isDismissable && (
     <RudiIconButton aria-label={closeLabel} variant="ghost" size="sm" onPress={onClose}>
@@ -195,5 +200,5 @@ function RudiDialogPanel({
  */
 export const RudiDialog = Object.assign(DialogRoot, {
   /** Action row pinned to the bottom of the dialog; primary action last. */
-  Footer: DialogFooter,
+  Footer: RudiDialogFooter,
 })

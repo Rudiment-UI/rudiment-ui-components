@@ -8,11 +8,11 @@ Compiled 2026-12-06 from the READMEs of these repos, plus the `docs/custom-ui.md
 - [kanban](https://github.com/somecallmejosh/rudiment-ui-kanban)
 - [notes](https://github.com/somecallmejosh/rudiment-ui-notes)
 
-The apps were built on `0.13.0`. Each gap was checked against the current source (`0.14.0` plus unreleased). None has been fixed since. Claims that turned out to be wrong, or that the library already covers, are in [Not gaps](#not-gaps).
+The apps were built on `0.13.0`. Each gap was checked against the current source (`0.14.0`). `0.15.0` closes every P1, P2 and P3 gap: the **Decision** column names the API. The Skip gaps are still open. Claims that turned out to be wrong, or that the library already covers, are in [Not gaps](#not-gaps).
 
 ## How to use this list
 
-Fill in **Decision** with `do`, `later` or `ignore`.
+**Decision** shows ✅ and the API that closed the gap, or is blank while it is open.
 
 - **Apps**: which apps hit the gap. "+ backlog" means `DEPARTURES.md` already lists it.
 - **Size**: a rough estimate that includes tests, docs and Figma. S is a prop or small fix, M is several components or a new variant, L is a new component or a redesign.
@@ -22,91 +22,82 @@ Fill in **Decision** with `do`, `later` or `ignore`.
   - **P3**: build it if more apps need it
   - **Skip**: specific to one design
 
-## Suggested first batch
-
-1. **Fix the bugs:** B1, B2, B3, B4. All are small, and B1 and B2 break server rendering.
-2. **Form fields:** F1 (hidden labels) and F2 (input slots). F1 affects the most apps.
-3. **App shell:** A1 and A2. Three of the five apps replaced or overrode `RudiAppShell`.
-4. **Choice styles:** C1, C2 and C3. Three apps restyled radios or checkboxes as tiles, chips or segments, so design these together.
-5. **Popover:** O1. Three apps built their own floating panel.
-6. **Toast action:** O2. Small, and already in the backlog.
-
 ## Bugs
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| B1 | **`RudiKanbanBoard` causes a hydration mismatch.** dnd-kit numbers its `aria-describedby` ids from a global counter, so server and client HTML differ. The app renders a static copy of the board first. Reproduced: two server renders gave `DndDescribedBy-0` and `-1`. Likely fix: pass `id={useId()}` to `DndContext`, which gave a stable id in a test. | kanban | S | P1 | |
-| B2 | **`RudiIcon` causes a hydration mismatch for icons with internal ids** (masks, gradients, such as `circle-flags`). Iconify generates random ids on each render. Reproduced. Likely fix: pass a `useId()` value as Iconify's `id` prop, which it uses in place of the random prefix. | exchange | S | P1 | |
-| B3 | **`RudiIcon` doesn't inherit the text color.** Its JSDoc says it defaults to `currentColor`, but the CSS uses `--rudi-component-icon-color` (the body text color). Icons in colored containers come out the wrong color. Changing the default is a visible change, so check every component that relies on it. | money, exchange + backlog | S | P1 | |
-| B4 | **`cn` can't be called from a Server Component.** Every built file gets a `'use client'` banner, including this plain helper. It fails at render time, and `next build` doesn't catch it on dynamic pages. Fix: leave the banner off `cn`, and give it a server-safe entry if the main one can't support that. | money | S | P1 | |
-| B5 | **`cn` drops custom `text-*` utilities.** tailwind-merge treats `text-preset-1` and `text-ink` as the same kind of class and removes the first. Reproduced. At minimum, document it; a configurable merge is the larger option. | moodi | S (docs) | P2 | |
+| B1 | **`RudiKanbanBoard` causes a hydration mismatch.** dnd-kit numbers its `aria-describedby` ids from a global counter, so server and client HTML differ. The app renders a static copy of the board first. Reproduced: two server renders gave `DndDescribedBy-0` and `-1`. Likely fix: pass `id={useId()}` to `DndContext`, which gave a stable id in a test. | kanban | S | P1 | ✅ fixed |
+| B2 | **`RudiIcon` causes a hydration mismatch for icons with internal ids** (masks, gradients, such as `circle-flags`). Iconify generates random ids on each render. Reproduced. Likely fix: pass a `useId()` value as Iconify's `id` prop, which it uses in place of the random prefix. | exchange | S | P1 | ✅ fixed |
+| B3 | **`RudiIcon` doesn't inherit the text color.** Its JSDoc says it defaults to `currentColor`, but the CSS uses `--rudi-component-icon-color` (the body text color). Icons in colored containers come out the wrong color. Changing the default is a visible change, so check every component that relies on it. | money, exchange + backlog | S | P1 | ✅ fixed: the token is `currentColor` |
+| B4 | **`cn` can't be called from a Server Component.** Every built file gets a `'use client'` banner, including this plain helper. It fails at render time, and `next build` doesn't catch it on dynamic pages. Fix: leave the banner off `cn`, and give it a server-safe entry if the main one can't support that. | money | S | P1 | ✅ `rudiment-ui/cn` |
+| B5 | **`cn` drops custom `text-*` utilities.** tailwind-merge treats `text-preset-1` and `text-ink` as the same kind of class and removes the first. Reproduced. At minimum, document it; a configurable merge is the larger option. | moodi | S (docs) | P2 | ✅ Tailwind CSS guide |
 
 ## Form fields
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| F1 | **No hidden-label option.** `label` is always visible on every field except `RudiNumberField`, which already has `labelHidden`. Add the same prop to `RudiInput`, `RudiTextarea`, `RudiSelect`, `RudiComboBox`, the date pickers and the radio and checkbox groups. `RudiProgressBar` needs it too (D4). | notes, kanban, money, exchange | M | P1 | |
-| F2 | **No start or end slot in `RudiInput`.** Needed for search icons, a `$` prefix and a password reveal button. | notes, money | M | P1 | |
-| F3 | **No password reveal.** Both apps built the same show/hide button. Could be a prop, a small component, or a documented recipe once F2 exists. | notes, money | S after F2 | P2 | |
-| F4 | **`RudiSelect` can't disable options.** There is no `disabledKeys` in its types. It works at runtime if forced through, but disabled options have no disabled style. `RudiComboBox` has the style but not the typed prop. | money | S | P1 | |
-| F5 | **`RudiNumberField` reports its value only on blur.** A live preview while typing isn't possible, so the app used `RudiInput` and parsed the number itself. Reproduced; this is React Aria's behavior. Option: an extra callback that reports the parsed value as the user types. | money | M | P2 | |
-| F6 | **No borderless or large field.** Needed for a 40px amount field and for editing a note in place. | exchange, notes + backlog (size) | M | P2 | |
-| F7 | **No character counter** for `maxLength` on `RudiTextarea`. `RudiInput` should match. | moodi | S | P2 | |
-| F8 | **No searchable picker with sections.** The design is a button that opens a panel with a search field and grouped options. `RudiComboBox` is a text field with a flat list, and `RudiSelect` has no search or sections. Sections alone would be a smaller first step. | exchange | L | P2 | |
-| F9 | **No file picker or drop zone.** | moodi | L | P2 | |
-| F10 | **No inline label layout**, such as "Sort by [Latest ▾]". | money | S | P3 | |
-| F11 | **Group `description` sits below the options.** The design puts it under the heading. | moodi | S | P3 | |
-| F12 | **Labels come in one size.** The app styled a group label as a step heading. | moodi | S | P3 | |
-| F13 | **No slot at the end of the label row**, such as a "Forgot?" link beside "Password". | notes | S | P3 | |
+| F1 | **No hidden-label option.** `label` is always visible on every field except `RudiNumberField`, which already has `labelHidden`. Add the same prop to `RudiInput`, `RudiTextarea`, `RudiSelect`, `RudiComboBox`, the date pickers and the radio and checkbox groups. `RudiProgressBar` needs it too (D4). | notes, kanban, money, exchange | M | P1 | ✅ `labelHidden` |
+| F2 | **No start or end slot in `RudiInput`.** Needed for search icons, a `$` prefix and a password reveal button. | notes, money | M | P1 | ✅ `start`, `end` |
+| F3 | **No password reveal.** Both apps built the same show/hide button. Could be a prop, a small component, or a documented recipe once F2 exists. | notes, money | S after F2 | P2 | ✅ `isRevealable` |
+| F4 | **`RudiSelect` can't disable options.** There is no `disabledKeys` in its types. It works at runtime if forced through, but disabled options have no disabled style. `RudiComboBox` has the style but not the typed prop. | money | S | P1 | ✅ `disabledKeys` |
+| F5 | **`RudiNumberField` reports its value only on blur.** A live preview while typing isn't possible, so the app used `RudiInput` and parsed the number itself. Reproduced; this is React Aria's behavior. Option: an extra callback that reports the parsed value as the user types. | money | M | P2 | ✅ `onValueInput` |
+| F6 | **No borderless or large field.** Needed for a 40px amount field and for editing a note in place. | exchange, notes + backlog (size) | M | P2 | ✅ `variant="plain"`, `size` |
+| F7 | **No character counter** for `maxLength` on `RudiTextarea`. `RudiInput` should match. | moodi | S | P2 | ✅ `showCount` |
+| F8 | **No searchable picker with sections.** The design is a button that opens a panel with a search field and grouped options. `RudiComboBox` is a text field with a flat list, and `RudiSelect` has no search or sections. Sections alone would be a smaller first step. | exchange | L | P2 | ✅ `RudiSearchSelect` |
+| F9 | **No file picker or drop zone.** | moodi | L | P2 | ✅ `RudiFileUpload` |
+| F10 | **No inline label layout**, such as "Sort by [Latest ▾]". | money | S | P3 | ✅ `labelPosition="start"` |
+| F11 | **Group `description` sits below the options.** The design puts it under the heading. | moodi | S | P3 | ✅ `descriptionPosition="top"` |
+| F12 | **Labels come in one size.** The app styled a group label as a step heading. | moodi | S | P3 | ✅ `labelSize` on the groups |
+| F13 | **No slot at the end of the label row**, such as a "Forgot?" link beside "Password". | notes | S | P3 | ✅ `labelEnd` |
 | F14 | **Field errors always sit below the field.** The design puts them inside, on the right. | kanban | M | Skip | |
 
 ## Choice controls and buttons
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| C1 | **No tile or card style for `RudiRadio`.** Both apps added CSS for bordered, selectable rows. | notes, moodi | M | P1 | |
-| C2 | **No segmented control or toggle-button group.** The app restyled a `RudiRadioGroup` for its 1D to 5Y range. | exchange | M | P1 | |
-| C3 | **No chip style for `RudiCheckbox`.** `RudiTag` can be pressed but has no selected state. | moodi | M | P2 | |
-| C4 | **No pressed style for `RudiButton` or `RudiIconButton`.** `aria-pressed` already reaches the DOM on `RudiButton`, so this is mostly styling and a documented prop. | exchange | S | P2 | |
-| C5 | **No filled neutral button.** `secondary` is outlined. Tokens can fill it, but then the app loses the outlined button, and the design uses both. | notes | S | P2 | |
+| C1 | **No tile or card style for `RudiRadio`.** Both apps added CSS for bordered, selectable rows. | notes, moodi | M | P1 | ✅ `RudiRadioGroup variant="card"` |
+| C2 | **No segmented control or toggle-button group.** The app restyled a `RudiRadioGroup` for its 1D to 5Y range. | exchange | M | P1 | ✅ `RudiSegmentedControl` |
+| C3 | **No chip style for `RudiCheckbox`.** `RudiTag` can be pressed but has no selected state. | moodi | M | P2 | ✅ `variant="chip"` |
+| C4 | **No pressed style for `RudiButton` or `RudiIconButton`.** `aria-pressed` already reaches the DOM on `RudiButton`, so this is mostly styling and a documented prop. | exchange | S | P2 | ✅ `isSelected` |
+| C5 | **No filled neutral button.** `secondary` is outlined. Tokens can fill it, but then the app loses the outlined button, and the design uses both. | notes | S | P2 | ✅ `variant="neutral"` |
 | C6 | **No outline in the text color** for buttons. The `secondary-border` token covers this if every secondary button should change. | exchange | S | Skip | |
 
 ## App shell and navigation
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| A1 | **The desktop sidebar can't collapse.** Money needs an icon rail and kanban needs to hide it completely. `RudiNavItem` would need an icon-only mode for the rail. | money, kanban | L | P1 | |
-| A2 | **The small-screen behavior is fixed.** The sidebar always becomes a drawer, at a fixed breakpoint. Apps need to choose the breakpoint, or drop the drawer for another kind of navigation. `0.14.0` moved the breakpoint from 900px to 1024px, which widens the gap for kanban, where the sidebar stays docked from 768px. | notes, money, kanban | M | P1 | |
-| A3 | **No bottom navigation bar** for mobile and tablet. Depends on A2. | notes, money | M | P1 | |
-| A4 | **No list of links component.** Notes built rows with dividers and a current item, twice. Exchange also hand-built its dense list rows. | notes, exchange | M | P2 | |
-| A5 | **`RudiPagination` has icon-only Previous and Next.** The design shows "Prev" and "Next". The built-in labels are also hard-coded in English. | money | S | P2 | |
-| A6 | **No multi-pane layout** (sidebar, list, detail, actions). May be better as a Patterns recipe than a component. | notes | M | P3 | |
-| A7 | **No floating action button.** | notes | S | P3 | |
-| A8 | **Tabs don't turn into a select on small screens.** The app swaps `RudiTabs` for `RudiSelect` below 640px. Good recipe material. | exchange | S (recipe) | P3 | |
+| A1 | **The desktop sidebar can't collapse.** Money needs an icon rail and kanban needs to hide it completely. `RudiNavItem` would need an icon-only mode for the rail. | money, kanban | L | P1 | ✅ `sidebarMode`, `CollapseButton` |
+| A2 | **The small-screen behavior is fixed.** The sidebar always becomes a drawer, at a fixed breakpoint. Apps need to choose the breakpoint, or drop the drawer for another kind of navigation. `0.14.0` moved the breakpoint from 900px to 1024px, which widens the gap for kanban, where the sidebar stays docked from 768px. | notes, money, kanban | M | P1 | ✅ `breakpoint`, `compactNav` |
+| A3 | **No bottom navigation bar** for mobile and tablet. Depends on A2. | notes, money | M | P1 | ✅ `RudiBottomNav` |
+| A4 | **No list of links component.** Notes built rows with dividers and a current item, twice. Exchange also hand-built its dense list rows. | notes, exchange | M | P2 | ✅ `RudiLinkList` |
+| A5 | **`RudiPagination` has icon-only Previous and Next.** The design shows "Prev" and "Next". The built-in labels are also hard-coded in English. | money | S | P2 | ✅ `showControlLabels` and label props |
+| A6 | **No multi-pane layout** (sidebar, list, detail, actions). May be better as a Patterns recipe than a component. | notes | M | P3 | ✅ Multi-Pane App recipe |
+| A7 | **No floating action button.** | notes | S | P3 | ✅ `RudiFloatingActionButton` |
+| A8 | **Tabs don't turn into a select on small screens.** The app swaps `RudiTabs` for `RudiSelect` below 640px. Good recipe material. | exchange | S (recipe) | P3 | ✅ Responsive Tabs recipe |
 
 ## Overlays and feedback
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| O1 | **No general popover.** Exchange needed one for its picker, moodi for a rich card on hover and focus, and kanban for a panel under the header (it repositioned a `RudiDialog`). `RudiTooltip` is for short text only. The hover version needs its own accessibility design, so it could come second. | exchange, moodi, kanban | L | P1 | |
-| O2 | **`rudiToast` can't hold a link or action**, such as "View archived notes" or "Undo". | notes + backlog | S | P1 | |
-| O3 | **`RudiMenu` has no non-interactive header**, such as a name and email. The app styled a disabled item, which screen readers announce as an unavailable action. | moodi | S | P2 | |
-| O4 | **`RudiDialog`'s header is fixed.** There is no place for an icon above the title or an action beside the close button. | notes, kanban | M | P2 | |
-| O5 | **`RudiEmptyState` has no compact inline form.** The design uses a one-line message on a gray fill. | notes | S | P3 | |
+| O1 | **No general popover.** Exchange needed one for its picker, moodi for a rich card on hover and focus, and kanban for a panel under the header (it repositioned a `RudiDialog`). `RudiTooltip` is for short text only. The hover version needs its own accessibility design, so it could come second. | exchange, moodi, kanban | L | P1 | ✅ `RudiPopover` (opens on press; no hover card) |
+| O2 | **`rudiToast` can't hold a link or action**, such as "View archived notes" or "Undo". | notes + backlog | S | P1 | ✅ `action` |
+| O3 | **`RudiMenu` has no non-interactive header**, such as a name and email. The app styled a disabled item, which screen readers announce as an unavailable action. | moodi | S | P2 | ✅ `header` |
+| O4 | **`RudiDialog`'s header is fixed.** There is no place for an icon above the title or an action beside the close button. | notes, kanban | M | P2 | ✅ `icon`, `headerActions` |
+| O5 | **`RudiEmptyState` has no compact inline form.** The design uses a one-line message on a gray fill. | notes | S | P3 | ✅ `variant="inline"` |
 | O6 | **`--rudi-component-dialog-bg` can't be a gradient**, because it sets `background-color`. Setting `background-image` through `className` works. | moodi | S | Skip | |
 
 ## Charts and data display
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| D1 | **No per-item colors in charts.** `RudiDonutChart` slices and `RudiBarChart` bars use theme colors in order. Add an optional `color` per slice, and a way to color each bar. | money, moodi | M | P1 | |
-| D2 | **`RudiDonutChart` has no center label.** The ring thickness is also fixed at 30px. | money | S | P2 | |
-| D3 | **No area fill, custom axis labels or custom tooltip.** Exchange needs an area chart with chosen y-axis ticks. Moodi needs category names on the y-axis. Custom tooltips and tick formatting help every chart. | exchange, moodi | M | P2 | |
-| D4 | **`RudiProgressBar` always shows its label and offers only status colors.** Needs `labelHidden` (with F1) and a custom fill color. | money | S | P1 | |
-| D5 | **No stacked progress bar**, showing two or more values in one track. | money | M | P2 | |
-| D6 | **No unlabeled step progress.** The design shows four segments. `RudiStepper` always shows labels. Could be a compact `RudiStepper` style. | moodi + backlog | S | P2 | |
-| D7 | **`RudiStatCard` is always outlined.** Both designs use filled panels, and one is dark. | money, moodi | S | P2 | |
-| D8 | **`useChartTheme` reads tokens from `<html>` only.** Token overrides or a `data-theme` on a wrapper don't reach charts. Related to the backlog item on theming part of a page. | money | M | P3 | |
+| D1 | **No per-item colors in charts.** `RudiDonutChart` slices and `RudiBarChart` bars use theme colors in order. Add an optional `color` per slice, and a way to color each bar. | money, moodi | M | P1 | ✅ `color`, `colors`, `getBarColor` |
+| D2 | **`RudiDonutChart` has no center label.** The ring thickness is also fixed at 30px. | money | S | P2 | ✅ `centerContent`, `thickness` |
+| D3 | **No area fill, custom axis labels or custom tooltip.** Exchange needs an area chart with chosen y-axis ticks. Moodi needs category names on the y-axis. Custom tooltips and tick formatting help every chart. | exchange, moodi | M | P2 | ✅ `showArea`, `yTicks`, `formatYTick`, `formatXTick`, `renderTooltip` |
+| D4 | **`RudiProgressBar` always shows its label and offers only status colors.** Needs `labelHidden` (with F1) and a custom fill color. | money | S | P1 | ✅ `labelHidden`, `color` |
+| D5 | **No stacked progress bar**, showing two or more values in one track. | money | M | P2 | ✅ `RudiStackedBar` |
+| D6 | **No unlabeled step progress.** The design shows four segments. `RudiStepper` always shows labels. Could be a compact `RudiStepper` style. | moodi + backlog | S | P2 | ✅ `RudiStepper variant="segments"` |
+| D7 | **`RudiStatCard` is always outlined.** Both designs use filled panels, and one is dark. | money, moodi | S | P2 | ✅ `variant="filled"`, `"inverse"` |
+| D8 | **`useChartTheme` reads tokens from `<html>` only.** Token overrides or a `data-theme` on a wrapper don't reach charts. Related to the backlog item on theming part of a page. | money | M | P3 | ✅ charts read the theme around them |
 | D9 | **No custom bar shapes**, such as pill bars topped with an emoji. | moodi | M | Skip | |
 | D10 | **No stat with a colored rule beside it** for chart legends. | money | S | Skip | |
 | D11 | **No ticker or marquee.** | exchange | M | Skip | |
@@ -117,17 +108,17 @@ Only one app uses the board, but all three gaps are basic board features.
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| K1 | **`RudiKanbanCard` has no `onPress`.** The app put a full-size button inside each card. | kanban | S | P1 | |
-| K2 | **No custom column header.** The app drew colored dots and "(4)" counts with CSS on internal class names. | kanban | S | P2 | |
-| K3 | **No slot after the last column**, such as "+ New Column". | kanban | S | P2 | |
-| K4 | **The drag grip always shows.** The design has none. Hiding it needs a keyboard-accessible replacement. | kanban | M | P3 | |
+| K1 | **`RudiKanbanCard` has no `onPress`.** The app put a full-size button inside each card. | kanban | S | P1 | ✅ `onPress` |
+| K2 | **No custom column header.** The app drew colored dots and "(4)" counts with CSS on internal class names. | kanban | S | P2 | ✅ `renderColumnHeader` |
+| K3 | **No slot after the last column**, such as "+ New Column". | kanban | S | P2 | ✅ `columnsEnd` |
+| K4 | **The drag grip always shows.** The design has none. Hiding it needs a keyboard-accessible replacement. | kanban | M | P3 | ✅ `handleVisibility="focus"` |
 
 ## Documentation
 
 | ID | Gap | Apps | Size | Suggested | Decision |
 |---|---|---|---|---|---|
-| X1 | **No guide to using Rudiment with Tailwind.** It should cover importing Rudiment's CSS into a cascade layer so utilities can override it. Notes hit a layering bug, and B5 belongs on the same page. | notes, moodi | S | P1 | |
-| X2 | **Compound parts don't work in Server Components** (`RudiCard.Header`). The Next.js page and `llms.txt` already explain this. The code fix is to also export each part by name, such as `RudiCardHeader`. | notes, money | M | P2 | |
+| X1 | **No guide to using Rudiment with Tailwind.** It should cover importing Rudiment's CSS into a cascade layer so utilities can override it. Notes hit a layering bug, and B5 belongs on the same page. | notes, moodi | S | P1 | ✅ Tailwind CSS guide |
+| X2 | **Compound parts don't work in Server Components** (`RudiCard.Header`). The Next.js page and `llms.txt` already explain this. The code fix is to also export each part by name, such as `RudiCardHeader`. | notes, money | M | P2 | ✅ named part exports |
 
 ## Not gaps
 
@@ -555,7 +546,7 @@ story tests.
 - ~~**`RudiRadioGroup` — empty controlled value unreachable by keyboard.**~~ ✅ Resolved (Unreleased) — `value` was typed `string`, so a form with nothing chosen passed `''`, which React Aria reads as a selection: every radio got `tabindex="-1"` and Tab skipped the group. Found when Vitrea's booking error summary linked to the Shipper group and had nothing to focus. `''` now means no selection, and `null` is accepted.
 
 **Still open:**
-- **Text input:** no caret access to insert a placeholder at the cursor in `RudiInput` / `RudiTextarea`, and no `maxLength` on `RudiTextarea`.
+- **Text input:** no caret access to insert a placeholder at the cursor in `RudiInput` / `RudiTextarea`.
 - **Content:** no line-break-preserving `RudiText`, and no caption slot on `RudiStatCard`.
 - **Missing component:** no address autocomplete.
 - **Theming:** subtree theming still doesn't reach portaled overlays.

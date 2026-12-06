@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import {
   LineChart as RechartsLineChart,
   AreaChart,
@@ -147,7 +148,8 @@ export function RudiLineChart({
   renderTooltip,
   className,
 }: RudiLineChartProps) {
-  const theme = useChartTheme()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const theme = useChartTheme(rootRef)
   const tooltipBox = {
     backgroundColor: theme.tooltipBg,
     color: theme.tooltipText,
@@ -169,7 +171,7 @@ export function RudiLineChart({
   const customTooltip = renderTooltip !== undefined
 
   return (
-    <div className={cn('rudi-chart', className)}>
+    <div ref={rootRef} className={cn('rudi-chart', className)}>
       <div role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height={height}>
         <ChartComponent

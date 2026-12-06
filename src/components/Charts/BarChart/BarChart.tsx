@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import {
   BarChart as RechartsBarChart,
   Bar,
@@ -117,7 +118,8 @@ export function RudiBarChart({
   label,
   className,
 }: RudiBarChartProps) {
-  const theme = useChartTheme()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const theme = useChartTheme(rootRef)
   const seriesColor = (key: string, i: number) => colors?.[key] ?? theme.colors[i % theme.colors.length]
   const barColor = (row: Record<string, string | number | null>, key: string, i: number) =>
     getBarColor?.(row, key) ?? seriesColor(key, i)
@@ -166,7 +168,7 @@ export function RudiBarChart({
     : undefined
 
   return (
-    <div className={cn('rudi-chart', className)}>
+    <div ref={rootRef} className={cn('rudi-chart', className)}>
       <div role="img" aria-label={label}>
       <ResponsiveContainer width="100%" height={height}>
         <RechartsBarChart

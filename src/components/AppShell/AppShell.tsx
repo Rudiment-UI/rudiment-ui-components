@@ -295,7 +295,13 @@ const AppShellRoot = forwardRef<HTMLDivElement, RudiAppShellProps>(
   },
 )
 
-function AppShellSidebar({
+/**
+ * Navigation of a `RudiAppShell`, docked from the shell's `breakpoint` and a drawer below it. The same component as `RudiAppShell.Sidebar`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiAppShellSidebar><RudiNavItem label="Home" href="/" /></RudiAppShellSidebar>
+ */
+export function RudiAppShellSidebar({
   width,
   className,
   style,
@@ -337,7 +343,13 @@ function AppShellSidebar({
   )
 }
 
-function AppShellContent({
+/**
+ * Column beside the sidebar of a `RudiAppShell`, holding the top bar and the main area. The same component as `RudiAppShell.Content`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiAppShellContent><RudiAppShellMain>Page</RudiAppShellMain></RudiAppShellContent>
+ */
+export function RudiAppShellContent({
   className,
   children,
   ...props
@@ -349,7 +361,13 @@ function AppShellContent({
   )
 }
 
-function AppShellMain({
+/**
+ * The `main` landmark of a `RudiAppShell` and the target of its skip link. The same component as `RudiAppShell.Main`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiAppShellMain>{children}</RudiAppShellMain>
+ */
+export function RudiAppShellMain({
   maxWidth,
   padding,
   className,
@@ -376,7 +394,13 @@ function AppShellMain({
   )
 }
 
-function AppShellMenuButton({
+/**
+ * Button that opens the sidebar drawer of a `RudiAppShell` on small screens. The same component as `RudiAppShell.MenuButton`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiTopBar start={<RudiAppShellMenuButton />} />
+ */
+export function RudiAppShellMenuButton({
   'aria-label': ariaLabel = 'Open navigation',
   icon = 'lucide:menu',
   className,
@@ -398,7 +422,13 @@ function AppShellMenuButton({
   )
 }
 
-function AppShellCollapseButton({
+/**
+ * Button that collapses and expands the docked sidebar of a `RudiAppShell`. The same component as `RudiAppShell.CollapseButton`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiAppShellSidebar><RudiAppShellCollapseButton /></RudiAppShellSidebar>
+ */
+export function RudiAppShellCollapseButton({
   collapseTo = 'rail',
   collapseLabel = 'Collapse sidebar',
   expandLabel = 'Expand sidebar',
@@ -436,7 +466,13 @@ function AppShellCollapseButton({
   )
 }
 
-function AppShellSidebarSlot({
+/**
+ * Sidebar content that shows at only one sidebar width. The same component as `RudiAppShell.SidebarSlot`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiAppShellSidebarSlot showIn="full">Projects</RudiAppShellSidebarSlot>
+ */
+export function RudiAppShellSidebarSlot({
   showIn,
   className,
   children,
@@ -469,15 +505,15 @@ function AppShellSidebarSlot({
  */
 export const RudiAppShell = Object.assign(AppShellRoot, {
   /** Navigation (an `aside`), docked from the shell's `breakpoint` and a slide-over drawer below it; renders the drawer's backdrop. */
-  Sidebar: AppShellSidebar,
+  Sidebar: RudiAppShellSidebar,
   /** Column beside the sidebar that holds the top bar and the main area. */
-  Content: AppShellContent,
+  Content: RudiAppShellContent,
   /** The page's `main` landmark and the skip link's target (it takes programmatic focus but is not a tab stop); centers its children in a padded column with a max width. */
-  Main: AppShellMain,
+  Main: RudiAppShellMain,
   /** Hamburger button that toggles the sidebar drawer; place it in the top bar's `start` slot. Shows only below the shell's `breakpoint`, and renders nothing with `compactNav="hidden"`. Escape returns focus to it. */
-  MenuButton: AppShellMenuButton,
+  MenuButton: RudiAppShellMenuButton,
   /** Button that switches the docked sidebar between full and collapsed. Shows only from the shell's `breakpoint`. Inside the sidebar it looks like a nav item with a visible label; elsewhere, such as the top bar, it is an icon button. With `collapseTo="hidden"`, put one outside the sidebar so people can bring the sidebar back. */
-  CollapseButton: AppShellCollapseButton,
+  CollapseButton: RudiAppShellCollapseButton,
   /** Wrapper for sidebar content that fits only one width, such as a section heading (`showIn="full"`) or a compact logo (`showIn="rail"`). */
-  SidebarSlot: AppShellSidebarSlot,
+  SidebarSlot: RudiAppShellSidebarSlot,
 })

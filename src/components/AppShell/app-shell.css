@@ -67,16 +67,47 @@
   margin-inline: auto;
 }
 
-/* Hamburger — hidden on desktop, revealed with the drawer below the breakpoint */
+/* Controls that only work in one layout. The media queries below decide which shows. */
 .rudi-app-shell__menu {
   display: none;
 }
 
-/* Responsive drawer below the `lg` breakpoint (tokens/responsive.json). The
-   value is a literal because media queries cannot read custom properties;
-   AppShell.test.tsx fails if it drifts from the token. */
-@media (width < 64rem) {
-  .rudi-app-shell__sidebar {
+.rudi-app-shell__collapse {
+  display: inline-flex;
+}
+
+.rudi-app-shell__collapse--row {
+  display: block;
+}
+
+/* A collapse row that ends the sidebar sits at its bottom edge. */
+.rudi-app-shell__sidebar > .rudi-app-shell__collapse--row:last-child {
+  margin-block-start: auto;
+}
+
+/* Content for one sidebar width only. The container exists only while the rail shows. */
+.rudi-app-shell__sidebar-slot--rail {
+  display: none;
+}
+
+@container rudi-app-shell-rail (width >= 0) {
+  .rudi-app-shell__sidebar-slot--full {
+    display: none;
+  }
+
+  .rudi-app-shell__sidebar-slot--rail {
+    display: block;
+  }
+}
+
+/* Responsive layouts. Each breakpoint needs its own pair of blocks, with a literal width,
+   because media queries cannot read custom properties or class names. The four copies are
+   identical apart from the name and width: AppShell.test.tsx fails if one drifts from the others
+   or from tokens/responsive.json. `:where()` keeps the specificity at one class for `className`. */
+
+/* sm */
+@media (width < 40rem) {
+  :where(.rudi-app-shell--breakpoint-sm) .rudi-app-shell__sidebar {
     position: fixed;
     inset-block: 0;
     inset-inline-start: 0;
@@ -91,7 +122,7 @@
       visibility 0s linear var(--rudi-motion-duration-base);
   }
 
-  .rudi-app-shell--sidebar-open .rudi-app-shell__sidebar {
+  :where(.rudi-app-shell--breakpoint-sm).rudi-app-shell--sidebar-open .rudi-app-shell__sidebar {
     transform: translateX(0);
     visibility: visible;
     transition:
@@ -99,11 +130,288 @@
       visibility 0s linear 0s;
   }
 
-  .rudi-app-shell--sidebar-open .rudi-app-shell__backdrop {
+  :where(.rudi-app-shell--breakpoint-sm).rudi-app-shell--sidebar-open .rudi-app-shell__backdrop {
     display: block;
   }
 
-  .rudi-app-shell__menu {
+  :where(.rudi-app-shell--breakpoint-sm) .rudi-app-shell__menu {
     display: inline-flex;
+  }
+
+  .rudi-app-shell--breakpoint-sm .rudi-app-shell__collapse,
+  .rudi-app-shell--breakpoint-sm.rudi-app-shell--compact-nav-hidden .rudi-app-shell__sidebar {
+    display: none;
+  }
+
+  /* Room for a RudiBottomNav, below the content and when focus scrolls the page. */
+  :where(.rudi-app-shell--breakpoint-sm:has(.rudi-bottom-nav)) .rudi-app-shell__content {
+    padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  :where(:root:has(.rudi-app-shell--breakpoint-sm .rudi-bottom-nav)) {
+    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (width >= 40rem) {
+  :where(.rudi-app-shell--breakpoint-sm) .rudi-app-shell__sidebar {
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  /* Naming the container is what switches the contents to the rail (see nav-item.css). */
+  :where(.rudi-app-shell--breakpoint-sm).rudi-app-shell--sidebar-rail .rudi-app-shell__sidebar {
+    container: rudi-app-shell-rail / inline-size;
+    inline-size: var(--rudi-component-app-shell-rail-width);
+    padding-inline: var(--rudi-component-app-shell-rail-padding);
+    overflow-x: hidden;
+  }
+
+  :where(.rudi-app-shell--breakpoint-sm).rudi-app-shell--sidebar-hidden .rudi-app-shell__sidebar {
+    margin-inline-start: calc(-1 * var(--sidebar-width));
+    visibility: hidden;
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear var(--rudi-motion-duration-base);
+  }
+
+  .rudi-app-shell--breakpoint-sm .rudi-bottom-nav {
+    display: none;
+  }
+}
+
+/* md */
+@media (width < 48rem) {
+  :where(.rudi-app-shell--breakpoint-md) .rudi-app-shell__sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    block-size: 100%;
+    transform: translateX(-100%);
+    /* Hidden from keyboard and assistive tech while off-canvas. Visibility
+       flips after the slide-out so the closing transition still shows. */
+    visibility: hidden;
+    box-shadow: var(--rudi-component-app-shell-drawer-shadow);
+    transition:
+      transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear var(--rudi-motion-duration-base);
+  }
+
+  :where(.rudi-app-shell--breakpoint-md).rudi-app-shell--sidebar-open .rudi-app-shell__sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  :where(.rudi-app-shell--breakpoint-md).rudi-app-shell--sidebar-open .rudi-app-shell__backdrop {
+    display: block;
+  }
+
+  :where(.rudi-app-shell--breakpoint-md) .rudi-app-shell__menu {
+    display: inline-flex;
+  }
+
+  .rudi-app-shell--breakpoint-md .rudi-app-shell__collapse,
+  .rudi-app-shell--breakpoint-md.rudi-app-shell--compact-nav-hidden .rudi-app-shell__sidebar {
+    display: none;
+  }
+
+  /* Room for a RudiBottomNav, below the content and when focus scrolls the page. */
+  :where(.rudi-app-shell--breakpoint-md:has(.rudi-bottom-nav)) .rudi-app-shell__content {
+    padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  :where(:root:has(.rudi-app-shell--breakpoint-md .rudi-bottom-nav)) {
+    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (width >= 48rem) {
+  :where(.rudi-app-shell--breakpoint-md) .rudi-app-shell__sidebar {
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  /* Naming the container is what switches the contents to the rail (see nav-item.css). */
+  :where(.rudi-app-shell--breakpoint-md).rudi-app-shell--sidebar-rail .rudi-app-shell__sidebar {
+    container: rudi-app-shell-rail / inline-size;
+    inline-size: var(--rudi-component-app-shell-rail-width);
+    padding-inline: var(--rudi-component-app-shell-rail-padding);
+    overflow-x: hidden;
+  }
+
+  :where(.rudi-app-shell--breakpoint-md).rudi-app-shell--sidebar-hidden .rudi-app-shell__sidebar {
+    margin-inline-start: calc(-1 * var(--sidebar-width));
+    visibility: hidden;
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear var(--rudi-motion-duration-base);
+  }
+
+  .rudi-app-shell--breakpoint-md .rudi-bottom-nav {
+    display: none;
+  }
+}
+
+/* lg */
+@media (width < 64rem) {
+  :where(.rudi-app-shell--breakpoint-lg) .rudi-app-shell__sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    block-size: 100%;
+    transform: translateX(-100%);
+    /* Hidden from keyboard and assistive tech while off-canvas. Visibility
+       flips after the slide-out so the closing transition still shows. */
+    visibility: hidden;
+    box-shadow: var(--rudi-component-app-shell-drawer-shadow);
+    transition:
+      transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear var(--rudi-motion-duration-base);
+  }
+
+  :where(.rudi-app-shell--breakpoint-lg).rudi-app-shell--sidebar-open .rudi-app-shell__sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  :where(.rudi-app-shell--breakpoint-lg).rudi-app-shell--sidebar-open .rudi-app-shell__backdrop {
+    display: block;
+  }
+
+  :where(.rudi-app-shell--breakpoint-lg) .rudi-app-shell__menu {
+    display: inline-flex;
+  }
+
+  .rudi-app-shell--breakpoint-lg .rudi-app-shell__collapse,
+  .rudi-app-shell--breakpoint-lg.rudi-app-shell--compact-nav-hidden .rudi-app-shell__sidebar {
+    display: none;
+  }
+
+  /* Room for a RudiBottomNav, below the content and when focus scrolls the page. */
+  :where(.rudi-app-shell--breakpoint-lg:has(.rudi-bottom-nav)) .rudi-app-shell__content {
+    padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  :where(:root:has(.rudi-app-shell--breakpoint-lg .rudi-bottom-nav)) {
+    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (width >= 64rem) {
+  :where(.rudi-app-shell--breakpoint-lg) .rudi-app-shell__sidebar {
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  /* Naming the container is what switches the contents to the rail (see nav-item.css). */
+  :where(.rudi-app-shell--breakpoint-lg).rudi-app-shell--sidebar-rail .rudi-app-shell__sidebar {
+    container: rudi-app-shell-rail / inline-size;
+    inline-size: var(--rudi-component-app-shell-rail-width);
+    padding-inline: var(--rudi-component-app-shell-rail-padding);
+    overflow-x: hidden;
+  }
+
+  :where(.rudi-app-shell--breakpoint-lg).rudi-app-shell--sidebar-hidden .rudi-app-shell__sidebar {
+    margin-inline-start: calc(-1 * var(--sidebar-width));
+    visibility: hidden;
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear var(--rudi-motion-duration-base);
+  }
+
+  .rudi-app-shell--breakpoint-lg .rudi-bottom-nav {
+    display: none;
+  }
+}
+
+/* xl */
+@media (width < 80rem) {
+  :where(.rudi-app-shell--breakpoint-xl) .rudi-app-shell__sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    block-size: 100%;
+    transform: translateX(-100%);
+    /* Hidden from keyboard and assistive tech while off-canvas. Visibility
+       flips after the slide-out so the closing transition still shows. */
+    visibility: hidden;
+    box-shadow: var(--rudi-component-app-shell-drawer-shadow);
+    transition:
+      transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear var(--rudi-motion-duration-base);
+  }
+
+  :where(.rudi-app-shell--breakpoint-xl).rudi-app-shell--sidebar-open .rudi-app-shell__sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  :where(.rudi-app-shell--breakpoint-xl).rudi-app-shell--sidebar-open .rudi-app-shell__backdrop {
+    display: block;
+  }
+
+  :where(.rudi-app-shell--breakpoint-xl) .rudi-app-shell__menu {
+    display: inline-flex;
+  }
+
+  .rudi-app-shell--breakpoint-xl .rudi-app-shell__collapse,
+  .rudi-app-shell--breakpoint-xl.rudi-app-shell--compact-nav-hidden .rudi-app-shell__sidebar {
+    display: none;
+  }
+
+  /* Room for a RudiBottomNav, below the content and when focus scrolls the page. */
+  :where(.rudi-app-shell--breakpoint-xl:has(.rudi-bottom-nav)) .rudi-app-shell__content {
+    padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  :where(:root:has(.rudi-app-shell--breakpoint-xl .rudi-bottom-nav)) {
+    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (width >= 80rem) {
+  :where(.rudi-app-shell--breakpoint-xl) .rudi-app-shell__sidebar {
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  /* Naming the container is what switches the contents to the rail (see nav-item.css). */
+  :where(.rudi-app-shell--breakpoint-xl).rudi-app-shell--sidebar-rail .rudi-app-shell__sidebar {
+    container: rudi-app-shell-rail / inline-size;
+    inline-size: var(--rudi-component-app-shell-rail-width);
+    padding-inline: var(--rudi-component-app-shell-rail-padding);
+    overflow-x: hidden;
+  }
+
+  :where(.rudi-app-shell--breakpoint-xl).rudi-app-shell--sidebar-hidden .rudi-app-shell__sidebar {
+    margin-inline-start: calc(-1 * var(--sidebar-width));
+    visibility: hidden;
+    transition:
+      margin var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+      visibility 0s linear var(--rudi-motion-duration-base);
+  }
+
+  .rudi-app-shell--breakpoint-xl .rudi-bottom-nav {
+    display: none;
+  }
+}
+
+/* `[class]` outranks the two-class selectors above. */
+@media (prefers-reduced-motion: reduce) {
+  .rudi-app-shell[class] .rudi-app-shell__sidebar {
+    transition: none;
   }
 }

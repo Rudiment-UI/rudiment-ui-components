@@ -1,8 +1,8 @@
 import { RouterProvider } from 'react-aria'
 
 /**
- * Connects Rudi links (`RudiLink`, `RudiNavItem`, `RudiBreadcrumb`) to your router for client-side
- * navigation. Pass your router's `navigate` function, and optionally `useHref` for base paths.
+ * Connects Rudi links (`RudiLink`, `RudiNavItem`, `RudiLinkListItem`, `RudiBreadcrumb`) to your
+ * router for client-side navigation. Pass your router's `navigate` function, and optionally `useHref` for base paths.
  *
  * ```tsx
  * const navigate = useNavigate()

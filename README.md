@@ -227,7 +227,7 @@ function LoginForm() {
 
 ### Component reference
 
-The tables below summarise the most-used props. The complete reference, generated from the source, is [`dist/llms-full.txt`](#api-reference-for-ai-agents-and-tooling). It also covers components not listed here: `RudiTextarea`, `RudiLink`, `RudiImage`, `RudiDivider`, `RudiDot`, `RudiRating`, `RudiStepper`, `RudiBreadcrumb`, `RudiPagination`, `RudiDescriptionList`, `RudiSparkline` and the Menu, Tabs and Table parts.
+The tables below summarise the most-used props. The complete reference, generated from the source, is [`dist/llms-full.txt`](#api-reference-for-ai-agents-and-tooling). It also covers components not listed here: `RudiTextarea`, `RudiLink`, `RudiImage`, `RudiDivider`, `RudiDot`, `RudiRating`, `RudiStepper`, `RudiBreadcrumb`, `RudiPagination`, `RudiLinkList`, `RudiDescriptionList`, `RudiSparkline` and the Menu, Tabs and Table parts.
 
 **Actions**
 
@@ -331,7 +331,8 @@ const [isOpen, setIsOpen] = useState(false)
 | Component           | Key props |
 | ------------------- | --------- |
 | `RudiForm`          | `onSubmit?: (data: FormData, event) => void`, `errors?: string[]` (shows and focuses a summary), `errorTitle?` |
-| `RudiAppShell`      | `isSidebarOpen?`, `onSidebarOpenChange?`, `defaultSidebarOpen?`; parts `.Sidebar` (`width?`, `aria-label?`), `.Content`, `.Main` (`maxWidth?`, `padding?`), `.MenuButton` |
+| `RudiAppShell`      | `breakpoint?` (`sm` \| `md` \| `lg` \| `xl`), `compactNav?` (`drawer` \| `hidden`), `sidebarMode?` (`full` \| `rail` \| `hidden`), `defaultSidebarMode?`, `onSidebarModeChange?`, `isSidebarOpen?`, `onSidebarOpenChange?`, `defaultSidebarOpen?`; parts `.Sidebar` (`width?`, `aria-label?`, `closeLabel?`), `.SidebarSlot` (`showIn` **(required)**), `.Content`, `.Main` (`maxWidth?`, `padding?`), `.MenuButton`, `.CollapseButton` (`collapseTo?`, `collapseLabel?`, `expandLabel?`) |
+| `RudiBottomNav`     | `label` **(required)**, `RudiNavItem` children |
 | `RudiTopBar`        | `start?`, `end?`, `children` (center), `announcement?`, `sticky?` (`true`), `as?` (`'header'`) |
 | `RudiPageHeader`    | `title` **(required)**, `subtitle?`, `actions?`, `headingLevel?` (`1`) |
 | `RudiBrand`         | `name` **(required)**, `mark?`, `hideName?`, `href?`, `size?: 'sm' \| 'md' \| 'lg'` (`'md'`) |

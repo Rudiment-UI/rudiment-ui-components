@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'An item for a sidebar or navigation list, with an optional icon and badge. It renders as a link when it has an `href` and as a button otherwise. For in-page actions, use `RudiButton`.',
+          'An item for a sidebar or navigation list, with an optional icon and badge. It renders as a link when it has an `href` and as a button otherwise. It also adapts to a collapsed `RudiAppShell` sidebar and to `RudiBottomNav`. For in-page actions, use `RudiButton`.',
       },
     },
   },

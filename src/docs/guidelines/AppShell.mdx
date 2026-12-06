@@ -1,3 +1,7 @@
 - **Do** render one `RudiAppShell` per page, with `RudiAppShell.Sidebar` for navigation and `RudiAppShell.Main` for the page body, so the page gets `aside` and `main` landmarks
 - **Don't** nest `RudiAppShell`, or put page content in the sidebar
 - **Do** keep the built-in skip link (it is the shell's first tab stop and moves focus to `RudiAppShell.Main`); change its text with `skipLinkLabel`, or pass `false` only if the page provides its own
+- **Do** give every nav item an `icon` when the sidebar can collapse to a rail. An item without one shows the first letter of its label
+- **Do** put `RudiAppShell.CollapseButton` outside the sidebar when it uses `collapseTo="hidden"`, so people can bring the sidebar back
+- **Do** wrap sidebar content that doesn't fit a 4rem rail, such as a heading or a wide logo, in `RudiAppShell.SidebarSlot showIn="full"`, and add a `showIn="rail"` version if it needs one. To restyle your own content instead, use `@container rudi-app-shell-rail (width >= 0)`: that container exists only while the rail shows
+- **Don't** set `compactNav="hidden"` without another way to navigate on small screens, such as `RudiBottomNav`

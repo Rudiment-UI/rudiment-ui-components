@@ -16,9 +16,9 @@ const meta = {
     docs: {
       description: {
         component:
-          'A responsive application frame: a sticky sidebar, a content column, and a centered main region. Below 900px the sidebar collapses into a drawer opened by `RudiAppShell.MenuButton`.',
+          'A responsive application frame: a sticky sidebar, a content column, and a centered main region. Below the `lg` breakpoint (64rem, 1024px) the sidebar collapses into a drawer opened by `RudiAppShell.MenuButton`.',
       },
-      // An iframe keeps the 900px breakpoint and sticky parts tied to the
+      // An iframe keeps the `lg` breakpoint and sticky parts tied to the
       // preview's own width instead of the docs page.
       story: { inline: false, height: '520px' },
     },
@@ -77,7 +77,7 @@ function DemoShell({ defaultSidebarOpen }: { defaultSidebarOpen?: boolean }) {
             actions={<RudiButton variant="secondary">Export</RudiButton>}
           />
           <RudiText>
-            Resize the preview below 900px to see the sidebar collapse into a
+            Resize the preview below 1024px to see the sidebar collapse into a
             drawer.
           </RudiText>
         </RudiAppShell.Main>
@@ -91,7 +91,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A sidebar, a top bar and a main region. Resize the preview below 900px to see the sidebar collapse into a drawer. The controls below change the shell itself.',
+          'A sidebar, a top bar and a main region. Resize the preview below 1024px to see the sidebar collapse into a drawer. The controls below change the shell itself.',
       },
     },
   },
@@ -104,7 +104,7 @@ export const MobileDrawer: Story = {
     docs: {
       description: {
         story:
-          'Below 900px the sidebar becomes a drawer. Put `RudiAppShell.MenuButton` in the top bar: it only shows at this width, opens the drawer and reports `aria-expanded`. Control the drawer with `isSidebarOpen` and `onSidebarOpenChange` when you need to close it after navigation; this example opens it on a phone-sized viewport with `defaultSidebarOpen`.',
+          'Below the `lg` breakpoint (64rem, 1024px) the sidebar becomes a drawer. Put `RudiAppShell.MenuButton` in the top bar: it only shows at this width, opens the drawer and reports `aria-expanded`. Control the drawer with `isSidebarOpen` and `onSidebarOpenChange` when you need to close it after navigation; this example opens it on a phone-sized viewport with `defaultSidebarOpen`.',
       },
     },
   },

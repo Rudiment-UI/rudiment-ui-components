@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { RudiAppShell } from './AppShell'
 
 function Shell() {
@@ -177,5 +178,14 @@ describe('AppShell', () => {
       )
       expect(screen.queryByRole('link')).not.toBeInTheDocument()
     })
+  })
+})
+
+describe('RudiAppShell drawer breakpoint', () => {
+  // Media queries can't read custom properties, so app-shell.css repeats the value.
+  it('matches the lg breakpoint token', () => {
+    const tokens = JSON.parse(readFileSync('tokens/responsive.json', 'utf8'))
+    const css = readFileSync('src/components/AppShell/app-shell.css', 'utf8')
+    expect(css).toContain(`@media (width < ${tokens.breakpoint.lg.$value})`)
   })
 })

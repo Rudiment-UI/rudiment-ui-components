@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import pkg from '../../package.json'
+
+<Meta title="Getting Started/Figma" />
+
+# Figma
+
+A Figma library mirrors the code: the same tokens, themes and components, kept in step with each release.
+
+<p>
+  <a href={`./figma/rudiment-ui-${pkg.version}.fig`} download>
+    <strong>Download rudiment-ui-{pkg.version}.fig</strong>
+  </a>
+</p>
+
+## Versions
+
+The file matches the docs you're reading. Its name and the stamp on its Cover page carry the package version, so <code>{`rudiment-ui-${pkg.version}.fig`}</code> goes with <code>{`rudiment-ui@${pkg.version}`}</code>. If your app pins an older version, take the file from that version's git tag, in `.storybook/public/figma/`.
+
+Each release updates the library before the file is exported. A test fails the build when the committed file's version doesn't match `package.json`.
+
+## Contents
+
+- **Variables**: a Primitives collection, and a Theme collection with one mode per theme (Default, Dark, Roomy, Roomy Dark, Soft, Soft Dark, Compressed, Compressed Dark). Every variable's code syntax is its `var(--rudi-*)` custom property, so Dev Mode shows the token a developer should use.
+- **Breakpoints**: a Breakpoint collection (Base, sm, md, lg, xl) for the [responsive spacing](?path=/docs/getting-started-theme-responsive-spacing--docs) steps. Combine its modes with a Theme mode.
+- **Styles**: text styles, and effect styles for the shadow tokens.
+- **Components**: one page per component, grouped as in these docs (Elements through App Layout), with the same variants, states and parts.
+- **Layouts**: one page per [layout primitive](?path=/docs/layouts-overview--docs).
+- **Logo**: the mark and lockup, light and dark.
+
+Typography components and `RudiRouterProvider` have no Figma counterpart.
+
+## Using the file
+
+1. Download the `.fig` file above.
+2. In Figma, open the file browser and choose **Import** (or drag the file onto it).
+3. To use the components in other files, publish it as a library from the **Assets** panel.
+
+To apply a theme, select a frame and choose a Theme mode in the **Layer** section of the properties panel.
+
+When you change a token in your fork, change the matching variable too. The [token architecture](?path=/docs/getting-started-theme-token-architecture--docs) page explains how the tiers map to each other.

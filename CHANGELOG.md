@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-05
+
+### Added
+
+- A **Getting Started/Figma** docs page describing the Figma library, with a download of the `.fig` file for the docs' version (`rudiment-ui-<version>.fig`). The Introduction links to it. A unit test fails when the committed file's version doesn't match `package.json`.
+
+### Changed
+
+- `RudiAppShell` switches to the drawer below the `lg` breakpoint (64rem, 1024px) instead of a fixed 900px, so the shell changes layout at the same width as the responsive spacing tokens. Between 900px and 1023px the sidebar is now a drawer opened by `RudiAppShell.MenuButton`, where it was docked before.
+- `RudiAppShell.Main`'s padding follows the `gutter` spacing step. `--rudi-component-app-shell-main-padding` now points at `--rudi-space-gutter` instead of the fixed `--rudi-spacing-6`, so in the default theme it is 1rem on small screens (was 1.5rem), 1.5rem from `md` and 2rem from `lg`. A `padding` prop on `RudiAppShell` still overrides it.
+- `RudiFooter`'s horizontal padding follows the `gutter` step too: `--rudi-component-footer-padding-x` points at `--rudi-space-gutter` instead of `--rudi-spacing-4`, so it lines up with `RudiAppShell.Main` (1rem on small screens, 1.5rem from `md`, 2rem from `lg`).
+
+### Fixed
+
+- `RudiTag` borders ignored their tokens. `tag.css` read `--rudi-component-tag-<variant>-border-color`, which no token defines, so every variant's border fell back to the text color. It now reads `--rudi-component-tag-<variant>-border` (default, success, warning, error, info), so borders use the theme's border colors and overriding those tokens works. A unit test now fails when a library stylesheet reads a `--rudi-*` property nothing defines.
+
 ## [0.13.0] - 2026-12-01
 
 ### Added

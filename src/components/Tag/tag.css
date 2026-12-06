@@ -15,31 +15,31 @@
 .rudi-tag--default {
   background-color: var(--rudi-component-tag-default-bg);
   color: var(--rudi-component-tag-default-text);
-  border-color: var(--rudi-component-tag-default-border-color);
+  border-color: var(--rudi-component-tag-default-border);
 }
 
 .rudi-tag--success {
   background-color: var(--rudi-component-tag-success-bg);
   color: var(--rudi-component-tag-success-text);
-  border-color: var(--rudi-component-tag-success-border-color);
+  border-color: var(--rudi-component-tag-success-border);
 }
 
 .rudi-tag--warning {
   background-color: var(--rudi-component-tag-warning-bg);
   color: var(--rudi-component-tag-warning-text);
-  border-color: var(--rudi-component-tag-warning-border-color);
+  border-color: var(--rudi-component-tag-warning-border);
 }
 
 .rudi-tag--error {
   background-color: var(--rudi-component-tag-error-bg);
   color: var(--rudi-component-tag-error-text);
-  border-color: var(--rudi-component-tag-error-border-color);
+  border-color: var(--rudi-component-tag-error-border);
 }
 
 .rudi-tag--info {
   background-color: var(--rudi-component-tag-info-bg);
   color: var(--rudi-component-tag-info-text);
-  border-color: var(--rudi-component-tag-info-border-color);
+  border-color: var(--rudi-component-tag-info-border);
 }
 
 /* Interactive */

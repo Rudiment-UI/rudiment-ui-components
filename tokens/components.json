@@ -505,7 +505,7 @@
       "backdrop-z": { "$value": "20" },
       "drawer-shadow": { "$value": "0 10px 30px 0 rgb(0 0 0 / 0.25)" },
       "main-max-width": { "$value": "80rem" },
-      "main-padding": { "$value": "{spacing.6}" }
+      "main-padding": { "$value": "{space.gutter}" }
     },
     "top-bar": {
       "height": { "$value": "3.5rem" },
@@ -524,7 +524,7 @@
       "bg": { "$value": "{color.background.surface}" },
       "border": { "$value": "{color.border.default}" },
       "padding-y": { "$value": "{spacing.8}" },
-      "padding-x": { "$value": "{spacing.4}" },
+      "padding-x": { "$value": "{space.gutter}" },
       "column-min-width": { "$value": "14rem" },
       "gap": { "$value": "{spacing.8}" },
       "column-gap": { "$value": "{spacing.2}" },

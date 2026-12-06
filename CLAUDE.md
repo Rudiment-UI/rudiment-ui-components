@@ -88,6 +88,22 @@ Each story is a section of the docs page (CONTRIBUTING.md → "Writing Component
 
 Tests: render, `axe` accessibility assertion, keyboard/pointer interaction, and state coverage (disabled/loading/error).
 
+## Figma library
+
+The Figma file at https://www.figma.com/design/V93jRQlhWfmp4UzH4ylguX mirrors the code: the token tiers as variables (a Primitives collection, plus a Theme collection with one mode per theme and `var(--rudi-*)` code syntax), text and effect styles, the components it covers (one page each, Elements through App Layout), the layout primitives (a Layouts section, one page each; the Cover primitive's page is `Cover (layout)` because `Cover` is the file cover, and their children are `Layout / Slot` placeholders from the Box page), and the brand logo (`Logo` page, rebuilt from `.storybook/brand/brand.ts`).
+
+**Every change must keep Figma in sync, in the same task.** Before finishing, update the file for whatever the change touched:
+
+- Token JSON → the matching variables and their per-theme mode values; a new theme → a new mode.
+- `tokens/responsive.json` → the Breakpoint collection (modes Base/sm/md/lg/xl): the `space/*` steps, aliased to Theme `spacing/*`, plus `shell/compact` and `shell/docked`, which mirror the `RudiAppShell` media query. Breakpoint behavior is shown in a "Responsive" section on the AppShell, Center, Cluster, Grid, Sidebar and Switcher pages.
+- A component that has a Figma page → its properties, variants, states, nested parts, bindings and description.
+- A new component → a Figma page and component set for it, following the existing pages.
+- The mark or brand colors in `brand.ts` → `Logo/Mark` and `Logo/Lockup`.
+
+**Releases ship the file.** `src/docs/Figma.mdx` (Getting Started/Figma) links to `.storybook/public/figma/rudiment-ui-<version>.fig`, and `.storybook/docs/figmaFile.test.ts` fails unless that folder holds exactly one `.fig`, named for the `package.json` version. On a version bump, update the Cover's two version stamps (`DESIGN SYSTEM · v…` and the `v…` tag), then have the user export the file (File → Save local copy; the Figma API can't) and replace the old `.fig`.
+
+Bugs where code and Figma disagree count too: fix the side that's wrong. Screenshot every Figma component you change. If a change has no Figma counterpart (tests, docs, build tooling), say so in the summary. There is no Code Connect: the team's plan doesn't include it.
+
 ## Docs
 
 - `src/stories/patterns/` — the Storybook **Patterns** recipes. Each recipe is one consumer-style file importing from `../../index`, and its story shows the whole file as the source (`?raw`, with the import rewritten to `'rudiment-ui'` by `recipeStory.tsx`). Recipes use only the public API; when one has to reach outside it, log the gap in `DEPARTURES.md`. `src/stories/**` is excluded from the type declarations and the library build. `patterns.test.tsx` covers their behavior. A recipe with its own stylesheet (the responsive spacing recipes) passes it to `recipeParameters` so the docs page shows the CSS too; those stylesheets scope their rules to a class so they don't leak into other stories. Viewport presets live in `.storybook/viewports.ts`, named by spacing breakpoint.

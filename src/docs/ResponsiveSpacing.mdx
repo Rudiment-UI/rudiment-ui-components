@@ -194,6 +194,8 @@ When a spacing prop is omitted, each primitive reads a component token. That tok
 
 To change the default of one primitive without changing the step, override its component token instead.
 
+`RudiAppShell.Main` uses the same step: `--rudi-component-app-shell-main-padding` points at `gutter`, so the shell's content padding grows at `md` and `lg` with the rest of the page.
+
 ## Responsive layouts without breakpoints
 
 Spacing is the only part of the layout system that uses breakpoints. Grid, Sidebar, Switcher, and Cluster change their arrangement based on the space available to them, so they need no breakpoint props. The same Grid shows one column inside a narrow drawer and several on a wide page. See [Layout Primitives](?path=/docs/layouts-overview--docs).

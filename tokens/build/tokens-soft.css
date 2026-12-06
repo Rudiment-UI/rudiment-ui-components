@@ -403,14 +403,12 @@
   --rudi-component-app-shell-sidebar-padding: var(--rudi-spacing-4);
   --rudi-component-app-shell-sidebar-gap: var(--rudi-spacing-6);
   --rudi-component-app-shell-backdrop-bg: var(--rudi-color-background-surface-overlay);
-  --rudi-component-app-shell-main-padding: var(--rudi-spacing-6);
   --rudi-component-top-bar-padding-x: var(--rudi-spacing-4);
   --rudi-component-top-bar-gap: var(--rudi-spacing-4);
   --rudi-component-top-bar-announcement-font-size: var(--rudi-font-size-xs);
   --rudi-component-top-bar-announcement-padding-y: var(--rudi-spacing-2);
   --rudi-component-top-bar-announcement-padding-x: var(--rudi-spacing-4);
   --rudi-component-footer-padding-y: var(--rudi-spacing-8);
-  --rudi-component-footer-padding-x: var(--rudi-spacing-4);
   --rudi-component-footer-gap: var(--rudi-spacing-8);
   --rudi-component-footer-column-gap: var(--rudi-spacing-2);
   --rudi-component-footer-heading-font-size: var(--rudi-font-size-xs);
@@ -778,10 +776,12 @@
   --rudi-component-kanban-drop-indicator-color: var(--rudi-color-brand-primary);
   --rudi-component-app-shell-bg: var(--rudi-color-background-surface-base);
   --rudi-component-app-shell-sidebar-border: var(--rudi-color-border-default);
+  --rudi-component-app-shell-main-padding: var(--rudi-space-gutter);
   --rudi-component-top-bar-border: var(--rudi-color-border-default);
   --rudi-component-top-bar-announcement-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-top-bar-announcement-text: var(--rudi-color-text-subtle);
   --rudi-component-footer-border: var(--rudi-color-border-default);
+  --rudi-component-footer-padding-x: var(--rudi-space-gutter);
   --rudi-component-footer-heading-color: var(--rudi-color-text-subtle);
   --rudi-component-footer-bottom-border: var(--rudi-color-border-default);
   --rudi-component-footer-bottom-color: var(--rudi-color-text-subtle);

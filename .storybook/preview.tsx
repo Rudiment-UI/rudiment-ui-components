@@ -66,6 +66,7 @@ const preview: Preview = {
             'Introduction',
             'Installation',
             ['Vite', 'Next.js'],
+            'Figma',
             'Theme',
             ['Token Architecture', 'Theming', 'Responsive Spacing'],
             'Guides',

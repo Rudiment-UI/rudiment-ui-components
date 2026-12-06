@@ -72,9 +72,10 @@
   display: none;
 }
 
-/* Responsive drawer. The 900px breakpoint is a literal because CSS media
-   queries cannot read custom properties. */
-@media (max-width: 900px) {
+/* Responsive drawer below the `lg` breakpoint (tokens/responsive.json). The
+   value is a literal because media queries cannot read custom properties;
+   AppShell.test.tsx fails if it drifts from the token. */
+@media (width < 64rem) {
   .rudi-app-shell__sidebar {
     position: fixed;
     inset-block: 0;

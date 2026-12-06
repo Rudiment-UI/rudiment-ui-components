@@ -27,7 +27,7 @@ function useAppShell() {
 }
 
 export interface RudiAppShellProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Controlled open state of the responsive sidebar drawer, which is only visible below the 900px breakpoint. Pair with `onSidebarOpenChange`. */
+  /** Controlled open state of the responsive sidebar drawer, which is only visible below the `lg` breakpoint (64rem). Pair with `onSidebarOpenChange`. */
   isSidebarOpen?: boolean
   /** Called when the drawer requests an open-state change. */
   onSidebarOpenChange?: (open: boolean) => void
@@ -268,7 +268,7 @@ function AppShellMenuButton({
 }
 
 /**
- * Application frame with a sidebar and a content area; below 900px the sidebar becomes a drawer that Escape and the backdrop close. Compose it from `RudiAppShell.Sidebar` and `RudiAppShell.Content` (put `RudiTopBar` and `RudiAppShell.Main` inside Content). Use `RudiSidebar` for a simple two-panel layout inside a page instead. The parts throw if rendered outside it. It renders a skip link (`skipLinkLabel`) as its first focusable element. Open state is uncontrolled unless `isSidebarOpen` is set. Other DOM props go on the root `div`.
+ * Application frame with a sidebar and a content area; below the `lg` breakpoint (64rem) the sidebar becomes a drawer that Escape and the backdrop close. Compose it from `RudiAppShell.Sidebar` and `RudiAppShell.Content` (put `RudiTopBar` and `RudiAppShell.Main` inside Content). Use `RudiSidebar` for a simple two-panel layout inside a page instead. The parts throw if rendered outside it. It renders a skip link (`skipLinkLabel`) as its first focusable element. Open state is uncontrolled unless `isSidebarOpen` is set. Other DOM props go on the root `div`.
  *
  * @example
  * <RudiAppShell>
@@ -282,7 +282,7 @@ function AppShellMenuButton({
  * </RudiAppShell>
  */
 export const RudiAppShell = Object.assign(AppShellRoot, {
-  /** Navigation drawer (an `aside`) shown inline on wide screens and as a slide-over below 900px; renders its own backdrop. */
+  /** Navigation drawer (an `aside`) shown inline on wide screens and as a slide-over below the `lg` breakpoint (64rem); renders its own backdrop. */
   Sidebar: AppShellSidebar,
   /** Column beside the sidebar that holds the top bar and the main area. */
   Content: AppShellContent,

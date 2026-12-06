@@ -143,3 +143,9 @@ This project follows [Semantic Versioning](https://semver.org/):
 - **Major** (x.0.0): Breaking API changes, removed components
 
 Every release must have a corresponding entry in CHANGELOG.md following the [Keep a Changelog](https://keepachangelog.com/) format.
+
+Every release also ships the matching Figma library. Before tagging:
+
+1. In the Figma file, update the version on the Cover page (the `DESIGN SYSTEM · v…` eyebrow and the `v…` tag).
+2. Export it with **File → Save local copy** and save it as `.storybook/public/figma/rudiment-ui-<version>.fig`.
+3. Delete the previous version's `.fig`. `.storybook/docs/figmaFile.test.ts` fails unless the folder holds exactly one file, named for the `package.json` version.

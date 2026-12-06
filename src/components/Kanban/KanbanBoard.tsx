@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useId, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import {
   DndContext,
@@ -67,6 +67,13 @@ export interface RudiKanbanBoardProps {
   className?: string
 }
 
+const subscribeNever = () => () => {}
+
+/** `false` in server HTML and while hydrating it, `true` afterwards. */
+function useIsClient() {
+  return useSyncExternalStore(subscribeNever, () => true, () => false)
+}
+
 function KanbanBoardRoot({
   columns,
   onCardMove,
@@ -79,6 +86,9 @@ function KanbanBoardRoot({
   // where it will land. `columns` itself is never touched; the move is reported on drop.
   const [preview, setPreview] = useState<RudiKanbanColumnData[] | null>(null)
   const view = preview ?? columns
+  // Without an id, dnd-kit numbers its aria-describedby ids from a global counter that differs between server and client.
+  const dndId = useId()
+  const isClient = useIsClient()
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -174,6 +184,7 @@ function KanbanBoardRoot({
 
   return (
     <DndContext
+      id={dndId}
       sensors={sensors}
       collisionDetection={closestCorners}
       // Cards change columns mid-drag, so droppable rects must be re-measured as they move.
@@ -197,7 +208,7 @@ function KanbanBoardRoot({
       </div>
       {/* Portalled to <body>: DragOverlay is position: fixed, and any transformed ancestor
           (a Storybook docs block, an animated panel) would otherwise offset it from the cursor. */}
-      {typeof document !== 'undefined' &&
+      {isClient &&
         createPortal(
           <DragOverlay>
             {activeItem ? (

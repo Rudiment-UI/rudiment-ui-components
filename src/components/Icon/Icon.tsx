@@ -1,5 +1,5 @@
-import { forwardRef } from 'react'
-import { addCollection, Icon as IconifyIcon, type IconifyJSON } from '@iconify/react'
+import { forwardRef, useId } from 'react'
+import { addCollection, buildIcon, getIcon, Icon as IconifyIcon, type IconifyJSON } from '@iconify/react'
 import { cn } from '@/utils/cn'
 import { bundledIcons } from './bundledIcons'
 import './icon.css'
@@ -35,6 +35,33 @@ function isCollection(icons: RudiIconData): icons is IconifyJSON {
 
 registerRudiIcons(bundledIcons)
 
+const ICON_ID = /\sid="([^"\s]+)"/
+
+/** Renames every id in an icon body, and the references to it (`url(#a)`, `href="#a"`, `begin="a.end"`). */
+function scopeIds(body: string, prefix: string) {
+  const ids = [...body.matchAll(new RegExp(ICON_ID, 'g'))].map((match) => match[1])
+  return body.replace(/([#;"])([^#;"()\s.]+)(?=[")]|\.[a-z])/g, (match, before: string, id: string) => {
+    const index = ids.indexOf(id)
+    return index === -1 ? match : `${before}${prefix}${index}`
+  })
+}
+
+/**
+ * Draws an icon that has internal ids (masks, gradients). Iconify numbers those ids from a random
+ * prefix or a process-wide counter, depending on its version, so server and client HTML differ.
+ */
+function ScopedSvg({ data, idPrefix }: { data: NonNullable<ReturnType<typeof getIcon>>; idPrefix: string }) {
+  const { attributes, body } = buildIcon(data, { height: '1em' })
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...attributes}
+      dangerouslySetInnerHTML={{ __html: scopeIds(body, idPrefix) }}
+    />
+  )
+}
+
 /** Props for `RudiIcon`. */
 export interface RudiIconProps {
   /** Iconify icon name in `prefix:name` form, e.g. `"mdi:close"` or `"lucide:check"`. */
@@ -63,6 +90,9 @@ export interface RudiIconProps {
  */
 export const RudiIcon = forwardRef<HTMLSpanElement, RudiIconProps>(
   function RudiIcon({ icon, size = 'md', color, label, className }, ref) {
+    // The ids end up in `url(#…)`, so keep only characters that need no escaping there.
+    const idPrefix = `rudi_icon_${useId().replace(/\W/g, '')}_`
+    const data = getIcon(icon)
     const sizeClass = typeof size === 'string' ? `rudi-icon--${size}` : undefined
     const inlineStyle =
       typeof size === 'number'
@@ -80,7 +110,11 @@ export const RudiIcon = forwardRef<HTMLSpanElement, RudiIconProps>(
         aria-hidden={label ? undefined : true}
         style={inlineStyle}
       >
-        <IconifyIcon icon={icon} ssr />
+        {data && ICON_ID.test(data.body) ? (
+          <ScopedSvg data={data} idPrefix={idPrefix} />
+        ) : (
+          <IconifyIcon icon={icon} ssr />
+        )}
       </span>
     )
   },

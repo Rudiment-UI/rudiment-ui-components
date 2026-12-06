@@ -61,6 +61,7 @@
   --rudi-component-icon-size-sm: 1rem;
   --rudi-component-icon-size-md: 1.25rem;
   --rudi-component-icon-size-lg: 1.5rem;
+  --rudi-component-icon-color: currentColor;
   --rudi-component-card-border: rgba(0, 0, 0, 0);
   --rudi-component-card-padding-none: 0;
   --rudi-component-card-elevated-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
@@ -642,7 +643,6 @@
   --rudi-component-tag-info-bg: var(--rudi-color-feedback-info-surface);
   --rudi-component-tag-info-text: var(--rudi-color-feedback-info-text);
   --rudi-component-tag-focus-outline-color: var(--rudi-color-border-focus);
-  --rudi-component-icon-color: var(--rudi-color-text-default);
   --rudi-component-progress-track-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-progress-default-bar-bg: var(--rudi-color-brand-primary);
   --rudi-component-progress-success-bar-bg: var(--rudi-color-feedback-success);

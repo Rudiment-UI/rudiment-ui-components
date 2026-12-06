@@ -6,6 +6,7 @@ import { RudiNavItem } from './NavItem'
 
 vi.mock('@iconify/react', () => ({
   addCollection: vi.fn(),
+  getIcon: () => null,
   Icon: (props: Record<string, unknown>) => (
     <svg data-testid="iconify-icon" data-icon={props.icon} />
   ),

@@ -289,7 +289,7 @@
       "size-sm": { "$value": "1rem" },
       "size-md": { "$value": "1.25rem" },
       "size-lg": { "$value": "1.5rem" },
-      "color": { "$value": "{color.text.default}" }
+      "color": { "$value": "currentColor" }
     },
     "card": {
       "bg": { "$value": "{color.background.surface}" },

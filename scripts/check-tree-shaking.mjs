@@ -9,8 +9,8 @@
 // Run after `npm run build`. Sizes are tracked separately by size-limit (`.size-limit.json`);
 // this guards *what* ends up in the bundle, with a message that names the leak.
 import { build } from 'esbuild'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { globSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const entry = resolve(process.argv[2] ?? pkg.module)
@@ -80,3 +80,17 @@ if (failed) {
   )
   process.exit(1)
 }
+
+// Every file is a client module except `cn`, published as `rudiment-ui/cn` for Server Components.
+// The entry needs the directive too: without it, Next.js sends every component to every page.
+const problems = globSync('**/*.js', { cwd: dirname(entry) }).flatMap((file) => {
+  const isClient = /^["']use client["']/.test(readFileSync(resolve(dirname(entry), file), 'utf8'))
+  const isServerSafe = file.replaceAll('\\', '/') === 'utils/cn.js'
+  if (isClient !== isServerSafe) return []
+  return [`${file} ${isClient ? "must not start with 'use client'" : "is missing 'use client'"}`]
+})
+if (problems.length) {
+  console.error(`✖ Server Component boundaries:\n    ${problems.join('\n    ')}`)
+  process.exit(1)
+}
+console.log('✔ Server Component boundaries')

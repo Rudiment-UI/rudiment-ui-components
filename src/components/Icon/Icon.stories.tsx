@@ -108,7 +108,7 @@ export const Color: Story = {
   },
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-      <span style={{ color: 'var(--rudi-color-text-secondary)' }}>
+      <span style={{ color: 'var(--rudi-color-feedback-info)' }}>
         <RudiIcon icon="lucide:home" label="Inherited color" />
       </span>
       <RudiIcon icon="lucide:home" color="red" label="Custom color" />

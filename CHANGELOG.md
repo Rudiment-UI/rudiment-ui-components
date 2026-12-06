@@ -7,9 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `rudiment-ui/cn`, an entry holding only the `cn` helper, so a Next.js Server Component can call it. `cn` is still exported from `rudiment-ui` for client code.
+
 ### Changed
 
+- `RudiIcon` inherits the text color of the element around it, as its docs already said. `--rudi-component-icon-color` is now `currentColor` (it was the body text color), so an icon in a colored container takes that color, in your markup and inside components. Icons that relied on always being the body text color need `color="var(--rudi-color-text-default)"`. Setting the token restores one fixed color everywhere.
 - The **Getting Started/Figma** docs page shows the Figma library's Cover page.
+
+### Fixed
+
+- `RudiKanbanBoard` caused a hydration mismatch when server-rendered: its `aria-describedby` ids came from a counter that differs between server and client, and its drag overlay rendered only on the client.
+- `RudiIcon` caused a hydration mismatch for icons with internal ids (masks and gradients, such as `circle-flags`). The ids are now stable and unique per icon.
 
 ## [0.14.0] - 2026-12-05
 

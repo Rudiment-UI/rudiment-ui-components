@@ -42,7 +42,7 @@ export interface RudiStepperProps {
 }
 
 function nodeContent(step: RudiStepperStep, index: number) {
-  // The node sets the color (white on a filled node); the icon token alone would paint it text-default.
+  // The node sets the color (white on a filled node), even when an app overrides the icon color token.
   if (step.icon) return <RudiIcon icon={step.icon} size="sm" color="currentColor" />
   if (step.status === 'complete') return <RudiIcon icon="lucide:check" size="sm" color="currentColor" />
   if (step.status === 'error') return <RudiIcon icon="lucide:circle-alert" size="sm" color="currentColor" />

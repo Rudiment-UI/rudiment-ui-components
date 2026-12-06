@@ -27,18 +27,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RudiCheckbox` and `RudiCheckboxGroup` take `variant="chip"`: a pill that changes fill and border and shows a check when selected, with the space for the check always reserved so nothing moves on toggle. In a group the chips wrap in a row. Indeterminate, invalid and disabled states are supported.
 - `RudiButton` and `RudiIconButton` take `isSelected`, which sets `aria-pressed` and shows a pressed style in every variant (an inner ring or a border, so it differs from hover). Without it there is no `aria-pressed`; an `aria-pressed` you pass yourself works and gets the same style. Keep the label the same in both states.
 - `variant="neutral"` on `RudiButton` and `RudiIconButton`: a filled neutral button next to the outlined `secondary`. New tokens `--rudi-component-button-neutral-*`, `--rudi-component-icon-button-neutral-*` and `*-pressed-*` (dark theme values included), and `--rudi-component-radio-card-*`, `--rudi-component-checkbox-chip-*` and `--rudi-component-segmented-control-*` for the new styles.
+- `labelHidden` on `RudiInput`, `RudiTextarea`, `RudiSelect`, `RudiComboBox`, `RudiDatePicker`, `RudiDateRangePicker`, `RudiRadioGroup` and `RudiCheckboxGroup`. The label stays as the accessible name. A required `RudiSelect` adds the word from the new `requiredLabel` prop to the hidden label, because a trigger button can't carry `aria-required`.
+- `start` and `end` slots on `RudiInput` for icons, prefixes, units and buttons. The border and focus ring move to a container only when a slot is used; clicking decorative slot content focuses the input.
+- `isRevealable` on `RudiInput type="password"`, a show/hide button with `showPasswordLabel` and `hidePasswordLabel`. It never submits a form.
+- Typed `disabledKeys` on `RudiSelect` and `RudiComboBox`, and a disabled option style in `RudiSelect`.
+- `onValueInput` on `RudiNumberField`, called with the parsed number as the user types (`null` when empty or incomplete).
+- `variant` (`outlined`, `plain`) and `size` (`md`, `lg`, `xl`) on `RudiInput`; `variant` and `size` (text size) on `RudiTextarea`.
+- `showCount` and `countLabel` on `RudiInput` and `RudiTextarea`: a `12/100` counter that works controlled, uncontrolled and across a form reset. Screen readers get the count in the field description, and a polite announcement only near `maxLength`.
+- Component tokens `component.input.height-lg|xl`, `font-size-lg|xl`, `slot-color`, `slot-gap`, `component.textarea.font-size-lg|xl`, `component.select.option-disabled-text`, `component.character-count.*` and the primitive `font.size.5xl`.
+- `RudiSearchSelect`, `RudiSearchSelectOption` and `RudiSearchSelectSection`: a select whose panel has a search field and options, optionally in titled sections. The trigger looks like `RudiSelect`. Options can hold rich content (an icon, a name, a code) and set `textValue` for the search; the selected option shows a check mark. Sections with no matches are hidden while searching. Focus stays in the search field while the arrow keys move through the options. Strings (`placeholder`, `searchLabel`, `searchPlaceholder`, `emptyMessage`) are props. `id` lands on the trigger, so `RudiForm` can focus it.
+- `RudiFileUpload`: a drop zone with a Browse button. It only picks files. It checks `acceptedFileTypes` (MIME types, wildcards, extensions) and `maxSize` for dropped, pasted and browsed files, calls `onSelect` with the files that passed and `onReject` with the rest and a reason (`'type'`, `'size'` or `'count'`). Dropped folders are ignored, picking the same file twice in a row works, and the zone shows a drag-over state. Exports `RudiFileRejection` and `RudiFileRejectionReason`.
+- Component tokens `component.search-select.*` (aliases of `component.select.*`, so themes that restyle the select restyle this too) and `component.file-upload.*`.
+- `RudiAppShell` can collapse its docked sidebar. `sidebarMode` (or `defaultSidebarMode`, with `onSidebarModeChange`) is `full`, `rail` (icons only) or `hidden` (out of the layout, the tab order and the accessibility tree). `RudiAppShell.CollapseButton` switches between `full` and the mode in `collapseTo` (`rail` by default), with translatable `collapseLabel` and `expandLabel`. If collapsing hides or unmounts the focused control, focus moves to another collapse button, or to `RudiAppShell.Main`. Below the breakpoint the drawer always shows the full sidebar. Tokens: `--rudi-component-app-shell-rail-width`, `--rudi-component-app-shell-rail-padding`.
+- In a sidebar rail, `RudiNavItem` shows its icon and keeps its label as the accessible name and in a tooltip on hover and focus. An item without an icon shows the first letter of its label, and a `badge` becomes a dot, with its content in the tooltip. `RudiBrand` shows its `mark` alone. `RudiAppShell.SidebarSlot` shows other content at one width only (`showIn="full"` or `showIn="rail"`). Tokens: `--rudi-component-nav-item-rail-badge-size`, `--rudi-component-nav-item-rail-badge-color`.
+- `RudiAppShell` takes `breakpoint` (`sm`, `md`, `lg` or `xl`; default `lg`), the width from which the sidebar is docked, and `compactNav` (`drawer` or `hidden`; default `drawer`). With `compactNav="hidden"` there is no drawer below the breakpoint and `RudiAppShell.MenuButton` renders nothing. Both work in CSS alone, so server-rendered HTML is right on first paint.
+- `RudiAppShell.Sidebar` takes `closeLabel`, the accessible name of the drawer's backdrop, for translation.
+- `RudiBottomNav`, a navigation bar fixed to the bottom of the viewport that holds `RudiNavItem` entries as an icon above a label. Inside `RudiAppShell` it shows only below the shell's breakpoint. It reserves its own space below the page, including the device's safe area. Tokens: `--rudi-component-bottom-nav-*`, `--rudi-component-nav-item-stacked-*`.
+- `RudiLinkList` and `RudiLinkListItem`, a list of links with dividers, a current row (`isActive`), a title with supporting text, `start` and `end` slots, and `density="compact"`. The whole row is the target. Tokens: `--rudi-component-link-list-*`.
+- `RudiPagination` takes `showControlLabels` to show text beside the previous and next arrows, and `previousLabel`, `nextLabel` and `getPageLabel` to translate its buttons. Token: `--rudi-component-pagination-control-gap`.
 
 ### Changed
 
 - `RudiIcon` inherits the text color of the element around it, as its docs already said. `--rudi-component-icon-color` is now `currentColor` (it was the body text color), so an icon in a colored container takes that color, in your markup and inside components. Icons that relied on always being the body text color need `color="var(--rudi-color-text-default)"`. Setting the token restores one fixed color everywhere.
 - The **Getting Started/Figma** docs page shows the Figma library's Cover page.
 - A long unbroken word in a `RudiDialog` title now wraps instead of overflowing the header.
+- The root of `RudiAppShell` has a class for its breakpoint (`rudi-app-shell--breakpoint-lg` by default).
 
 ### Fixed
 
 - `RudiKanbanBoard` caused a hydration mismatch when server-rendered: its `aria-describedby` ids came from a counter that differs between server and client, and its drag overlay rendered only on the client.
 - `RudiIcon` caused a hydration mismatch for icons with internal ids (masks and gradients, such as `circle-flags`). The ids are now stable and unique per icon.
 - A `RudiCheckbox` inside a disabled `RudiCheckboxGroup` now gets the dimmed disabled style, as a checkbox with its own `isDisabled` already did.
+- `RudiAppShell`'s drawer slid in and out even when the user prefers reduced motion. It now opens and closes without animation.
 
 ## [0.14.0] - 2026-12-05
 

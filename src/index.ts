@@ -25,6 +25,20 @@ export type { RudiCheckboxGroupProps } from './components/Checkbox/CheckboxGroup
 export { RudiSelect } from './components/Select/Select'
 export type { RudiSelectProps } from './components/Select/Select'
 
+export { RudiSearchSelect } from './components/SearchSelect/SearchSelect'
+export type { RudiSearchSelectProps } from './components/SearchSelect/SearchSelect'
+export { RudiSearchSelectOption } from './components/SearchSelect/SearchSelectOption'
+export type { RudiSearchSelectOptionProps } from './components/SearchSelect/SearchSelectOption'
+export { RudiSearchSelectSection } from './components/SearchSelect/SearchSelectSection'
+export type { RudiSearchSelectSectionProps } from './components/SearchSelect/SearchSelectSection'
+
+export { RudiFileUpload } from './components/FileUpload/FileUpload'
+export type {
+  RudiFileUploadProps,
+  RudiFileRejection,
+  RudiFileRejectionReason,
+} from './components/FileUpload/FileUpload'
+
 export { RudiOption } from './components/Select/Option'
 export type { RudiOptionProps } from './components/Select/Option'
 

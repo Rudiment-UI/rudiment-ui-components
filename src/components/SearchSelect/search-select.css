@@ -1,0 +1,221 @@
+.rudi-search-select {
+  display: grid;
+  /* Keep the control its own height when a grid row stretches the field (a neighbour has help text). */
+  align-content: start;
+  gap: var(--rudi-component-search-select-gap);
+  font-size: var(--rudi-component-search-select-trigger-font-size);
+}
+
+.rudi-search-select__label {
+  font-weight: var(--rudi-component-search-select-label-font-weight);
+  color: var(--rudi-component-search-select-label-color);
+  line-height: var(--rudi-component-search-select-label-line-height);
+}
+
+.rudi-search-select__required {
+  color: var(--rudi-component-search-select-required-color);
+}
+
+.rudi-search-select__trigger {
+  box-sizing: border-box;
+  min-block-size: var(--rudi-component-search-select-trigger-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rudi-component-search-select-trigger-gap);
+  inline-size: 100%;
+  padding: var(--rudi-component-search-select-trigger-padding-y)
+    var(--rudi-component-search-select-trigger-padding-x);
+  background-color: var(--rudi-component-search-select-trigger-bg);
+  color: var(--rudi-component-search-select-trigger-text);
+  border: 1px solid var(--rudi-component-search-select-trigger-border);
+  border-radius: var(--rudi-component-search-select-trigger-radius);
+  font: inherit;
+  line-height: var(--rudi-component-search-select-trigger-line-height);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+    background-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+}
+
+.rudi-search-select__value {
+  min-inline-size: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rudi-search-select__value[data-placeholder] {
+  color: var(--rudi-component-search-select-description-color);
+}
+
+.rudi-search-select__trigger[data-focus-visible] {
+  outline: 2px solid var(--rudi-component-search-select-trigger-focus-outline-color);
+  outline-offset: 2px;
+}
+
+/* Hover: skipped while keyboard-focused, disabled or invalid, so focus and error styling win. */
+.rudi-search-select:not([data-invalid]) .rudi-search-select__trigger[data-hovered]:not([data-focus-visible], [data-disabled]) {
+  background-color: var(--rudi-component-search-select-trigger-hover-bg);
+  border-color: var(--rudi-component-search-select-trigger-hover-border);
+}
+
+.rudi-search-select__trigger[data-disabled] {
+  background-color: var(--rudi-component-search-select-trigger-disabled-bg);
+  color: var(--rudi-component-search-select-trigger-disabled-text);
+  cursor: not-allowed;
+}
+
+.rudi-search-select[data-invalid] .rudi-search-select__trigger {
+  border-color: var(--rudi-component-search-select-trigger-error-border);
+}
+
+.rudi-search-select__description {
+  color: var(--rudi-component-search-select-description-color);
+  font-size: var(--rudi-component-search-select-description-font-size);
+  line-height: var(--rudi-font-line-height-normal);
+  margin: 0;
+}
+
+.rudi-search-select__error {
+  color: var(--rudi-component-search-select-error-text-color);
+  font-size: var(--rudi-component-search-select-error-font-size);
+  line-height: var(--rudi-font-line-height-normal);
+  margin: 0;
+}
+
+/* The panel renders in a portal, so it is styled by its own classes, not as a child of the field. */
+.rudi-search-select__popover {
+  box-sizing: border-box;
+  z-index: var(--rudi-z-popover);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: var(--trigger-width, 12rem);
+  max-block-size: min(var(--rudi-component-search-select-popover-max-height), var(--popover-available-height, 100vh));
+  background-color: var(--rudi-component-search-select-popover-bg);
+  color: var(--rudi-component-search-select-trigger-text);
+  border: 1px solid var(--rudi-component-search-select-popover-border);
+  border-radius: var(--rudi-component-search-select-popover-radius);
+  box-shadow: var(--rudi-component-search-select-popover-shadow);
+  font-size: var(--rudi-component-search-select-option-font-size);
+  overflow: hidden;
+}
+
+.rudi-search-select__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--rudi-component-search-select-search-gap);
+  margin: var(--rudi-component-search-select-search-padding);
+  padding-inline: var(--rudi-component-search-select-option-padding-x);
+  background-color: var(--rudi-component-search-select-trigger-bg);
+  border: 1px solid var(--rudi-component-search-select-trigger-border);
+  border-radius: var(--rudi-component-search-select-option-radius);
+}
+
+.rudi-search-select__search:focus-within {
+  outline: 2px solid var(--rudi-component-search-select-trigger-focus-outline-color);
+  outline-offset: 1px;
+}
+
+.rudi-search-select__search-icon {
+  flex: none;
+  color: var(--rudi-component-search-select-empty-color);
+}
+
+.rudi-search-select__search-input {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: var(--rudi-component-search-select-option-padding-y);
+  background: transparent;
+  color: inherit;
+  border: none;
+  font: inherit;
+  outline: none;
+}
+
+.rudi-search-select__search-input::placeholder {
+  color: var(--rudi-component-search-select-empty-color);
+}
+
+/* The browser's own clear button duplicates Escape; hide it. */
+.rudi-search-select__search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.rudi-search-select__listbox {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--rudi-component-search-select-popover-padding);
+  outline: none;
+}
+
+.rudi-search-select__section + .rudi-search-select__section {
+  margin-block-start: var(--rudi-component-search-select-popover-padding);
+}
+
+.rudi-search-select__heading {
+  padding: var(--rudi-component-search-select-option-padding-y)
+    var(--rudi-component-search-select-option-padding-x);
+  color: var(--rudi-component-search-select-group-heading-color);
+  font-size: var(--rudi-component-search-select-group-heading-font-size);
+  font-weight: var(--rudi-component-search-select-group-heading-font-weight);
+}
+
+.rudi-search-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rudi-component-search-select-trigger-gap);
+  padding: var(--rudi-component-search-select-option-padding-y)
+    var(--rudi-component-search-select-option-padding-x);
+  border-radius: var(--rudi-component-search-select-option-radius);
+  cursor: pointer;
+  outline: none;
+}
+
+.rudi-search-select__option-content {
+  display: flex;
+  align-items: center;
+  gap: var(--rudi-component-search-select-trigger-gap);
+  min-inline-size: 0;
+}
+
+.rudi-search-select__check {
+  flex: none;
+  color: var(--rudi-component-search-select-check-color);
+  inline-size: var(--rudi-component-search-select-check-size);
+  block-size: var(--rudi-component-search-select-check-size);
+}
+
+.rudi-search-select__option[data-focused],
+.rudi-search-select__option[data-hovered] {
+  background-color: var(--rudi-component-search-select-option-hover-bg);
+}
+
+/* Selection is shown by weight and a check mark, so rich option content needs no colors of its own. */
+.rudi-search-select__option[data-selected] {
+  font-weight: var(--rudi-component-search-select-option-selected-weight);
+}
+
+.rudi-search-select__option[data-disabled] {
+  color: var(--rudi-component-search-select-trigger-disabled-text);
+  cursor: not-allowed;
+}
+
+.rudi-search-select__empty {
+  margin: 0;
+  padding: var(--rudi-component-search-select-option-padding-y)
+    var(--rudi-component-search-select-option-padding-x);
+  color: var(--rudi-component-search-select-empty-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rudi-search-select__trigger {
+    transition: none;
+  }
+}

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-06
+
 ### Added
 
 - `rudiment-ui/cn`, an entry holding only the `cn` helper, so a Next.js Server Component can call it. `cn` is still exported from `rudiment-ui` for client code.
@@ -69,6 +71,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A long unbroken word in a `RudiDialog` title now wraps instead of overflowing the header.
 - The root of `RudiAppShell` has a class for its breakpoint (`rudi-app-shell--breakpoint-lg` by default).
 - `RudiProgressBar`: the value label is pushed to the inline end on its own, so it stays at the end when the label beside it is hidden. No visible change by default.
+- The package grew with the new components. Importing one component costs about the same as before, because bundlers drop the rest. The stylesheet isn't split, so it grows for everyone. Sizes are gzipped:
+
+  | | 0.14.0 | 0.15.0 |
+  |---|---|---|
+  | Library JS, all modules (dependencies external) | 58.7 kB | 76.9 kB |
+  | Library CSS (all themes) | 74.8 kB | 98.7 kB |
+  | `{ RudiStack, RudiText }` | 8.8 kB | 8.8 kB |
+  | `{ RudiButton }` | 24.4 kB | 25.0 kB |
+  | `{ RudiKanbanBoard }` | 23.4 kB | 23.6 kB |
+  | `{ RudiLineChart }` | 112.3 kB | 115.1 kB |
+  | Every export | 305.2 kB | 344.0 kB |
 
 ### Fixed
 

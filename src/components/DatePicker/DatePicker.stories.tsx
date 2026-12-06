@@ -212,3 +212,18 @@ export const DateRange: Story = {
     />
   ),
 }
+
+export const HiddenLabel: Story = {
+  name: 'Hidden label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` on either picker when the surrounding UI already names the field. The label stays as the accessible name.',
+      },
+    },
+  },
+  render: () => (
+    <RudiDateRangePicker label="Date range" labelHidden defaultValue={{ start: '2026-03-02', end: '2026-03-06' }} />
+  ),
+}

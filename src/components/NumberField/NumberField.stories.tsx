@@ -226,3 +226,43 @@ export const Controlled: Story = {
   },
   render: () => <QuantityField />,
 }
+
+function LivePreview() {
+  const [live, setLive] = useState<number | null>(null)
+  const [committed, setCommitted] = useState<number | null>(null)
+  return (
+    <RudiStack space="content">
+      <RudiNumberField
+        label="Price"
+        formatOptions={{ style: 'currency', currency: 'USD' }}
+        maxValue={1000}
+        onValueInput={setLive}
+        onChange={setCommitted}
+      />
+      <p>Live: {live === null ? 'empty' : live}</p>
+      <p>Committed: {committed === null ? 'empty' : committed}</p>
+    </RudiStack>
+  )
+}
+
+export const LivePreviewWhileTyping: Story = {
+  name: 'Live preview while typing',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `onValueInput` to react to the number as people type, such as for a total. It reports the parsed text, or `null` when it is empty or incomplete. The value is not clamped until blur, when `onChange` fires with the final number. Try typing 5000.',
+      },
+      source: {
+        code: `<RudiNumberField
+  label="Price"
+  formatOptions={{ style: 'currency', currency: 'USD' }}
+  maxValue={1000}
+  onValueInput={setLive}
+  onChange={setCommitted}
+/>`,
+      },
+    },
+  },
+  render: () => <LivePreview />,
+}

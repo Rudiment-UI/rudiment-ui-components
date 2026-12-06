@@ -11,6 +11,7 @@ import {
   Text,
 } from 'react-aria-components'
 import { RudiIcon } from '../Icon/Icon'
+import { VisuallyHidden } from 'react-aria'
 import './date-picker.css'
 
 /** Month heading flanked by previous / next buttons. Shared by both calendars. */
@@ -59,11 +60,23 @@ export function RudiCalendarTrigger() {
 
 interface FieldChromeProps {
   label: string
+  labelHidden?: boolean
   isRequired?: boolean
 }
 
 /** Label with the same required asterisk treatment as `RudiInput`. */
-export function RudiFieldLabel({ label, isRequired }: FieldChromeProps) {
+export function RudiFieldLabel({
+  label,
+  labelHidden,
+  isRequired,
+}: FieldChromeProps) {
+  if (labelHidden) {
+    return (
+      <VisuallyHidden>
+        <Label>{label}</Label>
+      </VisuallyHidden>
+    )
+  }
   return (
     <Label className="rudi-date-picker__label">
       {label}

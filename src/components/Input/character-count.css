@@ -1,0 +1,24 @@
+.rudi-character-count {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  color: var(--rudi-component-character-count-color);
+  font-size: var(--rudi-component-character-count-font-size);
+  line-height: var(--rudi-font-line-height-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.rudi-character-count--at-limit {
+  color: var(--rudi-component-character-count-at-limit-color);
+}
+
+/* Holds the description or error text and the counter on one row. */
+.rudi-character-count-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rudi-component-character-count-gap);
+}
+
+.rudi-character-count-footer > :not(.rudi-character-count) {
+  flex: 1;
+  min-inline-size: 0;
+}

@@ -336,3 +336,21 @@ export const ChipStates: Story = {
     </RudiStack>
   ),
 }
+
+export const HiddenLabelGroup: Story = {
+  name: 'Hidden group label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` on a `RudiCheckboxGroup` when a heading nearby already names the group. The label stays as the group\'s accessible name.',
+      },
+    },
+  },
+  render: () => (
+    <RudiCheckboxGroup label="Toppings" labelHidden defaultValue={['cheese']}>
+      <RudiCheckbox value="cheese">Cheese</RudiCheckbox>
+      <RudiCheckbox value="olives">Olives</RudiCheckbox>
+    </RudiCheckboxGroup>
+  ),
+}

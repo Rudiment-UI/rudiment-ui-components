@@ -291,3 +291,32 @@ export const Controlled: Story = {
   },
   render: () => <ClinicPicker />,
 }
+
+export const DisabledOptions: Story = {
+  name: 'Disabled options',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `disabledKeys` to show options that can\'t be chosen right now. They stay in the list, look disabled, and arrow keys skip them.',
+      },
+    },
+  },
+  args: {
+    disabledKeys: ['abq', 'bos'],
+    menuTrigger: 'focus',
+  },
+}
+
+export const HiddenLabel: Story = {
+  name: 'Hidden label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` when the surrounding UI already names the field. The label stays as the accessible name.',
+      },
+    },
+  },
+  args: { labelHidden: true, placeholder: 'Search clinics' },
+}

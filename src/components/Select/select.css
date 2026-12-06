@@ -98,6 +98,11 @@
   background-color: var(--rudi-component-select-option-hover-bg);
 }
 
+.rudi-select__option[data-disabled] {
+  color: var(--rudi-component-select-option-disabled-text);
+  cursor: not-allowed;
+}
+
 .rudi-select__description {
   color: var(--rudi-component-select-description-color);
   font-size: var(--rudi-component-select-description-font-size);

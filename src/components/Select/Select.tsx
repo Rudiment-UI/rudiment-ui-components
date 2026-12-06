@@ -10,6 +10,7 @@ import {
 } from 'react-aria'
 import type { RefObject } from 'react'
 import type { Key } from 'react-aria'
+import { VisuallyHidden } from 'react-aria'
 import { cn } from '@/utils/cn'
 import './select.css'
 
@@ -21,6 +22,16 @@ export interface RudiSelectProps<T extends object> {
   id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
+  /**
+   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
+   * @default false
+   */
+  labelHidden?: boolean
+  /**
+   * Word added to the hidden label of a required select, so a trigger button (which can't carry `aria-required`) still announces it. Only used when `labelHidden` and `isRequired` are both set. Translate it with the rest of the UI.
+   * @default 'required'
+   */
+  requiredLabel?: string
   /**
    * The options as data. Each item is rendered by the `children` function; give items an `id` or `key` for stable selection.
    */
@@ -48,6 +59,10 @@ export interface RudiSelectProps<T extends object> {
   isRequired?: boolean
   /** Disables the field. */
   isDisabled?: boolean
+  /**
+   * Keys of options that can't be chosen. They stay visible, look disabled, and arrow keys and typeahead skip them.
+   */
+  disabledKeys?: Iterable<Key>
   /** Extra class names for the wrapper element, merged with the component's own classes. */
   className?: string
 }
@@ -135,7 +150,7 @@ interface OptionInternalProps {
 
 function Option({ item, state }: OptionInternalProps) {
   const optionRef = useRef<HTMLLIElement>(null)
-  const { optionProps, isSelected, isFocused } = useOption(
+  const { optionProps, isSelected, isFocused, isDisabled } = useOption(
     { key: item.key },
     state,
     optionRef,
@@ -146,6 +161,7 @@ function Option({ item, state }: OptionInternalProps) {
       ref={optionRef}
       className="rudi-select__option"
       data-focused={isFocused}
+      data-disabled={isDisabled || undefined}
       aria-selected={isSelected}
     >
       {item.rendered}
@@ -183,15 +199,24 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
 
   return (
     <div className={cn('rudi-select', props.className)}>
-      <label {...labelProps} className="rudi-select__label">
-        {props.label}
-        {props.isRequired && (
-          <span className="rudi-select__required" aria-hidden="true">
-            {' '}
-            *
-          </span>
-        )}
-      </label>
+      {props.labelHidden ? (
+        <VisuallyHidden>
+          <label {...labelProps}>
+            {props.label}
+            {props.isRequired && ` (${props.requiredLabel ?? 'required'})`}
+          </label>
+        </VisuallyHidden>
+      ) : (
+        <label {...labelProps} className="rudi-select__label">
+          {props.label}
+          {props.isRequired && (
+            <span className="rudi-select__required" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
+        </label>
+      )}
       <HiddenSelect
         state={state}
         triggerRef={triggerRef}

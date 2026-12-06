@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import {
   Menu as AriaMenu,
   type MenuProps as AriaMenuProps,
@@ -8,6 +9,13 @@ import './menu.css'
 
 /** Props for `RudiMenu`. Inherits the collection, selection and `onAction` props of React Aria's `Menu`. */
 export interface RudiMenuProps<T extends object> extends AriaMenuProps<T> {
+  /**
+   * Non-interactive content shown in the popover above the list, such as a name and email.
+   * It sits outside `role="menu"`, so arrow keys and typeahead skip it, and the menu references
+   * it with `aria-describedby` so screen readers read it when the menu opens. Do not put
+   * controls in it. Use a `RudiMenuItem` for anything the user can act on.
+   */
+  header?: React.ReactNode
   /** Class merged onto the menu list element, not the popover. */
   className?: string
 }
@@ -23,11 +31,21 @@ export interface RudiMenuProps<T extends object> extends AriaMenuProps<T> {
  *   <RudiMenuItem id="edit" label="Edit" />
  * </RudiMenu>
  */
-export function RudiMenu<T extends object>({ className, ...props }: RudiMenuProps<T>) {
+export function RudiMenu<T extends object>({ className, header, ...props }: RudiMenuProps<T>) {
+  const headerId = useId()
+  const describedBy = [props['aria-describedby'], header ? headerId : undefined]
+    .filter(Boolean)
+    .join(' ')
   return (
     <Popover className="rudi-menu__popover">
+      {header && (
+        <div id={headerId} className="rudi-menu__header">
+          {header}
+        </div>
+      )}
       <AriaMenu
         {...props}
+        aria-describedby={describedBy || undefined}
         className={cn('rudi-menu__list', className)}
       />
     </Popover>

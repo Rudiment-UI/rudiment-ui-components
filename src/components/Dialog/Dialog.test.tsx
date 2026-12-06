@@ -208,4 +208,83 @@ describe('Dialog', () => {
     expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument()
     expect(await axe(baseElement)).toHaveNoViolations()
   })
+
+  describe('header icon and actions', () => {
+    it('renders the default header unchanged without icon or headerActions', () => {
+      render(
+        <RudiDialog isOpen onClose={() => {}} title="Plain">
+          Body
+        </RudiDialog>,
+      )
+      const header = screen.getByRole('dialog').querySelector('.rudi-dialog__header')!
+      expect(header.querySelector('.rudi-dialog__heading')).toBeNull()
+      expect(header.querySelector('.rudi-dialog__actions')).toBeNull()
+      expect(header.children).toHaveLength(2)
+    })
+
+    it('shows an Iconify icon above the title, hidden from assistive technology', () => {
+      render(
+        <RudiDialog isOpen onClose={() => {}} title="Delete note" icon="lucide:trash-2">
+          Body
+        </RudiDialog>,
+      )
+      const dialog = screen.getByRole('dialog', { name: 'Delete note' })
+      const heading = dialog.querySelector('.rudi-dialog__heading')!
+      expect(heading.firstElementChild).toHaveClass('rudi-dialog__icon')
+      expect(heading.firstElementChild).toHaveAttribute('aria-hidden', 'true')
+      expect(heading.lastElementChild?.tagName).toBe('H2')
+    })
+
+    it('renders headerActions before the close button, and they are tabbable', async () => {
+      const user = userEvent.setup()
+      render(
+        <RudiDialog
+          isOpen
+          onClose={() => {}}
+          title="Edit"
+          headerActions={<button>Help</button>}
+        >
+          <button>Body control</button>
+        </RudiDialog>,
+      )
+      const actions = screen.getByRole('dialog').querySelector('.rudi-dialog__actions')!
+      expect([...actions.querySelectorAll('button')].map((b) => b.textContent || b.getAttribute('aria-label'))).toEqual(['Help', 'Close'])
+      expect(screen.getByRole('button', { name: 'Help' })).toHaveFocus()
+      await user.tab()
+      expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+      await user.tab()
+      expect(screen.getByRole('button', { name: 'Body control' })).toHaveFocus()
+    })
+
+    it('shows headerActions without a close button when not dismissable', () => {
+      render(
+        <RudiDialog
+          isOpen
+          onClose={() => {}}
+          title="Required"
+          isDismissable={false}
+          headerActions={<button>Help</button>}
+        >
+          Body
+        </RudiDialog>,
+      )
+      expect(screen.getByRole('button', { name: 'Help' })).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Close' })).toBeNull()
+    })
+
+    it('has no axe violations with an icon and actions', async () => {
+      const { baseElement } = render(
+        <RudiDialog
+          isOpen
+          onClose={() => {}}
+          title="Edit"
+          icon="lucide:info"
+          headerActions={<button aria-label="Help">?</button>}
+        >
+          Body
+        </RudiDialog>,
+      )
+      expect(await axe(baseElement)).toHaveNoViolations()
+    })
+  })
 })

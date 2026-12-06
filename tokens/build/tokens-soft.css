@@ -770,6 +770,7 @@
   --rudi-component-kanban-column-count-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-kanban-column-count-color: var(--rudi-color-text-subtle);
   --rudi-component-kanban-card-bg: var(--rudi-color-background-surface-raised);
+  --rudi-component-kanban-card-hover-border: var(--rudi-color-border-control);
   --rudi-component-kanban-placeholder-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-kanban-drag-handle-color: var(--rudi-color-text-disabled);
   --rudi-component-kanban-drag-handle-hover-color: var(--rudi-color-text-subtle);

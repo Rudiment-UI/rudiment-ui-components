@@ -114,3 +114,49 @@
   flex: 1;
   min-width: 0;
 }
+
+/* Content after the last column keeps its own width. */
+.rudi-kanban__end {
+  flex: 0 0 auto;
+}
+
+/* Pressable card: a button covers the card, under the handle and any control in the content. */
+.rudi-kanban__card--pressable {
+  position: relative;
+  isolation: isolate;
+}
+
+.rudi-kanban__card-press {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.rudi-kanban__card-press:focus-visible {
+  outline: 2px solid var(--rudi-color-border-focus);
+  outline-offset: 2px;
+}
+
+.rudi-kanban__card--pressable:hover:not(.rudi-kanban__card--dragging) {
+  border-color: var(--rudi-component-kanban-card-hover-border);
+}
+
+.rudi-kanban__card--pressable > .rudi-kanban__card-handle,
+.rudi-kanban__card--pressable > .rudi-kanban__card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.rudi-kanban__card--pressable > .rudi-kanban__card-content {
+  pointer-events: none;
+}
+
+.rudi-kanban__card--pressable > .rudi-kanban__card-content
+  :where(a, button, input, select, textarea, label, summary, [role='button'], [tabindex]) {
+  pointer-events: auto;
+}

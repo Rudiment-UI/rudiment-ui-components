@@ -1,4 +1,5 @@
-import { useContext } from 'react'
+import { useContext, useId, useRef } from 'react'
+import { useButton } from 'react-aria'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { cn } from '@/utils/cn'
@@ -13,6 +14,10 @@ export interface RudiKanbanCardProps {
    * ("Move REF-1042") so screen-reader users hear which card they're on. Falls back to `id`.
    */
   label?: string
+  /**
+   * Called when the card is pressed, e.g. to open its details. Makes the whole card a button (named by `label`, or by its content), separate from the drag handle. Links and controls inside the card keep their own behavior.
+   */
+  onPress?: () => void
   /** Card content, shown beside the drag handle. */
   children: React.ReactNode
   /** Class merged onto the card element. */
@@ -21,7 +26,7 @@ export interface RudiKanbanCardProps {
 
 /**
  * A draggable card with a drag handle. Return it from `RudiKanbanBoard`'s `renderCard`, passing
- * the item's `id`. Pass `label` so the handle is announced as "Move <label>".
+ * the item's `id`. Pass `label` so the handle is announced as "Move <label>", and `onPress` to open the card.
  *
  * @example
  * <RudiKanbanCard id={item.id} label={String(item.ref)}>{String(item.ref)}</RudiKanbanCard>
@@ -40,10 +45,21 @@ interface KanbanCardViewProps extends RudiKanbanCardProps {
   handleProps?: React.ButtonHTMLAttributes<HTMLButtonElement>
 }
 
+/** Transparent button stretched over the card. A sibling of the content, so the content may hold its own controls. */
+function CardPressButton({ onPress, label, contentId }: { onPress: () => void; label?: string; contentId: string }) {
+  const ref = useRef<HTMLButtonElement>(null)
+  const { buttonProps } = useButton(
+    { onPress, 'aria-label': label, 'aria-labelledby': label ? undefined : contentId },
+    ref,
+  )
+  return <button {...buttonProps} ref={ref} className="rudi-kanban__card-press" />
+}
+
 /** Presentational card markup with no dnd-kit hooks, shared by the sortable and overlay cards. */
 function KanbanCardView({
   id,
   label,
+  onPress,
   children,
   className,
   isOverlay,
@@ -52,6 +68,7 @@ function KanbanCardView({
   cardRef,
   handleProps,
 }: KanbanCardViewProps) {
+  const contentId = useId()
   return (
     <div
       ref={cardRef}
@@ -60,6 +77,7 @@ function KanbanCardView({
       aria-hidden={isOverlay || undefined}
       className={cn(
         'rudi-kanban__card',
+        onPress && 'rudi-kanban__card--pressable',
         isDragging && 'rudi-kanban__card--dragging',
         isOverlay && 'rudi-kanban__card--overlay',
         className,
@@ -90,7 +108,10 @@ function KanbanCardView({
           <circle cx="8.5" cy="10" r="1.25" />
         </svg>
       </button>
-      <div className="rudi-kanban__card-content">{children}</div>
+      {onPress && !isOverlay && <CardPressButton onPress={onPress} label={label} contentId={contentId} />}
+      <div id={onPress ? contentId : undefined} className="rudi-kanban__card-content">
+        {children}
+      </div>
     </div>
   )
 }

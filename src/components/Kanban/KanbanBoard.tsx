@@ -63,6 +63,12 @@ export interface RudiKanbanBoardProps {
   renderCard: (item: RudiKanbanItem) => React.ReactNode
   /** Names a card in drag announcements ("Picked up REF-1042 from Pending"). Defaults to its id. */
   getCardLabel?: (item: RudiKanbanItem) => string
+  /**
+   * Replaces each column's heading and count, e.g. to add a colored dot or a menu. Receives the column with its current cards, which update during a drag. The column's accessible name is still its `title`.
+   */
+  renderColumnHeader?: (column: RudiKanbanColumnData) => React.ReactNode
+  /** Content after the last column, such as a "New column" button. It scrolls with the columns and is not a drop target. */
+  columnsEnd?: React.ReactNode
   /** Class merged onto the board's column container. */
   className?: string
 }
@@ -79,6 +85,8 @@ function KanbanBoardRoot({
   onCardMove,
   renderCard,
   getCardLabel,
+  renderColumnHeader,
+  columnsEnd,
   className,
 }: RudiKanbanBoardProps) {
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -203,8 +211,10 @@ function KanbanBoardRoot({
             title={column.title}
             items={column.items}
             renderCard={renderCard}
+            renderColumnHeader={renderColumnHeader && ((shown) => renderColumnHeader({ ...column, ...shown }))}
           />
         ))}
+        {columnsEnd && <div className="rudi-kanban__end">{columnsEnd}</div>}
       </div>
       {/* Portalled to <body>: DragOverlay is position: fixed, and any transformed ancestor
           (a Storybook docs block, an animated panel) would otherwise offset it from the cursor. */}

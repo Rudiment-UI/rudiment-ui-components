@@ -485,6 +485,7 @@
       "card-radius": { "$value": "{radius.md}" },
       "card-padding": { "$value": "{spacing.3}" },
       "card-border": { "$value": "{color.border.default}" },
+      "card-hover-border": { "$value": "{color.border.control}" },
       "card-shadow": { "$value": "0 1px 2px 0 rgb(0 0 0 / 0.05)" },
       "card-dragging-shadow": { "$value": "0 4px 12px 0 rgb(0 0 0 / 0.15)" },
       "placeholder-bg": { "$value": "{color.background.surface-raised}" },

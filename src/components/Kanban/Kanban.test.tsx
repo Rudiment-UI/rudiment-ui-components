@@ -238,3 +238,82 @@ describe('KanbanBoard drag feedback', () => {
     expect(document.querySelector('.rudi-kanban__column--over')).toBeNull()
   })
 })
+
+describe('KanbanCard onPress', () => {
+  const renderBoard = (onPress?: () => void, label?: string, content: React.ReactNode = 'Design homepage') =>
+    render(
+      <RudiKanbanBoard
+        columns={[{ id: 'todo', title: 'To Do', items: [{ id: 'card-1' }] }]}
+        onCardMove={vi.fn()}
+        renderCard={(item) => (
+          <RudiKanbanCard key={item.id} id={item.id} label={label} onPress={onPress}>
+            {content}
+          </RudiKanbanCard>
+        )}
+      />,
+    )
+
+  it('adds no button without onPress', () => {
+    renderBoard()
+    expect(screen.getAllByRole('button')).toHaveLength(1)
+  })
+
+  it('opens the card by pointer and keyboard, named by its label', async () => {
+    const user = userEvent.setup()
+    const onPress = vi.fn()
+    const { container } = renderBoard(onPress, 'Homepage')
+    const open = screen.getByRole('button', { name: 'Homepage' })
+    await user.click(open)
+    open.focus()
+    await user.keyboard('{Enter}')
+    expect(onPress).toHaveBeenCalledTimes(2)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('is named by the card content without a label', () => {
+    renderBoard(vi.fn())
+    expect(screen.getByRole('button', { name: 'Design homepage' })).toBeInTheDocument()
+  })
+
+  it('does not fire from the drag handle or from controls in the card', async () => {
+    const user = userEvent.setup()
+    const onPress = vi.fn()
+    const onInner = vi.fn()
+    renderBoard(onPress, 'Homepage', <button onClick={onInner}>Assign</button>)
+    await user.click(screen.getByRole('button', { name: 'Assign' }))
+    screen.getByRole('button', { name: 'Move Homepage' }).focus()
+    await user.keyboard(' ')
+    await user.keyboard('{Escape}')
+    expect(onInner).toHaveBeenCalledTimes(1)
+    expect(onPress).not.toHaveBeenCalled()
+  })
+})
+
+describe('KanbanBoard slots', () => {
+  it('replaces the column header and keeps the region name', () => {
+    render(
+      <RudiKanbanBoard
+        columns={sampleColumns}
+        onCardMove={vi.fn()}
+        renderCard={renderCard}
+        renderColumnHeader={(column) => <h3>{`${column.title} (${column.items.length})`}</h3>}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'To Do (2)' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'To Do' })).toBeInTheDocument()
+    expect(screen.queryByText('2')).not.toBeInTheDocument()
+  })
+
+  it('renders columnsEnd after the last column', () => {
+    const { container } = render(
+      <RudiKanbanBoard
+        columns={sampleColumns}
+        onCardMove={vi.fn()}
+        renderCard={renderCard}
+        columnsEnd={<button>New column</button>}
+      />,
+    )
+    const last = container.querySelector('.rudi-kanban')!.lastElementChild!
+    expect(last).toContainElement(screen.getByRole('button', { name: 'New column' }))
+  })
+})

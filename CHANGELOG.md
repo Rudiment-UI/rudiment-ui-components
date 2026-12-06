@@ -17,16 +17,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RudiEmptyState` takes `variant="inline"`: a compact message on a filled background whose title is text, not a heading. Tokens: `--rudi-component-empty-state-inline-{bg,radius,padding-x,padding-y,gap,icon-size}`.
 - `useChartTheme` takes an optional ref to read chart colors from that element, so a `data-theme` or token override on a wrapper applies.
 - A **Patterns/Responsive Tabs** recipe: tabs that become a select on small screens.
+- `RudiPopoverTrigger` and `RudiPopover` (Components/Overlays): a floating panel for interactive content, opened by pressing a `RudiButton` or `RudiIconButton`. Controlled or uncontrolled open state (`isOpen`, `defaultOpen`, `onOpenChange`), `placement`, `offset`, `padding`, `width`, a required `title` or `aria-label`, and `close` passed to a children function. Focus moves in on open and returns on close, Escape and an outside press close it, it flips at viewport edges, and tall content scrolls. It does not open on hover.
+- `action` option on `rudiToast` (`success`, `info`, `warning`, `error` and `add`): a button (`onPress`) or a link (`href`, routed client-side under `RudiRouterProvider`). Pressing it runs `onPress`, then closes the toast. A toast with an action stays until closed unless `timeout` is set. The `RudiToastAction` type is exported and rejects an action with neither `onPress` nor `href`.
+- `header` prop on `RudiMenu`: non-interactive content such as a name and email, shown above the list outside `role="menu"` and linked to the menu with `aria-describedby`.
+- `icon` (an Iconify name, shown above the title) and `headerActions` (beside the close button) props on `RudiDialog`.
+- Component tokens `component.popover.*`, `component.menu.header-*`, `component.dialog.icon-*`, `component.dialog.header-actions-gap` and `component.toast.action-*`.
+- `RudiRadioGroup` takes `variant="card"`. Each `RudiRadio` becomes a bordered, fully clickable row whose border and fill show the selection, with the radio control still visible. It works vertically and horizontally (equal widths), with rich children such as an icon, a title and supporting text, and in the error and disabled states.
+- `RudiSegmentedControl` and `RudiSegment` (Components/Forms), for choosing exactly one option from a short set such as `1D 1W 1M 1Y`. It is a radio group, so one Tab stop and arrow keys move the selection. It has `size` (`sm`, `md`), `fullWidth`, `labelHidden` (default `false`), `isDisabled` on the control and on each segment, and an optional `icon` per segment; an icon-only segment takes `aria-label`. The selected segment is a solid fill, in light and dark themes and in forced-colors mode. Use `RudiTabs` to switch between sections of a page.
+- `RudiCheckbox` and `RudiCheckboxGroup` take `variant="chip"`: a pill that changes fill and border and shows a check when selected, with the space for the check always reserved so nothing moves on toggle. In a group the chips wrap in a row. Indeterminate, invalid and disabled states are supported.
+- `RudiButton` and `RudiIconButton` take `isSelected`, which sets `aria-pressed` and shows a pressed style in every variant (an inner ring or a border, so it differs from hover). Without it there is no `aria-pressed`; an `aria-pressed` you pass yourself works and gets the same style. Keep the label the same in both states.
+- `variant="neutral"` on `RudiButton` and `RudiIconButton`: a filled neutral button next to the outlined `secondary`. New tokens `--rudi-component-button-neutral-*`, `--rudi-component-icon-button-neutral-*` and `*-pressed-*` (dark theme values included), and `--rudi-component-radio-card-*`, `--rudi-component-checkbox-chip-*` and `--rudi-component-segmented-control-*` for the new styles.
 
 ### Changed
 
 - `RudiIcon` inherits the text color of the element around it, as its docs already said. `--rudi-component-icon-color` is now `currentColor` (it was the body text color), so an icon in a colored container takes that color, in your markup and inside components. Icons that relied on always being the body text color need `color="var(--rudi-color-text-default)"`. Setting the token restores one fixed color everywhere.
 - The **Getting Started/Figma** docs page shows the Figma library's Cover page.
+- A long unbroken word in a `RudiDialog` title now wraps instead of overflowing the header.
 
 ### Fixed
 
 - `RudiKanbanBoard` caused a hydration mismatch when server-rendered: its `aria-describedby` ids came from a counter that differs between server and client, and its drag overlay rendered only on the client.
 - `RudiIcon` caused a hydration mismatch for icons with internal ids (masks and gradients, such as `circle-flags`). The ids are now stable and unique per icon.
+- A `RudiCheckbox` inside a disabled `RudiCheckboxGroup` now gets the dimmed disabled style, as a checkbox with its own `isDisabled` already did.
 
 ## [0.14.0] - 2026-12-05
 

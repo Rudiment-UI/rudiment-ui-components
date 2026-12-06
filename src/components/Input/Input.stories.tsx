@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import { RudiLink } from '../Link/Link'
 import { RudiInput } from './Input'
 import { RudiStack } from '@/layouts/Stack/Stack'
 import { RudiIcon } from '../Icon/Icon'
@@ -337,6 +338,26 @@ export const CharacterCount: Story = {
       maxLength={20}
       description="Shown on your profile."
       defaultValue="Jane"
+    />
+  ),
+}
+
+export const LabelRowLink: Story = {
+  name: 'Link in the label row',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `labelEnd` for a short link about the field, such as password recovery. It comes before the field in the Tab order, so keep it to one link. Textarea and select take it too.',
+      },
+    },
+  },
+  render: () => (
+    <RudiInput
+      label="Password"
+      type="password"
+      isRevealable
+      labelEnd={<RudiLink href="#forgot">Forgot password?</RudiLink>}
     />
   ),
 }

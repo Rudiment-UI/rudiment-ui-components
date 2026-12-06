@@ -1,0 +1,28 @@
+/* One pane at a time below 64rem, the shell's default breakpoint (lg). */
+.panes > * {
+  padding: var(--rudi-space-gutter);
+}
+
+@media (width < 64rem) {
+  .panes[data-view='list'] > :not(.panes__list),
+  .panes[data-view='detail'] > .panes__list,
+  .panes__wide-only {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .panes {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr) auto;
+    min-block-size: 100vh;
+  }
+
+  .panes > * + * {
+    border-inline-start: 1px solid var(--rudi-color-border-default);
+  }
+
+  .panes__compact-only {
+    display: none;
+  }
+}

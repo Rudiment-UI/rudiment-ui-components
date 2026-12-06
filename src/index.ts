@@ -99,6 +99,8 @@ export type { RudiTooltipTriggerProps, RudiTooltipProps } from './components/Too
 export { RudiAlert } from './components/Alert/Alert'
 export type { RudiAlertProps } from './components/Alert/Alert'
 
+export { RudiFloatingActionButton } from './components/FloatingActionButton/FloatingActionButton'
+export type { RudiFloatingActionButtonProps } from './components/FloatingActionButton/FloatingActionButton'
 export { RudiIconButton } from './components/IconButton/IconButton'
 export type { RudiIconButtonProps } from './components/IconButton/IconButton'
 

@@ -264,6 +264,8 @@
       "group-gap": { "$value": "{spacing.2}" },
       "group-label-font-weight": { "$value": "{font.weight.medium}" },
       "group-label-font-size": { "$value": "{font.size.sm}" },
+      "group-label-font-size-lg": { "$value": "{font.size.lg}" },
+      "group-label-font-size-xl": { "$value": "{font.size.xl}" },
       "group-label-color": { "$value": "{color.text.default}" },
       "group-description-color": { "$value": "{color.text.subtle}" },
       "group-description-font-size": { "$value": "{font.size.xs}" },
@@ -297,6 +299,8 @@
       "group-gap": { "$value": "{spacing.2}" },
       "group-label-font-weight": { "$value": "{font.weight.medium}" },
       "group-label-font-size": { "$value": "{font.size.sm}" },
+      "group-label-font-size-lg": { "$value": "{font.size.lg}" },
+      "group-label-font-size-xl": { "$value": "{font.size.xl}" },
       "group-label-color": { "$value": "{color.text.default}" },
       "group-description-color": { "$value": "{color.text.subtle}" },
       "group-description-font-size": { "$value": "{font.size.xs}" },
@@ -711,6 +715,25 @@
       "drawer-shadow": { "$value": "0 10px 30px 0 rgb(0 0 0 / 0.25)" },
       "main-max-width": { "$value": "80rem" },
       "main-padding": { "$value": "{space.gutter}" }
+    },
+    "field-label": {
+      "gap": { "$value": "{spacing.2}" }
+    },
+    "floating-action-button": {
+      "size": { "$value": "3.5rem" },
+      "icon-size": { "$value": "1.5rem" },
+      "offset": { "$value": "{spacing.4}" },
+      "padding-x": { "$value": "{spacing.4}" },
+      "gap": { "$value": "{spacing.2}" },
+      "radius": { "$value": "{radius.full}" },
+      "bg": { "$value": "{component.button.primary-bg}" },
+      "hover-bg": { "$value": "{component.button.primary-hover-bg}" },
+      "text": { "$value": "{component.button.primary-text}" },
+      "font-size": { "$value": "{font.size.sm}" },
+      "font-weight": { "$value": "{font.weight.medium}" },
+      "shadow": { "$value": "0 4px 12px 0 rgb(0 0 0 / 0.2)" },
+      "focus-outline-color": { "$value": "{color.border.focus}" },
+      "z": { "$value": "10" }
     },
     "bottom-nav": {
       "height": { "$value": "4rem" },

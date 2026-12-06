@@ -172,3 +172,11 @@
   display: grid;
   min-inline-size: 0;
 }
+
+.rudi-radio-group__label--lg {
+  font-size: var(--rudi-component-radio-group-label-font-size-lg);
+}
+
+.rudi-radio-group__label--xl {
+  font-size: var(--rudi-component-radio-group-label-font-size-xl);
+}

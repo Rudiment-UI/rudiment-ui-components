@@ -10,6 +10,7 @@ import {
   useCharacterCount,
   type RudiCharacterCountLabel,
 } from './CharacterCount'
+import { FieldLabelRow } from './FieldLabelRow'
 import './input.css'
 
 /** Props for `RudiInput`. */
@@ -25,6 +26,13 @@ export interface RudiInputProps {
    * @default false
    */
   labelHidden?: boolean
+  /**
+   * Places the label above the control, or beside it at the start of the row, such as "Sort by" in a toolbar. Ignored with `labelHidden`.
+   * @default 'top'
+   */
+  labelPosition?: 'top' | 'start'
+  /** Content at the end of the label row, such as a "Forgot password?" link. It comes before the field in the Tab order. */
+  labelEnd?: React.ReactNode
   /**
    * Native input type. Prefer `RudiNumberField` over `"number"` for numeric entry.
    * @default 'text'
@@ -130,6 +138,8 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
       id,
       label,
       labelHidden = false,
+      labelPosition = 'top',
+      labelEnd,
       type = 'text',
       placeholder,
       description,
@@ -271,18 +281,21 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
           'rudi-input',
           size !== 'md' && `rudi-input--${size}`,
           variant === 'plain' && 'rudi-input--plain',
+          labelPosition === 'start' && !labelHidden && 'rudi-field--label-start',
           className,
         )}
       >
-        {labelHidden ? (
-          <VisuallyHidden>
-            <label {...labelProps}>{labelText}</label>
-          </VisuallyHidden>
-        ) : (
-          <label {...labelProps} className="rudi-input__label">
-            {labelText}
-          </label>
-        )}
+        <FieldLabelRow end={labelEnd}>
+          {labelHidden ? (
+            <VisuallyHidden>
+              <label {...labelProps}>{labelText}</label>
+            </VisuallyHidden>
+          ) : (
+            <label {...labelProps} className="rudi-input__label">
+              {labelText}
+            </label>
+          )}
+        </FieldLabelRow>
         {hasControl ? (
           // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
           <div

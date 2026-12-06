@@ -259,3 +259,22 @@ export const HiddenLabel: Story = {
   },
   args: { label: 'Sort by', items: roles, labelHidden: true },
 }
+
+const sortOrders = [
+  { id: 'newest', name: 'Newest' },
+  { id: 'oldest', name: 'Oldest' },
+  { id: 'highest', name: 'Highest amount' },
+]
+
+export const LabelBesideTheSelect: Story = {
+  name: 'Label beside the select',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelPosition="start"` in a toolbar, where a label above would make the row taller. Keep labels on top in forms, where they are easier to scan. Input, combo box and search select take it too.',
+      },
+    },
+  },
+  args: { label: 'Sort by', items: sortOrders, labelPosition: 'start', defaultSelectedKey: 'newest', description: undefined },
+}

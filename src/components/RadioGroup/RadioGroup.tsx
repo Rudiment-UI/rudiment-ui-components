@@ -24,8 +24,18 @@ export interface RudiRadioGroupProps {
    * @default false
    */
   labelHidden?: boolean
+  /**
+   * Text size of the label. Use `lg` or `xl` when the group is the main question of a step. The label is not a heading.
+   * @default 'md'
+   */
+  labelSize?: 'md' | 'lg' | 'xl'
   /** Help text under the group. Hidden while `errorMessage` is shown. */
   description?: string
+  /**
+   * Shows `description` under the options, or under the label when people should read it before choosing. An error always shows under the options, and a `top` description stays visible with it.
+   * @default 'bottom'
+   */
+  descriptionPosition?: 'top' | 'bottom'
   /**
    * Controlled value of the selected `RudiRadio`. Pair with `onChange`. Pass `null` or `''` when nothing is selected; either keeps every option in the Tab order, so keyboard users can reach the group. (An option whose `value` is `''` can't be shown as selected.)
    */
@@ -76,6 +86,13 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
   const { radioGroupProps, labelProps, descriptionProps, errorMessageProps } =
     useRadioGroup(ariaProps, state)
 
+  const descriptionOnTop = props.descriptionPosition === 'top'
+  const description = props.description && (
+    <p {...descriptionProps} className="rudi-radio-group__description">
+      {props.description}
+    </p>
+  )
+
   return (
     <RadioGroupContext.Provider value={state}>
       <RadioVariantContext.Provider value={variant}>
@@ -88,10 +105,17 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
             <span {...labelProps}>{props.label}</span>
           </VisuallyHidden>
         ) : (
-          <span {...labelProps} className="rudi-radio-group__label">
+          <span
+            {...labelProps}
+            className={cn(
+              'rudi-radio-group__label',
+              props.labelSize && props.labelSize !== 'md' && `rudi-radio-group__label--${props.labelSize}`,
+            )}
+          >
             {props.label}
           </span>
         )}
+        {descriptionOnTop && description}
         <div
           className={cn(
             'rudi-radio-group__options',
@@ -102,11 +126,7 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
         >
           {props.children}
         </div>
-        {props.description && !props.errorMessage && (
-          <p {...descriptionProps} className="rudi-radio-group__description">
-            {props.description}
-          </p>
-        )}
+        {!descriptionOnTop && !props.errorMessage && description}
         {props.errorMessage && (
           <p {...errorMessageProps} className="rudi-radio-group__error">
             {props.errorMessage}

@@ -26,5 +26,6 @@
 }
 
 :where(:root:has(.rudi-bottom-nav-spacer)) {
-  scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  --bottom-nav-offset: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  scroll-padding-block-end: var(--bottom-nav-offset);
 }

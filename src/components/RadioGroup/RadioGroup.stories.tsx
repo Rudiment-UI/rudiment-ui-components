@@ -336,3 +336,27 @@ export const HiddenLabel: Story = {
     </RudiRadioGroup>
   ),
 }
+
+export const GroupAsAStep: Story = {
+  name: 'Group as the main question',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When one group fills a step, set `labelSize` to make its label the largest text, and `descriptionPosition="top"` so people read the help before choosing. Checkbox groups take both props.',
+      },
+    },
+  },
+  render: () => (
+    <RudiRadioGroup
+      label="How did you sleep last night?"
+      labelSize="xl"
+      description="Count the time you were asleep, not the time in bed."
+      descriptionPosition="top"
+    >
+      <RudiRadio value="9">9 hours or more</RudiRadio>
+      <RudiRadio value="7">7 to 8 hours</RudiRadio>
+      <RudiRadio value="5">5 to 6 hours</RudiRadio>
+    </RudiRadioGroup>
+  ),
+}

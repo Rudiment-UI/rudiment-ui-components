@@ -129,6 +129,10 @@
   --rudi-component-app-shell-rail-padding: 0.5rem;
   --rudi-component-app-shell-drawer-shadow: 0 10px 30px 0 rgb(0 0 0 / 0.25);
   --rudi-component-app-shell-main-max-width: 80rem;
+  --rudi-component-floating-action-button-size: 3.5rem;
+  --rudi-component-floating-action-button-icon-size: 1.5rem;
+  --rudi-component-floating-action-button-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.2);
+  --rudi-component-floating-action-button-z: 10;
   --rudi-component-bottom-nav-height: 4rem;
   --rudi-component-bottom-nav-z: 10;
   --rudi-component-top-bar-height: 3.5rem;
@@ -329,6 +333,8 @@
   --rudi-component-checkbox-group-gap: var(--rudi-spacing-2);
   --rudi-component-checkbox-group-label-font-weight: var(--rudi-font-weight-medium);
   --rudi-component-checkbox-group-label-font-size: var(--rudi-font-size-sm);
+  --rudi-component-checkbox-group-label-font-size-lg: var(--rudi-font-size-lg);
+  --rudi-component-checkbox-group-label-font-size-xl: var(--rudi-font-size-xl);
   --rudi-component-checkbox-group-description-font-size: var(--rudi-font-size-xs);
   --rudi-component-checkbox-group-error-font-size: var(--rudi-font-size-xs);
   --rudi-component-radio-control-radius: var(--rudi-radius-full);
@@ -342,6 +348,8 @@
   --rudi-component-radio-group-gap: var(--rudi-spacing-2);
   --rudi-component-radio-group-label-font-weight: var(--rudi-font-weight-medium);
   --rudi-component-radio-group-label-font-size: var(--rudi-font-size-sm);
+  --rudi-component-radio-group-label-font-size-lg: var(--rudi-font-size-lg);
+  --rudi-component-radio-group-label-font-size-xl: var(--rudi-font-size-xl);
   --rudi-component-radio-group-description-font-size: var(--rudi-font-size-xs);
   --rudi-component-radio-group-error-font-size: var(--rudi-font-size-xs);
   --rudi-component-segmented-control-radius: var(--rudi-radius-md);
@@ -499,6 +507,13 @@
   --rudi-component-app-shell-sidebar-padding: var(--rudi-spacing-4);
   --rudi-component-app-shell-sidebar-gap: var(--rudi-spacing-6);
   --rudi-component-app-shell-backdrop-bg: var(--rudi-color-background-surface-overlay);
+  --rudi-component-field-label-gap: var(--rudi-spacing-2);
+  --rudi-component-floating-action-button-offset: var(--rudi-spacing-4);
+  --rudi-component-floating-action-button-padding-x: var(--rudi-spacing-4);
+  --rudi-component-floating-action-button-gap: var(--rudi-spacing-2);
+  --rudi-component-floating-action-button-radius: var(--rudi-radius-full);
+  --rudi-component-floating-action-button-font-size: var(--rudi-font-size-sm);
+  --rudi-component-floating-action-button-font-weight: var(--rudi-font-weight-medium);
   --rudi-component-bottom-nav-padding: var(--rudi-spacing-1);
   --rudi-component-bottom-nav-gap: var(--rudi-spacing-1);
   --rudi-component-top-bar-padding-x: var(--rudi-spacing-4);
@@ -980,6 +995,7 @@
   --rudi-component-app-shell-bg: var(--rudi-color-background-surface-base);
   --rudi-component-app-shell-sidebar-border: var(--rudi-color-border-default);
   --rudi-component-app-shell-main-padding: var(--rudi-space-gutter);
+  --rudi-component-floating-action-button-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-bottom-nav-border: var(--rudi-color-border-default);
   --rudi-component-top-bar-border: var(--rudi-color-border-default);
   --rudi-component-top-bar-announcement-bg: var(--rudi-color-background-surface-raised);
@@ -1216,6 +1232,9 @@
   --rudi-component-chart-bg: var(--rudi-color-background-surface);
   --rudi-component-popover-bg: var(--rudi-color-background-surface);
   --rudi-component-app-shell-sidebar-bg: var(--rudi-color-background-surface);
+  --rudi-component-floating-action-button-bg: var(--rudi-component-button-primary-bg);
+  --rudi-component-floating-action-button-hover-bg: var(--rudi-component-button-primary-hover-bg);
+  --rudi-component-floating-action-button-text: var(--rudi-component-button-primary-text);
   --rudi-component-bottom-nav-bg: var(--rudi-color-background-surface);
   --rudi-component-top-bar-bg: var(--rudi-color-background-surface);
   --rudi-component-footer-bg: var(--rudi-color-background-surface);

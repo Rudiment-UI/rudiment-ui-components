@@ -195,3 +195,11 @@
   flex-wrap: wrap;
   gap: var(--rudi-component-checkbox-group-chip-gap);
 }
+
+.rudi-checkbox-group__label--lg {
+  font-size: var(--rudi-component-checkbox-group-label-font-size-lg);
+}
+
+.rudi-checkbox-group__label--xl {
+  font-size: var(--rudi-component-checkbox-group-label-font-size-xl);
+}

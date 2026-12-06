@@ -14,6 +14,7 @@ import type { CSSProperties, ReactNode, RefObject } from 'react'
 import type { Key } from 'react-aria'
 import { cn } from '@/utils/cn'
 import { RudiIcon } from '@/components/Icon/Icon'
+import '../Input/field-label.css'
 import './combo-box.css'
 
 /** Props for `RudiComboBox`. */
@@ -29,6 +30,11 @@ export interface RudiComboBoxProps<T extends object> {
    * @default false
    */
   labelHidden?: boolean
+  /**
+   * Places the label above the control, or beside it at the start of the row, such as "Sort by" in a toolbar. Ignored with `labelHidden`.
+   * @default 'top'
+   */
+  labelPosition?: 'top' | 'start'
   /** The options. Render each with `RudiOption`; give rich content a `textValue` so it can be filtered. */
   items: Iterable<T>
   /** Render function returning a `RudiOption` for each item. */
@@ -175,6 +181,7 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
   const {
     label,
     labelHidden = false,
+    labelPosition = 'top',
     description,
     errorMessage,
     isRequired = false,
@@ -230,7 +237,13 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
   const isEmpty = state.collection.size === 0
 
   return (
-    <div className={cn('rudi-combo-box', className)}>
+    <div
+      className={cn(
+        'rudi-combo-box',
+        labelPosition === 'start' && !labelHidden && 'rudi-field--label-start',
+        className,
+      )}
+    >
       {labelHidden ? (
         <VisuallyHidden>
           <label {...labelProps}>{label}</label>

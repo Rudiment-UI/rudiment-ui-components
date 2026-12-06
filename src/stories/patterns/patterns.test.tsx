@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -6,6 +6,7 @@ import { rudiToast } from '../../index'
 import { ConfirmDialog } from './ConfirmDialog'
 import { DataStates } from './DataStates'
 import { FilterableTable } from './FilterableTable'
+import { MultiPane } from './MultiPane'
 import { PatientSummary } from './PatientSummary'
 import { PortfolioDashboard } from './PortfolioDashboard'
 import { ProductLanding } from './ProductLanding'
@@ -205,5 +206,25 @@ describe('ResponsiveTabs recipe', () => {
     await userEvent.click(screen.getByRole('option', { name: 'Rate history' }))
     expect(screen.getByRole('tabpanel')).toHaveTextContent('last five years')
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('MultiPane recipe', () => {
+  it('opens a note, moves focus to it and returns to the list', async () => {
+    const { container } = render(<MultiPane />)
+    const panes = container.querySelector('.panes')!
+    expect(panes).toHaveAttribute('data-view', 'list')
+    await userEvent.click(screen.getByRole('button', { name: /Japan travel plan/ }))
+    expect(panes).toHaveAttribute('data-view', 'detail')
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Japan travel plan' })).toHaveFocus())
+    await userEvent.click(screen.getByRole('button', { name: 'Delete note' }))
+    expect(panes).toHaveAttribute('data-view', 'list')
+    expect(screen.queryByText('Japan travel plan')).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'All notes' })).toHaveFocus())
+  })
+
+  it('has no axe violations', async () => {
+    const { container } = render(<MultiPane />)
+    expect(await axe(container, { rules: { 'landmark-unique': { enabled: false } } })).toHaveNoViolations()
   })
 })

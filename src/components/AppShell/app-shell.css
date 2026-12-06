@@ -149,7 +149,8 @@
   }
 
   :where(:root:has(.rudi-app-shell--breakpoint-sm .rudi-bottom-nav)) {
-    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    --bottom-nav-offset: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block-end: var(--bottom-nav-offset);
   }
 }
 
@@ -225,7 +226,8 @@
   }
 
   :where(:root:has(.rudi-app-shell--breakpoint-md .rudi-bottom-nav)) {
-    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    --bottom-nav-offset: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block-end: var(--bottom-nav-offset);
   }
 }
 
@@ -301,7 +303,8 @@
   }
 
   :where(:root:has(.rudi-app-shell--breakpoint-lg .rudi-bottom-nav)) {
-    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    --bottom-nav-offset: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block-end: var(--bottom-nav-offset);
   }
 }
 
@@ -377,7 +380,8 @@
   }
 
   :where(:root:has(.rudi-app-shell--breakpoint-xl .rudi-bottom-nav)) {
-    scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    --bottom-nav-offset: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block-end: var(--bottom-nav-offset);
   }
 }
 

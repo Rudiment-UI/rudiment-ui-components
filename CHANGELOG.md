@@ -45,6 +45,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RudiBottomNav`, a navigation bar fixed to the bottom of the viewport that holds `RudiNavItem` entries as an icon above a label. Inside `RudiAppShell` it shows only below the shell's breakpoint. It reserves its own space below the page, including the device's safe area. Tokens: `--rudi-component-bottom-nav-*`, `--rudi-component-nav-item-stacked-*`.
 - `RudiLinkList` and `RudiLinkListItem`, a list of links with dividers, a current row (`isActive`), a title with supporting text, `start` and `end` slots, and `density="compact"`. The whole row is the target. Tokens: `--rudi-component-link-list-*`.
 - `RudiPagination` takes `showControlLabels` to show text beside the previous and next arrows, and `previousLabel`, `nextLabel` and `getPageLabel` to translate its buttons. Token: `--rudi-component-pagination-control-gap`.
+- `labelPosition="start"` on `RudiInput`, `RudiSelect`, `RudiSearchSelect` and `RudiComboBox` puts the label beside the control, such as "Sort by" in a toolbar. Token: `--rudi-component-field-label-gap`.
+- `labelEnd` on `RudiInput`, `RudiTextarea` and `RudiSelect`: content at the end of the label row, such as a "Forgot password?" link.
+- `labelSize` (`md`, `lg`, `xl`) and `descriptionPosition` (`top`, `bottom`) on `RudiRadioGroup` and `RudiCheckboxGroup`, for a group that is the main question of a step. Tokens: `--rudi-component-radio-group-label-font-size-{lg,xl}` and `--rudi-component-checkbox-group-label-font-size-{lg,xl}`.
+- `RudiFloatingActionButton`, a round button fixed to the bottom corner of the screen for a view's main action. It moves up to clear a visible `RudiBottomNav`. Tokens: `--rudi-component-floating-action-button-*`.
+- A **Patterns/Multi-Pane App** recipe: navigation, list, detail and actions side by side, and one pane at a time on small screens.
 
 ### Changed
 

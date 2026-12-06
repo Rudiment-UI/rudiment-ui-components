@@ -8,6 +8,7 @@ import {
   useCharacterCount,
   type RudiCharacterCountLabel,
 } from '../Input/CharacterCount'
+import { FieldLabelRow } from '../Input/FieldLabelRow'
 import './textarea.css'
 
 /** Props for `RudiTextarea`. */
@@ -23,6 +24,8 @@ export interface RudiTextareaProps {
    * @default false
    */
   labelHidden?: boolean
+  /** Content at the end of the label row, such as a "Forgot password?" link. It comes before the field in the Tab order. */
+  labelEnd?: React.ReactNode
   /** Hint text shown while the field is empty. Not a substitute for `label`. */
   placeholder?: string
   /** Help text under the field. Hidden while `errorMessage` is shown. */
@@ -105,6 +108,7 @@ export const RudiTextarea = React.forwardRef<
     id,
     label,
     labelHidden = false,
+    labelEnd,
     placeholder,
     description,
     errorMessage,
@@ -201,15 +205,17 @@ export const RudiTextarea = React.forwardRef<
         className,
       )}
     >
-      {labelHidden ? (
-        <VisuallyHidden>
-          <label {...labelProps}>{labelText}</label>
-        </VisuallyHidden>
-      ) : (
-        <label {...labelProps} className="rudi-textarea__label">
-          {labelText}
-        </label>
-      )}
+      <FieldLabelRow end={labelEnd}>
+        {labelHidden ? (
+          <VisuallyHidden>
+            <label {...labelProps}>{labelText}</label>
+          </VisuallyHidden>
+        ) : (
+          <label {...labelProps} className="rudi-textarea__label">
+            {labelText}
+          </label>
+        )}
+      </FieldLabelRow>
       <textarea
         {...inputProps}
         {...(showCount && {

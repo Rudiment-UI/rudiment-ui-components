@@ -17,6 +17,7 @@ import { VisuallyHidden, useFilter } from 'react-aria'
 import type { Key } from 'react-aria'
 import { cn } from '@/utils/cn'
 import { RudiIcon } from '@/components/Icon/Icon'
+import '../Input/field-label.css'
 import './search-select.css'
 
 /** Props for `RudiSearchSelect`. */
@@ -32,6 +33,11 @@ export interface RudiSearchSelectProps {
    * @default false
    */
   labelHidden?: boolean
+  /**
+   * Places the label above the control, or beside it at the start of the row, such as "Sort by" in a toolbar. Ignored with `labelHidden`.
+   * @default 'top'
+   */
+  labelPosition?: 'top' | 'start'
   /** The options: `RudiSearchSelectOption` and `RudiSearchSelectSection` elements. Each option needs a unique `id` and a `textValue`. */
   children: ReactNode
   /** Controlled selected option key. Pair with `onSelectionChange`. */
@@ -117,6 +123,7 @@ export function RudiSearchSelect({
   id,
   label,
   labelHidden = false,
+  labelPosition = 'top',
   children,
   selectedKey,
   defaultSelectedKey,
@@ -149,7 +156,11 @@ export function RudiSearchSelect({
       isDisabled={isDisabled}
       isInvalid={isInvalid || undefined}
       validationBehavior="aria"
-      className={cn('rudi-search-select', className)}
+      className={cn(
+        'rudi-search-select',
+        labelPosition === 'start' && !labelHidden && 'rudi-field--label-start',
+        className,
+      )}
     >
       {labelHidden ? (
         <VisuallyHidden>

@@ -101,6 +101,7 @@ const preview: Preview = {
             'Confirm Dialog',
             'Settings Page',
             'Responsive Tabs',
+            'Multi-Pane App',
             'Portfolio Dashboard',
             'Product Landing',
             'Patient Summary',

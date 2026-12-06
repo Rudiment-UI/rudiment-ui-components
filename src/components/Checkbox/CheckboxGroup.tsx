@@ -17,8 +17,18 @@ export interface RudiCheckboxGroupProps {
    * @default false
    */
   labelHidden?: boolean
+  /**
+   * Text size of the label. Use `lg` or `xl` when the group is the main question of a step. The label is not a heading.
+   * @default 'md'
+   */
+  labelSize?: 'md' | 'lg' | 'xl'
   /** Help text under the group. Hidden while `errorMessage` is shown. */
   description?: string
+  /**
+   * Shows `description` under the options, or under the label when people should read it before choosing. An error always shows under the options, and a `top` description stays visible with it.
+   * @default 'bottom'
+   */
+  descriptionPosition?: 'top' | 'bottom'
   /** Controlled array of checked `RudiCheckbox` values. Pair with `onChange`. */
   value?: string[]
   /** Initial checked values for an uncontrolled group. */
@@ -58,6 +68,16 @@ export function RudiCheckboxGroup(props: RudiCheckboxGroupProps) {
   const { groupProps, labelProps, descriptionProps, errorMessageProps } =
     useCheckboxGroup(ariaProps, state)
 
+  const descriptionOnTop = props.descriptionPosition === 'top'
+  const description = props.description && (
+    <p
+      {...descriptionProps}
+      className="rudi-checkbox-group__description"
+    >
+      {props.description}
+    </p>
+  )
+
   return (
     <CheckboxGroupContext.Provider value={state}>
     <CheckboxVariantContext.Provider value={variant}>
@@ -70,23 +90,23 @@ export function RudiCheckboxGroup(props: RudiCheckboxGroupProps) {
           <span {...labelProps}>{props.label}</span>
         </VisuallyHidden>
       ) : (
-        <span {...labelProps} className="rudi-checkbox-group__label">
+        <span
+          {...labelProps}
+          className={cn(
+            'rudi-checkbox-group__label',
+            props.labelSize && props.labelSize !== 'md' && `rudi-checkbox-group__label--${props.labelSize}`,
+          )}
+        >
           {props.label}
         </span>
       )}
+      {descriptionOnTop && description}
       {variant === 'chip' ? (
         <div className="rudi-checkbox-group__chips">{props.children}</div>
       ) : (
         props.children
       )}
-      {props.description && !props.errorMessage && (
-        <p
-          {...descriptionProps}
-          className="rudi-checkbox-group__description"
-        >
-          {props.description}
-        </p>
-      )}
+      {!descriptionOnTop && !props.errorMessage && description}
       {props.errorMessage && (
         <p {...errorMessageProps} className="rudi-checkbox-group__error">
           {props.errorMessage}

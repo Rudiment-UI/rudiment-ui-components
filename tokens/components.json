@@ -77,7 +77,19 @@
       "error-text-color": { "$value": "{color.feedback.error-text}" },
       "error-font-size": { "$value": "{font.size.xs}" },
       "required-color": { "$value": "{color.feedback.error}" },
-      "gap": { "$value": "{spacing.1}" }
+      "gap": { "$value": "{spacing.1}" },
+      "height-lg": { "$value": "2.75rem" },
+      "height-xl": { "$value": "3.5rem" },
+      "font-size-lg": { "$value": "{font.size.base}" },
+      "font-size-xl": { "$value": "{font.size.5xl}" },
+      "slot-color": { "$value": "{color.text.subtle}" },
+      "slot-gap": { "$value": "{spacing.2}" }
+    },
+    "character-count": {
+      "color": { "$value": "{component.input.description-color}" },
+      "font-size": { "$value": "{component.input.description-font-size}" },
+      "at-limit-color": { "$value": "{component.input.error-text-color}" },
+      "gap": { "$value": "{spacing.2}" }
     },
     "select": {
       "required-color": { "$value": "{component.input.required-color}" },
@@ -108,6 +120,7 @@
       "option-selected-bg": { "$value": "{color.brand.primary}" },
       "option-selected-text": { "$value": "{color.text.on-brand}" },
       "option-hover-bg": { "$value": "{color.background.surface-raised}" },
+      "option-disabled-text": { "$value": "{color.text.disabled}" },
       "label-font-weight": { "$value": "{font.weight.medium}" },
       "label-color": { "$value": "{color.text.default}" },
       "label-line-height": { "$value": "{font.lineHeight.normal}" },
@@ -912,6 +925,8 @@
       "vertical-content-pad": { "$value": "{spacing.4}" }
     },
     "textarea": {
+      "font-size-lg": { "$value": "{component.input.font-size-lg}" },
+      "font-size-xl": { "$value": "{component.input.font-size-xl}" },
       "padding-y": { "$value": "0.375rem" },
       "padding-x": { "$value": "{spacing.3}" },
       "bg": { "$value": "{color.background.surface}" },

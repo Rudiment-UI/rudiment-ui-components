@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import { useRadioGroup } from 'react-aria'
+import { useRadioGroup, VisuallyHidden } from 'react-aria'
 import { useRadioGroupState } from 'react-stately'
 import type { RadioGroupState } from 'react-stately'
 import { cn } from '@/utils/cn'
@@ -16,6 +16,11 @@ export interface RudiRadioGroupProps {
   id?: string
   /** Group legend and accessible name. Required. */
   label: string
+  /**
+   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
+   * @default false
+   */
+  labelHidden?: boolean
   /** Help text under the group. Hidden while `errorMessage` is shown. */
   description?: string
   /**
@@ -68,9 +73,15 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
         {...radioGroupProps}
         className={cn('rudi-radio-group', props.className)}
       >
-        <span {...labelProps} className="rudi-radio-group__label">
-          {props.label}
-        </span>
+        {props.labelHidden ? (
+          <VisuallyHidden>
+            <span {...labelProps}>{props.label}</span>
+          </VisuallyHidden>
+        ) : (
+          <span {...labelProps} className="rudi-radio-group__label">
+            {props.label}
+          </span>
+        )}
         <div
           className={cn(
             'rudi-radio-group__options',

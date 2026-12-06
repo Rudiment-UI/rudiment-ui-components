@@ -8,6 +8,7 @@ import {
   usePopover,
   useFilter,
   DismissButton,
+  VisuallyHidden,
 } from 'react-aria'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
 import type { Key } from 'react-aria'
@@ -23,6 +24,11 @@ export interface RudiComboBoxProps<T extends object> {
   id?: string
   /** Visible label. Required for accessibility. */
   label: string
+  /**
+   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
+   * @default false
+   */
+  labelHidden?: boolean
   /** The options. Render each with `RudiOption`; give rich content a `textValue` so it can be filtered. */
   items: Iterable<T>
   /** Render function returning a `RudiOption` for each item. */
@@ -55,6 +61,10 @@ export interface RudiComboBoxProps<T extends object> {
    * @default false
    */
   isDisabled?: boolean
+  /**
+   * Keys of options that can't be chosen. They stay visible, look disabled, and arrow keys skip them.
+   */
+  disabledKeys?: Iterable<Key>
   /** Form field name. The input's text is submitted under this name. */
   name?: string
   /** What opens the list: typing (`input`), focusing the field (`focus`), or only the arrow keys / chevron button (`manual`).
@@ -164,6 +174,7 @@ function Option({ item, state }: OptionInternalProps) {
 export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
   const {
     label,
+    labelHidden = false,
     description,
     errorMessage,
     isRequired = false,
@@ -220,15 +231,21 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
 
   return (
     <div className={cn('rudi-combo-box', className)}>
-      <label {...labelProps} className="rudi-combo-box__label">
-        {label}
-        {isRequired && (
-          <span className="rudi-combo-box__required" aria-hidden="true">
-            {' '}
-            *
-          </span>
-        )}
-      </label>
+      {labelHidden ? (
+        <VisuallyHidden>
+          <label {...labelProps}>{label}</label>
+        </VisuallyHidden>
+      ) : (
+        <label {...labelProps} className="rudi-combo-box__label">
+          {label}
+          {isRequired && (
+            <span className="rudi-combo-box__required" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
+        </label>
+      )}
       <div
         ref={fieldRef}
         className={cn(

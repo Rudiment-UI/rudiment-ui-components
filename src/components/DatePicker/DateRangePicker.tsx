@@ -40,6 +40,11 @@ export interface RudiDateRangePickerProps {
   id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
+  /**
+   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
+   * @default false
+   */
+  labelHidden?: boolean
   /** Controlled range of `YYYY-MM-DD` strings. `null` clears the field. */
   value?: RudiDateRange | null
   /** Initial range for an uncontrolled field. Read only on mount. */
@@ -101,6 +106,7 @@ export const RudiDateRangePicker = React.forwardRef<
   {
     id,
     label,
+    labelHidden = false,
     value,
     defaultValue,
     onChange,
@@ -168,7 +174,11 @@ export const RudiDateRangePicker = React.forwardRef<
     >
       {({ isInvalid }) => (
         <>
-          <RudiFieldLabel label={label} isRequired={isRequired} />
+          <RudiFieldLabel
+              label={label}
+              labelHidden={labelHidden}
+              isRequired={isRequired}
+            />
           <Group className="rudi-date-picker__field" isReadOnly={isReadOnly}>
             <DateInput slot="start" className="rudi-date-picker__input">
               {(segment) => (

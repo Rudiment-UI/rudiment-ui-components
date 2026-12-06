@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { RudiInput } from './Input'
 import { RudiStack } from '@/layouts/Stack/Stack'
+import { RudiIcon } from '../Icon/Icon'
 
 const meta = {
   title: 'Components/Forms/Input',
@@ -227,5 +228,115 @@ export const HoverStyle: Story = {
       <RudiInput label="Account ID" defaultValue="usr_1234567890" isReadOnly />
       <RudiInput label="Email address" defaultValue="jane@" errorMessage="Enter a full email address." />
     </RudiStack>
+  ),
+}
+
+export const HiddenLabel: Story = {
+  name: 'Hidden label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` when the surrounding UI already names the field, such as a search box beside a heading. The label stays as the accessible name and a required field is still announced as required. Keep it visible in forms, where people need the label after they start typing. Every field with a label also takes this prop: select, combo box, date pickers, radio and checkbox groups.',
+      },
+    },
+  },
+  args: { label: 'Search notes', labelHidden: true, placeholder: 'Search notes' },
+}
+
+export const StartAndEndSlots: Story = {
+  name: 'Start and end slots',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `start` and `end` for a search icon, a currency prefix or a unit. The border and focus ring move to a container around the input. Clicking the decorative part focuses the input, and a button in a slot keeps its own click.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="content">
+      <RudiInput
+        label="Search"
+        type="search"
+        placeholder="Search"
+        labelHidden
+        start={<RudiIcon icon="lucide:search" />}
+      />
+      <RudiInput label="Amount" inputMode="decimal" start="$" end="USD" defaultValue="120.00" />
+      <RudiInput label="Amount" start="$" errorMessage="Enter an amount." />
+      <RudiInput label="Amount" start="$" isDisabled defaultValue="120.00" />
+      <RudiInput label="Amount" start="$" isReadOnly defaultValue="120.00" />
+    </RudiStack>
+  ),
+}
+
+export const PasswordReveal: Story = {
+  name: 'Password reveal',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `isRevealable` on a `type="password"` field to add a button that shows and hides the text. It never submits the form. Its name changes between "Show password" and "Hide password"; override both with `showPasswordLabel` and `hidePasswordLabel` to translate them.',
+      },
+    },
+  },
+  render: () => (
+    <RudiInput
+      label="Password"
+      type="password"
+      autoComplete="current-password"
+      isRevealable
+      defaultValue="hunter2hunter2"
+    />
+  ),
+}
+
+export const VariantsAndSizes: Story = {
+  name: 'Variants and sizes',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The `plain` variant drops the border and background for editing text in place; the focus ring and the error border stay. `size` sets the height and text size, and `xl` fits a large amount field. Both work with slots.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="content">
+      <RudiInput label="Outlined" defaultValue="Outlined, md" />
+      <RudiInput label="Plain" variant="plain" defaultValue="Plain, md" />
+      <RudiInput label="Plain error" variant="plain" defaultValue="Plain" errorMessage="Something is wrong." />
+      <RudiInput label="Large" size="lg" defaultValue="Outlined, lg" />
+      <RudiInput
+        label="Amount"
+        size="xl"
+        variant="plain"
+        inputMode="decimal"
+        start="$"
+        defaultValue="1,250.00"
+      />
+    </RudiStack>
+  ),
+}
+
+export const CharacterCount: Story = {
+  name: 'Character count',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `showCount` to show how much of `maxLength` is used. Without `maxLength` it shows just the number. Screen readers get the count as part of the field description and a polite announcement only close to the limit. Pass `countLabel` to translate the spoken text.',
+      },
+    },
+  },
+  render: () => (
+    <RudiInput
+      label="Display name"
+      showCount
+      maxLength={20}
+      description="Shown on your profile."
+      defaultValue="Jane"
+    />
   ),
 }

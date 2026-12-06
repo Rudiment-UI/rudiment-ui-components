@@ -213,3 +213,21 @@ export const Disabled: Story = {
     </RudiRadioGroup>
   ),
 }
+
+export const HiddenLabel: Story = {
+  name: 'Hidden label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` when a heading nearby already names the group. The label stays as the group\'s accessible name.',
+      },
+    },
+  },
+  render: () => (
+    <RudiRadioGroup label="Billing period" labelHidden defaultValue="monthly">
+      <RudiRadio value="monthly">Monthly</RudiRadio>
+      <RudiRadio value="yearly">Yearly</RudiRadio>
+    </RudiRadioGroup>
+  ),
+}

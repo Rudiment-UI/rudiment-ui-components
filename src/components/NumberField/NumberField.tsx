@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext, useEffect, useRef } from 'react'
 import { VisuallyHidden } from 'react-aria'
 import {
   Button,
@@ -7,6 +7,7 @@ import {
   Input,
   Label,
   NumberField,
+  NumberFieldStateContext,
   Text,
 } from 'react-aria-components'
 import { cn } from '@/utils/cn'
@@ -32,6 +33,10 @@ export interface RudiNumberFieldProps {
   defaultValue?: number | null
   /** Receives the parsed number, or `null` when the field is cleared. */
   onChange?: (value: number | null) => void
+  /**
+   * Called with the number the field currently shows, as the user types: the parsed text, or `null` when it is empty or not a number yet (for example `-`). It is not clamped or snapped to `step`, so a typed `150` with `maxValue={100}` reports `150` until blur, then `100`. Stepper buttons, arrow keys, blur formatting and a controlled `value` changed by the parent report too. It never fires on mount or twice in a row with the same value. Percent fields report the fraction (`25` typed in `style: 'percent'` reports `0.25`). `onChange` still fires only when a value is committed.
+   */
+  onValueInput?: (value: number | null) => void
   /**
    * Smallest allowed value; the stepper and arrow keys stop here and typed values clamp to it.
    */
@@ -79,6 +84,26 @@ export interface RudiNumberFieldProps {
   className?: string
 }
 
+/** Reports the parsed live value of the field. Renders nothing. */
+function ValueInputReporter({
+  onValueInput,
+}: {
+  onValueInput: (value: number | null) => void
+}) {
+  const state = useContext(NumberFieldStateContext)
+  const live = state && !Number.isNaN(state.numberValue) ? state.numberValue : null
+  // The value shown at mount counts as already reported.
+  const last = useRef<number | null>(live)
+  const callback = useRef(onValueInput)
+  callback.current = onValueInput
+  useEffect(() => {
+    if (Object.is(last.current, live)) return
+    last.current = live
+    callback.current(live)
+  }, [live])
+  return null
+}
+
 const toInternal = (v: number | null | undefined) =>
   v === undefined ? undefined : v === null ? NaN : v
 
@@ -97,6 +122,7 @@ export const RudiNumberField = React.forwardRef<HTMLInputElement, RudiNumberFiel
       value,
       defaultValue,
       onChange,
+      onValueInput,
       minValue,
       maxValue,
       step,
@@ -133,6 +159,7 @@ export const RudiNumberField = React.forwardRef<HTMLInputElement, RudiNumberFiel
       >
         {({ isInvalid }) => (
           <>
+            {onValueInput && <ValueInputReporter onValueInput={onValueInput} />}
             {labelHidden ? (
               <VisuallyHidden>
                 <Label>{label}</Label>

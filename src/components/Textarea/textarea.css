@@ -4,6 +4,16 @@
   align-content: start;
   gap: var(--rudi-component-textarea-gap);
   font-size: var(--rudi-component-textarea-font-size);
+  /* Per-instance text size, set by the size modifiers below. */
+  --textarea-font-size: inherit;
+}
+
+.rudi-textarea--lg {
+  --textarea-font-size: var(--rudi-component-textarea-font-size-lg);
+}
+
+.rudi-textarea--xl {
+  --textarea-font-size: var(--rudi-component-textarea-font-size-xl);
 }
 
 .rudi-textarea__label {
@@ -24,7 +34,7 @@
   color: var(--rudi-component-textarea-text);
   border: 1px solid var(--rudi-component-textarea-border);
   border-radius: var(--rudi-component-textarea-radius);
-  font-size: inherit;
+  font-size: var(--textarea-font-size);
   font-family: inherit;
   line-height: var(--rudi-component-textarea-line-height);
   min-block-size: var(--rudi-component-textarea-min-height);
@@ -73,6 +83,18 @@
 
 .rudi-textarea__field--error:focus-visible {
   outline-color: var(--rudi-component-textarea-error-border);
+}
+
+/* Plain: no border or background; the focus ring and the error border remain. */
+.rudi-textarea--plain .rudi-textarea__field:not(.rudi-textarea__field--error),
+.rudi-textarea--plain .rudi-textarea__field:not(.rudi-textarea__field--error):hover {
+  border-color: transparent;
+}
+
+.rudi-textarea--plain .rudi-textarea__field,
+.rudi-textarea--plain .rudi-textarea__field:hover,
+.rudi-textarea--plain .rudi-textarea__field[disabled] {
+  background-color: transparent;
 }
 
 .rudi-textarea__description {

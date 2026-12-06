@@ -665,7 +665,13 @@
       "illustration-width-sm": { "$value": "6rem" },
       "illustration-width-md": { "$value": "10rem" },
       "description-max-width": { "$value": "28rem" },
-      "action-margin-top": { "$value": "{spacing.2}" }
+      "action-margin-top": { "$value": "{spacing.2}" },
+      "inline-bg": { "$value": "{color.background.surface-sunken}" },
+      "inline-radius": { "$value": "{radius.md}" },
+      "inline-padding-x": { "$value": "{spacing.3}" },
+      "inline-padding-y": { "$value": "{spacing.2}" },
+      "inline-gap": { "$value": "{spacing.2}" },
+      "inline-icon-size": { "$value": "1.25rem" }
     },
     "combo-box": {
       "bg": { "$value": "{component.input.bg}" },

@@ -336,3 +336,39 @@ export const ColumnHeadersAndNewColumn: Story = {
     />
   ),
 }
+
+function HandleOnFocusBoard() {
+  const [columns, setColumns] = useState(teamColumns)
+  return (
+    <RudiKanbanBoard
+      columns={columns}
+      onCardMove={(event) =>
+        setColumns((prev) => {
+          const next = prev.map((col) => ({ ...col, items: [...col.items] }))
+          const [card] = next.find((col) => col.id === event.fromColumnId)!.items.splice(event.fromIndex, 1)
+          next.find((col) => col.id === event.toColumnId)!.items.splice(event.toIndex, 0, card)
+          return next
+        })
+      }
+      getCardLabel={(item) => String(item.title)}
+      renderCard={(item) => (
+        <RudiKanbanCard key={item.id} id={item.id} label={String(item.title)} handleVisibility="focus">
+          <RudiText variant="body-sm" noMargin>{String(item.title)}</RudiText>
+        </RudiKanbanCard>
+      )}
+    />
+  )
+}
+
+export const WithoutAVisibleHandle: Story = {
+  name: 'Without a visible handle',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `handleVisibility="focus"` for a cleaner card that drags from anywhere. Keyboard users still tab to the handle, which appears on focus, and touch screens always show it so a swipe scrolls the board.',
+      },
+    },
+  },
+  render: ({}) => <HandleOnFocusBoard />,
+}

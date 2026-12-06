@@ -100,6 +100,7 @@ const preview: Preview = {
             'Data States',
             'Confirm Dialog',
             'Settings Page',
+            'Responsive Tabs',
             'Portfolio Dashboard',
             'Product Landing',
             'Patient Summary',

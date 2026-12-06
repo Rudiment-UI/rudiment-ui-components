@@ -1,0 +1,14 @@
+/* Show the select below 40rem (the sm breakpoint) and the tabs from there up. */
+.responsive-tabs__tabs {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .responsive-tabs__select {
+    display: none;
+  }
+
+  .responsive-tabs__tabs {
+    display: block;
+  }
+}

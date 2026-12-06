@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
@@ -286,6 +286,52 @@ describe('KanbanCard onPress', () => {
     await user.keyboard('{Escape}')
     expect(onInner).toHaveBeenCalledTimes(1)
     expect(onPress).not.toHaveBeenCalled()
+  })
+})
+
+describe('KanbanCard handleVisibility="focus"', () => {
+  const drag = (target: Element, pointerType = 'mouse') => {
+    const at = (clientX: number) => ({ clientX, clientY: 0, button: 0, isPrimary: true, pointerType, bubbles: true })
+    fireEvent.pointerDown(target, at(0))
+    fireEvent.pointerMove(document, at(20))
+  }
+  const renderBoard = () =>
+    render(
+      <RudiKanbanBoard
+        columns={[{ id: 'todo', title: 'To Do', items: [{ id: 'card-1' }] }]}
+        onCardMove={vi.fn()}
+        renderCard={(item) => (
+          <RudiKanbanCard key={item.id} id={item.id} label="Homepage" handleVisibility="focus" onPress={vi.fn()}>
+            <button>Assign</button>
+          </RudiKanbanCard>
+        )}
+      />,
+    )
+  const dragging = () => document.querySelector('.rudi-kanban__card--dragging')
+
+  it('drags from the card itself', async () => {
+    renderBoard()
+    drag(screen.getByRole('button', { name: 'Homepage' }))
+    await waitFor(() => expect(dragging()).not.toBeNull())
+  })
+
+  it('does not drag from a control in the card, or by touch', () => {
+    renderBoard()
+    drag(screen.getByRole('button', { name: 'Assign' }))
+    expect(dragging()).toBeNull()
+    drag(screen.getByRole('button', { name: 'Homepage' }), 'touch')
+    expect(dragging()).toBeNull()
+  })
+
+  it('keeps the handle in the tab order for keyboard dragging', async () => {
+    const user = userEvent.setup()
+    const { container } = renderBoard()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Move Homepage' })).toHaveFocus()
+    await user.keyboard(' ')
+    expect(dragging()).not.toBeNull()
+    await user.keyboard('{Escape}')
+    expect(await axe(container)).toHaveNoViolations()
   })
 })
 

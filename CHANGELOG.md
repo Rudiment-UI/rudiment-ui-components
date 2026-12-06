@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A **Getting Started/Guides/Tailwind CSS** docs page: the cascade layer setup that lets utilities override components, Rudiment tokens as Tailwind utilities, and how `cn` treats custom `text-*` classes.
 - `RudiKanbanCard` takes `onPress` to open the card. The whole card becomes a button, separate from the drag handle and from any controls inside it. Token: `--rudi-component-kanban-card-hover-border`.
 - `RudiKanbanBoard` takes `renderColumnHeader` to replace a column's heading and count, and `columnsEnd` for content after the last column, such as a "New column" button. `RudiKanbanColumn` takes `renderColumnHeader` too.
+- `RudiKanbanCard` takes `handleVisibility="focus"`: the whole card drags with a mouse or pen, and the drag handle shows only on keyboard focus. Touch screens always show it, so a swipe still scrolls the board.
+- `RudiEmptyState` takes `variant="inline"`: a compact message on a filled background whose title is text, not a heading. Tokens: `--rudi-component-empty-state-inline-{bg,radius,padding-x,padding-y,gap,icon-size}`.
+- `useChartTheme` takes an optional ref to read chart colors from that element, so a `data-theme` or token override on a wrapper applies.
+- A **Patterns/Responsive Tabs** recipe: tabs that become a select on small screens.
 
 ### Changed
 

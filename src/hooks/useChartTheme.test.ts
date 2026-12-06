@@ -38,4 +38,25 @@ describe('useChartTheme', () => {
     unmount()
     expect(listeners.size).toBe(0)
   })
+
+  it('reads tokens from the ref element and follows data-theme on its ancestors', async () => {
+    const wrapper = document.createElement('div')
+    const sibling = document.createElement('div')
+    const chart = document.createElement('div')
+    wrapper.append(chart)
+    document.body.append(wrapper, sibling)
+    setToken('red')
+    chart.style.setProperty('--rudi-component-chart-axis-color', 'green')
+    const ref = { current: chart }
+    const { result } = renderHook(() => useChartTheme(ref))
+    expect(result.current.axisColor).toBe('green')
+
+    chart.style.setProperty('--rudi-component-chart-axis-color', 'purple')
+    await act(async () => sibling.setAttribute('data-theme', 'dark'))
+    expect(result.current.axisColor).toBe('green')
+    await act(async () => wrapper.setAttribute('data-theme', 'dark'))
+    expect(result.current.axisColor).toBe('purple')
+    wrapper.remove()
+    sibling.remove()
+  })
 })

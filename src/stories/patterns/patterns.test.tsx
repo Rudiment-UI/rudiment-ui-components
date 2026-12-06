@@ -9,6 +9,7 @@ import { FilterableTable } from './FilterableTable'
 import { PatientSummary } from './PatientSummary'
 import { PortfolioDashboard } from './PortfolioDashboard'
 import { ProductLanding } from './ProductLanding'
+import { ResponsiveTabs } from './ResponsiveTabs'
 import { SettingsPage } from './SettingsPage'
 import { ValidatedForm } from './ValidatedForm'
 
@@ -190,6 +191,19 @@ describe('PatientSummary recipe', () => {
 
   it('has no axe violations', async () => {
     const { container } = render(<PatientSummary />)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('ResponsiveTabs recipe', () => {
+  it('keeps the tabs and the select on one value', async () => {
+    const { container } = render(<ResponsiveTabs />)
+    await userEvent.click(screen.getByRole('tab', { name: 'Rate alerts' }))
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Get an email')
+    expect(screen.getByRole('button', { name: /Section/ })).toHaveTextContent('Rate alerts')
+    await userEvent.click(screen.getByRole('button', { name: /Section/ }))
+    await userEvent.click(screen.getByRole('option', { name: 'Rate history' }))
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('last five years')
     expect(await axe(container)).toHaveNoViolations()
   })
 })

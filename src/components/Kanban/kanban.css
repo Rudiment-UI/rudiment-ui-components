@@ -160,3 +160,28 @@
   :where(a, button, input, select, textarea, label, summary, [role='button'], [tabindex]) {
   pointer-events: auto;
 }
+
+/* Handle shown on keyboard focus only; the card itself drags. Touch keeps the handle
+   visible, because a draggable card would block scrolling. */
+@media (hover: hover) and (pointer: fine) {
+  .rudi-kanban__card--handle-on-focus {
+    position: relative;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .rudi-kanban__card--handle-on-focus > .rudi-kanban__card-handle {
+    position: absolute;
+    inset-block-start: var(--rudi-spacing-1);
+    inset-inline-end: var(--rudi-spacing-1);
+    z-index: 1;
+    margin: 0;
+    border-radius: var(--rudi-radius-sm);
+    background: var(--rudi-component-kanban-card-bg);
+  }
+
+  .rudi-kanban__card--handle-on-focus > .rudi-kanban__card-handle:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

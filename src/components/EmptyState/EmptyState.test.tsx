@@ -125,4 +125,26 @@ describe('EmptyState', () => {
       expect(root.firstElementChild).toHaveClass('rudi-empty-state__illustration')
     })
   })
+
+  it('renders a compact inline message without a heading', async () => {
+    const onPress = vi.fn()
+    const { container } = render(
+      <RudiEmptyState
+        variant="inline"
+        icon="lucide:inbox"
+        illustration="ignored.svg"
+        title="No archived notes"
+        description="Archived notes appear here."
+        action={<RudiButton onPress={onPress}>New note</RudiButton>}
+      />,
+    )
+    expect(container.firstChild).toHaveClass('rudi-empty-state--inline')
+    expect(container.firstChild).not.toHaveClass('rudi-empty-state--md')
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+    expect(screen.getByText('No archived notes')).toBeInTheDocument()
+    expect(container.querySelector('img')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'New note' }))
+    expect(onPress).toHaveBeenCalledTimes(1)
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

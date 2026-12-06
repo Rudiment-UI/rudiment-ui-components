@@ -75,3 +75,46 @@
 .rudi-icon-button--ghost:hover:not(:is(:disabled, [aria-disabled='true'])) {
   background-color: var(--rudi-component-icon-button-ghost-hover-bg);
 }
+
+.rudi-icon-button--neutral {
+  background-color: var(--rudi-component-icon-button-neutral-bg);
+  color: var(--rudi-component-icon-button-neutral-text);
+}
+.rudi-icon-button--neutral:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-icon-button-neutral-hover-bg);
+}
+
+/* Pressed (isSelected, or an aria-pressed set by the app). Each variant changes more than its hover
+   color (a ring or a border), so pressed never reads as hover, and it keeps that look under the pointer. */
+.rudi-icon-button--primary[aria-pressed='true'],
+.rudi-icon-button--primary[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-icon-button-primary-pressed-bg);
+  box-shadow:
+    inset 0 0 0 2px var(--rudi-component-icon-button-primary-pressed-bg),
+    inset 0 0 0 3px var(--rudi-component-icon-button-primary-pressed-ring);
+}
+.rudi-icon-button--secondary[aria-pressed='true'],
+.rudi-icon-button--secondary[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-icon-button-secondary-pressed-bg);
+  border-color: var(--rudi-component-icon-button-secondary-pressed-border);
+  box-shadow: inset 0 0 0 1px var(--rudi-component-icon-button-secondary-pressed-border);
+}
+.rudi-icon-button--neutral[aria-pressed='true'],
+.rudi-icon-button--neutral[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-icon-button-neutral-pressed-bg);
+  box-shadow:
+    inset 0 0 0 2px var(--rudi-component-icon-button-neutral-pressed-bg),
+    inset 0 0 0 3px var(--rudi-component-icon-button-neutral-pressed-ring);
+}
+.rudi-icon-button--destructive[aria-pressed='true'],
+.rudi-icon-button--destructive[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-icon-button-destructive-pressed-bg);
+  box-shadow:
+    inset 0 0 0 2px var(--rudi-component-icon-button-destructive-pressed-bg),
+    inset 0 0 0 3px var(--rudi-component-icon-button-destructive-pressed-ring);
+}
+.rudi-icon-button--ghost[aria-pressed='true'],
+.rudi-icon-button--ghost[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-icon-button-ghost-pressed-bg);
+  border-color: var(--rudi-component-icon-button-ghost-pressed-border);
+}

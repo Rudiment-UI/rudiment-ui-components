@@ -27,7 +27,7 @@ const meta = {
     },
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'destructive', 'ghost'],
+      options: ['primary', 'secondary', 'neutral', 'destructive', 'ghost'],
       table: { category: 'Appearance' },
     },
     size: {
@@ -48,6 +48,10 @@ const meta = {
       table: { category: 'Appearance' },
     },
     isLoading: {
+      control: 'boolean',
+      table: { category: 'State' },
+    },
+    isSelected: {
       control: 'boolean',
       table: { category: 'State' },
     },
@@ -93,7 +97,7 @@ export const Variants: Story = {
     docs: {
       description: {
         story:
-          "Use `primary` for the one action you want people to take, and only one per section; two primaries leave people unsure which is the main action. Use `secondary` for the alternatives, `destructive` for actions that can't be undone, and `ghost` for low-emphasis actions such as \"Learn more\". Ghost buttons are easy to overlook, so don't use them for anything important.",
+          "Use `primary` for the one action you want people to take, and only one per section; two primaries leave people unsure which is the main action. Use `secondary` (outlined) or `neutral` (filled) for the alternatives; pick one of the two per screen so the buttons look consistent. Use `destructive` for actions that can't be undone, and `ghost` for low-emphasis actions such as \"Learn more\". Ghost buttons are easy to overlook, so don't use them for anything important.",
       },
     },
   },
@@ -101,6 +105,7 @@ export const Variants: Story = {
     <RudiCluster space="inline">
       <RudiButton variant="primary">Save changes</RudiButton>
       <RudiButton variant="secondary">Cancel</RudiButton>
+      <RudiButton variant="neutral">Export</RudiButton>
       <RudiButton variant="destructive">Delete account</RudiButton>
       <RudiButton variant="ghost">Learn more</RudiButton>
     </RudiCluster>
@@ -231,6 +236,50 @@ export const LoadingState: Story = {
   render: () => <SaveButton />,
 }
 
+const toggleVariants = ['primary', 'secondary', 'neutral', 'destructive', 'ghost'] as const
+
+function ToggleButtons() {
+  const [pressed, setPressed] = useState<string[]>(['secondary', 'neutral'])
+  const toggle = (variant: string) =>
+    setPressed((current) =>
+      current.includes(variant) ? current.filter((v) => v !== variant) : [...current, variant],
+    )
+  return (
+    <RudiCluster space="inline">
+      {toggleVariants.map((variant) => (
+        <RudiButton
+          key={variant}
+          variant={variant}
+          isSelected={pressed.includes(variant)}
+          onPress={() => toggle(variant)}
+        >
+          {variant}
+        </RudiButton>
+      ))}
+    </RudiCluster>
+  )
+}
+
+export const ToggleButton: Story = {
+  name: 'Toggle button',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `isSelected` for a button that stays on or off, such as Bold in a toolbar or a filter. It sets `aria-pressed` and shows a pressed style in every variant, which differs from hover by a ring or border and not only by color. Keep the label the same in both states: the pressed state already tells screen readers what changed. Leave `isSelected` unset for an ordinary button. Press the buttons to try it.',
+      },
+      source: {
+        code: `const [bold, setBold] = useState(false)
+
+<RudiButton variant="secondary" isSelected={bold} onPress={() => setBold(!bold)}>
+  Bold
+</RudiButton>`,
+      },
+    },
+  },
+  render: () => <ToggleButtons />,
+}
+
 export const Disabled: Story = {
   parameters: {
     docs: {
@@ -245,6 +294,9 @@ export const Disabled: Story = {
       <RudiButton isDisabled>Save changes</RudiButton>
       <RudiButton variant="secondary" isDisabled>
         Cancel
+      </RudiButton>
+      <RudiButton variant="neutral" isDisabled>
+        Export
       </RudiButton>
     </RudiCluster>
   ),

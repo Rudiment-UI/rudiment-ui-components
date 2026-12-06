@@ -8,6 +8,9 @@ import './radio-group.css'
 /** Internal context that shares the group's selection state with `RudiRadio`. Not part of the public API. */
 export const RadioGroupContext = createContext<RadioGroupState | null>(null)
 
+/** Internal context that shares the group's `variant` with `RudiRadio`. Not part of the public API. */
+export const RadioVariantContext = createContext<'default' | 'card'>('default')
+
 /** Props for `RudiRadioGroup`. */
 export interface RudiRadioGroupProps {
   /**
@@ -30,6 +33,11 @@ export interface RudiRadioGroupProps {
    * Lays the options out in a row or a column. Also sets arrow-key behaviour for assistive tech. Unset renders vertically.
    */
   orientation?: 'horizontal' | 'vertical'
+  /**
+   * `default` shows a small radio control beside each label. `card` makes each option a bordered, fully clickable row whose border and background show the selection; the radio control stays visible. Both work in either `orientation`.
+   * @default 'default'
+   */
+  variant?: 'default' | 'card'
   /** Disables every option in the group. */
   isDisabled?: boolean
   /** Error text shown under the group. Setting it marks the group invalid. */
@@ -51,6 +59,7 @@ export interface RudiRadioGroupProps {
  * </RudiRadioGroup>
  */
 export function RudiRadioGroup(props: RudiRadioGroupProps) {
+  const { variant = 'default' } = props
   // isInvalid links the error message to the group and marks it invalid for assistive tech.
   // React Aria treats any string, '' included, as a selection and drops the other radios from the Tab order.
   const ariaProps = {
@@ -64,6 +73,7 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
 
   return (
     <RadioGroupContext.Provider value={state}>
+      <RadioVariantContext.Provider value={variant}>
       <div
         {...radioGroupProps}
         className={cn('rudi-radio-group', props.className)}
@@ -76,6 +86,7 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
             'rudi-radio-group__options',
             props.orientation === 'horizontal' &&
               'rudi-radio-group__options--horizontal',
+            variant === 'card' && 'rudi-radio-group__options--card',
           )}
         >
           {props.children}
@@ -91,6 +102,7 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
           </p>
         )}
       </div>
+      </RadioVariantContext.Provider>
     </RadioGroupContext.Provider>
   )
 }

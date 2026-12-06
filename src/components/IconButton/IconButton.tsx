@@ -14,10 +14,10 @@ export interface RudiIconButtonProps
   /** Accessible name. Required because the button has no visible text. */
   'aria-label': string
   /**
-   * Visual emphasis: `primary` for the main action, `destructive` for irreversible actions, `ghost` for low-emphasis ones.
+   * Visual emphasis: `primary` for the main action, `secondary` for an outlined supporting action, `neutral` for a filled supporting action, `destructive` for irreversible actions, `ghost` for low-emphasis ones.
    * @default 'secondary'
    */
-  variant?: 'primary' | 'secondary' | 'destructive' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'neutral' | 'destructive' | 'ghost'
   /**
    * Button height and icon size.
    * @default 'md'
@@ -28,6 +28,10 @@ export interface RudiIconButtonProps
    * @default false
    */
   isLoading?: boolean
+  /**
+   * Makes this a toggle button and sets `aria-pressed` to match: `true` shows the pressed style, `false` the normal one. Leave it unset for an ordinary button, which then has no `aria-pressed`. The label must not change with the state, because the pressed state already tells assistive tech what changed. An `aria-pressed` you pass yourself works the same and gets the same style.
+   */
+  isSelected?: boolean
   /** Extra class names, merged with the component's own classes. */
   className?: string
   /** The icon element, e.g. `<RudiIcon icon="mdi:close" />`. Must be a single element. */
@@ -48,6 +52,7 @@ export const RudiIconButton = React.forwardRef<HTMLButtonElement, RudiIconButton
       variant = 'secondary',
       size = 'md',
       isLoading = false,
+      isSelected,
       className,
       children,
       ...ariaProps
@@ -55,7 +60,11 @@ export const RudiIconButton = React.forwardRef<HTMLButtonElement, RudiIconButton
     forwardedRef,
   ) {
     const ref = useObjectRef(forwardedRef)
-    const { buttonProps } = useLoadingButton(ariaProps, isLoading, ref)
+    const { buttonProps } = useLoadingButton(
+      isSelected === undefined ? ariaProps : { ...ariaProps, 'aria-pressed': isSelected },
+      isLoading,
+      ref,
+    )
 
     return (
       <button

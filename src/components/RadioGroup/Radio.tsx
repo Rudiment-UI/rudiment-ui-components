@@ -2,7 +2,7 @@ import { forwardRef, useContext } from 'react'
 import { useRadio } from 'react-aria'
 import { useObjectRef } from '@react-aria/utils'
 import { cn } from '@/utils/cn'
-import { RadioGroupContext } from './RadioGroup'
+import { RadioGroupContext, RadioVariantContext } from './RadioGroup'
 import './radio-group.css'
 
 /** Props for `RudiRadio`. */
@@ -30,6 +30,8 @@ export const RudiRadio = forwardRef<HTMLInputElement, RudiRadioProps>(
     if (!state) {
       throw new Error('RudiRadio must be rendered inside a RudiRadioGroup.')
     }
+    const variant = useContext(RadioVariantContext)
+    const isCard = variant === 'card'
     const ref = useObjectRef(forwardedRef)
     const { inputProps, isSelected, isDisabled } = useRadio(props, state, ref)
 
@@ -38,6 +40,9 @@ export const RudiRadio = forwardRef<HTMLInputElement, RudiRadioProps>(
         className={cn(
           'rudi-radio',
           isDisabled && 'rudi-radio--disabled',
+          isCard && 'rudi-radio--card',
+          isCard && isSelected && 'rudi-radio--selected',
+          isCard && state.isInvalid && 'rudi-radio--invalid',
           props.className,
         )}
       >

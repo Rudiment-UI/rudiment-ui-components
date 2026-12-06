@@ -1,7 +1,7 @@
 import { useCheckboxGroup } from 'react-aria'
 import { useCheckboxGroupState } from 'react-stately'
 import { cn } from '@/utils/cn'
-import { CheckboxGroupContext } from './CheckboxGroupContext'
+import { CheckboxGroupContext, CheckboxVariantContext } from './CheckboxGroupContext'
 import './checkbox.css'
 
 /** Props for `RudiCheckboxGroup`. */
@@ -20,6 +20,11 @@ export interface RudiCheckboxGroupProps {
   defaultValue?: string[]
   /** Called with the full array of checked values (not an event) whenever one changes. */
   onChange?: (value: string[]) => void
+  /**
+   * `chip` renders each checkbox as a pill that shows a check when selected, and wraps the chips in a row. The group passes it to every checkbox inside.
+   * @default 'default'
+   */
+  variant?: 'default' | 'chip'
   /** Disables every checkbox in the group. */
   isDisabled?: boolean
   /** Error text shown under the group. Setting it marks the group invalid. */
@@ -41,6 +46,7 @@ export interface RudiCheckboxGroupProps {
  * </RudiCheckboxGroup>
  */
 export function RudiCheckboxGroup(props: RudiCheckboxGroupProps) {
+  const { variant = 'default' } = props
   // isInvalid links the error message to the group and marks it invalid for assistive tech.
   const ariaProps = { ...props, isInvalid: !!props.errorMessage }
   const state = useCheckboxGroupState(ariaProps)
@@ -49,6 +55,7 @@ export function RudiCheckboxGroup(props: RudiCheckboxGroupProps) {
 
   return (
     <CheckboxGroupContext.Provider value={state}>
+    <CheckboxVariantContext.Provider value={variant}>
     <div
       {...groupProps}
       className={cn('rudi-checkbox-group', props.className)}
@@ -56,7 +63,11 @@ export function RudiCheckboxGroup(props: RudiCheckboxGroupProps) {
       <span {...labelProps} className="rudi-checkbox-group__label">
         {props.label}
       </span>
-      {props.children}
+      {variant === 'chip' ? (
+        <div className="rudi-checkbox-group__chips">{props.children}</div>
+      ) : (
+        props.children
+      )}
       {props.description && !props.errorMessage && (
         <p
           {...descriptionProps}
@@ -71,6 +82,7 @@ export function RudiCheckboxGroup(props: RudiCheckboxGroupProps) {
         </p>
       )}
     </div>
+    </CheckboxVariantContext.Provider>
     </CheckboxGroupContext.Provider>
   )
 }

@@ -36,3 +36,44 @@
 .rudi-stat-card__delta--neutral {
   color: var(--rudi-component-stat-card-delta-neutral-color);
 }
+
+/* Filled: the same card on a raised background instead of a border. */
+.rudi-stat-card.rudi-stat-card--filled {
+  background-color: var(--rudi-component-stat-card-filled-bg);
+}
+
+/* Inverse: inverts against the page. The text and delta colors are chosen for this background, and a
+   RudiSparkline child is pointed at them so its line does not vanish into the panel. */
+.rudi-stat-card.rudi-stat-card--inverse {
+  background-color: var(--rudi-component-stat-card-inverse-bg);
+  --rudi-component-sparkline-neutral-color: var(--rudi-component-stat-card-inverse-label-color);
+  --rudi-component-sparkline-threshold-color: var(--rudi-component-stat-card-inverse-label-color);
+  --rudi-component-sparkline-brand-color: var(--rudi-component-stat-card-inverse-value-color);
+  --rudi-component-sparkline-success-color: var(--rudi-component-stat-card-inverse-delta-up-color);
+  --rudi-component-sparkline-error-color: var(--rudi-component-stat-card-inverse-delta-down-color);
+}
+
+.rudi-stat-card--inverse .rudi-stat-card__label {
+  color: var(--rudi-component-stat-card-inverse-label-color);
+}
+
+.rudi-stat-card--inverse .rudi-stat-card__value {
+  color: var(--rudi-component-stat-card-inverse-value-color);
+}
+
+.rudi-stat-card--inverse .rudi-stat-card__delta--up {
+  color: var(--rudi-component-stat-card-inverse-delta-up-color);
+}
+
+.rudi-stat-card--inverse .rudi-stat-card__delta--down {
+  color: var(--rudi-component-stat-card-inverse-delta-down-color);
+}
+
+.rudi-stat-card--inverse .rudi-stat-card__delta--neutral {
+  color: var(--rudi-component-stat-card-inverse-delta-neutral-color);
+}
+
+/* Plain text passed as children inherits the label color instead of the page's text color. */
+.rudi-stat-card--inverse .rudi-stat-card__extra {
+  color: var(--rudi-component-stat-card-inverse-label-color);
+}

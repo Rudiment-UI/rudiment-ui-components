@@ -1,3 +1,4 @@
+import { cloneElement } from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
@@ -7,8 +8,10 @@ vi.mock('recharts', async () => {
   const actual = await vi.importActual<typeof import('recharts')>('recharts')
   return {
     ...actual,
-    ResponsiveContainer: ({ children }: { children: React.ReactNode }) => (
-      <div style={{ width: 500, height: 300 }}>{children}</div>
+    ResponsiveContainer: ({ children }: { children: React.ReactElement<{ width?: number; height?: number }> }) => (
+      <div style={{ width: 500, height: 300 }}>
+        {cloneElement(children, { width: 500, height: 300 })}
+      </div>
     ),
   }
 })
@@ -61,5 +64,50 @@ describe('DonutChart', () => {
   it('does not render a live region for hover tooltips', () => {
     const { container } = render(<RudiDonutChart data={sampleData} label="Device breakdown" />)
     expect(container.querySelector('[aria-live]')).toBeNull()
+  })
+
+  it('uses a slice color in the legend and falls back to the theme by position', () => {
+    const { container } = render(
+      <RudiDonutChart
+        data={[
+          { name: 'A', value: 1, color: 'rgb(1, 2, 3)' },
+          { name: 'B', value: 1 },
+        ]}
+        label="Colors"
+      />,
+    )
+    const swatches = [...container.querySelectorAll('.recharts-legend-item .recharts-legend-icon')]
+    const fills = swatches.map((el) => el.getAttribute('fill'))
+    expect(fills).toHaveLength(2)
+    expect(fills[0]).toBe('rgb(1, 2, 3)')
+    expect(fills[1]).not.toBe('rgb(1, 2, 3)')
+    expect(fills[1]).toBeTruthy()
+  })
+
+  it('gives screen readers the center content once, outside the hidden graphic', () => {
+    const { container } = render(
+      <RudiDonutChart data={sampleData} label="Device breakdown" centerContent={<strong>800 visits</strong>} />,
+    )
+    const graphic = screen.getByRole('img', { name: 'Device breakdown' })
+    // Drawn inside the ring...
+    expect(within(graphic).getByText('800 visits')).toBeInTheDocument()
+    // ...and once more, visually hidden, where assistive technology can reach it.
+    const copies = screen.getAllByText('800 visits')
+    expect(copies).toHaveLength(2)
+    const reachable = copies.filter((el) => !graphic.contains(el))
+    expect(reachable).toHaveLength(1)
+    expect(container.querySelector('.rudi-donut-chart__center')).toBeInTheDocument()
+  })
+
+  it('renders no center content by default', () => {
+    const { container } = render(<RudiDonutChart data={sampleData} label="Plain" />)
+    expect(container.querySelector('.rudi-donut-chart__center')).toBeNull()
+  })
+
+  it('has no accessibility violations with center content', async () => {
+    const { container } = render(
+      <RudiDonutChart data={sampleData} label="Device breakdown" centerContent="800 visits" />,
+    )
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

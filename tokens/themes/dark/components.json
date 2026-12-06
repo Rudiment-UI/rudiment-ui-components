@@ -23,7 +23,12 @@
     },
     "stat-card": {
       "delta-up-color": { "$value": "{color.green.400}" },
-      "delta-down-color": { "$value": "{color.red.400}" }
+      "delta-down-color": { "$value": "{color.red.400}" },
+      "inverse-label-color": { "$value": "{color.neutral.600}" },
+      "inverse-value-color": { "$value": "{color.neutral.900}" },
+      "inverse-delta-up-color": { "$value": "{color.green.700}" },
+      "inverse-delta-down-color": { "$value": "{color.red.700}" },
+      "inverse-delta-neutral-color": { "$value": "{color.neutral.600}" }
     },
     "table": {
       "row-hover-bg": { "$value": "{color.neutral.700}" }

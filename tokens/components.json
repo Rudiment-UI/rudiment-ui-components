@@ -318,6 +318,30 @@
       "value-font-size": { "$value": "{font.size.sm}" },
       "value-color": { "$value": "{color.text.subtle}" }
     },
+    "stacked-bar": {
+      "gap": { "$value": "{spacing.2}" },
+      "label-font-size": { "$value": "{font.size.sm}" },
+      "label-color": { "$value": "{color.text.default}" },
+      "track-bg": { "$value": "{color.background.surface-raised}" },
+      "track-radius": { "$value": "{radius.full}" },
+      "track-height-sm": { "$value": "0.5rem" },
+      "track-height-md": { "$value": "0.75rem" },
+      "segment-gap": { "$value": "2px" },
+      "segment-min-size": { "$value": "0.25rem" },
+      "legend-gap": { "$value": "{spacing.1}" },
+      "legend-font-size": { "$value": "{font.size.sm}" },
+      "legend-label-color": { "$value": "{color.text.default}" },
+      "legend-value-color": { "$value": "{color.text.subtle}" },
+      "swatch-size": { "$value": "0.625rem" },
+      "series-1": { "$value": "{color.dataviz.series-1}" },
+      "series-2": { "$value": "{color.dataviz.series-2}" },
+      "series-3": { "$value": "{color.dataviz.series-3}" },
+      "series-4": { "$value": "{color.dataviz.series-4}" },
+      "series-5": { "$value": "{color.dataviz.series-5}" },
+      "series-6": { "$value": "{color.dataviz.series-6}" },
+      "series-7": { "$value": "{color.dataviz.series-7}" },
+      "series-8": { "$value": "{color.dataviz.series-8}" }
+    },
     "avatar": {
       "size-sm": { "$value": "2rem" },
       "size-md": { "$value": "2.5rem" },
@@ -360,7 +384,14 @@
       "delta-font-weight": { "$value": "{font.weight.medium}" },
       "delta-up-color": { "$value": "{color.feedback.success-text}" },
       "delta-down-color": { "$value": "{color.feedback.error-text}" },
-      "delta-neutral-color": { "$value": "{color.text.subtle}" }
+      "delta-neutral-color": { "$value": "{color.text.subtle}" },
+      "filled-bg": { "$value": "{color.background.surface-raised}" },
+      "inverse-bg": { "$value": "{color.background.inverted}" },
+      "inverse-label-color": { "$value": "{color.neutral.300}" },
+      "inverse-value-color": { "$value": "{color.text.on-inverted}" },
+      "inverse-delta-up-color": { "$value": "{color.green.400}" },
+      "inverse-delta-down-color": { "$value": "{color.red.100}" },
+      "inverse-delta-neutral-color": { "$value": "{color.neutral.300}" }
     },
     "nav-item": {
       "padding-y": { "$value": "{spacing.2}" },
@@ -396,6 +427,7 @@
       "tooltip-radius": { "$value": "{radius.md}" },
       "tooltip-padding": { "$value": "{spacing.2}" },
       "tooltip-font-size": { "$value": "{font.size.xs}" },
+      "area-fill-opacity": { "$value": "0.15" },
       "padding": { "$value": "{spacing.4}" }
     },
     "circular-progress": {
@@ -900,6 +932,13 @@
       "connector-color": { "$value": "{color.border.default}" },
       "connector-filled-color": { "$value": "{color.brand.primary}" },
       "connector-thickness": { "$value": "2px" },
+      "segment-height-sm": { "$value": "0.25rem" },
+      "segment-height-md": { "$value": "0.375rem" },
+      "segment-gap": { "$value": "{spacing.1}" },
+      "segment-bg": { "$value": "{color.border.default}" },
+      "segment-filled-bg": { "$value": "{color.brand.primary}" },
+      "segment-error-bg": { "$value": "{color.feedback.error}" },
+      "segment-error-stripe-bg": { "$value": "{color.background.surface}" },
       "content-gap": { "$value": "{spacing.2}" },
       "label-color": { "$value": "{color.text.subtle}" },
       "label-active-color": { "$value": "{color.text.default}" },

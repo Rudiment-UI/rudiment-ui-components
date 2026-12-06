@@ -1,3 +1,4 @@
+import { VisuallyHidden } from 'react-aria'
 import { cn } from '@/utils/cn'
 import { RudiIcon } from '@/components/Icon/Icon'
 import './stepper.css'
@@ -33,12 +34,30 @@ export interface RudiStepperProps {
    */
   orientation?: 'horizontal' | 'vertical'
   /**
-   * Size of the step nodes and text.
+   * `default` shows a node and label per step. `segments` is a compact row of bars, one per step, with no visible labels, for a wizard or onboarding where the step count matters more than the names.
+   * In `segments` the labels, descriptions and statuses are visually hidden but still read by screen readers, and `orientation` is ignored: the bars always run in a row. An `error` step is striped as well as colored, so it does not rely on color alone.
+   * @default 'default'
+   */
+  variant?: 'default' | 'segments'
+  /**
+   * Size of the step nodes and text, or the thickness of the bars in the `segments` variant.
    * @default 'md'
    */
   size?: 'sm' | 'md'
+  /**
+   * Text read after each step's label in the `segments` variant, where status is otherwise only shown by color. Override it to translate. Steps without a status read as `upcoming`. Not used in the `default` variant.
+   * @default { complete: 'Complete', current: 'Current', upcoming: 'Upcoming', error: 'Error' }
+   */
+  statusLabels?: Partial<Record<RudiStepStatus, string>>
   /** Extra class names, merged with the component's own classes rather than replacing them. */
   className?: string
+}
+
+const DEFAULT_STATUS_LABELS: Record<RudiStepStatus, string> = {
+  complete: 'Complete',
+  current: 'Current',
+  upcoming: 'Upcoming',
+  error: 'Error',
 }
 
 function nodeContent(step: RudiStepperStep, index: number) {
@@ -51,7 +70,7 @@ function nodeContent(step: RudiStepperStep, index: number) {
 
 /**
  * Ordered list of steps that shows progress through a multi-step process. Display only: it has no internal state or navigation, so set each step's `status` from your own state.
- * The step with `status: 'current'` or `'error'` gets `aria-current="step"`; steps without a status are treated as `upcoming`.
+ * The `segments` variant shows the same steps as a compact row of bars. The step with `status: 'current'` or `'error'` gets `aria-current="step"`; steps without a status are treated as `upcoming`.
  * @example
  * ```tsx
  * <RudiStepper
@@ -66,9 +85,36 @@ function nodeContent(step: RudiStepperStep, index: number) {
 export function RudiStepper({
   steps,
   orientation = 'horizontal',
+  variant = 'default',
   size = 'md',
+  statusLabels,
   className,
 }: RudiStepperProps) {
+  if (variant === 'segments') {
+    const labels = { ...DEFAULT_STATUS_LABELS, ...statusLabels }
+    return (
+      <ol className={cn('rudi-stepper', 'rudi-stepper--segments', `rudi-stepper--${size}`, className)}>
+        {steps.map((step, i) => {
+          const status = step.status ?? 'upcoming'
+          const active = status === 'current' || status === 'error'
+          return (
+            <li
+              key={`${step.label}-${i}`}
+              className={cn('rudi-stepper__step', `rudi-stepper__step--${status}`)}
+              aria-current={active ? 'step' : undefined}
+            >
+              <span className="rudi-stepper__segment" aria-hidden="true" />
+              <VisuallyHidden>
+                {step.label}, {labels[status]}
+                {step.description ? `. ${step.description}` : ''}
+              </VisuallyHidden>
+            </li>
+          )
+        })}
+      </ol>
+    )
+  }
+
   return (
     <ol
       className={cn(

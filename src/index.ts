@@ -147,6 +147,9 @@ export type { RudiAvatarProps } from './components/Avatar/Avatar'
 export { RudiStatCard } from './components/StatCard/StatCard'
 export type { RudiStatCardProps } from './components/StatCard/StatCard'
 
+export { RudiStackedBar } from './components/StackedBar/StackedBar'
+export type { RudiStackedBarProps, RudiStackedBarSegment } from './components/StackedBar/StackedBar'
+
 export { RudiNavItem } from './components/NavItem/NavItem'
 export type { RudiNavItemProps } from './components/NavItem/NavItem'
 
@@ -155,6 +158,7 @@ export type { RudiCircularProgressProps } from './components/CircularProgress/Ci
 
 export { RudiBarChart } from './components/Charts/BarChart/BarChart'
 export type { RudiBarChartProps } from './components/Charts/BarChart/BarChart'
+export type { RudiChartTooltipPayload, RudiChartTooltipItem } from './components/Charts/ChartTooltip'
 
 export { RudiLineChart } from './components/Charts/LineChart/LineChart'
 export type { RudiLineChartProps, RudiChartReferenceLine } from './components/Charts/LineChart/LineChart'

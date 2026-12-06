@@ -21,6 +21,12 @@ export interface RudiStatCardProps {
    * Screen-reader text for the trend, read before `delta`. Defaults to "Increased", "Decreased" or "No change" by `trend`.
    */
   trendLabel?: string
+  /**
+   * Surface of the card. `outlined` has a border on the page surface. `filled` has a quiet raised background and no border.
+   * `inverse` is a high-emphasis panel that inverts against the page: dark on the light themes, light on the dark themes. Label, value, delta and a `RudiSparkline` child are recolored to stay readable on it.
+   * @default 'outlined'
+   */
+  variant?: 'outlined' | 'filled' | 'inverse'
   /** Extra content below the value, such as a `RudiSparkline`. */
   children?: React.ReactNode
   /** Extra class names, merged with the component's own classes rather than replacing them. */
@@ -40,7 +46,7 @@ const TREND_LABEL = {
 } as const
 
 /**
- * Outlined card showing one headline metric with an optional change indicator. Built on `RudiCard`.
+ * Card showing one headline metric with an optional change indicator, outlined by default. Built on `RudiCard`.
  * The trend is shown by color and an icon, and announced to screen readers (see `trendLabel`).
  * @example
  * ```tsx
@@ -53,14 +59,15 @@ export function RudiStatCard({
   delta,
   trend = 'neutral',
   trendLabel,
+  variant = 'outlined',
   children,
   className,
 }: RudiStatCardProps) {
   return (
     <RudiCard
-      variant="outlined"
+      variant={variant === 'outlined' ? 'outlined' : 'default'}
       padding="md"
-      className={cn('rudi-stat-card', className)}
+      className={cn('rudi-stat-card', variant !== 'outlined' && `rudi-stat-card--${variant}`, className)}
     >
       <RudiCard.Body>
         <span className="rudi-stat-card__label">{label}</span>

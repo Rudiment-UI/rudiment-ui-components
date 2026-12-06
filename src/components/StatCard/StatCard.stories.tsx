@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { RudiStatCard } from './StatCard'
 import { RudiGrid } from '../../layouts/Grid/Grid'
+import { RudiSparkline } from '../Charts/Sparkline/Sparkline'
 
 const meta = {
   title: 'Components/Data/StatCard',
@@ -32,6 +33,11 @@ const meta = {
     delta: {
       control: 'text',
       table: { category: 'Content' },
+    },
+    variant: {
+      control: 'select',
+      options: ['outlined', 'filled', 'inverse'],
+      table: { category: 'Appearance' },
     },
     trend: {
       control: 'select',
@@ -147,4 +153,49 @@ export const WithContext: Story = {
       </span>
     ),
   },
+}
+
+export const Variants: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `outlined` for a grid of equal metrics, `filled` for a quieter card without a border, and `inverse` for the one figure the page is about. `inverse` flips against the page, so it is dark on the light themes and light on the dark ones. Delta colors and a `RudiSparkline` child adapt to each.',
+      },
+    },
+  },
+  render: (args) => (
+    <RudiGrid minCellWidth="14rem" space="content">
+      {(['outlined', 'filled', 'inverse'] as const).map((variant) => (
+        <RudiStatCard key={variant} {...args} variant={variant} label={`Balance (${variant})`}>
+          <RudiSparkline
+            label="Balance over 7 days"
+            data={[12, 14, 13, 17, 16, 19, 22]}
+            tone={args.trend === 'down' ? 'error' : 'success'}
+          />
+        </RudiStatCard>
+      ))}
+    </RudiGrid>
+  ),
+}
+
+export const InverseTrends: Story = {
+  name: 'Inverse trends',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'On the `inverse` variant the up, down and neutral deltas each keep their own color, and the trend icon and screen reader text stay as on the other variants.',
+      },
+    },
+  },
+  render: () => (
+    <RudiGrid minCellWidth="14rem" space="content">
+      <RudiStatCard variant="inverse" label="Revenue" value="$48,200" delta="+4.2%" trend="up" />
+      <RudiStatCard variant="inverse" label="Refunds" value="$1,020" delta="-8%" trend="down" />
+      <RudiStatCard variant="inverse" label="Orders" value="312" delta="0%" trend="neutral">
+        <span>vs. last 30 days</span>
+      </RudiStatCard>
+    </RudiGrid>
+  ),
 }

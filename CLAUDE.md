@@ -100,7 +100,7 @@ The Figma file at https://www.figma.com/design/V93jRQlhWfmp4UzH4ylguX mirrors th
 - A new component → a Figma page and component set for it, following the existing pages.
 - The mark or brand colors in `brand.ts` → `Logo/Mark` and `Logo/Lockup`.
 
-**Releases ship the file.** `src/docs/Figma.mdx` (Getting Started/Figma) links to `.storybook/public/figma/rudiment-ui-<version>.fig`, and `.storybook/docs/figmaFile.test.ts` fails unless that folder holds exactly one `.fig`, named for the `package.json` version. On a version bump, update the Cover's two version stamps (`DESIGN SYSTEM · v…` and the `v…` tag), then have the user export the file (File → Save local copy; the Figma API can't) and replace the old `.fig`.
+**Releases ship the file.** `src/docs/Figma.mdx` (Getting Started/Figma) links to `.storybook/public/figma/rudiment-ui-<version>.fig`, and `.storybook/docs/figmaFile.test.ts` fails unless that folder holds exactly one `.fig`, named for the `package.json` version. On a version bump, update the Cover's two version stamps (`DESIGN SYSTEM · v…` and the `v…` tag), then have the user export the file (File → Save local copy; the Figma API can't) and replace the old `.fig`. Re-export the Cover frame to `.storybook/public/figma/cover.webp` too: the Figma page shows it, version stamp included.
 
 Bugs where code and Figma disagree count too: fix the side that's wrong. Screenshot every Figma component you change. If a change has no Figma counterpart (tests, docs, build tooling), say so in the summary. There is no Code Connect: the team's plan doesn't include it.
 

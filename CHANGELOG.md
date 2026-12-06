@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The **Getting Started/Figma** docs page shows the Figma library's Cover page.
+
 ## [0.14.0] - 2026-12-05
 
 ### Added

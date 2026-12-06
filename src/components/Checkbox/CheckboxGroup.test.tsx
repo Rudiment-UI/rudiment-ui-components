@@ -159,3 +159,96 @@ describe('CheckboxGroup', () => {
     expect(screen.getByRole('group', { name: 'Toppings' })).toHaveAttribute('id', 'toppings')
   })
 })
+
+describe('Checkbox chip variant', () => {
+  function Topics(props: Partial<React.ComponentProps<typeof RudiCheckboxGroup>>) {
+    return (
+      <RudiCheckboxGroup label="Topics" variant="chip" {...props}>
+        <RudiCheckbox value="sleep">Sleep</RudiCheckbox>
+        <RudiCheckbox value="focus">Focus</RudiCheckbox>
+      </RudiCheckboxGroup>
+    )
+  }
+  const chipOf = (name: string) => screen.getByRole('checkbox', { name }).closest('label')
+
+  it('renders the default markup when no variant is set', () => {
+    const { container } = render(
+      <RudiCheckboxGroup label="Topics">
+        <RudiCheckbox value="sleep">Sleep</RudiCheckbox>
+      </RudiCheckboxGroup>,
+    )
+    expect(container.querySelector('.rudi-checkbox--chip')).toBeNull()
+    expect(container.querySelector('.rudi-checkbox-group__chips')).toBeNull()
+  })
+
+  it('passes the chip variant from the group to every checkbox and wraps them in a row', () => {
+    const { container } = render(<Topics />)
+    expect(chipOf('Sleep')).toHaveClass('rudi-checkbox--chip')
+    expect(chipOf('Focus')).toHaveClass('rudi-checkbox--chip')
+    expect(container.querySelector('.rudi-checkbox-group__chips')).toContainElement(chipOf('Sleep'))
+  })
+
+  it('toggles the selected class and reports the array', async () => {
+    const onChange = vi.fn()
+    render(<Topics defaultValue={['sleep']} onChange={onChange} />)
+    expect(chipOf('Sleep')).toHaveClass('rudi-checkbox--selected')
+    expect(chipOf('Focus')).not.toHaveClass('rudi-checkbox--selected')
+    await userEvent.click(screen.getByText('Focus'))
+    expect(onChange).toHaveBeenCalledWith(['sleep', 'focus'])
+    expect(chipOf('Focus')).toHaveClass('rudi-checkbox--selected')
+  })
+
+  it('toggles from the keyboard with Space', async () => {
+    render(<Topics />)
+    await userEvent.tab()
+    await userEvent.keyboard(' ')
+    expect(screen.getByRole('checkbox', { name: 'Sleep' })).toBeChecked()
+  })
+
+  it('keeps the check element in every chip so the layout does not jump', () => {
+    const { container } = render(<Topics defaultValue={['sleep']} />)
+    expect(container.querySelectorAll('.rudi-checkbox__control')).toHaveLength(2)
+  })
+
+  it('marks chips invalid with the group error', () => {
+    render(<Topics errorMessage="Pick one." />)
+    expect(chipOf('Sleep')).toHaveClass('rudi-checkbox--invalid')
+  })
+
+  it('disables chips with the group', () => {
+    render(<Topics isDisabled />)
+    expect(chipOf('Sleep')).toHaveClass('rudi-checkbox--disabled')
+    expect(screen.getByRole('checkbox', { name: 'Sleep' })).toBeDisabled()
+  })
+
+  it('supports a standalone chip, including indeterminate and errors', () => {
+    render(
+      <>
+        <RudiCheckbox variant="chip" isIndeterminate>
+          Some
+        </RudiCheckbox>
+        <RudiCheckbox variant="chip" errorMessage="Required.">
+          Terms
+        </RudiCheckbox>
+      </>,
+    )
+    expect(chipOf('Some')).toHaveClass('rudi-checkbox--chip', 'rudi-checkbox--mixed')
+    expect(chipOf('Terms')).toHaveClass('rudi-checkbox--invalid')
+  })
+
+  it('lets a checkbox override the group variant', () => {
+    render(
+      <RudiCheckboxGroup label="Topics" variant="chip">
+        <RudiCheckbox value="a" variant="default">
+          A
+        </RudiCheckbox>
+      </RudiCheckboxGroup>,
+    )
+    expect(chipOf('A')).not.toHaveClass('rudi-checkbox--chip')
+  })
+
+  it('has no axe violations', async () => {
+    const { container } = render(<Topics defaultValue={['sleep']} errorMessage="Pick one." />)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

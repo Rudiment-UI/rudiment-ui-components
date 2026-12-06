@@ -1,0 +1,7 @@
+- **Do** use it to choose one option from two to six short options that change a view in place, such as a chart range (`1D`, `1W`, `1M`, `1Y`) or a list density
+- **Do** keep labels short, ideally one word, so the segments stay about the same width
+- **Do** use `labelHidden` when the segments explain themselves. The label stays the accessible name.
+- **Do** give an icon-only segment an `aria-label`. An icon alone has no name.
+- **Don't** use it to switch between sections of a page. Use **Tabs**, which have panels and their own keyboard model.
+- **Don't** use it for a setting that applies on submit. Use **RadioGroup** for form fields with long labels or descriptions.
+- **Don't** use it for more than one selection. Use **CheckboxGroup** with the `chip` variant.

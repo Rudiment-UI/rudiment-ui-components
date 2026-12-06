@@ -1,5 +1,15 @@
 {
   "component": {
+    "button": {
+      "neutral-bg": { "$value": "{color.neutral.700}" },
+      "neutral-hover-bg": { "$value": "{color.neutral.600}" },
+      "neutral-pressed-bg": { "$value": "{color.neutral.600}" }
+    },
+    "icon-button": {
+      "neutral-bg": { "$value": "{color.neutral.700}" },
+      "neutral-hover-bg": { "$value": "{color.neutral.600}" },
+      "neutral-pressed-bg": { "$value": "{color.neutral.600}" }
+    },
     "tooltip": {
       "bg": { "$value": "{color.neutral.200}" },
       "text": { "$value": "{color.neutral.900}" }

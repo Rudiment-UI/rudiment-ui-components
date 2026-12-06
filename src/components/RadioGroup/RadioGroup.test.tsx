@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { RudiRadioGroup } from './RadioGroup'
 import { RudiRadio } from './Radio'
 
@@ -141,5 +142,132 @@ describe('RadioGroup', () => {
     )
     expect(screen.getByRole('radio', { name: 'Express' })).toHaveAttribute('tabindex', '0')
     expect(screen.getByRole('radio', { name: 'Standard' })).toHaveAttribute('tabindex', '-1')
+  })
+})
+
+describe('RadioGroup card variant', () => {
+  it('renders the default markup with no card classes', () => {
+    const { container } = render(<RudiRadioGroup label="Shipping">{options}</RudiRadioGroup>)
+    expect(container.querySelector('.rudi-radio--card')).toBeNull()
+    expect(container.querySelector('.rudi-radio-group__options--card')).toBeNull()
+    expect(container.querySelector('.rudi-radio--selected')).toBeNull()
+  })
+
+  it('gives every radio the card class', () => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping" variant="card">
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(container.querySelectorAll('.rudi-radio--card')).toHaveLength(2)
+    expect(container.querySelector('.rudi-radio-group__options')).toHaveClass('rudi-radio-group__options--card')
+  })
+
+  it('marks only the selected card, and updates on click', async () => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping" variant="card" defaultValue="standard">
+        {options}
+      </RudiRadioGroup>,
+    )
+    const cards = () => container.querySelectorAll('.rudi-radio--card')
+    expect(cards()[0]).toHaveClass('rudi-radio--selected')
+    expect(cards()[1]).not.toHaveClass('rudi-radio--selected')
+    await userEvent.click(screen.getByText('Express'))
+    expect(cards()[1]).toHaveClass('rudi-radio--selected')
+    expect(cards()[0]).not.toHaveClass('rudi-radio--selected')
+  })
+
+  it('selects by clicking anywhere on the card, including rich content', async () => {
+    const onChange = vi.fn()
+    render(
+      <RudiRadioGroup label="Plan" variant="card" onChange={onChange}>
+        <RudiRadio value="pro">
+          <span>Pro</span>
+          <span>Supporting text</span>
+        </RudiRadio>
+      </RudiRadioGroup>,
+    )
+    await userEvent.click(screen.getByText('Supporting text'))
+    expect(onChange).toHaveBeenCalledWith('pro')
+  })
+
+  it('keeps the radio control visible in the card', () => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping" variant="card">
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(container.querySelectorAll('.rudi-radio__control')).toHaveLength(2)
+  })
+
+  it('moves the selection with the arrow keys', async () => {
+    render(
+      <RudiRadioGroup label="Shipping" variant="card" defaultValue="standard">
+        {options}
+      </RudiRadioGroup>,
+    )
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(screen.getByRole('radio', { name: 'Express' })).toBeChecked()
+  })
+
+  it('marks every card invalid when the group has an error, and not otherwise', () => {
+    const { container, rerender } = render(
+      <RudiRadioGroup label="Shipping" variant="card" errorMessage="Pick one.">
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(container.querySelectorAll('.rudi-radio--invalid')).toHaveLength(2)
+    rerender(
+      <RudiRadioGroup label="Shipping" variant="card">
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(container.querySelector('.rudi-radio--invalid')).toBeNull()
+  })
+
+  it('disables every card in a disabled group and one card on its own', () => {
+    const { container, rerender } = render(
+      <RudiRadioGroup label="Shipping" variant="card" isDisabled>
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(container.querySelectorAll('.rudi-radio--disabled')).toHaveLength(2)
+    rerender(
+      <RudiRadioGroup label="Shipping" variant="card">
+        <RudiRadio value="a">A</RudiRadio>
+        <RudiRadio value="b" isDisabled>
+          B
+        </RudiRadio>
+      </RudiRadioGroup>,
+    )
+    expect(container.querySelectorAll('.rudi-radio--disabled')).toHaveLength(1)
+  })
+
+  it('works horizontally', () => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping" variant="card" orientation="horizontal">
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(container.querySelector('.rudi-radio-group__options')).toHaveClass(
+      'rudi-radio-group__options--card',
+      'rudi-radio-group__options--horizontal',
+    )
+  })
+
+  it('still throws when a radio is used outside a group', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(() => render(<RudiRadio value="a">A</RudiRadio>)).toThrow(/inside a RudiRadioGroup/)
+    error.mockRestore()
+  })
+
+  it('has no axe violations', async () => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping" variant="card" defaultValue="standard" errorMessage="Pick one.">
+        {options}
+      </RudiRadioGroup>,
+    )
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

@@ -3,7 +3,7 @@ import { useCheckbox, useCheckboxGroupItem } from 'react-aria'
 import { useObjectRef } from '@react-aria/utils'
 import { useToggleState } from 'react-stately'
 import type { CheckboxGroupState } from 'react-stately'
-import { CheckboxGroupContext } from './CheckboxGroupContext'
+import { CheckboxGroupContext, CheckboxVariantContext } from './CheckboxGroupContext'
 import { cn } from '@/utils/cn'
 import './checkbox.css'
 
@@ -29,6 +29,11 @@ export interface RudiCheckboxProps {
    * Called with the new checked state (a boolean, not an event) for a standalone checkbox.
    */
   onChange?: (isSelected: boolean) => void
+  /**
+   * `default` shows a square box beside the label. `chip` shows a pill whose fill and border change when selected, with a check that has space reserved so nothing moves on toggle. Inside a `RudiCheckboxGroup` the group's `variant` applies; set it here for a standalone checkbox.
+   * @default 'default'
+   */
+  variant?: 'default' | 'chip'
   /** Disables the checkbox. */
   isDisabled?: boolean
   /**
@@ -49,17 +54,24 @@ interface CheckboxViewProps {
   props: RudiCheckboxProps
   inputProps: React.InputHTMLAttributes<HTMLInputElement>
   isSelected: boolean
+  isInvalid?: boolean
   inputRef: React.RefObject<HTMLInputElement | null>
 }
 
-function CheckboxView({ props, inputProps, isSelected, inputRef }: CheckboxViewProps) {
+function CheckboxView({ props, inputProps, isSelected, isInvalid, inputRef }: CheckboxViewProps) {
+  const groupVariant = useContext(CheckboxVariantContext)
+  const isChip = (props.variant ?? groupVariant) === 'chip'
   const errorId = useId()
   const hasError = !!props.errorMessage
   const control = (
     <label
       className={cn(
         'rudi-checkbox',
-        props.isDisabled && 'rudi-checkbox--disabled',
+        (props.isDisabled || inputProps.disabled) && 'rudi-checkbox--disabled',
+        isChip && 'rudi-checkbox--chip',
+        isChip && isSelected && 'rudi-checkbox--selected',
+        isChip && props.isIndeterminate && 'rudi-checkbox--mixed',
+        isChip && (hasError || isInvalid) && 'rudi-checkbox--invalid',
         !hasError && props.className,
       )}
     >
@@ -97,7 +109,7 @@ const GroupedCheckbox = forwardRef<HTMLInputElement, RudiCheckboxProps & { group
   function GroupedCheckbox({ group, ...props }, forwardedRef) {
     const ref = useObjectRef(forwardedRef)
     const { inputProps } = useCheckboxGroupItem({ ...props, value: props.value ?? '' }, group, ref)
-    return <CheckboxView props={props} inputProps={inputProps} isSelected={group.isSelected(props.value ?? '')} inputRef={ref} />
+    return <CheckboxView props={props} inputProps={inputProps} isSelected={group.isSelected(props.value ?? '')} isInvalid={group.isInvalid} inputRef={ref} />
   },
 )
 

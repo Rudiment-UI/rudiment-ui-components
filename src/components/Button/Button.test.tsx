@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
+import { useState } from 'react'
 import { describe, it, expect } from 'vitest'
 import { RudiButton } from './Button'
 
@@ -100,5 +101,60 @@ describe('Button link props', () => {
     // @ts-expect-error RudiButton always renders a <button>, so href is not accepted
     const button = <RudiButton href="/x">Go</RudiButton>
     expect(button).toBeTruthy()
+  })
+})
+
+describe('Button variants and pressed state', () => {
+  it('has no aria-pressed by default', () => {
+    render(<RudiButton>Bold</RudiButton>)
+    expect(screen.getByRole('button')).not.toHaveAttribute('aria-pressed')
+  })
+
+  it('sets aria-pressed from isSelected, true and false', () => {
+    const { rerender } = render(<RudiButton isSelected>Bold</RudiButton>)
+    expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'true')
+    rerender(<RudiButton isSelected={false}>Bold</RudiButton>)
+    expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('passes an aria-pressed the app sets itself through', () => {
+    render(<RudiButton aria-pressed>Bold</RudiButton>)
+    expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('lets isSelected win over aria-pressed', () => {
+    render(<RudiButton isSelected={false} aria-pressed>Bold</RudiButton>)
+    expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('toggles under onPress when the app flips isSelected', async () => {
+    function Toggle() {
+      const [on, setOn] = useState(false)
+      return <RudiButton isSelected={on} onPress={() => setOn(!on)}>Bold</RudiButton>
+    }
+    render(<Toggle />)
+    await userEvent.click(screen.getByRole('button'))
+    expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('keeps aria-pressed while loading', () => {
+    render(<RudiButton isSelected isLoading>Bold</RudiButton>)
+    expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true')
+  })
+
+  it('renders the neutral variant class', () => {
+    render(<RudiButton variant="neutral">Bold</RudiButton>)
+    expect(screen.getByRole('button')).toHaveClass('rudi-button--neutral')
+  })
+
+  it('keeps today\'s default variant', () => {
+    render(<RudiButton>Bold</RudiButton>)
+    expect(screen.getByRole('button')).toHaveClass('rudi-button--primary')
+  })
+
+  it('has no axe violations when pressed or neutral', async () => {
+    const { container } = render(<><RudiButton isSelected variant="neutral">Bold</RudiButton><RudiButton isSelected variant="ghost">Bold</RudiButton></>)
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { RudiIconButton } from './IconButton'
 import { RudiIcon } from '@/components/Icon/Icon'
@@ -30,7 +31,7 @@ const meta = {
     },
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'destructive', 'ghost'],
+      options: ['primary', 'secondary', 'neutral', 'destructive', 'ghost'],
       table: { category: 'Appearance' },
     },
     size: {
@@ -43,6 +44,10 @@ const meta = {
       table: { category: 'Appearance' },
     },
     isLoading: {
+      control: 'boolean',
+      table: { category: 'State' },
+    },
+    isSelected: {
       control: 'boolean',
       table: { category: 'State' },
     },
@@ -88,7 +93,7 @@ export const Variants: Story = {
     docs: {
       description: {
         story:
-          'The variants match `RudiButton`: `primary` for the main action, `secondary` for alternatives, `destructive` for actions that cannot be undone, and `ghost` for low-emphasis controls such as toolbar buttons.',
+          'The variants match `RudiButton`: `primary` for the main action, `secondary` (outlined) or `neutral` (filled) for alternatives, `destructive` for actions that cannot be undone, and `ghost` for low-emphasis controls such as toolbar buttons.',
       },
     },
   },
@@ -99,6 +104,9 @@ export const Variants: Story = {
       </RudiIconButton>
       <RudiIconButton aria-label="Edit" variant="secondary">
         <RudiIcon icon="mdi:pencil" />
+      </RudiIconButton>
+      <RudiIconButton aria-label="Settings" variant="neutral">
+        <RudiIcon icon="mdi:cog-outline" />
       </RudiIconButton>
       <RudiIconButton aria-label="Delete" variant="destructive">
         <RudiIcon icon="mdi:trash-can-outline" />
@@ -156,6 +164,51 @@ export const Labelling: Story = {
       </RudiIconButton>
     </RudiCluster>
   ),
+}
+
+const toggleVariants = ['primary', 'secondary', 'neutral', 'destructive', 'ghost'] as const
+
+function ToggleIconButtons() {
+  const [pressed, setPressed] = useState<string[]>(['secondary', 'ghost'])
+  const toggle = (variant: string) =>
+    setPressed((current) =>
+      current.includes(variant) ? current.filter((v) => v !== variant) : [...current, variant],
+    )
+  return (
+    <RudiCluster space="inline">
+      {toggleVariants.map((variant) => (
+        <RudiIconButton
+          key={variant}
+          aria-label={`Favorite (${variant})`}
+          variant={variant}
+          isSelected={pressed.includes(variant)}
+          onPress={() => toggle(variant)}
+        >
+          <RudiIcon icon="mdi:star-outline" />
+        </RudiIconButton>
+      ))}
+    </RudiCluster>
+  )
+}
+
+export const ToggleButton: Story = {
+  name: 'Toggle button',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `isSelected` for an icon button that stays on or off, such as a favorite or a view switch. It sets `aria-pressed` and shows the pressed style. Keep the `aria-label` the same in both states ("Favorite", not "Unfavorite"), because the pressed state already says which one is active.',
+      },
+      source: {
+        code: `const [favorite, setFavorite] = useState(false)
+
+<RudiIconButton aria-label="Favorite" isSelected={favorite} onPress={() => setFavorite(!favorite)}>
+  <RudiIcon icon="mdi:star-outline" />
+</RudiIconButton>`,
+      },
+    },
+  },
+  render: () => <ToggleIconButtons />,
 }
 
 export const Disabled: Story = {

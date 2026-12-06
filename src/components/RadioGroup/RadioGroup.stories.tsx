@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { RudiRadioGroup } from './RadioGroup'
 import { RudiRadio } from './Radio'
 import { RudiStack } from '@/layouts/Stack/Stack'
+import { RudiIcon } from '@/components/Icon/Icon'
+import { RudiText } from '@/typography/Text/Text'
 
 const meta = {
   title: 'Components/Forms/RadioGroup',
@@ -50,6 +52,11 @@ const meta = {
     orientation: {
       control: 'select',
       options: ['vertical', 'horizontal'],
+      table: { category: 'Appearance' },
+    },
+    variant: {
+      control: 'select',
+      options: ['default', 'card'],
       table: { category: 'Appearance' },
     },
     className: {
@@ -211,5 +218,103 @@ export const Disabled: Story = {
       <RudiRadio value="eu">Europe</RudiRadio>
       <RudiRadio value="ap">Asia Pacific</RudiRadio>
     </RudiRadioGroup>
+  ),
+}
+
+function PlanOption({ icon, title, text }: { icon: string; title: string; text: string }) {
+  return (
+    <>
+      <RudiIcon icon={icon} size="lg" />
+      <RudiText as="span" weight="medium" noMargin>
+        {title}
+      </RudiText>
+      <RudiText as="span" variant="body-sm" tone="subtle" noMargin>
+        {text}
+      </RudiText>
+    </>
+  )
+}
+
+export const CardOptions: Story = {
+  name: 'Card options',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `variant="card"` when each option has a title and supporting text, such as a plan or a delivery method. Each option becomes a bordered row you can click anywhere. The selected card has a heavier border and a fill, and its radio control stays visible so selection never depends on color alone. Children can hold an icon, a title and supporting text; use `span`s, not block elements.',
+      },
+    },
+  },
+  render: () => (
+    <RudiRadioGroup label="Plan" variant="card" defaultValue="pro">
+      <RudiRadio value="starter">
+        <PlanOption icon="mdi:rocket-launch-outline" title="Starter" text="Free for one project." />
+      </RudiRadio>
+      <RudiRadio value="pro">
+        <PlanOption icon="mdi:star-outline" title="Pro" text="$12 a month. Unlimited projects." />
+      </RudiRadio>
+      <RudiRadio value="enterprise">
+        <PlanOption icon="mdi:domain" title="Enterprise" text="Contact us for pricing." />
+      </RudiRadio>
+    </RudiRadioGroup>
+  ),
+}
+
+export const CardsInARow: Story = {
+  name: 'Cards in a row',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `orientation="horizontal"` the cards share the row in equal widths and wrap when there is no room. Keep to two to four options, with similar amounts of text in each.',
+      },
+    },
+  },
+  render: () => (
+    <RudiRadioGroup label="Billing" variant="card" orientation="horizontal" defaultValue="yearly">
+      <RudiRadio value="monthly">
+        <RudiText as="span" weight="medium" noMargin>
+          Monthly
+        </RudiText>
+        <RudiText as="span" variant="body-sm" tone="subtle" noMargin>
+          $12 a month
+        </RudiText>
+      </RudiRadio>
+      <RudiRadio value="yearly">
+        <RudiText as="span" weight="medium" noMargin>
+          Yearly
+        </RudiText>
+        <RudiText as="span" variant="body-sm" tone="subtle" noMargin>
+          $120 a year. Two months free.
+        </RudiText>
+      </RudiRadio>
+    </RudiRadioGroup>
+  ),
+}
+
+export const CardStates: Story = {
+  name: 'Card error and disabled states',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'An `errorMessage` turns the unselected card borders to the error color and shows the message below, as in a default group. `isDisabled` dims every card and blocks them; disable a single option with `isDisabled` on its `RudiRadio`.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="group">
+      <RudiRadioGroup label="Delivery" variant="card" errorMessage="Choose a delivery method.">
+        <RudiRadio value="post">Post</RudiRadio>
+        <RudiRadio value="courier">Courier</RudiRadio>
+      </RudiRadioGroup>
+      <RudiRadioGroup label="Region" variant="card" defaultValue="eu">
+        <RudiRadio value="us">United States</RudiRadio>
+        <RudiRadio value="eu">Europe</RudiRadio>
+        <RudiRadio value="ap" isDisabled>
+          Asia Pacific (unavailable)
+        </RudiRadio>
+      </RudiRadioGroup>
+    </RudiStack>
   ),
 }

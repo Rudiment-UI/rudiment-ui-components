@@ -22,6 +22,17 @@ export interface RudiPaginationProps {
    * @default 'Pagination'
    */
   label?: string
+  /**
+   * Shows text beside the previous and next arrows.
+   * @default false
+   */
+  showControlLabels?: boolean
+  /** Text of the previous control: its accessible name, and the visible text with `showControlLabels`. Unset, the name is "Go to previous page" and the visible text is "Previous". */
+  previousLabel?: string
+  /** Text of the next control: its accessible name, and the visible text with `showControlLabels`. Unset, the name is "Go to next page" and the visible text is "Next". */
+  nextLabel?: string
+  /** Returns the accessible name of a page button. Include the number, because it is the button's visible text. Unset, the name is "Go to page 3". */
+  getPageLabel?: (page: number) => string
   /** Extra class names, merged with the component's own classes rather than replacing them. */
   className?: string
 }
@@ -82,7 +93,7 @@ function PaginationButton({ className, children, ...ariaProps }: PaginationButto
 
 /**
  * Page navigation with previous and next buttons and numbered pages, truncated with ellipses for long ranges. Controlled: the parent owns `page`. A `page` outside 1 to `pageCount` is clamped for rendering.
- * Renders nothing when `pageCount` is 1 or less.
+ * Renders nothing when `pageCount` is 1 or less. To translate it, set `label`, `previousLabel`, `nextLabel` and `getPageLabel`.
  * @example
  * ```tsx
  * <RudiPagination page={page} pageCount={12} onPageChange={setPage} />
@@ -94,6 +105,10 @@ export function RudiPagination({
   onPageChange,
   siblingCount = 1,
   label = 'Pagination',
+  showControlLabels = false,
+  previousLabel,
+  nextLabel,
+  getPageLabel,
   className,
 }: RudiPaginationProps) {
   if (pageCount <= 1) return null
@@ -111,11 +126,12 @@ export function RudiPagination({
         <li>
           <PaginationButton
             className="rudi-pagination__control"
-            aria-label="Go to previous page"
+            aria-label={previousLabel ?? 'Go to previous page'}
             isDisabled={current <= 1}
             onPress={() => goTo(current - 1)}
           >
             <RudiIcon icon="lucide:chevron-left" size="sm" />
+            {showControlLabels && (previousLabel ?? 'Previous')}
           </PaginationButton>
         </li>
 
@@ -127,7 +143,7 @@ export function RudiPagination({
                   'rudi-pagination__page',
                   token === current && 'rudi-pagination__page--active',
                 )}
-                aria-label={`Go to page ${token}`}
+                aria-label={getPageLabel ? getPageLabel(token) : `Go to page ${token}`}
                 aria-current={token === current ? 'page' : undefined}
                 onPress={() => goTo(token)}
               >
@@ -144,10 +160,11 @@ export function RudiPagination({
         <li>
           <PaginationButton
             className="rudi-pagination__control"
-            aria-label="Go to next page"
+            aria-label={nextLabel ?? 'Go to next page'}
             isDisabled={current >= pageCount}
             onPress={() => goTo(current + 1)}
           >
+            {showControlLabels && (nextLabel ?? 'Next')}
             <RudiIcon icon="lucide:chevron-right" size="sm" />
           </PaginationButton>
         </li>

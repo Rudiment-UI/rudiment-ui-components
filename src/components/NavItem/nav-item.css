@@ -60,3 +60,102 @@
   flex-shrink: 0;
   margin-left: auto;
 }
+
+/* First letter of an item without an icon. Rendered in rail mode, shown only while the rail is. */
+.rudi-nav-item__initial {
+  display: none;
+}
+
+/* Sidebar rail: icon only. The container exists only while RudiAppShell shows its rail
+   (app-shell.css), so the mode and the breakpoint are decided in one place. */
+@container rudi-app-shell-rail (width >= 0) {
+  .rudi-nav-item {
+    position: relative;
+    justify-content: center;
+    padding-inline: 0;
+    /* The same height as with a label, so items don't move when the sidebar collapses. */
+    min-block-size: calc(1lh + 2 * var(--rudi-component-nav-item-padding-y));
+  }
+
+  .rudi-nav-item__initial {
+    display: inline;
+    text-transform: uppercase;
+  }
+
+  /* Visually hidden: still the accessible name. NavItem.tsx reads this position to decide whether a tooltip is needed. */
+  .rudi-nav-item__label,
+  .rudi-nav-item__badge > * {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The badge becomes a dot on the icon's corner. */
+  .rudi-nav-item__badge {
+    position: absolute;
+    inset-block-start: calc(50% - var(--rudi-component-nav-item-icon-size) / 2 - var(--rudi-component-nav-item-rail-badge-size) / 4);
+    inset-inline-start: calc(50% + var(--rudi-component-nav-item-icon-size) / 4);
+    inline-size: var(--rudi-component-nav-item-rail-badge-size);
+    block-size: var(--rudi-component-nav-item-rail-badge-size);
+    margin: 0;
+    border-radius: 50%;
+    background-color: var(--rudi-component-nav-item-rail-badge-color);
+    /* Hides a badge that is plain text rather than an element. */
+    font-size: 0;
+  }
+}
+
+/* Portalled: the sidebar scrolls and would clip it. Same look as RudiTooltip. */
+.rudi-nav-item-tooltip {
+  display: flex;
+  align-items: center;
+  gap: var(--rudi-component-nav-item-gap);
+  z-index: var(--rudi-z-tooltip);
+  max-inline-size: var(--rudi-component-tooltip-max-width);
+  padding: var(--rudi-component-tooltip-padding-y) var(--rudi-component-tooltip-padding-x);
+  background-color: var(--rudi-component-tooltip-bg);
+  color: var(--rudi-component-tooltip-text);
+  font-size: var(--rudi-component-tooltip-font-size);
+  line-height: var(--rudi-component-tooltip-line-height);
+  border-radius: var(--rudi-component-tooltip-radius);
+}
+
+/* Bottom bar: icon above label. */
+.rudi-nav-item--stacked {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--rudi-component-nav-item-stacked-gap);
+  min-inline-size: 0;
+  padding: var(--rudi-component-nav-item-stacked-padding-y) var(--rudi-component-nav-item-stacked-padding-x);
+  border-radius: var(--rudi-component-nav-item-stacked-radius);
+  font-size: var(--rudi-component-nav-item-stacked-font-size);
+}
+
+/* Inset, because the bar sits against the edge of the viewport. */
+.rudi-nav-item--stacked:focus-visible {
+  outline-offset: -2px;
+}
+
+.rudi-nav-item--stacked .rudi-nav-item__label {
+  flex: none;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rudi-nav-item--stacked .rudi-nav-item__badge {
+  position: absolute;
+  /* Just above the top of the icon, in a column that is centered in the item. */
+  inset-block-start: calc(
+    50% - (var(--rudi-component-nav-item-icon-size) * 1.25 + var(--rudi-component-nav-item-stacked-gap) + 1lh) / 2
+  );
+  inset-inline-start: calc(50% + var(--rudi-component-nav-item-icon-size) / 4);
+  margin: 0;
+}

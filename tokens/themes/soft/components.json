@@ -13,7 +13,11 @@
       "secondary-hover-bg": { "$value": "{color.background.control}" }
     },
     "nav-item": {
-      "radius": { "$value": "{radius.full}" }
+      "radius": { "$value": "{radius.full}" },
+      "stacked-radius": { "$value": "{radius.md}" }
+    },
+    "link-list": {
+      "item-radius": { "$value": "{radius.md}" }
     },
     "input": {
       "radius": { "$value": "{radius.md}" }

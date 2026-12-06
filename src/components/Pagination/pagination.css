@@ -29,6 +29,11 @@
     color 0.15s ease;
 }
 
+/* Only has an effect with showControlLabels, when the control holds an icon and text. */
+.rudi-pagination__control {
+  gap: var(--rudi-component-pagination-control-gap);
+}
+
 .rudi-pagination__page:hover:not(.rudi-pagination__page--active),
 .rudi-pagination__control:hover:not(:disabled) {
   background-color: var(--rudi-component-pagination-hover-bg);

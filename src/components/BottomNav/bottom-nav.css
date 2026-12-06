@@ -1,0 +1,30 @@
+/* BottomNav. Inside RudiAppShell, app-shell.css hides it from the shell's breakpoint up. */
+.rudi-bottom-nav {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: var(--rudi-component-bottom-nav-z);
+  box-sizing: content-box;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--rudi-component-bottom-nav-gap);
+  /* The fixed height is what pages reserve, so the border and padding are part of it. */
+  block-size: calc(var(--rudi-component-bottom-nav-height) - 2 * var(--rudi-component-bottom-nav-padding) - 1px);
+  padding-block: var(--rudi-component-bottom-nav-padding)
+    calc(var(--rudi-component-bottom-nav-padding) + env(safe-area-inset-bottom, 0px));
+  /* Physical sides: env() has no logical insets. They apply to phones held sideways. */
+  padding-left: max(var(--rudi-component-bottom-nav-padding), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--rudi-component-bottom-nav-padding), env(safe-area-inset-right, 0px));
+  background-color: var(--rudi-component-bottom-nav-bg);
+  border-block-start: 1px solid var(--rudi-component-bottom-nav-border);
+}
+
+/* Outside a shell: keeps the end of the page, and anything focus scrolls to, above the bar. */
+.rudi-bottom-nav-spacer {
+  block-size: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+}
+
+:where(:root:has(.rudi-bottom-nav-spacer)) {
+  scroll-padding-block-end: calc(var(--rudi-component-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+}

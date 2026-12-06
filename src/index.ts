@@ -150,6 +150,12 @@ export type { RudiStatCardProps } from './components/StatCard/StatCard'
 export { RudiNavItem } from './components/NavItem/NavItem'
 export type { RudiNavItemProps } from './components/NavItem/NavItem'
 
+export { RudiLinkList } from './components/LinkList/LinkList'
+export type { RudiLinkListProps } from './components/LinkList/LinkList'
+
+export { RudiLinkListItem } from './components/LinkList/LinkListItem'
+export type { RudiLinkListItemProps } from './components/LinkList/LinkListItem'
+
 export { RudiCircularProgress } from './components/CircularProgress/CircularProgress'
 export type { RudiCircularProgressProps } from './components/CircularProgress/CircularProgress'
 
@@ -226,7 +232,12 @@ export type {
   RudiAppShellContentProps,
   RudiAppShellMainProps,
   RudiAppShellMenuButtonProps,
+  RudiAppShellCollapseButtonProps,
+  RudiAppShellSidebarSlotProps,
 } from './components/AppShell/AppShell'
+
+export { RudiBottomNav } from './components/BottomNav/BottomNav'
+export type { RudiBottomNavProps } from './components/BottomNav/BottomNav'
 
 export { RudiTopBar } from './components/TopBar/TopBar'
 export type { RudiTopBarProps } from './components/TopBar/TopBar'

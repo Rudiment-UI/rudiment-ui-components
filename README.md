@@ -227,31 +227,31 @@ function LoginForm() {
 
 ### Component reference
 
-The tables below summarise the most-used props. The complete reference, generated from the source, is [`dist/llms-full.txt`](#api-reference-for-ai-agents-and-tooling). It also covers components not listed here: `RudiTextarea`, `RudiLink`, `RudiImage`, `RudiDivider`, `RudiDot`, `RudiRating`, `RudiStepper`, `RudiBreadcrumb`, `RudiPagination`, `RudiLinkList`, `RudiDescriptionList`, `RudiSparkline` and the Menu, Tabs and Table parts.
+The tables below summarise the most-used props. The complete reference, generated from the source, is [`dist/llms-full.txt`](#api-reference-for-ai-agents-and-tooling). It also covers components not listed here: `RudiTextarea`, `RudiLink`, `RudiImage`, `RudiDivider`, `RudiDot`, `RudiRating`, `RudiStepper`, `RudiBreadcrumb`, `RudiPagination`, `RudiLinkList`, `RudiPopover`, `RudiSegmentedControl`, `RudiSearchSelect`, `RudiFileUpload`, `RudiStackedBar`, `RudiFloatingActionButton`, `RudiDescriptionList`, `RudiSparkline` and the Menu, Tabs and Table parts.
 
 **Actions**
 
 | Component    | Props                                                                                                                                                                                        |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RudiButton`     | `variant?: 'primary' \| 'secondary' \| 'destructive' \| 'ghost'` (`'primary'`), `size?: 'sm' \| 'md' \| 'lg'` (`'md'`), `isLoading?`, `iconBefore?`, `iconAfter?`, `onPress?`, `isDisabled?` |
-| `RudiIconButton` | `aria-label` **(required)**, `variant?` (`'secondary'`), `size?: 'sm' \| 'md' \| 'lg'` (`'md'`), `isLoading?`, `onPress?`; `children` is a single element                                    |
+| `RudiButton`     | `variant?: 'primary' \| 'secondary' \| 'neutral' \| 'destructive' \| 'ghost'` (`'primary'`), `size?: 'sm' \| 'md' \| 'lg'` (`'md'`), `isLoading?`, `iconBefore?`, `iconAfter?`, `onPress?`, `isDisabled?`, `isSelected?` (toggle button) |
+| `RudiIconButton` | `aria-label` **(required)**, `variant?` (`'secondary'`), `size?: 'sm' \| 'md' \| 'lg'` (`'md'`), `isLoading?`, `isSelected?`, `onPress?`; `children` is a single element |
 | `RudiNavItem`    | `label` **(required)**, `icon?`, `isActive?`, `href?` (renders `<a>`, else `<button>`), `onPress?`, `badge?`, `isDisabled?`                                                                  |
 
 **Forms**
 
 | Component       | Props                                                                                                                                                                                                                                                                                      |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `RudiInput`         | `label` **(required)**, `type?: 'text' \| 'email' \| 'password' \| 'url' \| 'tel' \| 'search' \| 'number'` (`'text'`), `placeholder?`, `description?`, `errorMessage?` (sets invalid state), `isRequired?`, `isDisabled?`, `value?`, `defaultValue?`, `onChange?: (value: string) => void`, `onBlur?`, `name?`, `autoComplete?`, `inputMode?`, `maxLength?`, `isReadOnly?`, `autoFocus?` |
+| `RudiInput`         | `label` **(required)**, `type?: 'text' \| 'email' \| 'password' \| 'url' \| 'tel' \| 'search' \| 'number'` (`'text'`), `placeholder?`, `description?`, `errorMessage?` (sets invalid state), `isRequired?`, `isDisabled?`, `value?`, `defaultValue?`, `onChange?: (value: string) => void`, `onBlur?`, `name?`, `autoComplete?`, `inputMode?`, `maxLength?`, `isReadOnly?`, `autoFocus?`, `labelHidden?`, `labelPosition?: 'top' \| 'start'`, `labelEnd?`, `start?`, `end?`, `isRevealable?` (password), `showCount?`, `variant?: 'outlined' \| 'plain'`, `size?: 'md' \| 'lg' \| 'xl'` |
 | `RudiNumberField`   | `label` **(required)**, `value?` / `defaultValue?: number \| null`, `onChange?: (value: number \| null) => void`, `minValue?`, `maxValue?`, `step?`, `formatOptions?: Intl.NumberFormatOptions`, `placeholder?`, `description?`, `errorMessage?`, `isRequired?`, `isDisabled?`, `isReadOnly?`, `name?`, `hideStepper?` |
 | `RudiDatePicker`    | `label` **(required)**, `value?` / `defaultValue?: string \| null`, `onChange?: (value: string \| null) => void`, `granularity?: 'day' \| 'minute'` (`'day'`), `minValue?`, `maxValue?`, `isDateUnavailable?: (date: string) => boolean`, `hourCycle?: 12 \| 24`, `description?`, `errorMessage?`, `isRequired?`, `isDisabled?`, `isReadOnly?`, `name?` |
 | `RudiDateRangePicker` | `label` **(required)**, `value?` / `defaultValue?: { start: string; end: string } \| null`, `onChange?`, `minValue?`, `maxValue?`, `isDateUnavailable?`, `description?`, `errorMessage?`, `isRequired?`, `isDisabled?`, `isReadOnly?`, `startName?`, `endName?` |
-| `RudiCheckbox`      | `children` (label), `isSelected?`, `defaultSelected?`, `isIndeterminate?`, `onChange?: (isSelected: boolean) => void`, `isDisabled?`, `value?`                                                                                                                                             |
-| `RudiCheckboxGroup` | `label` **(required)**, `description?`, `value?: string[]`, `defaultValue?`, `onChange?: (value: string[]) => void`, `errorMessage?`, `isDisabled?`                                                                                                                                        |
+| `RudiCheckbox`      | `children` (label), `isSelected?`, `defaultSelected?`, `isIndeterminate?`, `onChange?: (isSelected: boolean) => void`, `isDisabled?`, `value?`, `variant?: 'default' \| 'chip'` |
+| `RudiCheckboxGroup` | `label` **(required)**, `description?`, `value?: string[]`, `defaultValue?`, `onChange?: (value: string[]) => void`, `errorMessage?`, `isDisabled?`, `variant?: 'default' \| 'chip'`, `labelHidden?`, `labelSize?`, `descriptionPosition?` |
 | `RudiSwitch`        | `children` (label), `isSelected?`, `defaultSelected?`, `onChange?: (isSelected: boolean) => void`, `isDisabled?`                                                                                                                                                                           |
-| `RudiSelect`        | `label`, `items`, `children: (item) => ReactNode`, `selectedKey?`, `defaultSelectedKey?`, `onSelectionChange?: (key) => void`, `placeholder?`, `description?`, `errorMessage?`, `isRequired?`, `isDisabled?`                                                                               |
+| `RudiSelect`        | `label`, `items`, `children: (item) => ReactNode`, `selectedKey?`, `defaultSelectedKey?`, `onSelectionChange?: (key) => void`, `placeholder?`, `description?`, `errorMessage?`, `isRequired?`, `isDisabled?`, `disabledKeys?`, `labelHidden?`, `labelPosition?`, `labelEnd?` |
 | `RudiComboBox`      | `label`, `items`, `children: (item) => RudiOption`, `selectedKey?`, `defaultSelectedKey?`, `onSelectionChange?: (key) => void`, `inputValue?`, `onInputChange?`, `menuTrigger?`, `allowsCustomValue?`, `emptyMessage?`, `placeholder?`, `description?`, `errorMessage?`, `isRequired?`, `isDisabled?`, `name?` |
 | `RudiRadio`         | `value`, `children`, `isDisabled?` — must be rendered inside `RudiRadioGroup`                                                                                                                                                                                                                        |
-| `RudiRadioGroup`    | `label`, `orientation?: 'horizontal' \| 'vertical'`, `value?`, `defaultValue?`, `onChange?: (value: string) => void`, `errorMessage?`, `isDisabled?`                                                                                                                                       |
+| `RudiRadioGroup`    | `label`, `orientation?: 'horizontal' \| 'vertical'`, `value?`, `defaultValue?`, `onChange?: (value: string) => void`, `errorMessage?`, `isDisabled?`, `variant?: 'default' \| 'card'`, `labelHidden?`, `labelSize?`, `descriptionPosition?` |
 
 `RudiSelect` renders its options from an `items` collection plus a render function that returns a `RudiOption` for each item:
 
@@ -278,9 +278,9 @@ const roles = [
 | `RudiTag`              | `variant?` (as Badge), `dismissible?`, `onDismiss?`, `onPress?` (switches root to `<button>`), `isDisabled?`                                                                   |
 | `RudiAvatar`           | `src?`, `alt?`, `name?` (derives initials), `size?: 'sm' \| 'md' \| 'lg'` (`'md'`), `status?: 'success' \| 'warning' \| 'error' \| 'info'`                                     |
 | `RudiIcon`             | `icon` **(required)**, `size?: 'sm' \| 'md' \| 'lg' \| number` (`'md'`), `color?`, `label?` (sets `role="img"`; without it the icon is `aria-hidden`)                          |
-| `RudiProgressBar`      | `value` + `label` **(required)**, `minValue?` (`0`), `maxValue?` (`100`), `showValueLabel?`, `variant?: 'default' \| 'success' \| 'warning' \| 'error'`, `size?: 'sm' \| 'md'` |
+| `RudiProgressBar`      | `value` + `label` **(required)**, `minValue?` (`0`), `maxValue?` (`100`), `showValueLabel?`, `variant?: 'default' \| 'success' \| 'warning' \| 'error'`, `size?: 'sm' \| 'md'`, `labelHidden?`, `color?` |
 | `RudiCircularProgress` | same as ProgressBar plus `size?: 'sm' \| 'md' \| 'lg'` and `children?` for custom center content                                                                               |
-| `RudiStatCard`         | `label`, `value: string \| number`, `delta?: string`, `trend?: 'up' \| 'down' \| 'neutral'` (`'neutral'`), `children?`                                                         |
+| `RudiStatCard`         | `label`, `value: string \| number`, `delta?: string`, `trend?: 'up' \| 'down' \| 'neutral'` (`'neutral'`), `children?`, `variant?: 'outlined' \| 'filled' \| 'inverse'` |
 
 `RudiAlert` and `RudiTag` handle dismissal with internal state — once dismissed they render `null` and can't be reopened via props. Control visibility yourself if you need it back.
 
@@ -289,7 +289,7 @@ const roles = [
 | Component                                                        | Props                                                                                                                |
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `RudiCard`                                                           | `variant?: 'default' \| 'outlined' \| 'elevated'` (`'default'`), `padding?: 'none' \| 'sm' \| 'md' \| 'lg'` (`'md'`) |
-| `RudiDialog`                                                         | `isOpen`, `onClose`, `title` **(all required)**, `isDismissable?` (`true`, adds a close button), `size?: 'sm' \| 'md' \| 'lg'` (`'md'`); part `RudiDialog.Footer` for actions |
+| `RudiDialog`                                                         | `isOpen`, `onClose`, `title` **(all required)**, `isDismissable?` (`true`, adds a close button), `size?: 'sm' \| 'md' \| 'lg'` (`'md'`), `icon?`, `headerActions?`; part `RudiDialog.Footer` for actions |
 | `RudiDrawer`                                                         | Same as `RudiDialog`, plus `placement?: 'start' \| 'end'` (`'end'`); a full-height panel that slides in from that edge; part `RudiDrawer.Footer` for actions |
 | `RudiTooltipTrigger` / `RudiTooltip`                                     | `delay?` (`500`ms), `closeDelay?` (`0`ms); children must be exactly `[trigger, tooltip]`                             |
 | `RudiMenuTrigger` / `RudiMenu` / `RudiMenuItem` / `RudiMenuSection` / `RudiKeyboard` | React Aria menu primitives; `RudiMenuItem` adds `isDestructive?`                                                         |
@@ -342,7 +342,7 @@ const [isOpen, setIsOpen] = useState(false)
 | `RudiTab`           | `id` **(required)**, `children` (label), `icon?`, `badge?`, `href?`, `isDisabled?` |
 | `RudiTabPanel`      | `id` **(required, matches its tab)**, `shouldForceMount?` |
 | `RudiToastRegion`   | `placement?: 'top-end' \| 'bottom-end' \| 'bottom-center'`, `aria-label?`; queue with `rudiToast.success(title, { description?, timeout?, onClose? })` (and `info`, `warning`, `error`), `.add({...})`, `.close(key)` |
-| `RudiEmptyState`    | `title` **(required)**, `icon?`, `description?`, `action?`, `headingLevel?: 2–6` (`3`), `size?: 'sm' \| 'md'` (`'md'`) |
+| `RudiEmptyState`    | `title` **(required)**, `icon?`, `description?`, `action?`, `headingLevel?: 2–6` (`3`), `size?: 'sm' \| 'md'` (`'md'`), `variant?` (`'inline'` is a one-row version) |
 | `RudiTable` (+ `Header`, `Column`, `Body`, `Row`, `Cell` parts) | `aria-label` **(required)**, `density?: 'compact' \| 'regular'`, `striped?`, `stickyHeader?`, `maxHeight?`, `sortDescriptor?`, `onSortChange?`, `onRowAction?`, `selectionMode?`; columns take `align?`, `allowsSorting?`, `isRowHeader?`, `width?`, `minWidth?`; rows take `href?`; body takes `renderEmptyState?` |
 
 ```tsx
@@ -417,9 +417,9 @@ All three wrap Recharts, size themselves to their container, and require a `labe
 
 | Component    | Props                                                                                                                                                                                |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `RudiBarChart`   | `data`, `dataKeys: string[]`, `indexKey`, `label`, `layout?: 'vertical' \| 'horizontal'` (`'vertical'`), `stacked?`, `showLegend?` (`true`), `showGrid?` (`true`), `height?` (`300`) |
-| `RudiLineChart`  | `data`, `dataKeys`, `indexKey`, `label`, `curved?` (`true`), `showDots?` (`true`), `showGrid?`, `showLegend?`, `height?`                                                             |
-| `RudiDonutChart` | `data: { name, value }[]`, `label`, `innerRadius?` (`60`), `showLabels?` (`false`), `showLegend?`, `height?`                                                                         |
+| `RudiBarChart`   | `data`, `dataKeys: string[]`, `indexKey`, `label`, `layout?: 'vertical' \| 'horizontal'` (`'vertical'`), `stacked?`, `showLegend?` (`true`), `showGrid?` (`true`), `height?` (`300`), `colors?`, `getBarColor?`, `yTicks?`, `formatYTick?`, `formatXTick?`, `renderTooltip?` |
+| `RudiLineChart`  | `data`, `dataKeys`, `indexKey`, `label`, `curved?` (`true`), `showDots?` (`true`), `showGrid?`, `showLegend?`, `height?`, `showArea?`, `colors?`, `yTicks?`, `formatYTick?`, `formatXTick?`, `renderTooltip?` |
+| `RudiDonutChart` | `data: { name, value, color? }[]`, `label`, `innerRadius?` (`60`), `showLabels?` (`false`), `showLegend?`, `height?`, `thickness?` (`30`), `centerContent?`, `renderTooltip?` |
 
 ```tsx
 <RudiBarChart

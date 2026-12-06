@@ -1,0 +1,65 @@
+.rudi-stacked-bar {
+  display: grid;
+  gap: var(--rudi-component-stacked-bar-gap);
+}
+
+.rudi-stacked-bar__label {
+  font-size: var(--rudi-component-stacked-bar-label-font-size);
+  color: var(--rudi-component-stacked-bar-label-color);
+}
+
+/* The track clips the parts to its rounded ends. A gap keeps neighbours apart without relying on color. */
+.rudi-stacked-bar__track {
+  display: flex;
+  gap: var(--rudi-component-stacked-bar-segment-gap);
+  overflow: hidden;
+  background-color: var(--rudi-component-stacked-bar-track-bg);
+  border-radius: var(--rudi-component-stacked-bar-track-radius);
+}
+
+.rudi-stacked-bar--sm .rudi-stacked-bar__track {
+  block-size: var(--rudi-component-stacked-bar-track-height-sm);
+}
+
+.rudi-stacked-bar--md .rudi-stacked-bar__track {
+  block-size: var(--rudi-component-stacked-bar-track-height-md);
+}
+
+/* Each part is sized by its flex-basis. It can shrink if the gaps need room, but never below a visible sliver. */
+.rudi-stacked-bar__segment {
+  flex: 0 1 auto;
+  min-inline-size: var(--rudi-component-stacked-bar-segment-min-size);
+  background-color: var(--stacked-bar-item-color);
+}
+
+.rudi-stacked-bar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rudi-component-stacked-bar-legend-gap) var(--rudi-component-stacked-bar-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--rudi-component-stacked-bar-legend-font-size);
+}
+
+.rudi-stacked-bar__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rudi-component-stacked-bar-legend-gap);
+}
+
+.rudi-stacked-bar__swatch {
+  flex-shrink: 0;
+  inline-size: var(--rudi-component-stacked-bar-swatch-size);
+  block-size: var(--rudi-component-stacked-bar-swatch-size);
+  border-radius: var(--rudi-radius-full);
+  background-color: var(--stacked-bar-item-color);
+}
+
+.rudi-stacked-bar__legend-label {
+  color: var(--rudi-component-stacked-bar-legend-label-color);
+}
+
+.rudi-stacked-bar__legend-value {
+  color: var(--rudi-component-stacked-bar-legend-value-color);
+}

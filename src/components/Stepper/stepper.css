@@ -126,3 +126,39 @@
   gap: 0.125rem;
   padding-block-end: var(--rudi-component-stepper-vertical-content-pad);
 }
+
+/* ---------------- Segments (compact, no visible labels) ---------------- */
+.rudi-stepper--segments {
+  gap: var(--rudi-component-stepper-segment-gap);
+}
+
+.rudi-stepper--segments .rudi-stepper__step {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.rudi-stepper__segment {
+  display: block;
+  block-size: var(--rudi-component-stepper-segment-height-md);
+  border-radius: var(--rudi-radius-full);
+  background-color: var(--rudi-component-stepper-segment-bg);
+}
+
+.rudi-stepper--segments.rudi-stepper--sm .rudi-stepper__segment {
+  block-size: var(--rudi-component-stepper-segment-height-sm);
+}
+
+.rudi-stepper__step--complete .rudi-stepper__segment,
+.rudi-stepper__step--current .rudi-stepper__segment {
+  background-color: var(--rudi-component-stepper-segment-filled-bg);
+}
+
+/* Stripes as well as color, so the blocked step is not told apart by hue alone. */
+.rudi-stepper__step--error .rudi-stepper__segment {
+  background-color: var(--rudi-component-stepper-segment-bg);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--rudi-component-stepper-segment-error-bg) 0 0.25rem,
+    var(--rudi-component-stepper-segment-error-stripe-bg) 0.25rem 0.375rem
+  );
+}

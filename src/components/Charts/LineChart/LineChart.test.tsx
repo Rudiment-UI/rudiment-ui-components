@@ -106,4 +106,33 @@ describe('LineChart', () => {
     const { container } = render(<RudiLineChart data={sampleData} dataKeys={['revenue', 'profit']} indexKey="month" label="Revenue trend" />)
     expect(container.querySelector('[aria-live]')).toBeNull()
   })
+
+  it('draws an area under each line only with showArea', () => {
+    const { container, rerender } = render(
+      <RudiLineChart data={sampleData} dataKeys={['revenue']} indexKey="month" label="Revenue" />,
+    )
+    expect(container.querySelector('.recharts-area')).toBeNull()
+    expect(container.querySelector('.recharts-line')).toBeInTheDocument()
+    rerender(<RudiLineChart data={sampleData} dataKeys={['revenue']} indexKey="month" label="Revenue" showArea />)
+    expect(container.querySelector('.recharts-area')).toBeInTheDocument()
+  })
+
+  it('colors a series from `colors`, in the line and the legend', () => {
+    const { container } = render(
+      <RudiLineChart
+        data={sampleData}
+        dataKeys={['revenue', 'profit']}
+        indexKey="month"
+        label="Revenue"
+        colors={{ profit: 'rgb(9, 8, 7)' }}
+      />,
+    )
+    const strokes = [...container.querySelectorAll('.recharts-line-curve')].map((el) => el.getAttribute('stroke'))
+    expect(strokes[1]).toBe('rgb(9, 8, 7)')
+    expect(strokes[0]).not.toBe('rgb(9, 8, 7)')
+    const swatches = [...container.querySelectorAll('.recharts-legend-item .recharts-legend-icon')].map((el) =>
+      el.getAttribute('stroke'),
+    )
+    expect(swatches).toContain('rgb(9, 8, 7)')
+  })
 })

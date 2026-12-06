@@ -126,4 +126,30 @@ describe('StatCard', () => {
       expect(screen.getByText('+1%')).toBeInTheDocument()
     })
   })
+
+  describe('variant', () => {
+    it('keeps the outlined markup by default', () => {
+      const { container } = render(<RudiStatCard label="Revenue" value="1" />)
+      expect(container.firstChild).toHaveClass('rudi-card--outlined')
+      expect(container.firstChild).toHaveAttribute('class', 'rudi-card rudi-card--outlined rudi-card--padding-md rudi-stat-card')
+    })
+
+    it.each(['filled', 'inverse'] as const)('adds a %s modifier on a borderless card', (variant) => {
+      const { container } = render(<RudiStatCard label="Revenue" value="1" variant={variant} />)
+      expect(container.firstChild).toHaveClass('rudi-stat-card', `rudi-stat-card--${variant}`, 'rudi-card--default')
+      expect(container.firstChild).not.toHaveClass('rudi-card--outlined')
+    })
+
+    it('still announces the trend and keeps content on inverse', () => {
+      render(<RudiStatCard label="Revenue" value="$1" delta="+4%" trend="up" variant="inverse" />)
+      expect(screen.getByText('+4%').closest('.rudi-stat-card__delta')).toHaveTextContent('Increased')
+    })
+
+    it.each(['outlined', 'filled', 'inverse'] as const)('has no accessibility violations (%s)', async (variant) => {
+      const { container } = render(
+        <RudiStatCard label="Revenue" value="$1" delta="+4%" trend="up" variant={variant} />,
+      )
+      expect(await axe(container)).toHaveNoViolations()
+    })
+  })
 })

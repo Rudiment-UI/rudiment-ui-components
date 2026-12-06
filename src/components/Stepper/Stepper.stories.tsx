@@ -36,6 +36,15 @@ const meta = {
       options: ['horizontal', 'vertical'],
       table: { category: 'Layout' },
     },
+    variant: {
+      control: 'inline-radio',
+      options: ['default', 'segments'],
+      table: { category: 'Appearance' },
+    },
+    statusLabels: {
+      control: 'object',
+      table: { category: 'Content' },
+    },
     size: {
       control: 'inline-radio',
       options: ['sm', 'md'],
@@ -241,4 +250,29 @@ export const ProgressThroughSteps: Story = {
     },
   },
   render: () => <CheckoutProgress />,
+}
+
+export const Segments: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `variant="segments"` for a compact "step 2 of 4" bar, such as at the top of an onboarding screen. The labels are not shown but screen readers still read each step with its status; `statusLabels` translates the status words. A blocked step uses `status: "error"` and is striped as well as red.',
+      },
+    },
+  },
+  render: (args) => {
+    const steps = args.steps
+    return (
+      <div style={{ display: 'grid', gap: '1.5rem', maxInlineSize: '24rem' }}>
+        <RudiStepper {...args} variant="segments" />
+        <RudiStepper {...args} variant="segments" size="sm" steps={steps.map((s, i) => ({ ...s, status: i < 1 ? 'complete' : i === 1 ? 'current' : 'upcoming' }))} />
+        <RudiStepper
+          {...args}
+          variant="segments"
+          steps={steps.map((s, i) => ({ ...s, status: i < 2 ? 'complete' : i === 2 ? 'error' : 'upcoming', description: i === 2 ? 'Address could not be verified' : undefined }))}
+        />
+      </div>
+    )
+  },
 }

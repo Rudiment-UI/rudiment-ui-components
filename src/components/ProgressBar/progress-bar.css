@@ -17,6 +17,8 @@
 .rudi-progress__value {
   font-size: var(--rudi-component-progress-value-font-size);
   color: var(--rudi-component-progress-value-color);
+  /* Stays at the end even when the label beside it is visually hidden. */
+  margin-inline-start: auto;
 }
 
 .rudi-progress__track {

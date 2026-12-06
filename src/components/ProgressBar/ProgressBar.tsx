@@ -1,4 +1,4 @@
-import { useProgressBar } from 'react-aria'
+import { useProgressBar, VisuallyHidden } from 'react-aria'
 import { cn } from '@/utils/cn'
 import './progress-bar.css'
 
@@ -27,8 +27,13 @@ export interface RudiProgressBarProps {
    * @default 100
    */
   maxValue?: number
-  /** Accessible name, also displayed above the bar. */
+  /** Accessible name, also displayed above the bar unless `labelHidden` is set. */
   label: string
+  /**
+   * Hides the label visually. It stays the accessible name. When there is also no `showValueLabel`, the row above the bar is left out, so the bar leaves no gap.
+   * @default false
+   */
+  labelHidden?: boolean
   /**
    * Shows the rounded percentage beside the label.
    * @default false
@@ -39,6 +44,11 @@ export interface RudiProgressBarProps {
    * @default 'default'
    */
   variant?: RudiProgressBarVariant
+  /**
+   * Fill color as any CSS color, including `var(--rudi-...)`. It overrides `variant` and `thresholds`, so a bar with `color` never changes color as progress grows.
+   * Pick a color that has 3:1 contrast against the track, or the fill is hard to see.
+   */
+  color?: string
   /**
    * Percentage-driven fill color. The highest `at` the current percentage meets or exceeds wins; below every threshold the `variant` prop applies.
    * e.g. `[{ at: 80, variant: 'warning' }, { at: 100, variant: 'error' }]`.
@@ -68,7 +78,8 @@ function resolveVariant(
 
 /**
  * Horizontal bar showing determinate progress. Use `RudiCircularProgress` for a compact circular form.
- * `label` is required and is the accessible name; it is also shown above the bar. The fill is clamped to 0 to 100%.
+ * `label` is required and is the accessible name; it is also shown above the bar unless `labelHidden` is set. The fill is clamped to 0 to 100%.
+ * The fill color is `color` if set, else the matching `thresholds` entry, else `variant`.
  * @example
  * ```tsx
  * <RudiProgressBar label="Storage used" value={72} showValueLabel thresholds={[{ at: 90, variant: 'error' }]} />
@@ -79,9 +90,11 @@ export function RudiProgressBar({
   minValue = 0,
   maxValue = 100,
   label,
+  labelHidden = false,
   showValueLabel = false,
   variant = 'default',
   thresholds,
+  color,
   size = 'md',
   className,
 }: RudiProgressBarProps) {
@@ -102,16 +115,28 @@ export function RudiProgressBar({
       {...progressBarProps}
       className={cn('rudi-progress', className)}
     >
-      <div className="rudi-progress__label-row">
-        <span {...labelProps} className="rudi-progress__label">
-          {label}
-        </span>
-        {showValueLabel && (
-          <span className="rudi-progress__value">
-            {Math.round(percentage)}%
-          </span>
-        )}
-      </div>
+      {labelHidden && !showValueLabel ? (
+        <VisuallyHidden>
+          <span {...labelProps}>{label}</span>
+        </VisuallyHidden>
+      ) : (
+        <div className="rudi-progress__label-row">
+          {labelHidden ? (
+            <VisuallyHidden>
+              <span {...labelProps}>{label}</span>
+            </VisuallyHidden>
+          ) : (
+            <span {...labelProps} className="rudi-progress__label">
+              {label}
+            </span>
+          )}
+          {showValueLabel && (
+            <span className="rudi-progress__value">
+              {Math.round(percentage)}%
+            </span>
+          )}
+        </div>
+      )}
       <div
         className={cn(
           'rudi-progress__track',
@@ -121,9 +146,9 @@ export function RudiProgressBar({
         <div
           className={cn(
             'rudi-progress__bar',
-            `rudi-progress__bar--${activeVariant}`,
+            !color && `rudi-progress__bar--${activeVariant}`,
           )}
-          style={{ width: `${percentage}%` }}
+          style={{ width: `${percentage}%`, ...(color ? { backgroundColor: color } : {}) }}
         />
       </div>
     </div>

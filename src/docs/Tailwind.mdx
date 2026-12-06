@@ -1,0 +1,75 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Guides/Tailwind CSS" />
+
+# Tailwind CSS
+
+Rudiment UI doesn't need Tailwind, and its stylesheet contains none. This page is for apps that use both, with Tailwind 4.
+
+## Set up the layers
+
+Import Rudiment's stylesheet into a cascade layer, from the same CSS file that imports Tailwind:
+
+```css
+/* app.css */
+@layer theme, base, rudiment, components, utilities;
+
+@import 'tailwindcss';
+@import 'rudiment-ui/styles' layer(rudiment);
+```
+
+Then import only this file in your app, and remove any `import 'rudiment-ui/styles'` from your JavaScript. This works with Tailwind's Vite plugin and, in Next.js, its PostCSS plugin.
+
+The order in the first line decides which rules win:
+
+- `rudiment` comes after `base`, so Tailwind's reset doesn't strip component styles.
+- `rudiment` comes before `utilities`, so a utility in `className` overrides the component.
+
+Without the layer, utilities such as `bg-fuchsia-600` do nothing on a Rudiment component. Tailwind 4 puts its utilities in a layer, and CSS outside any layer always beats CSS inside one.
+
+```tsx
+<RudiButton className="rounded-full">Save</RudiButton>
+```
+
+To change every button, [override a token](?path=/docs/getting-started-theme-theming--docs) instead of adding the same utility each time.
+
+Your own CSS outside a layer now beats Rudiment's too. Check any bare-element rules you have, such as `button { padding: 0 }`, and move them into `@layer base`.
+
+## Use Rudiment tokens in utilities
+
+Map the tokens you need to Tailwind's theme. Use `@theme inline`, so the utilities follow `data-theme`:
+
+```css
+@theme inline {
+  --color-surface: var(--rudi-color-background-surface);
+  --color-ink: var(--rudi-color-text-default);
+}
+```
+
+`bg-surface` and `text-ink` now switch with the Rudiment theme, including inside an element with its own `data-theme`.
+
+## Custom `text-*` utilities and `cn`
+
+Components merge `className` with `cn`, which uses [tailwind-merge](https://github.com/dcastil/tailwind-merge) to drop conflicting utilities. It only knows Tailwind's own class names. If you define a font size called `text-preset-1` and a color called `text-ink`, it reads both as colors and removes the first:
+
+```ts
+cn('text-preset-1', 'text-ink') // 'text-ink'
+```
+
+There are two ways to avoid this:
+
+- **In `className` on a Rudiment component**, pass one custom `text-*` class, or give your font sizes a name that doesn't start with `text-`, such as `type-preset-1`.
+- **In your own components**, make your own `cn` that knows your font sizes:
+
+```ts
+import { clsx, type ClassValue } from 'clsx'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+const merge = extendTailwindMerge({
+  extend: { classGroups: { 'font-size': ['text-preset-1', 'text-preset-2'] } },
+})
+
+export const cn = (...inputs: ClassValue[]) => merge(clsx(inputs))
+```
+
+Rudiment's components keep using their own `cn`, so this doesn't change how they merge `className`.

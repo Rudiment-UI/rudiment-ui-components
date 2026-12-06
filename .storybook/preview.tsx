@@ -70,7 +70,7 @@ const preview: Preview = {
             'Theme',
             ['Token Architecture', 'Theming', 'Responsive Spacing'],
             'Guides',
-            ['Accessibility', 'Performance'],
+            ['Accessibility', 'Performance', 'Tailwind CSS'],
             'AI',
             ['MCP Server', 'LLMs.txt'],
             'Changelog',

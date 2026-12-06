@@ -25,7 +25,7 @@ npm install rudiment-ui
 
 Import `rudiment-ui/styles` once, in the root layout. It holds every component's styles and the design tokens for all themes. The components don't import their own CSS, so nothing renders styled without this line.
 
-Rudiment ships no reset and no Tailwind, so it works next to Tailwind or your own `globals.css`.
+Rudiment ships no reset and no Tailwind, so it works next to your own `globals.css`. If you use Tailwind, follow the [Tailwind CSS guide](?path=/docs/getting-started-guides-tailwind-css--docs) so that utilities can override components.
 
 ```tsx
 // app/layout.tsx

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `rudiment-ui/cn`, an entry holding only the `cn` helper, so a Next.js Server Component can call it. `cn` is still exported from `rudiment-ui` for client code.
+- A **Getting Started/Guides/Tailwind CSS** docs page: the cascade layer setup that lets utilities override components, Rudiment tokens as Tailwind utilities, and how `cn` treats custom `text-*` classes.
 - `RudiKanbanCard` takes `onPress` to open the card. The whole card becomes a button, separate from the drag handle and from any controls inside it. Token: `--rudi-component-kanban-card-hover-border`.
 - `RudiKanbanBoard` takes `renderColumnHeader` to replace a column's heading and count, and `columnsEnd` for content after the last column, such as a "New column" button. `RudiKanbanColumn` takes `renderColumnHeader` too.
 

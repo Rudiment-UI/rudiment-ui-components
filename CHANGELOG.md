@@ -7,10 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.15.0] - 2026-12-06
+## [0.15.0] - 2026-12-08
 
 ### Added
 
+- Each version is now tagged and published as a [GitHub release](https://github.com/Rudiment-UI/rudiment-ui-components/releases), with the npm package and the Figma library as downloads.
 - `rudiment-ui/cn`, an entry holding only the `cn` helper, so a Next.js Server Component can call it. `cn` is still exported from `rudiment-ui` for client code.
 - A **Getting Started/Guides/Tailwind CSS** docs page: the cascade layer setup that lets utilities override components, Rudiment tokens as Tailwind utilities, and how `cn` treats custom `text-*` classes.
 - `RudiKanbanCard` takes `onPress` to open the card. The whole card becomes a button, separate from the drag handle and from any controls inside it. Token: `--rudi-component-kanban-card-hover-border`.

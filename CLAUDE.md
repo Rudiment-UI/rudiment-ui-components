@@ -23,7 +23,7 @@ npx vitest run --project storybook          # Renders every story in headless Ch
 npx tsc --noEmit                            # Type check (no lint tooling is configured in this repo)
 ```
 
-CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit and storybook vitest projects as separate steps, and `npm run size`.
+CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit and storybook vitest projects as separate steps, and `npm run size`. On `main` it then releases a new version (see Releases below).
 
 The `unit` project is jsdom + Testing Library + vitest-axe. The `storybook` project uses `@storybook/addon-vitest` with a real Playwright Chromium browser and needs browsers installed (`npx playwright install chromium`); it smoke-renders every `*.stories.tsx` and runs the a11y addon against it, which is why stories carry no `play` functions.
 
@@ -101,6 +101,8 @@ The Figma file at https://www.figma.com/design/V93jRQlhWfmp4UzH4ylguX mirrors th
 - The mark or brand colors in `brand.ts` → `Logo/Mark` and `Logo/Lockup`.
 
 **Releases ship the file.** `src/docs/Figma.mdx` (Getting Started/Figma) links to `.storybook/public/figma/rudiment-ui-<version>.fig`, and `.storybook/docs/figmaFile.test.ts` fails unless that folder holds exactly one `.fig`, named for the `package.json` version. On a version bump, update the Cover's two version stamps (`DESIGN SYSTEM · v…` and the `v…` tag), then have the user export the file (File → Save local copy; the Figma API can't) and replace the old `.fig`. Re-export the Cover frame to `.storybook/public/figma/cover.webp` too: the Figma page shows it, version stamp included.
+
+**Every version is tagged and released on GitHub.** The `release` job in `.github/workflows/ci.yml` runs when `main` passes with an unreleased `package.json` version: it tags the commit `v<version>` and publishes a release with the npm tarball and the `.fig` attached, using the CHANGELOG entry as notes (`scripts/release-notes.mjs`). Pushing a version bump to `main` therefore releases it. Don't tag by hand. After a version bump lands, confirm the release exists with both assets. npm publishing is manual, from the released tarball (CONTRIBUTING.md → "Releasing").
 
 Bugs where code and Figma disagree count too: fix the side that's wrong. Screenshot every Figma component you change. If a change has no Figma counterpart (tests, docs, build tooling), say so in the summary. There is no Code Connect: the team's plan doesn't include it.
 

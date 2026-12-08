@@ -144,8 +144,21 @@ This project follows [Semantic Versioning](https://semver.org/):
 
 Every release must have a corresponding entry in CHANGELOG.md following the [Keep a Changelog](https://keepachangelog.com/) format.
 
-Every release also ships the matching Figma library. Before tagging:
+Every release also ships the matching Figma library. Before merging a version bump to `main`:
 
 1. In the Figma file, update the version on the Cover page (the `DESIGN SYSTEM · v…` eyebrow and the `v…` tag).
 2. Export it with **File → Save local copy** and save it as `.storybook/public/figma/rudiment-ui-<version>.fig`.
 3. Delete the previous version's `.fig`. `.storybook/docs/figmaFile.test.ts` fails unless the folder holds exactly one file, named for the `package.json` version.
+
+### Releasing
+
+Every version is tagged and released on GitHub. CI does both, so don't create the tag by hand:
+
+1. Merge the version bump, its CHANGELOG.md entry and the new `.fig` to `main`.
+2. When the checks pass, the `release` job in `.github/workflows/ci.yml` tags that commit `v<version>` and publishes a [GitHub release](https://github.com/Rudiment-UI/rudiment-ui-components/releases). The notes are the version's CHANGELOG.md entry, and the assets are the npm package (`rudiment-ui-<version>.tgz`) and the Figma library (`rudiment-ui-<version>.fig`).
+3. Publish that same package to npm:
+
+   ```bash
+   gh release download v<version> --pattern '*.tgz'
+   npm publish ./rudiment-ui-<version>.tgz
+   ```

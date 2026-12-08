@@ -4,7 +4,7 @@ import { RudiSkipLink } from './SkipLink'
 const meta = {
   title: 'Components/Navigation/SkipLink',
   component: RudiSkipLink,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {

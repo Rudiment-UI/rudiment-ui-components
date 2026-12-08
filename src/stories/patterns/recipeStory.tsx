@@ -11,10 +11,10 @@ import { RudiToastRegion } from '../../index'
 export function recipeParameters(
   raw: string,
   description: string,
-  styles?: { file: string; css: string },
+  styles?: { file: string; css: string; heading?: string },
 ): Parameters {
   const component = styles
-    ? `${description}\n\n**Spacing rules** (\`${styles.file}\`)\n\n\`\`\`css\n${styles.css.trim()}\n\`\`\``
+    ? `${description}\n\n**${styles.heading ?? 'Spacing rules'}** (\`${styles.file}\`)\n\n\`\`\`css\n${styles.css.trim()}\n\`\`\``
     : description
   return {
     docs: {

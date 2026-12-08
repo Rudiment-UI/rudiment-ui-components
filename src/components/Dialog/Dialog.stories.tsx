@@ -2,6 +2,8 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { RudiDialog, type RudiDialogProps } from './Dialog'
 import { RudiButton } from '../Button/Button'
+import { RudiIconButton } from '../IconButton/IconButton'
+import { RudiIcon } from '../Icon/Icon'
 
 type DialogStoryArgs = Omit<RudiDialogProps, 'isOpen' | 'onClose' | 'children'>
 
@@ -36,6 +38,11 @@ const meta: Meta<DialogStoryArgs> = {
     className: {
       control: 'text',
       table: { category: 'Appearance' },
+    },
+    icon: {
+      control: 'text',
+      description: 'Iconify icon name shown above the title.',
+      table: { category: 'Content' },
     },
     isDismissable: {
       control: 'boolean',
@@ -242,6 +249,73 @@ export const RequiredAction: Story = {
           <RudiDialog.Footer>
             <RudiButton variant="primary" onPress={() => setIsOpen(false)}>
               Got it
+            </RudiButton>
+          </RudiDialog.Footer>
+        </RudiDialog>
+      </>
+    )
+  },
+}
+
+export const HeaderIconAndActions: Story = {
+  name: 'Icon and header actions',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `icon` to mark the kind of dialog, and `headerActions` for a control that belongs to the dialog as a whole, such as help or a menu. Long titles wrap, and the actions keep their size. Give every action an accessible name.',
+      },
+      source: {
+        code: `<RudiDialog
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  title="Delete this note and everything linked to it permanently"
+  icon="lucide:trash-2"
+  headerActions={
+    <RudiIconButton aria-label="Help" variant="ghost" size="sm">
+      <RudiIcon icon="lucide:circle-help" />
+    </RudiIconButton>
+  }
+>
+  <p>Linked tasks and comments are deleted too.</p>
+</RudiDialog>`,
+      },
+    },
+  },
+  render: () => {
+    const [mode, setMode] = useState<'dismissable' | 'required' | null>(null)
+    const close = () => setMode(null)
+    const help = (
+      <RudiIconButton aria-label="Help" variant="ghost" size="sm">
+        <RudiIcon icon="lucide:circle-help" />
+      </RudiIconButton>
+    )
+    return (
+      <>
+        <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <RudiButton variant="secondary" onPress={() => setMode('dismissable')}>
+            With close button
+          </RudiButton>
+          <RudiButton variant="secondary" onPress={() => setMode('required')}>
+            Not dismissable
+          </RudiButton>
+        </div>
+        <RudiDialog
+          isOpen={mode !== null}
+          onClose={close}
+          title="Delete this note and everything linked to it permanently"
+          icon="lucide:trash-2"
+          headerActions={help}
+          isDismissable={mode !== 'required'}
+          size="sm"
+        >
+          <p>Linked tasks and comments are deleted too.</p>
+          <RudiDialog.Footer>
+            <RudiButton variant="secondary" onPress={close}>
+              Cancel
+            </RudiButton>
+            <RudiButton variant="destructive" onPress={close}>
+              Delete
             </RudiButton>
           </RudiDialog.Footer>
         </RudiDialog>

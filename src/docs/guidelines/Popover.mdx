@@ -1,0 +1,8 @@
+- **Do** use a popover for a small panel with controls in it, such as a filter form, a picker or a share box.
+- **Do** give it a `title` or an `aria-label`. The panel is a dialog and needs a name.
+- **Don't** use a popover for short help text. Use **Tooltip**, which is read as a description and has no controls.
+- **Don't** use a popover for a list of actions. Use **Menu**, which gives arrow-key navigation and typeahead.
+- **Don't** use a popover for a task that must block the page, such as a confirmation. Use **Dialog**.
+- **Do** keep the content short. A popover is not a place for a long form. Move that to a **Dialog** or **Drawer**.
+- **Do** use the `close` function from the children render prop for buttons that finish the task, such as "Apply".
+- **Don't** expect it to open on hover. It opens when the trigger is pressed, so it works the same with a keyboard, touch and a screen reader.

@@ -94,4 +94,69 @@ describe('Stepper', () => {
     const { container } = render(<RudiStepper steps={steps} />)
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  describe('segments variant', () => {
+    const withError: RudiStepperStep[] = [
+      { label: 'Account', status: 'complete' },
+      { label: 'Address', description: 'Could not be verified', status: 'error' },
+      { label: 'Payment' },
+    ]
+
+    it('draws one bar per step and no visible labels or nodes', () => {
+      const { container } = render(<RudiStepper steps={steps} variant="segments" />)
+      expect(container.firstChild).toHaveClass('rudi-stepper--segments')
+      expect(container.querySelectorAll('.rudi-stepper__segment')).toHaveLength(3)
+      expect(container.querySelector('.rudi-stepper__node')).toBeNull()
+      expect(container.querySelector('.rudi-stepper__label')).toBeNull()
+    })
+
+    it('still reads each label and status to screen readers', () => {
+      render(<RudiStepper steps={withError} variant="segments" />)
+      const items = screen.getAllByRole('listitem')
+      expect(items.map((li) => li.textContent)).toEqual([
+        'Account, Complete',
+        'Address, Error. Could not be verified',
+        'Payment, Upcoming',
+      ])
+    })
+
+    it('hides the bars themselves from assistive technology, so nothing is announced twice', () => {
+      const { container } = render(<RudiStepper steps={steps} variant="segments" />)
+      for (const bar of container.querySelectorAll('.rudi-stepper__segment')) {
+        expect(bar).toHaveAttribute('aria-hidden', 'true')
+      }
+    })
+
+    it('keeps aria-current on the current and the error step only', () => {
+      const { rerender } = render(<RudiStepper steps={steps} variant="segments" />)
+      expect(screen.getAllByRole('listitem').map((li) => li.getAttribute('aria-current'))).toEqual([null, 'step', null])
+      rerender(<RudiStepper steps={withError} variant="segments" />)
+      expect(screen.getAllByRole('listitem').map((li) => li.getAttribute('aria-current'))).toEqual([null, 'step', null])
+    })
+
+    it('marks the error step so it can be styled apart', () => {
+      const { container } = render(<RudiStepper steps={withError} variant="segments" />)
+      expect(container.querySelectorAll('.rudi-stepper__step--error')).toHaveLength(1)
+    })
+
+    it('translates status words through statusLabels', () => {
+      render(<RudiStepper steps={steps} variant="segments" statusLabels={{ current: 'Actuel', complete: 'Terminé' }} />)
+      expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+        'Ordered, Terminé',
+        'Shipped, Actuel',
+        'Delivered, Upcoming',
+      ])
+    })
+
+    it('has no accessibility violations', async () => {
+      const { container } = render(<RudiStepper steps={withError} variant="segments" />)
+      expect(await axe(container)).toHaveNoViolations()
+    })
+
+    it('leaves the default variant unchanged', () => {
+      const { container } = render(<RudiStepper steps={steps} />)
+      expect(container.firstChild).not.toHaveClass('rudi-stepper--segments')
+      expect(container.querySelector('.rudi-stepper__segment')).toBeNull()
+    })
+  })
 })

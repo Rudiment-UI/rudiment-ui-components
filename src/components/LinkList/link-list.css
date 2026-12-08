@@ -1,0 +1,111 @@
+/* LinkList */
+.rudi-link-list {
+  --link-list-item-inset: var(--rudi-component-link-list-item-inset);
+  --link-list-item-padding-y: var(--rudi-component-link-list-item-padding-y);
+  --link-list-item-text-gap: var(--rudi-component-link-list-item-text-gap);
+  --link-list-title-font-size: var(--rudi-component-link-list-title-font-size);
+  --link-list-description-font-size: var(--rudi-component-link-list-description-font-size);
+  position: relative;
+  line-height: var(--rudi-component-link-list-line-height);
+}
+
+.rudi-link-list--compact {
+  --link-list-item-inset: var(--rudi-component-link-list-item-inset-compact);
+  --link-list-item-padding-y: var(--rudi-component-link-list-item-padding-y-compact);
+  --link-list-item-text-gap: var(--rudi-component-link-list-item-text-gap-compact);
+  --link-list-title-font-size: var(--rudi-component-link-list-title-font-size-compact);
+  --link-list-description-font-size: var(--rudi-component-link-list-description-font-size-compact);
+}
+
+.rudi-link-list__label {
+  margin-block-end: var(--rudi-component-link-list-label-gap);
+  padding-inline: var(--rudi-component-link-list-item-padding-x);
+  color: var(--rudi-component-link-list-label-color);
+  font-size: var(--rudi-component-link-list-label-font-size);
+  font-weight: var(--rudi-component-link-list-label-font-weight);
+}
+
+.rudi-link-list__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rudi-link-list__item {
+  padding-block: var(--link-list-item-inset);
+}
+
+.rudi-link-list__item + .rudi-link-list__item {
+  border-block-start: 1px solid var(--rudi-component-link-list-divider-color);
+}
+
+/* Row: one link or button that fills the item */
+.rudi-link-list__row {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--rudi-component-link-list-item-gap);
+  inline-size: 100%;
+  min-block-size: var(--rudi-component-link-list-item-min-height);
+  padding: var(--link-list-item-padding-y) var(--rudi-component-link-list-item-padding-x);
+  border-radius: var(--rudi-component-link-list-item-radius);
+  cursor: pointer;
+  transition: background-color var(--rudi-motion-duration-fast) var(--rudi-motion-easing-standard);
+}
+
+.rudi-link-list__row:hover:not([aria-disabled='true']):not(:disabled) {
+  background-color: var(--rudi-component-link-list-item-hover-bg);
+}
+
+.rudi-link-list__row--active {
+  background-color: var(--rudi-component-link-list-item-active-bg);
+}
+
+/* Inset, so a scrolling pane or a card edge can't clip it. */
+.rudi-link-list__row:focus-visible {
+  outline: 2px solid var(--rudi-component-link-list-item-focus-color);
+  outline-offset: -2px;
+}
+
+.rudi-link-list__row[aria-disabled='true'],
+.rudi-link-list__row:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rudi-link-list__start,
+.rudi-link-list__end {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.rudi-link-list__end {
+  color: var(--rudi-component-link-list-description-color);
+  font-size: var(--link-list-description-font-size);
+}
+
+.rudi-link-list__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--link-list-item-text-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rudi-link-list__title {
+  color: var(--rudi-component-link-list-title-color);
+  font-size: var(--link-list-title-font-size);
+  font-weight: var(--rudi-component-link-list-title-font-weight);
+}
+
+.rudi-link-list__row--active .rudi-link-list__title {
+  font-weight: var(--rudi-component-link-list-title-active-font-weight);
+}
+
+.rudi-link-list__description {
+  color: var(--rudi-component-link-list-description-color);
+  font-size: var(--link-list-description-font-size);
+}

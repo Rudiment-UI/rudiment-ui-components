@@ -25,6 +25,20 @@ export type { RudiCheckboxGroupProps } from './components/Checkbox/CheckboxGroup
 export { RudiSelect } from './components/Select/Select'
 export type { RudiSelectProps } from './components/Select/Select'
 
+export { RudiSearchSelect } from './components/SearchSelect/SearchSelect'
+export type { RudiSearchSelectProps } from './components/SearchSelect/SearchSelect'
+export { RudiSearchSelectOption } from './components/SearchSelect/SearchSelectOption'
+export type { RudiSearchSelectOptionProps } from './components/SearchSelect/SearchSelectOption'
+export { RudiSearchSelectSection } from './components/SearchSelect/SearchSelectSection'
+export type { RudiSearchSelectSectionProps } from './components/SearchSelect/SearchSelectSection'
+
+export { RudiFileUpload } from './components/FileUpload/FileUpload'
+export type {
+  RudiFileUploadProps,
+  RudiFileRejection,
+  RudiFileRejectionReason,
+} from './components/FileUpload/FileUpload'
+
 export { RudiOption } from './components/Select/Option'
 export type { RudiOptionProps } from './components/Select/Option'
 
@@ -58,15 +72,22 @@ export type { RudiSubmenuTriggerProps } from './components/Menu/SubmenuTrigger'
  */
 export { Separator as RudiSeparator } from 'react-aria-components'
 
-export { RudiDialog } from './components/Dialog/Dialog'
+export { RudiPopoverTrigger, RudiPopover } from './components/Popover/Popover'
+export type { RudiPopoverTriggerProps, RudiPopoverProps } from './components/Popover/Popover'
+
+export { RudiDialog, RudiDialogFooter } from './components/Dialog/Dialog'
 export type { RudiDialogProps } from './components/Dialog/Dialog'
 
-export { RudiDrawer } from './components/Drawer/Drawer'
+export { RudiDrawer, RudiDrawerFooter } from './components/Drawer/Drawer'
 export type { RudiDrawerProps } from './components/Drawer/Drawer'
 
 export { RudiSwitch } from './components/Switch/Switch'
 export type { RudiSwitchProps } from './components/Switch/Switch'
 
+export { RudiSegmentedControl } from './components/SegmentedControl/SegmentedControl'
+export type { RudiSegmentedControlProps } from './components/SegmentedControl/SegmentedControl'
+export { RudiSegment } from './components/SegmentedControl/Segment'
+export type { RudiSegmentProps } from './components/SegmentedControl/Segment'
 export { RudiRadioGroup } from './components/RadioGroup/RadioGroup'
 export type { RudiRadioGroupProps } from './components/RadioGroup/RadioGroup'
 export { RudiRadio } from './components/RadioGroup/Radio'
@@ -78,6 +99,8 @@ export type { RudiTooltipTriggerProps, RudiTooltipProps } from './components/Too
 export { RudiAlert } from './components/Alert/Alert'
 export type { RudiAlertProps } from './components/Alert/Alert'
 
+export { RudiFloatingActionButton } from './components/FloatingActionButton/FloatingActionButton'
+export type { RudiFloatingActionButtonProps } from './components/FloatingActionButton/FloatingActionButton'
 export { RudiIconButton } from './components/IconButton/IconButton'
 export type { RudiIconButtonProps } from './components/IconButton/IconButton'
 
@@ -90,7 +113,7 @@ export type { RudiTagProps } from './components/Tag/Tag'
 export { RudiIcon, registerRudiIcons } from './components/Icon/Icon'
 export type { RudiIconProps, RudiIconData } from './components/Icon/Icon'
 
-export { RudiCard } from './components/Card/Card'
+export { RudiCard, RudiCardHeader, RudiCardBody, RudiCardFooter } from './components/Card/Card'
 export type {
   RudiCardProps,
   RudiCardHeaderProps,
@@ -147,14 +170,24 @@ export type { RudiAvatarProps } from './components/Avatar/Avatar'
 export { RudiStatCard } from './components/StatCard/StatCard'
 export type { RudiStatCardProps } from './components/StatCard/StatCard'
 
+export { RudiStackedBar } from './components/StackedBar/StackedBar'
+export type { RudiStackedBarProps, RudiStackedBarSegment } from './components/StackedBar/StackedBar'
+
 export { RudiNavItem } from './components/NavItem/NavItem'
 export type { RudiNavItemProps } from './components/NavItem/NavItem'
+
+export { RudiLinkList } from './components/LinkList/LinkList'
+export type { RudiLinkListProps } from './components/LinkList/LinkList'
+
+export { RudiLinkListItem } from './components/LinkList/LinkListItem'
+export type { RudiLinkListItemProps } from './components/LinkList/LinkListItem'
 
 export { RudiCircularProgress } from './components/CircularProgress/CircularProgress'
 export type { RudiCircularProgressProps } from './components/CircularProgress/CircularProgress'
 
 export { RudiBarChart } from './components/Charts/BarChart/BarChart'
 export type { RudiBarChartProps } from './components/Charts/BarChart/BarChart'
+export type { RudiChartTooltipPayload, RudiChartTooltipItem } from './components/Charts/ChartTooltip'
 
 export { RudiLineChart } from './components/Charts/LineChart/LineChart'
 export type { RudiLineChartProps, RudiChartReferenceLine } from './components/Charts/LineChart/LineChart'
@@ -213,20 +246,25 @@ export type { RudiSidebarProps } from './layouts/Sidebar/Sidebar'
 export { RudiCenter } from './layouts/Center/Center'
 export type { RudiCenterProps } from './layouts/Center/Center'
 
-export { RudiCover } from './layouts/Cover/Cover'
+export { RudiCover, RudiCoverCentered } from './layouts/Cover/Cover'
 export type { RudiCoverProps, RudiCoverCenteredProps } from './layouts/Cover/Cover'
 
 export { RudiSwitcher } from './layouts/Switcher/Switcher'
 export type { RudiSwitcherProps } from './layouts/Switcher/Switcher'
 
-export { RudiAppShell } from './components/AppShell/AppShell'
+export { RudiAppShell, RudiAppShellSidebar, RudiAppShellContent, RudiAppShellMain, RudiAppShellMenuButton, RudiAppShellCollapseButton, RudiAppShellSidebarSlot } from './components/AppShell/AppShell'
 export type {
   RudiAppShellProps,
   RudiAppShellSidebarProps,
   RudiAppShellContentProps,
   RudiAppShellMainProps,
   RudiAppShellMenuButtonProps,
+  RudiAppShellCollapseButtonProps,
+  RudiAppShellSidebarSlotProps,
 } from './components/AppShell/AppShell'
+
+export { RudiBottomNav } from './components/BottomNav/BottomNav'
+export type { RudiBottomNavProps } from './components/BottomNav/BottomNav'
 
 export { RudiTopBar } from './components/TopBar/TopBar'
 export type { RudiTopBarProps } from './components/TopBar/TopBar'
@@ -270,7 +308,7 @@ export type { RudiComboBoxProps } from './components/ComboBox/ComboBox'
 export { RudiToastRegion } from './components/Toast/Toast'
 export type { RudiToastRegionProps } from './components/Toast/Toast'
 export { rudiToast } from './components/Toast/toastQueue'
-export type { RudiToastVariant, RudiToastOptions, RudiToastAddOptions } from './components/Toast/toastQueue'
+export type { RudiToastVariant, RudiToastOptions, RudiToastAddOptions, RudiToastAction } from './components/Toast/toastQueue'
 
 export { RudiTable } from './components/Table/Table'
 export type { RudiTableProps } from './components/Table/Table'

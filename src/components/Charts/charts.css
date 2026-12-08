@@ -80,3 +80,32 @@
 .rudi-chart .recharts-default-tooltip {
   font-size: var(--rudi-component-chart-tooltip-font-size);
 }
+
+/* Body of a custom tooltip (`renderTooltip`): the chart supplies the box, the app the content. */
+.rudi-chart__tooltip {
+  background: var(--rudi-component-chart-tooltip-bg);
+  color: var(--rudi-component-chart-tooltip-text);
+  border: 1px solid var(--rudi-component-chart-tooltip-border);
+  border-radius: var(--rudi-component-chart-tooltip-radius);
+  padding: var(--rudi-component-chart-tooltip-padding);
+  font-size: var(--rudi-component-chart-tooltip-font-size);
+}
+
+/* Area fill under a line series (`showArea`). The stroke keeps the series color; the fill is a faint wash of it. */
+.rudi-chart .recharts-area-area {
+  fill-opacity: var(--rudi-component-chart-area-fill-opacity);
+}
+
+/* Content in the hole of a donut chart. Fills the largest square that fits the hole and centers within it. */
+.rudi-donut-chart__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  text-align: center;
+  color: var(--rudi-component-chart-label-color);
+  font-size: var(--rudi-component-chart-label-font-size);
+}

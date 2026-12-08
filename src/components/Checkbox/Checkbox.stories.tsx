@@ -28,6 +28,11 @@ const meta = {
       control: 'text',
       table: { category: 'Appearance' },
     },
+    variant: {
+      control: 'select',
+      options: ['default', 'chip'],
+      table: { category: 'Appearance' },
+    },
     isSelected: {
       control: 'boolean',
       table: { category: 'State' },
@@ -257,5 +262,95 @@ export const CheckboxOrSwitch: Story = {
     <RudiCheckbox name="newsletter" value="yes">
       Send me the newsletter
     </RudiCheckbox>
+  ),
+}
+
+function TopicChips() {
+  const [topics, setTopics] = useState(['sleep', 'focus'])
+  return (
+    <RudiCheckboxGroup label="Topics" variant="chip" value={topics} onChange={setTopics}>
+      <RudiCheckbox value="sleep">Sleep</RudiCheckbox>
+      <RudiCheckbox value="focus">Focus</RudiCheckbox>
+      <RudiCheckbox value="stress">Stress</RudiCheckbox>
+      <RudiCheckbox value="exercise">Exercise</RudiCheckbox>
+      <RudiCheckbox value="nutrition">Nutrition</RudiCheckbox>
+      <RudiCheckbox value="social">Social time</RudiCheckbox>
+    </RudiCheckboxGroup>
+  )
+}
+
+export const ChipOptions: Story = {
+  name: 'Chip options',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `variant="chip"` on the group to pick several short tags, such as topics or filters. Chips wrap in a row. A selected chip changes its fill and border and shows a check; the space for the check is always reserved, so chips do not move when toggled. Click or press Space to try it.',
+      },
+      source: {
+        code: `function TopicChips() {
+  const [topics, setTopics] = useState(['sleep', 'focus'])
+
+  return (
+    <RudiCheckboxGroup label="Topics" variant="chip" value={topics} onChange={setTopics}>
+      <RudiCheckbox value="sleep">Sleep</RudiCheckbox>
+      <RudiCheckbox value="focus">Focus</RudiCheckbox>
+      <RudiCheckbox value="stress">Stress</RudiCheckbox>
+    </RudiCheckboxGroup>
+  )
+}`,
+      },
+    },
+  },
+  render: () => <TopicChips />,
+}
+
+export const ChipStates: Story = {
+  name: 'Chip states',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Chips support the same states as checkboxes: `isIndeterminate` shows a dash, `errorMessage` on the group turns the borders to the error color, and `isDisabled` dims a chip or the whole group. A standalone checkbox takes `variant="chip"` too.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="group">
+      <RudiCheckbox variant="chip" isIndeterminate>
+        Some selected
+      </RudiCheckbox>
+      <RudiCheckboxGroup
+        label="Topics"
+        variant="chip"
+        defaultValue={['focus']}
+        errorMessage="Pick at least two topics."
+      >
+        <RudiCheckbox value="sleep">Sleep</RudiCheckbox>
+        <RudiCheckbox value="focus">Focus</RudiCheckbox>
+      </RudiCheckboxGroup>
+      <RudiCheckboxGroup label="Topics (locked)" variant="chip" defaultValue={['sleep']} isDisabled>
+        <RudiCheckbox value="sleep">Sleep</RudiCheckbox>
+        <RudiCheckbox value="focus">Focus</RudiCheckbox>
+      </RudiCheckboxGroup>
+    </RudiStack>
+  ),
+}
+
+export const HiddenLabelGroup: Story = {
+  name: 'Hidden group label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` on a `RudiCheckboxGroup` when a heading nearby already names the group. The label stays as the group\'s accessible name.',
+      },
+    },
+  },
+  render: () => (
+    <RudiCheckboxGroup label="Toppings" labelHidden defaultValue={['cheese']}>
+      <RudiCheckbox value="cheese">Cheese</RudiCheckbox>
+      <RudiCheckbox value="olives">Olives</RudiCheckbox>
+    </RudiCheckboxGroup>
   ),
 }

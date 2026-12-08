@@ -228,3 +228,53 @@ export const Disabled: Story = {
     isDisabled: true,
   },
 }
+
+export const DisabledOptions: Story = {
+  name: 'Disabled options',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `disabledKeys` to show options that exist but can\'t be chosen right now. Arrow keys skip them. Say why in the label or description when it isn\'t obvious.',
+      },
+    },
+  },
+  args: {
+    label: 'Role',
+    items: roles,
+    disabledKeys: ['admin'],
+    description: 'Admin needs an owner to approve.',
+  },
+}
+
+export const HiddenLabel: Story = {
+  name: 'Hidden label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` when the surrounding UI already names the select, such as "Sort by" in a toolbar. The label stays as the accessible name. A required select adds the word from `requiredLabel` to it.',
+      },
+    },
+  },
+  args: { label: 'Sort by', items: roles, labelHidden: true },
+}
+
+const sortOrders = [
+  { id: 'newest', label: 'Newest' },
+  { id: 'oldest', label: 'Oldest' },
+  { id: 'highest', label: 'Highest amount' },
+]
+
+export const LabelBesideTheSelect: Story = {
+  name: 'Label beside the select',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelPosition="start"` in a toolbar, where a label above would make the row taller. Keep labels on top in forms, where they are easier to scan. Input, combo box and search select take it too.',
+      },
+    },
+  },
+  args: { label: 'Sort by', items: sortOrders, labelPosition: 'start', defaultSelectedKey: 'newest', description: undefined },
+}

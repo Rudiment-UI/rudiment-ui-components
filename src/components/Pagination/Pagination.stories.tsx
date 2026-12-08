@@ -25,6 +25,10 @@ const meta = {
     pageCount: { control: 'number', table: { category: 'Content' } },
     siblingCount: { control: 'number', table: { category: 'Appearance' } },
     label: { control: 'text', table: { category: 'Content' } },
+    showControlLabels: { control: 'boolean', table: { category: 'Appearance' } },
+    previousLabel: { control: 'text', table: { category: 'Content' } },
+    nextLabel: { control: 'text', table: { category: 'Content' } },
+    getPageLabel: { control: false, table: { category: 'Content' } },
     className: { control: 'text', table: { category: 'Appearance' } },
     onPageChange: { action: 'pageChanged', table: { category: 'Events' } },
   },
@@ -139,4 +143,57 @@ export const FewPages: Story = {
     },
   },
   render: () => <FewPagesExample />,
+}
+
+function LabeledControls() {
+  const [page, setPage] = useState(3)
+  return (
+    <RudiStack space="group">
+      <RudiPagination showControlLabels page={page} pageCount={8} onPageChange={setPage} />
+      <RudiPagination
+        showControlLabels
+        label="Seiten"
+        previousLabel="Zurück"
+        nextLabel="Weiter"
+        getPageLabel={(n) => `Seite ${n}`}
+        page={page}
+        pageCount={8}
+        onPageChange={setPage}
+      />
+    </RudiStack>
+  )
+}
+
+export const ControlLabels: Story = {
+  name: 'Text labels and translation',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Turn on `showControlLabels` when there is room for text beside the arrows, which makes the controls easier to spot and to hit. `previousLabel` and `nextLabel` change that text and the accessible name together; with `label` and `getPageLabel` they cover every string the component renders.',
+      },
+      source: {
+        code: `function LabeledControls() {
+  const [page, setPage] = useState(3)
+
+  return (
+    <>
+      <RudiPagination showControlLabels page={page} pageCount={8} onPageChange={setPage} />
+      <RudiPagination
+        showControlLabels
+        label="Seiten"
+        previousLabel="Zurück"
+        nextLabel="Weiter"
+        getPageLabel={(n) => \`Seite \${n}\`}
+        page={page}
+        pageCount={8}
+        onPageChange={setPage}
+      />
+    </>
+  )
+}`,
+      },
+    },
+  },
+  render: () => <LabeledControls />,
 }

@@ -318,3 +318,34 @@ export const RowActions: Story = {
     </RudiMenuTrigger>
   ),
 }
+
+export const WithHeader: Story = {
+  name: 'With a header',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `header` for context that is not an action, such as who is signed in. It sits above the list, outside `role="menu"`, so arrow keys skip it. The menu points to it with `aria-describedby`, so screen readers read it when the menu opens.',
+      },
+    },
+  },
+  render: () => (
+    <RudiMenuTrigger>
+      <RudiButton variant="secondary">Account</RudiButton>
+      <RudiMenu
+        onAction={(key) => console.log(key)}
+        header={
+          <>
+            <strong style={{ display: 'block' }}>Ada Lovelace</strong>
+            ada@example.com
+          </>
+        }
+      >
+        <RudiMenuItem id="profile">Profile</RudiMenuItem>
+        <RudiMenuItem id="settings">Settings</RudiMenuItem>
+        <RudiMenuSeparator />
+        <RudiMenuItem id="signout">Sign out</RudiMenuItem>
+      </RudiMenu>
+    </RudiMenuTrigger>
+  ),
+}

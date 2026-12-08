@@ -49,8 +49,10 @@ export default defineConfig({
         preserveModules: true,
         preserveModulesRoot: 'src',
         entryFileNames: '[name].js',
-        // Every module is a client module for the Next.js App Router.
-        banner: "'use client';",
+        // Every module is a client module for the Next.js App Router, except `cn`: it is a plain
+        // function, published as `rudiment-ui/cn` so a Server Component can call it. The entry keeps
+        // the directive. Without it, Next.js sends every component to pages that import only one.
+        banner: (chunk) => (chunk.name === 'utils/cn' ? '' : "'use client';"),
       },
     },
   },

@@ -124,4 +124,47 @@ describe('Pagination', () => {
     )
     expect(container.querySelector('button [role=button], button button')).toBeNull()
   })
+
+  it('shows no control text by default', () => {
+    render(<RudiPagination page={2} pageCount={5} onPageChange={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'Go to previous page' })).toHaveTextContent(/^$/)
+    expect(screen.getByRole('button', { name: 'Go to next page' })).toHaveTextContent(/^$/)
+  })
+
+  it('shows control text that the accessible name contains', async () => {
+    const { container } = render(
+      <RudiPagination showControlLabels page={2} pageCount={5} onPageChange={vi.fn()} />,
+    )
+    const previous = screen.getByRole('button', { name: 'Go to previous page' })
+    const next = screen.getByRole('button', { name: 'Go to next page' })
+    expect(previous).toHaveTextContent('Previous')
+    expect(next).toHaveTextContent('Next')
+    expect(previous).toHaveAccessibleName(new RegExp(previous.textContent!, 'i'))
+    expect(next).toHaveAccessibleName(new RegExp(next.textContent!, 'i'))
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it.each([true, false])('translates every string (showControlLabels=%s)', (showControlLabels) => {
+    const { container } = render(
+      <RudiPagination
+        showControlLabels={showControlLabels}
+        label="Seiten"
+        previousLabel="Zurück"
+        nextLabel="Weiter"
+        getPageLabel={(n) => `Seite ${n}`}
+        page={2}
+        pageCount={3}
+        onPageChange={vi.fn()}
+      />,
+    )
+    expect(screen.getByRole('navigation', { name: 'Seiten' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button').map((el) => el.getAttribute('aria-label'))).toEqual([
+      'Zurück',
+      'Seite 1',
+      'Seite 2',
+      'Seite 3',
+      'Weiter',
+    ])
+    expect(container.textContent).toBe(showControlLabels ? 'Zurück123Weiter' : '123')
+  })
 })

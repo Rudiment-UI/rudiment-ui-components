@@ -30,6 +30,11 @@ const meta = {
       options: ['sm', 'md'],
       table: { category: 'Appearance' },
     },
+    variant: {
+      control: 'inline-radio',
+      options: ['centered', 'inline'],
+      table: { category: 'Appearance' },
+    },
     className: {
       control: 'text',
       table: { category: 'Appearance' },
@@ -174,6 +179,34 @@ export const WithIllustration: Story = {
         illustration={illustration}
         title="No devices registered"
         description="Devices you register will appear here."
+      />
+    </RudiStack>
+  ),
+}
+
+export const InlineMessage: Story = {
+  name: 'Inline message',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `variant="inline"` where a centered block would take more room than the list it replaces, such as a sidebar panel. The title is plain text here, so it adds nothing to the page outline.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="content">
+      <RudiEmptyState variant="inline" title="No archived notes yet." />
+      <RudiEmptyState
+        variant="inline"
+        icon="lucide:inbox"
+        title="No pending shipments"
+        description="Shipments awaiting pickup will appear here."
+        action={
+          <RudiButton variant="secondary" size="sm">
+            Create shipment
+          </RudiButton>
+        }
       />
     </RudiStack>
   ),

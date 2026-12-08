@@ -30,7 +30,9 @@ Every component can be operated without a mouse. Here's what keyboard users can 
 | **Tooltip**             | Appears on focus, `Escape` to dismiss                                      |
 | **Tag**                 | With `onPress` and `dismissible`, the tag and its remove button are two separate buttons. `Tab` moves between them, and `Space` or `Enter` activates either. |
 | **Rating** (with `onChange`) | One tab stop for the whole group. Arrow keys move and select, and `Home`/`End` jump to the first or last star |
-| **NavItem**             | `Space` or `Enter` to activate (link or button), `Tab` to move between items |
+| **NavItem**             | `Space` or `Enter` to activate (link or button), `Tab` to move between items. In a collapsed sidebar rail, focus shows the label in a tooltip and `Escape` hides it |
+| **AppShell** (drawer)  | `Escape` closes the drawer and returns focus to the menu button. A closed drawer or hidden sidebar is out of the tab order |
+| **LinkList**            | `Tab` to move between rows, `Enter` to activate (`Space` too when the row is a button) |
 | **Breadcrumb**          | `Tab` to move between links, `Enter` to activate (the current page is plain text, marked `aria-current="page"`) |
 | **Pagination**          | `Tab` to move between page controls, `Space` or `Enter` to activate (the active page is marked `aria-current="page"`) |
 | **KanbanBoard**         | `Space` or `Enter` on a card's handle picks it up. Arrow keys move it within and across columns, `Space` drops it and `Escape` cancels. Each step is announced. |
@@ -72,7 +74,7 @@ No status is shown by color alone:
 
 ## Localizable labels
 
-Built-in control labels can be overridden for translation. Examples are `closeLabel` on `RudiDialog` and `RudiToastRegion`, and `trendLabel` on `RudiStatCard`. Components that render their own navigation landmark, such as Breadcrumb and Pagination, take a `label` prop.
+Built-in control labels can be overridden for translation. Examples are `closeLabel` on `RudiDialog` and `RudiToastRegion`, and `trendLabel` on `RudiStatCard`. Components that render their own navigation landmark, such as Breadcrumb, Pagination and BottomNav, take a `label` prop. Pagination's buttons take `previousLabel`, `nextLabel` and `getPageLabel`.
 
 ## Progress reporting
 

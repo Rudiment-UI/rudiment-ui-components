@@ -1,0 +1,5 @@
+- **Do** use SearchSelect for a list that is too long to scan, or that has natural groups, such as countries by region.
+- **Do** write a plain-text `textValue` on every option. The search matches it and screen readers read it.
+- **Don't** use SearchSelect for fewer than about ten options. Use [Select](?path=/docs/components-forms-select--docs), or [RadioGroup](?path=/docs/components-forms-radiogroup--docs) when people need to compare every choice.
+- **Don't** use SearchSelect when people should type a value into the field itself, or enter a value that is not in the list. Use [ComboBox](?path=/docs/components-forms-combobox--docs).
+- **Do** use sections only when the groups help people find an option. A section with no matches is hidden while searching.

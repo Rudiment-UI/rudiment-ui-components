@@ -1,0 +1,26 @@
+/* Label layouts shared by the fields. Each field's own stylesheet styles the label text. */
+.rudi-field-label-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rudi-component-field-label-gap);
+}
+
+.rudi-field-label-row__end {
+  margin-inline-start: auto;
+}
+
+/* Label beside the control; help and error text stay under the control. */
+/* Doubled class: each field's own stylesheet also sets `gap`, and may load later. */
+.rudi-field--label-start.rudi-field--label-start {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--rudi-component-field-label-gap);
+}
+
+.rudi-field--label-start > * {
+  grid-column: 2;
+}
+
+.rudi-field--label-start > :first-child {
+  grid-column: 1;
+  align-self: center;
+}

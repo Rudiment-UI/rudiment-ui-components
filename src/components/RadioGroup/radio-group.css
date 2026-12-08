@@ -102,3 +102,81 @@
 .rudi-radio-group__error {
   margin: 0;
 }
+
+/* Card variant: each option is a bordered, fully clickable row. Selection shows in the border
+   (a 2px ring drawn with box-shadow, so the box never changes size), the fill and the radio dot. */
+.rudi-radio-group__options--card.rudi-radio-group__options--horizontal > .rudi-radio {
+  flex: 1 1 var(--rudi-component-radio-card-min-width);
+}
+
+.rudi-radio--card {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  gap: var(--rudi-component-radio-card-gap);
+  padding: var(--rudi-component-radio-card-padding-y) var(--rudi-component-radio-card-padding-x);
+  border: 1px solid var(--rudi-component-radio-card-border);
+  border-radius: var(--rudi-component-radio-card-radius);
+  background-color: var(--rudi-component-radio-card-bg);
+  transition:
+    background-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+    border-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+    box-shadow var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+}
+
+.rudi-radio--card:hover:not(.rudi-radio--disabled) {
+  background-color: var(--rudi-component-radio-card-hover-bg);
+}
+
+.rudi-radio--card.rudi-radio--selected,
+.rudi-radio--card.rudi-radio--selected:hover:not(.rudi-radio--disabled) {
+  border-color: var(--rudi-component-radio-card-selected-border);
+  background-color: var(--rudi-component-radio-card-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--rudi-component-radio-card-selected-border);
+}
+
+.rudi-radio--card.rudi-radio--invalid:not(.rudi-radio--selected) {
+  border-color: var(--rudi-component-radio-card-error-border);
+}
+
+/* The whole card shows the focus ring, not just the radio control. */
+.rudi-radio--card:has(.rudi-radio__input:focus-visible) {
+  outline: 2px solid var(--rudi-component-radio-focus-outline-color);
+  outline-offset: 2px;
+}
+.rudi-radio--card .rudi-radio__input:focus-visible + .rudi-radio__control {
+  outline: none;
+}
+
+/* The control keeps its own outline from the card tokens, so a theme that hides the plain control's
+   border (compressed) does not make it vanish inside a card. */
+.rudi-radio--card .rudi-radio__control {
+  border-color: var(--rudi-component-radio-card-border);
+}
+.rudi-radio--card .rudi-radio__control--selected {
+  border-color: var(--rudi-component-radio-card-selected-border);
+}
+
+/* Line the control up with the first line of text, however tall the content grows. */
+.rudi-radio--card .rudi-radio__control {
+  margin-block-start: calc(
+    (
+        var(--rudi-component-radio-label-font-size) * var(--rudi-component-radio-label-line-height) -
+          var(--rudi-component-radio-control-size)
+      ) / 2
+  );
+}
+
+/* Rich content (an icon, a title, supporting text) stacks in rows. */
+.rudi-radio--card .rudi-radio__label {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.rudi-radio-group__label--lg {
+  font-size: var(--rudi-component-radio-group-label-font-size-lg);
+}
+
+.rudi-radio-group__label--xl {
+  font-size: var(--rudi-component-radio-group-label-font-size-xl);
+}

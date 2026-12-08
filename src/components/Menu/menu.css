@@ -137,3 +137,13 @@
   border-left: 5px solid currentColor;
   opacity: 0.6;
 }
+
+/* Optional non-interactive header above the list */
+.rudi-menu__header {
+  padding: var(--rudi-component-menu-header-padding-y) var(--rudi-component-menu-header-padding-x);
+  border-block-end: 1px solid var(--rudi-component-menu-separator-color);
+  font-size: var(--rudi-component-menu-header-font-size);
+  line-height: var(--rudi-component-menu-item-line-height);
+  color: var(--rudi-component-menu-header-color);
+  overflow-wrap: anywhere;
+}

@@ -1,3 +1,5 @@
 - **Do** use when there are two to five mutually exclusive options
 - **Do** compose options with `RudiRadio` (`<RudiRadio value="express">Express</RudiRadio>`); it reads the group's state, so it must sit inside a `RudiRadioGroup`
 - **Don't** use for more than seven options. Use **Select** instead to save space.
+- **Do** use `variant="card"` when each option needs a title and supporting text, such as plans or delivery methods. The whole card is the click target.
+- **Don't** use `variant="card"` for a short list of one-word options. Use **SegmentedControl** for those.

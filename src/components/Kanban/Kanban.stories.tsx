@@ -8,6 +8,11 @@ import {
 import { RudiKanbanCard } from './KanbanCard'
 import { RudiBadge } from '../Badge/Badge'
 import { RudiAvatar } from '../Avatar/Avatar'
+import { RudiButton } from '../Button/Button'
+import { RudiDialog } from '../Dialog/Dialog'
+import { RudiDot } from '../Dot/Dot'
+import { RudiCluster } from '../../layouts/Cluster/Cluster'
+import { RudiText } from '../../typography/Text/Text'
 
 const initialColumns: RudiKanbanColumnData[] = [
   {
@@ -241,4 +246,129 @@ export const SimpleCards: Story = {
       />
     )
   },
+}
+
+const teamColumns: RudiKanbanColumnData[] = [
+  {
+    id: 'todo',
+    title: 'To do',
+    items: [
+      { id: 't1', title: 'Write release notes' },
+      { id: 't2', title: 'Update pricing page' },
+    ],
+  },
+  { id: 'doing', title: 'Doing', items: [{ id: 't3', title: 'Migrate billing' }] },
+]
+
+function PressableBoard() {
+  const [opened, setOpened] = useState<string | null>(null)
+  return (
+    <>
+      <RudiKanbanBoard
+        columns={teamColumns}
+        onCardMove={() => {}}
+        getCardLabel={(item) => String(item.title)}
+        renderCard={(item) => (
+          <RudiKanbanCard
+            key={item.id}
+            id={item.id}
+            label={String(item.title)}
+            onPress={() => setOpened(String(item.title))}
+          >
+            <RudiText variant="body-sm" noMargin>{String(item.title)}</RudiText>
+          </RudiKanbanCard>
+        )}
+      />
+      <RudiDialog isOpen={opened !== null} onClose={() => setOpened(null)} title={opened ?? ''}>
+        <RudiText>Task details go here.</RudiText>
+      </RudiDialog>
+    </>
+  )
+}
+
+export const OpeningACard: Story = {
+  name: 'Opening a card',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `onPress` to open a card, for example in a dialog. The whole card becomes the target, and the drag handle and any controls inside the card keep working on their own.',
+      },
+    },
+  },
+  render: ({}) => <PressableBoard />,
+}
+
+const COLUMN_TONE = { todo: 'info', doing: 'warning' } as const
+
+export const ColumnHeadersAndNewColumn: Story = {
+  name: 'Column headers and a new column button',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `renderColumnHeader` to add a status dot or a menu to each heading; it receives the column, so you can show its card count. Put an "add" action after the last column with `columnsEnd`.',
+      },
+    },
+  },
+  render: ({}) => (
+    <RudiKanbanBoard
+      columns={teamColumns}
+      onCardMove={() => {}}
+      renderColumnHeader={(column) => (
+        <RudiCluster space={2} align="center">
+          <RudiDot tone={COLUMN_TONE[column.id as keyof typeof COLUMN_TONE]} />
+          <RudiText variant="body-sm" noMargin weight="semibold">
+            {column.title} ({column.items.length})
+          </RudiText>
+        </RudiCluster>
+      )}
+      columnsEnd={
+        <RudiButton variant="ghost" iconBefore="lucide:plus" onPress={() => {}}>
+          New column
+        </RudiButton>
+      }
+      renderCard={(item) => (
+        <RudiKanbanCard key={item.id} id={item.id} label={String(item.title)}>
+          <RudiText variant="body-sm" noMargin>{String(item.title)}</RudiText>
+        </RudiKanbanCard>
+      )}
+    />
+  ),
+}
+
+function HandleOnFocusBoard() {
+  const [columns, setColumns] = useState(teamColumns)
+  return (
+    <RudiKanbanBoard
+      columns={columns}
+      onCardMove={(event) =>
+        setColumns((prev) => {
+          const next = prev.map((col) => ({ ...col, items: [...col.items] }))
+          const [card] = next.find((col) => col.id === event.fromColumnId)!.items.splice(event.fromIndex, 1)
+          next.find((col) => col.id === event.toColumnId)!.items.splice(event.toIndex, 0, card)
+          return next
+        })
+      }
+      getCardLabel={(item) => String(item.title)}
+      renderCard={(item) => (
+        <RudiKanbanCard key={item.id} id={item.id} label={String(item.title)} handleVisibility="focus">
+          <RudiText variant="body-sm" noMargin>{String(item.title)}</RudiText>
+        </RudiKanbanCard>
+      )}
+    />
+  )
+}
+
+export const WithoutAVisibleHandle: Story = {
+  name: 'Without a visible handle',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `handleVisibility="focus"` for a cleaner card that drags from anywhere. Keyboard users still tab to the handle, which appears on focus, and touch screens always show it so a swipe scrolls the board.',
+      },
+    },
+  },
+  render: ({}) => <HandleOnFocusBoard />,
 }

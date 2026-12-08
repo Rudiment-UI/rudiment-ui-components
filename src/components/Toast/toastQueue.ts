@@ -4,6 +4,30 @@ import { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components'
 /** Severity of a toast. Sets its icon and colors, and its default timeout (`error` stays until closed). */
 export type RudiToastVariant = 'info' | 'success' | 'warning' | 'error'
 
+/**
+ * A button or link shown in a toast, such as "Undo" or "View archived notes". Give it `onPress`,
+ * `href`, or both. With `href` it renders a link that routes client-side under
+ * `RudiRouterProvider`; otherwise it renders a button. Pressing it runs `onPress`, then closes
+ * the toast.
+ */
+export type RudiToastAction =
+  | {
+      /** Visible text, which is also the accessible name. */
+      label: string
+      /** Called when the action is pressed. The toast closes afterwards. */
+      onPress: () => void
+      /** Destination. Renders a link instead of a button. */
+      href?: string
+    }
+  | {
+      /** Visible text, which is also the accessible name. */
+      label: string
+      /** Called when the action is pressed. The toast closes afterwards. */
+      onPress?: () => void
+      /** Destination. Renders a link instead of a button. */
+      href: string
+    }
+
 /** The content stored for each queued toast. */
 export interface RudiToastContent {
   /** Main message. */
@@ -12,6 +36,8 @@ export interface RudiToastContent {
   description?: string
   /** Severity of the toast. */
   variant: RudiToastVariant
+  /** Optional button or link, shown under the message. */
+  action?: RudiToastAction
 }
 
 /** Options accepted by `rudiToast.success`, `info`, `warning` and `error`. */
@@ -20,6 +46,8 @@ export interface RudiToastOptions {
   description?: string
   /** Auto-dismiss delay in ms. Omit for the variant default; pass `0` to keep the toast until closed. */
   timeout?: number
+  /** A button or link shown under the message. A toast with an action does not auto-dismiss unless `timeout` is set. */
+  action?: RudiToastAction
   /** Called when the toast closes, by the user or by timeout. */
   onClose?: () => void
 }
@@ -73,10 +101,18 @@ export const toastQueue = new ToastQueue<RudiToastContent>({
   wrapUpdate,
 })
 
-function add({ title, description, variant, timeout, onClose }: RudiToastAddOptions): string {
-  const resolved = timeout === undefined ? DEFAULT_TIMEOUT[variant] : timeout
+function add({
+  title,
+  description,
+  variant,
+  action,
+  timeout,
+  onClose,
+}: RudiToastAddOptions): string {
+  // A toast the user may need to act on must not vanish on its own.
+  const resolved = timeout === undefined ? (action ? undefined : DEFAULT_TIMEOUT[variant]) : timeout
   return toastQueue.add(
-    { title, description, variant },
+    { title, description, variant, action },
     { timeout: resolved && resolved > 0 ? resolved : undefined, onClose },
   )
 }
@@ -90,7 +126,7 @@ const byVariant =
  * Show toasts from anywhere: `rudiToast.success('Saved')`. Requires one
  * `RudiToastRegion` mounted near the app root. Every method returns the
  * toast's key, which `rudiToast.close(key)` accepts. Success, info and warning toasts dismiss
- * after 5000 ms by default; error toasts stay until closed.
+ * after 5000 ms by default; error toasts, and toasts with an `action`, stay until closed.
  *
  * @example
  * const key = rudiToast.error('Upload failed', { description: 'Try again.' })

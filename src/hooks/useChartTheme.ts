@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useState, type RefObject } from 'react'
 
 interface ChartTheme {
   colors: string[]
@@ -34,7 +34,7 @@ const FALLBACK_COLORS = [
   '#ef4444', '#8b5cf6', '#06b6d4', '#f97316',
 ]
 
-function resolveTokens(): ChartTheme {
+function resolveTokens(element?: Element | null): ChartTheme {
   if (typeof window === 'undefined') {
     return {
       colors: FALLBACK_COLORS,
@@ -50,7 +50,7 @@ function resolveTokens(): ChartTheme {
     }
   }
 
-  const styles = getComputedStyle(document.documentElement)
+  const styles = getComputedStyle(element ?? document.documentElement)
   const resolve = (token: string) => styles.getPropertyValue(token).trim()
 
   const colors = SERIES_TOKENS.map((token, i) => resolve(token) || FALLBACK_COLORS[i])
@@ -82,38 +82,37 @@ function resolveTokens(): ChartTheme {
 
 /**
  * Reads the active theme's chart colors (series, axes, grid, tooltip and feedback tones) from the
- * `--rudi-*` CSS custom properties, for chart libraries that need color values in JS. Re-resolves
- * when `data-theme` on `<html>` changes or the OS color scheme flips. Returns light fallback
- * colors on the server. Only the `data-theme` attribute on the document element is observed.
+ * `--rudi-*` CSS custom properties, for chart libraries that need color values in JS. Pass a ref
+ * to an element in the chart to read them there, so a `data-theme` or token override on a wrapper
+ * applies; without one they are read from `<html>`. Re-resolves when `data-theme` changes on that
+ * element or an ancestor, or the OS color scheme flips. Changing a token override by itself is not
+ * observed. Returns light fallback colors on the server.
  *
  * @example
- * const theme = useChartTheme()
- * <Line dataKey="value" stroke={theme.colors[0]} />
+ * const ref = useRef<HTMLDivElement>(null)
+ * const theme = useChartTheme(ref)
+ * <div ref={ref}><Line dataKey="value" stroke={theme.colors[0]} /></div>
  */
-export function useChartTheme(): ChartTheme {
-  const [theme, setTheme] = useState<ChartTheme>(resolveTokens)
+export function useChartTheme(ref?: RefObject<Element | null>): ChartTheme {
+  const [theme, setTheme] = useState<ChartTheme>(() => resolveTokens())
 
   const updateTheme = useCallback(() => {
-    setTheme(resolveTokens())
-  }, [])
+    setTheme(resolveTokens(ref?.current))
+  }, [ref])
 
-  useEffect(() => {
+  // Before paint, so a chart in a themed subtree never shows the page's colors first.
+  useLayoutEffect(() => {
     updateTheme()
 
     const observer = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        if (
-          mutation.type === 'attributes' &&
-          mutation.attributeName === 'data-theme'
-        ) {
-          updateTheme()
-        }
-      }
+      const element = ref?.current ?? document.documentElement
+      if (mutations.some((mutation) => mutation.target.contains(element))) updateTheme()
     })
 
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
+      subtree: ref !== undefined,
     })
 
     // data-theme="auto" follows the OS without any attribute change, so
@@ -125,7 +124,7 @@ export function useChartTheme(): ChartTheme {
       observer.disconnect()
       scheme?.removeEventListener('change', updateTheme)
     }
-  }, [updateTheme])
+  }, [ref, updateTheme])
 
   return theme
 }

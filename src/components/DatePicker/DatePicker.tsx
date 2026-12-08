@@ -34,6 +34,11 @@ export interface RudiDatePickerProps {
   /** Visible label and the field's accessible name. Required. */
   label: string
   /**
+   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
+   * @default false
+   */
+  labelHidden?: boolean
+  /**
    * Controlled value: `YYYY-MM-DD` for `granularity="day"`, or
    * `YYYY-MM-DDTHH:mm` for `granularity="minute"`. `null` clears the field.
    */
@@ -93,6 +98,7 @@ export const RudiDatePicker = React.forwardRef<HTMLDivElement, RudiDatePickerPro
     {
       id,
       label,
+      labelHidden = false,
       value,
       defaultValue,
       onChange,
@@ -161,7 +167,11 @@ export const RudiDatePicker = React.forwardRef<HTMLDivElement, RudiDatePickerPro
       >
         {({ isInvalid }) => (
           <>
-            <RudiFieldLabel label={label} isRequired={isRequired} />
+            <RudiFieldLabel
+              label={label}
+              labelHidden={labelHidden}
+              isRequired={isRequired}
+            />
             <Group className="rudi-date-picker__field" isReadOnly={isReadOnly}>
               <DateInput className="rudi-date-picker__input">
                 {(segment) => (

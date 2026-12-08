@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useId, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import {
   DndContext,
@@ -63,8 +63,21 @@ export interface RudiKanbanBoardProps {
   renderCard: (item: RudiKanbanItem) => React.ReactNode
   /** Names a card in drag announcements ("Picked up REF-1042 from Pending"). Defaults to its id. */
   getCardLabel?: (item: RudiKanbanItem) => string
+  /**
+   * Replaces each column's heading and count, e.g. to add a colored dot or a menu. Receives the column with its current cards, which update during a drag. The column's accessible name is still its `title`.
+   */
+  renderColumnHeader?: (column: RudiKanbanColumnData) => React.ReactNode
+  /** Content after the last column, such as a "New column" button. It scrolls with the columns and is not a drop target. */
+  columnsEnd?: React.ReactNode
   /** Class merged onto the board's column container. */
   className?: string
+}
+
+const subscribeNever = () => () => {}
+
+/** `false` in server HTML and while hydrating it, `true` afterwards. */
+function useIsClient() {
+  return useSyncExternalStore(subscribeNever, () => true, () => false)
 }
 
 function KanbanBoardRoot({
@@ -72,6 +85,8 @@ function KanbanBoardRoot({
   onCardMove,
   renderCard,
   getCardLabel,
+  renderColumnHeader,
+  columnsEnd,
   className,
 }: RudiKanbanBoardProps) {
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -79,6 +94,9 @@ function KanbanBoardRoot({
   // where it will land. `columns` itself is never touched; the move is reported on drop.
   const [preview, setPreview] = useState<RudiKanbanColumnData[] | null>(null)
   const view = preview ?? columns
+  // Without an id, dnd-kit numbers its aria-describedby ids from a global counter that differs between server and client.
+  const dndId = useId()
+  const isClient = useIsClient()
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -174,6 +192,7 @@ function KanbanBoardRoot({
 
   return (
     <DndContext
+      id={dndId}
       sensors={sensors}
       collisionDetection={closestCorners}
       // Cards change columns mid-drag, so droppable rects must be re-measured as they move.
@@ -192,12 +211,14 @@ function KanbanBoardRoot({
             title={column.title}
             items={column.items}
             renderCard={renderCard}
+            renderColumnHeader={renderColumnHeader && ((shown) => renderColumnHeader({ ...column, ...shown }))}
           />
         ))}
+        {columnsEnd && <div className="rudi-kanban__end">{columnsEnd}</div>}
       </div>
       {/* Portalled to <body>: DragOverlay is position: fixed, and any transformed ancestor
           (a Storybook docs block, an animated panel) would otherwise offset it from the cursor. */}
-      {typeof document !== 'undefined' &&
+      {isClient &&
         createPortal(
           <DragOverlay>
             {activeItem ? (

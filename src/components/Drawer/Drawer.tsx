@@ -57,8 +57,13 @@ export interface RudiDrawerFooterProps {
   className?: string
 }
 
-/** Action row pinned to the bottom of the drawer (it stays visible while the body scrolls). */
-function DrawerFooter({ children, className }: RudiDrawerFooterProps) {
+/**
+ * Action row pinned to the bottom of a `RudiDrawer`, with the primary action last. It must be a direct child of the drawer. The same component as `RudiDrawer.Footer`.
+ *
+ * @example
+ * <RudiDrawerFooter><RudiButton onPress={save}>Save</RudiButton></RudiDrawerFooter>
+ */
+export function RudiDrawerFooter({ children, className }: RudiDrawerFooterProps) {
   return <div className={cn('rudi-drawer__footer', className)}>{children}</div>
 }
 
@@ -109,8 +114,8 @@ function RudiDrawerPanel({
   const { dialogProps, titleProps } = useDialog({}, panelRef)
 
   const parts = Children.toArray(children)
-  const footer = parts.filter((child) => isValidElement(child) && child.type === DrawerFooter)
-  const body = parts.filter((child) => !(isValidElement(child) && child.type === DrawerFooter))
+  const footer = parts.filter((child) => isValidElement(child) && child.type === RudiDrawerFooter)
+  const body = parts.filter((child) => !(isValidElement(child) && child.type === RudiDrawerFooter))
 
   return (
     <OverlayContainer>
@@ -172,5 +177,5 @@ function RudiDrawerPanel({
  */
 export const RudiDrawer = Object.assign(DrawerRoot, {
   /** Action row pinned to the bottom of the drawer; primary action last. */
-  Footer: DrawerFooter,
+  Footer: RudiDrawerFooter,
 })

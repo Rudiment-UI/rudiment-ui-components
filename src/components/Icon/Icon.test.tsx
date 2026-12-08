@@ -5,6 +5,7 @@ import { RudiIcon } from './Icon'
 
 vi.mock('@iconify/react', () => ({
   addCollection: vi.fn(),
+  getIcon: () => null,
   Icon: (props: any) => <svg data-testid="iconify-icon" data-icon={props.icon} />,
 }))
 

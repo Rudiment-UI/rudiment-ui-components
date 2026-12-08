@@ -1,0 +1,127 @@
+.rudi-segmented-control {
+  display: grid;
+  gap: var(--rudi-component-segmented-control-label-gap);
+  justify-items: start;
+}
+
+.rudi-segmented-control--full {
+  justify-items: stretch;
+}
+
+.rudi-segmented-control__label {
+  font-weight: var(--rudi-component-segmented-control-label-font-weight);
+  font-size: var(--rudi-component-segmented-control-label-font-size);
+  color: var(--rudi-component-segmented-control-label-color);
+  line-height: var(--rudi-component-segmented-control-line-height);
+}
+
+.rudi-segmented-control__track {
+  display: inline-flex;
+  box-sizing: border-box;
+  gap: var(--rudi-component-segmented-control-gap);
+  padding: var(--rudi-component-segmented-control-padding);
+  border: 1px solid var(--rudi-component-segmented-control-border);
+  border-radius: var(--rudi-component-segmented-control-radius);
+  background-color: var(--rudi-component-segmented-control-bg);
+}
+
+.rudi-segmented-control--full .rudi-segmented-control__track {
+  display: flex;
+}
+
+.rudi-segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: var(--rudi-component-segmented-control-segment-gap);
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: var(--rudi-component-segmented-control-font-weight);
+  line-height: var(--rudi-component-segmented-control-line-height);
+  color: var(--rudi-component-segmented-control-text);
+  border-radius: var(--rudi-component-segmented-control-segment-radius);
+  transition:
+    background-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+    color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+}
+
+.rudi-segmented-control--full .rudi-segment {
+  flex: 1 1 0;
+}
+
+.rudi-segment--sm {
+  min-block-size: var(--rudi-component-segmented-control-segment-height-sm);
+  padding-inline: var(--rudi-component-segmented-control-segment-padding-x-sm);
+  font-size: var(--rudi-component-segmented-control-font-size-sm);
+}
+
+.rudi-segment--md {
+  min-block-size: var(--rudi-component-segmented-control-segment-height-md);
+  padding-inline: var(--rudi-component-segmented-control-segment-padding-x-md);
+  font-size: var(--rudi-component-segmented-control-font-size-md);
+}
+
+/* Icon-only segments are square. */
+.rudi-segment--icon-only {
+  padding-inline: 0;
+}
+.rudi-segment--icon-only.rudi-segment--sm {
+  min-inline-size: var(--rudi-component-segmented-control-segment-height-sm);
+}
+.rudi-segment--icon-only.rudi-segment--md {
+  min-inline-size: var(--rudi-component-segmented-control-segment-height-md);
+}
+
+.rudi-segment:hover:not(.rudi-segment--selected, .rudi-segment--disabled) {
+  background-color: var(--rudi-component-segmented-control-hover-bg);
+}
+
+/* Selected is a solid fill against an unfilled track: a lightness change, not only a hue change,
+   in every theme. */
+.rudi-segment--selected {
+  background-color: var(--rudi-component-segmented-control-selected-bg);
+  color: var(--rudi-component-segmented-control-selected-text);
+}
+
+.rudi-segment--disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.rudi-segment__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rudi-segment:has(.rudi-segment__input:focus-visible) {
+  outline: 2px solid var(--rudi-component-segmented-control-focus-outline-color);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.rudi-segment .rudi-segment__icon {
+  color: inherit;
+}
+
+@media (forced-colors: active) {
+  .rudi-segment--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rudi-segment {
+    transition: none;
+  }
+}

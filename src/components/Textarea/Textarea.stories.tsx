@@ -132,3 +132,54 @@ export const Controlled: Story = {
   },
   render: () => <CommentField />,
 }
+
+export const CharacterCount: Story = {
+  name: 'Character count',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `showCount` with `maxLength` to show how much of the limit is used. Screen readers get the count as part of the field description and a polite announcement only close to the limit. Pass `countLabel` to translate the spoken text.',
+      },
+    },
+  },
+  args: {
+    label: 'Bio',
+    showCount: true,
+    maxLength: 160,
+    description: 'A short line for your profile.',
+    defaultValue: 'Designer and cat person.',
+  },
+}
+
+export const PlainAndSizes: Story = {
+  name: 'Plain and larger text',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `variant="plain"` to edit a note in place without a border. The focus ring and the error border stay. `size` sets the text size.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="content">
+      <RudiTextarea label="Note" variant="plain" defaultValue="Plain, md" rows={2} />
+      <RudiTextarea label="Note" variant="plain" size="lg" defaultValue="Plain, lg" rows={2} />
+      <RudiTextarea label="Note" variant="plain" errorMessage="Too short." defaultValue="Hi" rows={2} />
+    </RudiStack>
+  ),
+}
+
+export const HiddenLabel: Story = {
+  name: 'Hidden label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` when the surrounding UI already names the field. The label stays as the accessible name.',
+      },
+    },
+  },
+  args: { label: 'Comment', labelHidden: true, placeholder: 'Write a comment' },
+}

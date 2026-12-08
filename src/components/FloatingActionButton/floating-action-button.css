@@ -1,0 +1,49 @@
+.rudi-floating-action-button {
+  position: fixed;
+  /* RudiBottomNav and RudiAppShell set --bottom-nav-offset on the root while the bar shows. It includes the safe area. */
+  inset-block-end: calc(
+    var(--rudi-component-floating-action-button-offset) + var(--bottom-nav-offset, env(safe-area-inset-bottom, 0px))
+  );
+  inset-inline-end: calc(var(--rudi-component-floating-action-button-offset) + env(safe-area-inset-right, 0px));
+  z-index: var(--rudi-component-floating-action-button-z);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rudi-component-floating-action-button-gap);
+  min-inline-size: var(--rudi-component-floating-action-button-size);
+  block-size: var(--rudi-component-floating-action-button-size);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--rudi-component-floating-action-button-radius);
+  background-color: var(--rudi-component-floating-action-button-bg);
+  color: var(--rudi-component-floating-action-button-text);
+  box-shadow: var(--rudi-component-floating-action-button-shadow);
+  font-size: var(--rudi-component-floating-action-button-font-size);
+  font-weight: var(--rudi-component-floating-action-button-font-weight);
+  cursor: pointer;
+  transition: background-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+}
+
+.rudi-floating-action-button--extended {
+  padding-inline: var(--rudi-component-floating-action-button-padding-x);
+}
+
+.rudi-floating-action-button:hover:not(:disabled) {
+  background-color: var(--rudi-component-floating-action-button-hover-bg);
+}
+
+.rudi-floating-action-button:focus-visible {
+  outline: 2px solid var(--rudi-component-floating-action-button-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.rudi-floating-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.rudi-floating-action-button .rudi-floating-action-button__icon {
+  width: var(--rudi-component-floating-action-button-icon-size);
+  height: var(--rudi-component-floating-action-button-icon-size);
+}

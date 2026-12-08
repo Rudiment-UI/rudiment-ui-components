@@ -13,10 +13,10 @@ import './button.css'
 export interface RudiButtonProps
   extends Omit<AriaButtonProps, 'href' | 'target' | 'rel' | 'elementType'> {
   /**
-   * Visual emphasis: `primary` for the main action, `destructive` for irreversible actions, `ghost` for low-emphasis ones.
+   * Visual emphasis: `primary` for the main action, `secondary` for an outlined supporting action, `neutral` for a filled supporting action, `destructive` for irreversible actions, `ghost` for low-emphasis ones.
    * @default 'primary'
    */
-  variant?: 'primary' | 'secondary' | 'destructive' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'neutral' | 'destructive' | 'ghost'
   /**
    * Button height and text size.
    * @default 'md'
@@ -35,6 +35,10 @@ export interface RudiButtonProps
    * Iconify name shown after the label, e.g. `"mdi:arrow-right"`. Not rendered while `isLoading`.
    */
   iconAfter?: string
+  /**
+   * Makes this a toggle button and sets `aria-pressed` to match: `true` shows the pressed style, `false` the normal one. Leave it unset for an ordinary button, which then has no `aria-pressed`. The label must not change with the state, because the pressed state already tells assistive tech what changed. An `aria-pressed` you pass yourself works the same and gets the same style.
+   */
+  isSelected?: boolean
   /** Extra class names, merged with the component's own classes. */
   className?: string
   /**
@@ -57,6 +61,7 @@ export const RudiButton = React.forwardRef<HTMLButtonElement, RudiButtonProps>(
       variant = 'primary',
       size = 'md',
       isLoading = false,
+      isSelected,
       iconBefore,
       iconAfter,
       className,
@@ -66,7 +71,11 @@ export const RudiButton = React.forwardRef<HTMLButtonElement, RudiButtonProps>(
     forwardedRef,
   ) {
     const ref = useObjectRef(forwardedRef)
-    const { buttonProps } = useLoadingButton(ariaProps, isLoading, ref)
+    const { buttonProps } = useLoadingButton(
+      isSelected === undefined ? ariaProps : { ...ariaProps, 'aria-pressed': isSelected },
+      isLoading,
+      ref,
+    )
 
     return (
       <button

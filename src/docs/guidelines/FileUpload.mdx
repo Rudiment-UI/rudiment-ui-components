@@ -1,0 +1,5 @@
+- **Do** say the accepted types and the size limit in `description`, so people see them before they choose.
+- **Do** handle `onReject` and show what went wrong in `errorMessage`. Dropped files are checked as well as browsed ones.
+- **Do** show the chosen files yourself, with a way to remove each. FileUpload keeps no list.
+- **Don't** treat the checks as security. They run in the browser. Validate type and size again on the server.
+- **Don't** use FileUpload to upload. It hands you `File` objects; sending them is your code's job.

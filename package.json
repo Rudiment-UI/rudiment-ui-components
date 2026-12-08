@@ -1,6 +1,6 @@
 {
   "name": "rudiment-ui",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Accessible React component library built on React Aria, with layout primitives, charts, and a three-tier design token architecture supporting eight built-in themes.",
   "main": "dist/index.js",
   "scripts": {
@@ -10,6 +10,7 @@
     "build:docs": "node scripts/component-docs.mjs",
     "size": "size-limit && node scripts/check-tree-shaking.mjs",
     "build:social-card": "node scripts/social-card.mjs",
+    "build:readme-banner": "node scripts/readme-banner.mjs",
     "prepare": "npm run build:tokens && npm run build",
     "prepublishOnly": "npm run build:tokens && npm run build",
     "build-storybook": "storybook build && node scripts/search-index.mjs",
@@ -28,6 +29,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./cn": {
+      "types": "./dist/utils/cn.d.ts",
+      "import": "./dist/utils/cn.js"
     },
     "./styles": {
       "types": "./styles.d.ts",

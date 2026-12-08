@@ -145,4 +145,58 @@ describe('ProgressBar', () => {
     )
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  describe('labelHidden', () => {
+    it('keeps the label as the accessible name but hides it visually', () => {
+      const { container } = render(<RudiProgressBar label="Storage" value={50} labelHidden />)
+      expect(screen.getByRole('progressbar', { name: 'Storage' })).toBeInTheDocument()
+      expect(container.querySelector('.rudi-progress__label')).toBeNull()
+    })
+
+    it('leaves no label row behind when there is no value label either', () => {
+      const { container } = render(<RudiProgressBar label="Storage" value={50} labelHidden />)
+      expect(container.querySelector('.rudi-progress__label-row')).toBeNull()
+    })
+
+    it('keeps the row for the value label', () => {
+      const { container } = render(<RudiProgressBar label="Storage" value={50} labelHidden showValueLabel />)
+      expect(container.querySelector('.rudi-progress__label-row')).toBeInTheDocument()
+      expect(screen.getByText('50%')).toBeInTheDocument()
+      expect(screen.getByRole('progressbar', { name: 'Storage' })).toBeInTheDocument()
+    })
+
+    it('shows the label row by default', () => {
+      const { container } = render(<RudiProgressBar label="Storage" value={50} />)
+      expect(container.querySelector('.rudi-progress__label')).toHaveTextContent('Storage')
+    })
+
+    it('has no accessibility violations', async () => {
+      const { container } = render(<RudiProgressBar label="Storage" value={50} labelHidden />)
+      expect(await axe(container)).toHaveNoViolations()
+    })
+  })
+
+  describe('color', () => {
+    const fill = (container: HTMLElement) => container.querySelector('.rudi-progress__bar') as HTMLElement
+
+    it('paints the fill and drops the variant class', () => {
+      const { container } = render(<RudiProgressBar label="Budget" value={30} color="rgb(1, 2, 3)" variant="error" />)
+      expect(fill(container).style.backgroundColor).toBe('rgb(1, 2, 3)')
+      expect(fill(container).className).not.toMatch(/rudi-progress__bar--/)
+    })
+
+    it('wins over thresholds', () => {
+      const { container } = render(
+        <RudiProgressBar label="Budget" value={95} color="var(--rudi-color-dataviz-series-2)" thresholds={[{ at: 90, variant: 'error' }]} />,
+      )
+      expect(fill(container).style.backgroundColor).toBe('var(--rudi-color-dataviz-series-2)')
+      expect(fill(container).className).not.toMatch(/--error/)
+    })
+
+    it('keeps the variant class without color', () => {
+      const { container } = render(<RudiProgressBar label="Budget" value={30} variant="warning" />)
+      expect(fill(container)).toHaveClass('rudi-progress__bar--warning')
+      expect(fill(container).style.backgroundColor).toBe('')
+    })
+  })
 })

@@ -34,6 +34,12 @@ const meta = {
     height: 300,
   },
   argTypes: {
+    colors: { control: 'object', table: { category: 'Appearance' } },
+    getBarColor: { control: false, table: { category: 'Appearance' } },
+    yTicks: { control: 'object', table: { category: 'Content' } },
+    formatYTick: { control: false, table: { category: 'Content' } },
+    formatXTick: { control: false, table: { category: 'Content' } },
+    renderTooltip: { control: false, table: { category: 'Content' } },
     layout: {
       control: 'select',
       options: ['vertical', 'horizontal'],
@@ -136,5 +142,56 @@ export const Minimal: Story = {
   args: {
     showGrid: false,
     label: 'Sales without grid lines',
+  },
+}
+
+export const BarColors: Story = {
+  name: 'Bar colors',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Use `colors` to give each series a color by data key. Use `getBarColor` to color single bars, for example to mark the highest one. The tooltip shows the hovered bar's color. The legend lists a series only while its bars share a color.",
+      },
+    },
+  },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: '1.5rem' }}>
+      <RudiBarChart
+        {...args}
+        dataKeys={['sales', 'returns']}
+        colors={{ sales: 'var(--rudi-color-dataviz-series-4)', returns: 'var(--rudi-color-dataviz-series-5)' }}
+        label="Sales and returns, colored by series"
+      />
+      <RudiBarChart
+        {...args}
+        getBarColor={(row) => (row.sales === 5000 ? 'var(--rudi-color-dataviz-series-3)' : undefined)}
+        label="Sales, best month highlighted (no legend entry: the bars differ)"
+      />
+    </div>
+  ),
+}
+
+export const CustomAxisAndTooltip: Story = {
+  name: 'Custom axis labels and tooltip',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'In a `horizontal` chart the value axis is horizontal. `yTicks` and `formatYTick` always act on the value axis and `formatXTick` on the category axis, whichever way the chart is drawn. `renderTooltip` writes the tooltip content.',
+      },
+    },
+  },
+  args: {
+    layout: 'horizontal',
+    yTicks: [0, 2500, 5000],
+    formatYTick: (value: number) => `$${value / 1000}k`,
+    formatXTick: (value: string | number) => `${value} 2026`,
+    renderTooltip: ({ label, items }) => (
+      <div>
+        {label}: {items.map((item) => item.formattedValue).join(', ')}
+      </div>
+    ),
+    label: 'Sales by month',
   },
 }

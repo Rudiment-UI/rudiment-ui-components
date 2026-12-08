@@ -34,6 +34,12 @@ const meta = {
     height: 300,
   },
   argTypes: {
+    showArea: { control: 'boolean', table: { category: 'Appearance' } },
+    colors: { control: 'object', table: { category: 'Appearance' } },
+    yTicks: { control: 'object', table: { category: 'Content' } },
+    formatYTick: { control: false, table: { category: 'Content' } },
+    formatXTick: { control: false, table: { category: 'Content' } },
+    renderTooltip: { control: false, table: { category: 'Content' } },
     referenceLines: {
       control: 'object',
       table: { category: 'Content' },
@@ -147,4 +153,108 @@ export const Thresholds: Story = {
     referenceLines: [{ y: -150, label: 'Set-point', tone: 'error' }],
     showLegend: false,
   },
+}
+
+const moods = ['', 'Very sad', 'Sad', 'Okay', 'Happy', 'Very happy']
+
+const moodData = [
+  { day: '2026-03-02', mood: 3 },
+  { day: '2026-03-03', mood: 4 },
+  { day: '2026-03-04', mood: 2 },
+  { day: '2026-03-05', mood: 5 },
+  { day: '2026-03-06', mood: 4 },
+  { day: '2026-03-07', mood: null },
+  { day: '2026-03-08', mood: 3 },
+]
+
+export const AreaFill: Story = {
+  name: 'Area fill',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `showArea` to fill the space under each line, which suits a single series such as a price or balance. Gaps (`null` values) still break the line and the fill.',
+      },
+    },
+  },
+  args: {
+    showArea: true,
+    dataKeys: ['revenue'],
+    label: 'Revenue with area fill',
+    yTicks: [0, 2000, 4000, 6000],
+    formatYTick: (value: number) => `$${value / 1000}k`,
+  },
+}
+
+export const CustomAxisLabels: Story = {
+  name: 'Custom axis labels',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `yTicks` to choose where the y axis ticks fall and `formatYTick` to print words instead of numbers. The axis widens to fit the longest label. `formatXTick` does the same for the x axis. Tooltips and the hidden data table keep the raw values.',
+      },
+    },
+  },
+  args: {
+    data: moodData,
+    dataKeys: ['mood'],
+    indexKey: 'day',
+    label: 'Mood over a week',
+    yTicks: [1, 2, 3, 4, 5],
+    formatYTick: (value: number) => moods[value] ?? String(value),
+    formatXTick: (value: string | number) => String(value).slice(8),
+    showLegend: false,
+  },
+}
+
+export const CustomTooltip: Story = {
+  name: 'Custom tooltip',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `renderTooltip` to write the tooltip content yourself. It gets the hovered label and one item per series with the name, raw value, formatted value and color. The chart still draws the box around it. Hover the chart to see it.',
+      },
+    },
+  },
+  args: {
+    dataKeys: ['revenue', 'profit'],
+    label: 'Revenue and profit',
+    colors: { revenue: 'var(--rudi-color-dataviz-series-3)' },
+    renderTooltip: ({ label, items }) => (
+      <div>
+        <strong>{label}</strong>
+        {items.map((item) => (
+          <div key={item.name} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            <span
+              aria-hidden="true"
+              style={{ inlineSize: '0.5rem', blockSize: '0.5rem', borderRadius: '50%', background: item.color }}
+            />
+            {item.name}: {item.formattedValue}
+          </div>
+        ))}
+      </div>
+    ),
+  },
+}
+
+export const InAThemedSection: Story = {
+  name: 'In a themed section',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A chart follows the nearest `data-theme`, so a dark panel on a light page needs no chart props. Bar and donut charts do the same.',
+      },
+    },
+  },
+  render: (args) => (
+    <div
+      data-theme="dark"
+      style={{ padding: 'var(--rudi-spacing-4)', background: 'var(--rudi-color-background-surface)' }}
+    >
+      <RudiLineChart {...args} />
+    </div>
+  ),
 }

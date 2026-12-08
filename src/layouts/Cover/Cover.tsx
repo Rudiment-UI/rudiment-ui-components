@@ -30,8 +30,13 @@ export interface RudiCoverCenteredProps extends React.HTMLAttributes<HTMLElement
   children?: React.ReactNode
 }
 
-/** The child that sits in the vertical middle of the cover. Use at most one per cover. */
-const CoverCentered = forwardRef<HTMLElement, RudiCoverCenteredProps>(function RudiCoverCentered(
+/**
+ * The child centered vertically in a `RudiCover`. Use at most one per cover. The same component as `RudiCover.Centered`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiCover><RudiCoverCentered>Welcome</RudiCoverCentered></RudiCover>
+ */
+export const RudiCoverCentered = forwardRef<HTMLElement, RudiCoverCenteredProps>(function RudiCoverCentered(
   { as: Element = 'div', className, children, ...props },
   ref,
 ) {
@@ -85,5 +90,5 @@ const CoverRoot = forwardRef<HTMLElement, RudiCoverProps>(function RudiCover(
  */
 export const RudiCover = Object.assign(CoverRoot, {
   /** The child centered vertically between the cover's other children. Use at most one per cover. */
-  Centered: CoverCentered,
+  Centered: RudiCoverCentered,
 })

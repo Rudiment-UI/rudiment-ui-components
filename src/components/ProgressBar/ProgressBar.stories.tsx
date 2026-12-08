@@ -28,6 +28,14 @@ const meta = {
       control: 'text',
       table: { category: 'Content' },
     },
+    labelHidden: {
+      control: 'boolean',
+      table: { category: 'Content' },
+    },
+    color: {
+      control: 'color',
+      table: { category: 'Appearance' },
+    },
     showValueLabel: {
       control: 'boolean',
       table: { category: 'Content' },
@@ -186,6 +194,43 @@ export const Thresholds: Story = {
           ]}
         />
       ))}
+    </RudiStack>
+  ),
+}
+
+export const HiddenLabel: Story = {
+  name: 'Hidden label',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `labelHidden` when the surrounding text already names the bar, such as a budget row. The label stays the accessible name. With `showValueLabel` the percentage still shows; without it the bar leaves no empty row above it.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="group">
+      <RudiProgressBar label="Groceries budget" value={64} labelHidden />
+      <RudiProgressBar label="Rent budget" value={90} labelHidden showValueLabel />
+    </RudiStack>
+  ),
+}
+
+export const CustomColor: Story = {
+  name: 'Custom color',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use `color` for a fill that carries your own meaning, such as a category. It takes any CSS color, including `var(--rudi-...)`, and overrides `variant` and `thresholds`, so it does not change as the bar fills. Use `variant` or `thresholds` when the color should signal status.',
+      },
+    },
+  },
+  render: () => (
+    <RudiStack space="group">
+      <RudiProgressBar label="Travel" value={40} color="var(--rudi-color-dataviz-series-3)" showValueLabel />
+      <RudiProgressBar label="Savings" value={70} color="var(--rudi-color-dataviz-series-4)" showValueLabel />
+      <RudiProgressBar label="Fun" value={95} color="var(--rudi-color-dataviz-series-2)" thresholds={[{ at: 90, variant: 'error' }]} showValueLabel />
     </RudiStack>
   ),
 }

@@ -1,7 +1,16 @@
-import React from 'react'
-import { useTextField } from 'react-aria'
+import React, { useId, useState } from 'react'
+import { useTextField, VisuallyHidden } from 'react-aria'
 import { useObjectRef } from '@react-aria/utils'
 import { cn } from '@/utils/cn'
+import { RudiIconButton } from '../IconButton/IconButton'
+import { RudiIcon } from '../Icon/Icon'
+import {
+  CharacterCount,
+  defaultCharacterCountLabel,
+  useCharacterCount,
+  type RudiCharacterCountLabel,
+} from './CharacterCount'
+import { FieldLabelRow } from './FieldLabelRow'
 import './input.css'
 
 /** Props for `RudiInput`. */
@@ -12,6 +21,18 @@ export interface RudiInputProps {
   id?: string
   /** Visible label and the field's accessible name. Required. */
   label: string
+  /**
+   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
+   * @default false
+   */
+  labelHidden?: boolean
+  /**
+   * Places the label above the control, or beside it at the start of the row, such as "Sort by" in a toolbar. Ignored with `labelHidden`.
+   * @default 'top'
+   */
+  labelPosition?: 'top' | 'start'
+  /** Content at the end of the label row, such as a "Forgot password?" link. It comes before the field in the Tab order. */
+  labelEnd?: React.ReactNode
   /**
    * Native input type. Prefer `RudiNumberField` over `"number"` for numeric entry.
    * @default 'text'
@@ -55,9 +76,55 @@ export interface RudiInputProps {
   isReadOnly?: boolean
   /** Focuses the field on mount. */
   autoFocus?: boolean
+  /**
+   * Content before the text, such as a search icon or a `$` prefix. Clicking it focuses the input, unless it holds a button, link or other control, which keeps its own click. Decorative content should be hidden from assistive tech (`RudiIcon` already is); interactive content needs its own accessible name. Using it wraps the input in a bordered container.
+   */
+  start?: React.ReactNode
+  /**
+   * Content after the text, such as a unit or an action button. Behaves like `start`. A password reveal button (`isRevealable`) sits after it.
+   */
+  end?: React.ReactNode
+  /**
+   * Adds a button that shows and hides the text of a password field. Only works with `type="password"`. The button never submits a form, and `autoComplete` keeps working.
+   * @default false
+   */
+  isRevealable?: boolean
+  /**
+   * Accessible name of the reveal button while the password is hidden. The name changes with the state, so the button does not also set `aria-pressed`.
+   * @default 'Show password'
+   */
+  showPasswordLabel?: string
+  /**
+   * Accessible name of the reveal button while the password is shown.
+   * @default 'Hide password'
+   */
+  hidePasswordLabel?: string
+  /**
+   * `outlined` draws a border and background. `plain` draws neither, for editing in place. The focus ring and the error border stay.
+   * @default 'outlined'
+   */
+  variant?: 'outlined' | 'plain'
+  /**
+   * Height and text size. `xl` suits a large amount field.
+   * @default 'md'
+   */
+  size?: 'md' | 'lg' | 'xl'
+  /**
+   * Shows the number of characters typed, as `12/100` when `maxLength` is set and just the number otherwise. Works controlled and uncontrolled, including a form reset. Screen readers get it as part of the field's description, and a polite announcement only close to the limit.
+   * @default false
+   */
+  showCount?: boolean
+  /**
+   * Builds the spoken text for the count, e.g. to translate it. Receives the current length and `maxLength`. The default reads "12 of 100 characters", or "12 characters" without `maxLength`.
+   * @default defaultCharacterCountLabel
+   */
+  countLabel?: RudiCharacterCountLabel
   /** Extra class names for the wrapper element, merged with the component's own classes. */
   className?: string
 }
+
+const INTERACTIVE =
+  'button, a[href], input, select, textarea, summary, [role="button"], [role="link"], [tabindex], [contenteditable="true"]'
 
 /**
  * A single-line text field with label, description and error message. `label` is required and is the accessible name. `onChange` receives the string value, not an event. The ref points at the `<input>`.
@@ -70,6 +137,9 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
     {
       id,
       label,
+      labelHidden = false,
+      labelPosition = 'top',
+      labelEnd,
       type = 'text',
       placeholder,
       description,
@@ -86,11 +156,31 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
       maxLength,
       isReadOnly,
       autoFocus,
+      start,
+      end,
+      isRevealable = false,
+      showPasswordLabel = 'Show password',
+      hidePasswordLabel = 'Hide password',
+      variant = 'outlined',
+      size = 'md',
+      showCount = false,
+      countLabel = defaultCharacterCountLabel,
       className,
     },
     forwardedRef,
   ) {
     const ref = useObjectRef(forwardedRef)
+    const [isRevealed, setRevealed] = useState(false)
+    const countId = useId()
+    const counter = useCharacterCount({
+      ref,
+      enabled: showCount,
+      value,
+      defaultValue,
+      onChange,
+    })
+    const canReveal = isRevealable && type === 'password'
+    const hasControl = start != null || end != null || canReveal
     const {
       labelProps,
       inputProps,
@@ -101,7 +191,7 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
       {
         id,
         label,
-        type,
+        type: canReveal && isRevealed ? 'text' : type,
         placeholder,
         description,
         errorMessage,
@@ -109,7 +199,7 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
         isDisabled,
         value,
         defaultValue,
-        onChange,
+        onChange: counter.onChange,
         onBlur,
         name,
         autoComplete,
@@ -122,34 +212,134 @@ export const RudiInput = React.forwardRef<HTMLInputElement, RudiInputProps>(
       ref,
     )
 
-    return (
-      <div className={cn('rudi-input', className)}>
-        <label {...labelProps} className="rudi-input__label">
-          {label}
-          {isRequired && (
-            <span className="rudi-input__required" aria-hidden="true">
-              {' '}
-              *
-            </span>
-          )}
-        </label>
-        <input
-          {...inputProps}
-          ref={ref}
-          className={cn(
-            'rudi-input__field',
-            isInvalid && 'rudi-input__field--error',
-          )}
-        />
+    const hasError = isInvalid && errorMessage
+    const fieldProps = {
+      ...inputProps,
+      ...(showCount && {
+        'aria-describedby': [inputProps['aria-describedby'], countId]
+          .filter(Boolean)
+          .join(' '),
+      }),
+    }
+    const footerText = (
+      <>
         {description && !isInvalid && (
           <p {...descriptionProps} className="rudi-input__description">
             {description}
           </p>
         )}
-        {isInvalid && errorMessage && (
+        {hasError && (
           <p {...errorMessageProps} className="rudi-input__error">
             {errorMessage}
           </p>
+        )}
+      </>
+    )
+    const count = showCount && (
+      <CharacterCount
+        id={countId}
+        count={counter.count}
+        maxLength={maxLength}
+        countLabel={countLabel}
+      />
+    )
+
+    const labelText = (
+      <>
+        {label}
+        {isRequired && !labelHidden && (
+          <span className="rudi-input__required" aria-hidden="true">
+            {' '}
+            *
+          </span>
+        )}
+      </>
+    )
+
+    // A click on the padding or on decorative slot content focuses the input; controls keep their own click.
+    const focusOnSlotClick = (event: React.MouseEvent<HTMLDivElement>) => {
+      const target = event.target as HTMLElement
+      if (target === ref.current || target.closest(INTERACTIVE)) return
+      ref.current?.focus()
+    }
+
+    const input = (
+      <input
+        {...fieldProps}
+        ref={ref}
+        className={cn(
+          'rudi-input__field',
+          hasControl && 'rudi-input__field--bare',
+          !hasControl && isInvalid && 'rudi-input__field--error',
+        )}
+      />
+    )
+
+    return (
+      <div
+        className={cn(
+          'rudi-input',
+          size !== 'md' && `rudi-input--${size}`,
+          variant === 'plain' && 'rudi-input--plain',
+          labelPosition === 'start' && !labelHidden && 'rudi-field--label-start',
+          className,
+        )}
+      >
+        <FieldLabelRow end={labelEnd}>
+          {labelHidden ? (
+            <VisuallyHidden>
+              <label {...labelProps}>{labelText}</label>
+            </VisuallyHidden>
+          ) : (
+            <label {...labelProps} className="rudi-input__label">
+              {labelText}
+            </label>
+          )}
+        </FieldLabelRow>
+        {hasControl ? (
+          // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+          <div
+            className={cn(
+              'rudi-input__control',
+              isInvalid && 'rudi-input__control--error',
+              isDisabled && 'rudi-input__control--disabled',
+              isReadOnly && 'rudi-input__control--readonly',
+            )}
+            onClick={focusOnSlotClick}
+          >
+            {start != null && (
+              <span className="rudi-input__slot rudi-input__slot--start">
+                {start}
+              </span>
+            )}
+            {input}
+            {(end != null || canReveal) && (
+              <span className="rudi-input__slot rudi-input__slot--end">
+                {end}
+                {canReveal && (
+                  <RudiIconButton
+                    aria-label={isRevealed ? hidePasswordLabel : showPasswordLabel}
+                    variant="ghost"
+                    size="sm"
+                    isDisabled={isDisabled}
+                    onPress={() => setRevealed((r) => !r)}
+                  >
+                    <RudiIcon icon={isRevealed ? 'lucide:eye-off' : 'lucide:eye'} />
+                  </RudiIconButton>
+                )}
+              </span>
+            )}
+          </div>
+        ) : (
+          input
+        )}
+        {showCount ? (
+          <div className="rudi-character-count-footer">
+            {footerText}
+            {count}
+          </div>
+        ) : (
+          footerText
         )}
       </div>
     )

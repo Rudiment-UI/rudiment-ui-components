@@ -120,3 +120,86 @@
 .rudi-checkbox-group__error {
   margin: 0;
 }
+
+/* Chip variant: a pill. The check always has its space (the control is a fixed-size box with no
+   border), so the chip keeps its size when toggled; only fill, border and the check change. */
+.rudi-checkbox--chip {
+  box-sizing: border-box;
+  inline-size: fit-content;
+  min-block-size: var(--rudi-component-checkbox-chip-min-height);
+  gap: var(--rudi-component-checkbox-chip-gap);
+  padding-block: var(--rudi-component-checkbox-chip-padding-y);
+  padding-inline: var(--rudi-component-checkbox-chip-padding-start) var(--rudi-component-checkbox-chip-padding-end);
+  border: 1px solid var(--rudi-component-checkbox-chip-border);
+  border-radius: var(--rudi-component-checkbox-chip-radius);
+  background-color: var(--rudi-component-checkbox-chip-bg);
+  color: var(--rudi-component-checkbox-chip-text);
+  transition:
+    background-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+    border-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+    color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+}
+
+.rudi-checkbox--chip:hover:not(.rudi-checkbox--disabled) {
+  background-color: var(--rudi-component-checkbox-chip-hover-bg);
+}
+
+.rudi-checkbox--chip .rudi-checkbox__control {
+  width: var(--rudi-component-checkbox-chip-check-size);
+  height: var(--rudi-component-checkbox-chip-check-size);
+  border: 0;
+  background-color: transparent;
+}
+
+.rudi-checkbox--chip .rudi-checkbox__control--checked::after {
+  border-color: var(--rudi-component-checkbox-chip-selected-text);
+}
+
+.rudi-checkbox--chip .rudi-checkbox__control--indeterminate::after {
+  background-color: var(--rudi-component-checkbox-chip-selected-text);
+}
+
+.rudi-checkbox--chip.rudi-checkbox--selected,
+.rudi-checkbox--chip.rudi-checkbox--mixed {
+  border-color: var(--rudi-component-checkbox-chip-selected-border);
+  background-color: var(--rudi-component-checkbox-chip-selected-bg);
+  color: var(--rudi-component-checkbox-chip-selected-text);
+}
+
+.rudi-checkbox--chip.rudi-checkbox--selected:hover:not(.rudi-checkbox--disabled),
+.rudi-checkbox--chip.rudi-checkbox--mixed:hover:not(.rudi-checkbox--disabled) {
+  background-color: var(--rudi-component-checkbox-chip-selected-hover-bg);
+}
+
+/* Invalid: the border turns to the error color; a selected chip keeps its fill and gains a ring. */
+.rudi-checkbox--chip.rudi-checkbox--invalid {
+  border-color: var(--rudi-component-checkbox-chip-error-border);
+}
+
+.rudi-checkbox--chip.rudi-checkbox--invalid.rudi-checkbox--selected {
+  box-shadow: 0 0 0 2px var(--rudi-component-checkbox-chip-error-border);
+}
+
+/* The whole pill shows the focus ring. */
+.rudi-checkbox--chip:has(.rudi-checkbox__input:focus-visible) {
+  outline: 2px solid var(--rudi-component-checkbox-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.rudi-checkbox--chip .rudi-checkbox__input:focus-visible + .rudi-checkbox__control {
+  outline: none;
+}
+
+.rudi-checkbox-group__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rudi-component-checkbox-group-chip-gap);
+}
+
+.rudi-checkbox-group__label--lg {
+  font-size: var(--rudi-component-checkbox-group-label-font-size-lg);
+}
+
+.rudi-checkbox-group__label--xl {
+  font-size: var(--rudi-component-checkbox-group-label-font-size-xl);
+}

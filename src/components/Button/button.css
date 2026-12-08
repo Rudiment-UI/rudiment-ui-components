@@ -77,6 +77,49 @@
   background-color: var(--rudi-component-button-ghost-hover-bg);
 }
 
+.rudi-button--neutral {
+  background-color: var(--rudi-component-button-neutral-bg);
+  color: var(--rudi-component-button-neutral-text);
+}
+.rudi-button--neutral:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-button-neutral-hover-bg);
+}
+
+/* Pressed (isSelected, or an aria-pressed set by the app). Each variant changes more than its hover
+   color (a ring or a border), so pressed never reads as hover, and it keeps that look under the pointer. */
+.rudi-button--primary[aria-pressed='true'],
+.rudi-button--primary[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-button-primary-pressed-bg);
+  box-shadow:
+    inset 0 0 0 2px var(--rudi-component-button-primary-pressed-bg),
+    inset 0 0 0 3px var(--rudi-component-button-primary-pressed-ring);
+}
+.rudi-button--secondary[aria-pressed='true'],
+.rudi-button--secondary[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-button-secondary-pressed-bg);
+  border-color: var(--rudi-component-button-secondary-pressed-border);
+  box-shadow: inset 0 0 0 1px var(--rudi-component-button-secondary-pressed-border);
+}
+.rudi-button--neutral[aria-pressed='true'],
+.rudi-button--neutral[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-button-neutral-pressed-bg);
+  box-shadow:
+    inset 0 0 0 2px var(--rudi-component-button-neutral-pressed-bg),
+    inset 0 0 0 3px var(--rudi-component-button-neutral-pressed-ring);
+}
+.rudi-button--destructive[aria-pressed='true'],
+.rudi-button--destructive[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-button-destructive-pressed-bg);
+  box-shadow:
+    inset 0 0 0 2px var(--rudi-component-button-destructive-pressed-bg),
+    inset 0 0 0 3px var(--rudi-component-button-destructive-pressed-ring);
+}
+.rudi-button--ghost[aria-pressed='true'],
+.rudi-button--ghost[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+  background-color: var(--rudi-component-button-ghost-pressed-bg);
+  border-color: var(--rudi-component-button-ghost-pressed-border);
+}
+
 /* Icons */
 .rudi-button .rudi-button__icon {
   color: inherit;

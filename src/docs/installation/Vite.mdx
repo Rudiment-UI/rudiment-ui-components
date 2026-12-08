@@ -25,7 +25,7 @@ npm install rudiment-ui
 
 Import `rudiment-ui/styles` once, in `src/main.tsx`. It holds every component's styles and the design tokens for all themes. The components don't import their own CSS, so nothing renders styled without this line.
 
-Remove the template's `import './index.css'` too. It fixes the width of `#root`, centers its text, and styles bare `h1`, `h2`, `p` and `code` elements, which leaks into the components. Rudiment ships no reset, so keep your own base styles if you have them.
+Remove the template's `import './index.css'` too. It fixes the width of `#root`, centers its text, and styles bare `h1`, `h2`, `p` and `code` elements, which leaks into the components. Rudiment ships no reset, so keep your own base styles if you have them. If you use Tailwind, import the stylesheet as the [Tailwind CSS guide](?path=/docs/getting-started-guides-tailwind-css--docs) shows instead.
 
 ```tsx
 // src/main.tsx

@@ -65,19 +65,37 @@ const CardRoot = forwardRef<HTMLDivElement, RudiCardProps>(
   },
 )
 
-function CardHeader({ children, className }: RudiCardHeaderProps) {
+/**
+ * Top section of a `RudiCard`, for the title and actions. The same component as `RudiCard.Header`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiCard><RudiCardHeader>Order 1042</RudiCardHeader></RudiCard>
+ */
+export function RudiCardHeader({ children, className }: RudiCardHeaderProps) {
   return (
     <div className={cn('rudi-card__header', className)}>{children}</div>
   )
 }
 
-function CardBody({ children, className }: RudiCardBodyProps) {
+/**
+ * Main content area of a `RudiCard`. The same component as `RudiCard.Body`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiCard><RudiCardBody>Ships tomorrow.</RudiCardBody></RudiCard>
+ */
+export function RudiCardBody({ children, className }: RudiCardBodyProps) {
   return (
     <div className={cn('rudi-card__body', className)}>{children}</div>
   )
 }
 
-function CardFooter({ children, className }: RudiCardFooterProps) {
+/**
+ * Bottom section of a `RudiCard`, for buttons or metadata. The same component as `RudiCard.Footer`; use this name in a Server Component.
+ *
+ * @example
+ * <RudiCard><RudiCardFooter>Updated today</RudiCardFooter></RudiCard>
+ */
+export function RudiCardFooter({ children, className }: RudiCardFooterProps) {
   return (
     <div className={cn('rudi-card__footer', className)}>{children}</div>
   )
@@ -96,9 +114,9 @@ function CardFooter({ children, className }: RudiCardFooterProps) {
  */
 export const RudiCard = Object.assign(CardRoot, {
   /** Top section of the card; holds the title and actions. */
-  Header: CardHeader,
+  Header: RudiCardHeader,
   /** Main content area of the card. */
-  Body: CardBody,
+  Body: RudiCardBody,
   /** Bottom section of the card; holds buttons or metadata. */
-  Footer: CardFooter,
+  Footer: RudiCardFooter,
 })

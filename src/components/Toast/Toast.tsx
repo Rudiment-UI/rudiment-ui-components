@@ -6,6 +6,8 @@ import {
   UNSTABLE_ToastContent as ToastContent,
   UNSTABLE_ToastStateContext as ToastStateContext,
   Text,
+  Button as AriaButton,
+  Link as AriaLink,
   type QueuedToast,
 } from 'react-aria-components'
 import { cn } from '@/utils/cn'
@@ -47,7 +49,11 @@ function RudiToast({
   closeLabel: string
 }) {
   const state = useContext(ToastStateContext)
-  const { title, description, variant } = toast.content
+  const { title, description, variant, action } = toast.content
+  const runAction = () => {
+    action?.onPress?.()
+    state?.close(toast.key)
+  }
 
   return (
     <Toast
@@ -66,6 +72,16 @@ function RudiToast({
             {description}
           </Text>
         )}
+        {action &&
+          (action.href ? (
+            <AriaLink href={action.href} onPress={runAction} className="rudi-toast__action">
+              {action.label}
+            </AriaLink>
+          ) : (
+            <AriaButton onPress={runAction} className="rudi-toast__action">
+              {action.label}
+            </AriaButton>
+          ))}
       </ToastContent>
       <RudiIconButton
         aria-label={closeLabel}

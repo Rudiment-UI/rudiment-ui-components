@@ -4,6 +4,19 @@
   align-content: start;
   gap: var(--rudi-component-input-gap);
   font-size: var(--rudi-component-input-font-size);
+  /* Per-instance size, set by the size modifiers below. */
+  --input-height: var(--rudi-component-input-height);
+  --input-font-size: inherit;
+}
+
+.rudi-input--lg {
+  --input-height: var(--rudi-component-input-height-lg);
+  --input-font-size: var(--rudi-component-input-font-size-lg);
+}
+
+.rudi-input--xl {
+  --input-height: var(--rudi-component-input-height-xl);
+  --input-font-size: var(--rudi-component-input-font-size-xl);
 }
 
 .rudi-input__label {
@@ -18,7 +31,7 @@
 
 .rudi-input__field {
   box-sizing: border-box;
-  min-block-size: var(--rudi-component-input-height);
+  min-block-size: var(--input-height);
   width: 100%;
   padding: var(--rudi-component-input-padding-y)
     var(--rudi-component-input-padding-x);
@@ -26,7 +39,7 @@
   color: var(--rudi-component-input-text);
   border: 1px solid var(--rudi-component-input-border);
   border-radius: var(--rudi-component-input-radius);
-  font-size: inherit;
+  font-size: var(--input-font-size);
   line-height: var(--rudi-component-input-line-height);
   transition:
     border-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
@@ -38,7 +51,7 @@
 }
 
 /* Hover: skipped while focused, read-only, disabled or invalid, so focus and error styling win. */
-.rudi-input__field:hover:not(:is(:focus, [readonly], [disabled], .rudi-input__field--error)) {
+.rudi-input__field:not(.rudi-input__field--bare):hover:not(:is(:focus, [readonly], [disabled], .rudi-input__field--error)) {
   background-color: var(--rudi-component-input-hover-bg);
   border-color: var(--rudi-component-input-hover-border);
 }
@@ -60,6 +73,96 @@
 
 .rudi-input__field--error:focus-visible {
   outline-color: var(--rudi-component-input-error-border);
+}
+
+/* With start, end or a reveal button, the container draws the surface and the input inside is bare. */
+.rudi-input__control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--rudi-component-input-slot-gap);
+  min-block-size: var(--input-height);
+  padding-inline: var(--rudi-component-input-padding-x);
+  background-color: var(--rudi-component-input-bg);
+  color: var(--rudi-component-input-text);
+  border: 1px solid var(--rudi-component-input-border);
+  border-radius: var(--rudi-component-input-radius);
+  font-size: var(--input-font-size);
+  cursor: text;
+  transition:
+    border-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard),
+    background-color var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+}
+
+.rudi-input__control:hover:not(:is(:focus-within, .rudi-input__control--readonly, .rudi-input__control--disabled, .rudi-input__control--error)) {
+  background-color: var(--rudi-component-input-hover-bg);
+  border-color: var(--rudi-component-input-hover-border);
+}
+
+/* The ring follows the input's keyboard focus, not a click on a slot button (which has its own ring). */
+.rudi-input__control:has(.rudi-input__field:focus-visible) {
+  outline: 2px solid var(--rudi-component-input-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.rudi-input__control--disabled {
+  background-color: var(--rudi-component-input-disabled-bg);
+  color: var(--rudi-component-input-disabled-text);
+  cursor: not-allowed;
+}
+
+.rudi-input__control--error {
+  border-color: var(--rudi-component-input-error-border);
+}
+
+.rudi-input__control--error:has(.rudi-input__field:focus-visible) {
+  outline-color: var(--rudi-component-input-error-border);
+}
+
+.rudi-input__field--bare,
+.rudi-input__field--bare[disabled] {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding-inline: 0;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: inherit;
+}
+
+.rudi-input__field--bare[disabled] {
+  cursor: not-allowed;
+}
+
+.rudi-input__slot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--rudi-component-input-slot-gap);
+  color: var(--rudi-component-input-slot-color);
+}
+
+.rudi-input__control--disabled .rudi-input__slot {
+  color: var(--rudi-component-input-disabled-text);
+}
+
+/* Plain: no border or background; the focus ring and the error border remain. */
+.rudi-input--plain .rudi-input__field:not(.rudi-input__field--error),
+.rudi-input--plain .rudi-input__field:not(.rudi-input__field--error):hover,
+.rudi-input--plain .rudi-input__control:not(.rudi-input__control--error),
+.rudi-input--plain .rudi-input__control:not(.rudi-input__control--error):hover {
+  border-color: transparent;
+}
+
+.rudi-input--plain .rudi-input__field:not(.rudi-input__field--bare),
+.rudi-input--plain .rudi-input__field:not(.rudi-input__field--bare):hover,
+.rudi-input--plain .rudi-input__field:not(.rudi-input__field--bare)[disabled],
+.rudi-input--plain .rudi-input__control,
+.rudi-input--plain .rudi-input__control:hover,
+.rudi-input--plain .rudi-input__control--disabled {
+  background-color: transparent;
 }
 
 .rudi-input__description {

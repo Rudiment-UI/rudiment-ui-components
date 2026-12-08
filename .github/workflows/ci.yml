@@ -9,6 +9,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   check:
     # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.58 can't install Chromium on.
@@ -42,3 +45,48 @@ jobs:
 
       - name: Size budgets and tree-shaking
         run: npm run size
+
+      # The exact package that was tested, for the release job.
+      - name: Pack
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir release
+          npm pack --ignore-scripts --pack-destination release
+          cp .storybook/public/figma/*.fig release/
+          node scripts/release-notes.mjs > release/notes.md
+
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: release
+          path: release
+          if-no-files-found: error
+
+  # Tags and releases every new package.json version that reaches main. Pushes that
+  # don't change the version find the release already there and do nothing.
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+
+      - name: Tag and publish the GitHub release
+        run: |
+          tarball=$(ls release/rudiment-ui-*.tgz)
+          version=$(basename "$tarball" .tgz)
+          tag="v${version#rudiment-ui-}"
+          if gh api --paginate "repos/$GH_REPO/releases" --jq '.[] | select(.draft | not) | .tag_name' | grep -Fxq "$tag"; then
+            echo "$tag is already released."
+            exit 0
+          fi
+          gh release create "$tag" "$tarball" release/*.fig \
+            --target "$GITHUB_SHA" --title "$tag" --notes-file release/notes.md

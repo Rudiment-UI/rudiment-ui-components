@@ -3,7 +3,8 @@
   README banner, 1280×560 CSS px. Source for readme-banner.png. Regenerate with
   `npm run build:readme-banner`. Colors and type follow BRAND.md; the panels are
   the real components (readme-banner.tsx). GitHub shows the image about 830px
-  wide, so keep the copy large.
+  wide, so keep the copy large. `.banner--social` is the GitHub social preview
+  (github-social.png): 1280×640, square corners, since each site crops its own.
 -->
 <html lang="en">
 <head>
@@ -28,6 +29,8 @@
     font-family: 'Geist', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+  .banner--social { height: 640px; padding-block: 72px; border-radius: 0; }
+  .banner--social .lede { font-size: 27px; }
   .copy { display: flex; flex-direction: column; }
   .lockup { display: flex; align-items: center; gap: 14px; }
   .word { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; }

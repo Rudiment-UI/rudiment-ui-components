@@ -1,5 +1,7 @@
 # Rudiment UI
 
+![Rudiment UI: Build from the rudiments. Accessible React components on React Aria, themed by design tokens. The same form is shown in the default and soft-dark themes.](.storybook/brand/readme-banner.png)
+
 > Rudiment is still in beta (not even beta, really) and should not be used in production. I'm happy to accept pull requests that help improve this tool.
 
 An accessible React 19 component library built on [React Aria](https://react-spectrum.adobe.com/react-aria/), styled with BEM classes and `--rudi-*` design-token custom properties, and documented in [Storybook](https://storybook.js.org/).

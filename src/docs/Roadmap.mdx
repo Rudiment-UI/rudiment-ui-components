@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Roadmap" />
+
+# Roadmap
+
+This page lists ideas for Rudiment UI. None of them is a commitment. Rudiment UI is an open source project, and work happens as time allows. Any idea here may change, take a long time, or never ship.
+
+Choose Rudiment UI for what it does today. The [Changelog](?path=/docs/getting-started-changelog--docs) lists what has shipped.
+
+## Browser support
+
+Rudiment UI targets the current versions of Chrome, Safari, Firefox, and Edge. Older versions may work but aren't a target. The ideas below assume the same browsers.
+
+## Web platform features
+
+[Baseline](https://web.dev/baseline) tracks which HTML, CSS, and JavaScript features work in every major browser. Some of what Rudiment UI does with React Aria or its own JavaScript might be possible with Baseline features instead. The aim is less JavaScript for apps to download and less code to maintain.
+
+Each idea still needs to be built and tested. One that makes a component less accessible or harder to use would be dropped.
+
+### Smaller ideas
+
+| Area | Idea | Possible benefit |
+| --- | --- | --- |
+| Theme tokens | Write the declarations that themes share once | A smaller stylesheet |
+| Class names | Stop running `tailwind-merge` inside components and keep it in the exported `cn` helper | Less JavaScript |
+| `RudiFileUpload` | Use a native file input and drag events | Less JavaScript |
+| `RudiProgressBar`, `RudiCircularProgress` | Set ARIA attributes directly | Less JavaScript |
+| Visually hidden text | Use a shared CSS class | Less JavaScript |
+| Charts | Read theme colors from CSS custom properties | Theme changes without a re-render |
+
+### Larger ideas
+
+| Area | Platform feature to explore | Possible benefit |
+| --- | --- | --- |
+| `RudiDialog`, `RudiDrawer` | `<dialog>` | Overlays that follow a `data-theme` set on a wrapper element |
+| `RudiPopover` | Popover API, anchor positioning | Overlays that follow a `data-theme` set on a wrapper element |
+| `RudiTooltip` | Popover API, anchor positioning | Tooltips that aren't clipped by scrolling containers and can flip at the edge of the screen |
+| `RudiAppShell` | Container style queries | Less repeated CSS |
+| Light and dark themes | `light-dark()`, `color-scheme` | Fewer theme files, and native controls that follow the theme |
+| `RudiSelect` | Customizable `<select>` | Less JavaScript. Firefox doesn't support this feature yet. |
+
+### React Aria
+
+React Aria remains the foundation for most interactive components. There is no current plan to replace it in menus, combo boxes, date pickers, number fields, tabs, or interactive tables. The platform has no equivalent with the same keyboard, screen reader, and localization support.
+
+## Other considerations
+
+These are possibilities that might be worth exploring. No design exists for any of them.
+
+| Area | Consideration | Possible benefit |
+| --- | --- | --- |
+| Unstyled theme | Let an app style every component with its own classes | More control over appearance |
+| Stylesheet | Offer separate files for each theme | Apps could skip the themes they don't use |
+| Accordion | Add a component based on `<details>` | Expandable sections with little JavaScript |
+| Slider | Add a component for choosing a number in a range | An alternative to typing a value in `RudiNumberField` |
+| Loading indicators | Add a spinner and a skeleton | Loading states without custom CSS |
+| `RudiTextarea` | Add an option to grow with its content | Less scrolling inside the field |
+| Read-only tables | Offer a table without sorting, selection, or grid navigation | Less JavaScript for static data |
+| `RudiAppShell` | Keep keyboard focus out of the page behind the open navigation drawer | Clearer keyboard navigation |
+| High contrast modes | Review every component with forced colors turned on | Better support for people who use those modes |
+| Next.js | Let layout and typography components run only on the server | Less JavaScript to hydrate |
+| Automated tests | Run the browser tests in Firefox and WebKit as well as Chromium | Browser-specific bugs found earlier |
+
+## Contributions
+
+Suggestions and bug reports are welcome as [GitHub issues](https://github.com/Rudiment-UI/rudiment-ui-components/issues). Open an issue before starting work on one of these ideas, so the approach can be discussed first.

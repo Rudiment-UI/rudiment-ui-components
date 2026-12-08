@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A **Getting Started/Roadmap** docs page: ideas under consideration, such as using Baseline web platform features in place of some React Aria and custom JavaScript, and the browsers Rudiment targets. Nothing on it is a commitment.
+
 ## [0.15.0] - 2026-12-08
 
 ### Added

@@ -73,6 +73,7 @@ const preview: Preview = {
             ['Accessibility', 'Performance', 'Tailwind CSS'],
             'AI',
             ['MCP Server', 'LLMs.txt'],
+            'Roadmap',
             'Changelog',
           ],
           // Categories in task order; components alphabetical within each.

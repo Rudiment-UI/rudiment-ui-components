@@ -78,7 +78,7 @@ const CoverRoot = forwardRef<HTMLElement, RudiCoverProps>(function RudiCover(
 
 /**
  * Full-height column that pins an optional first and last child to the top and bottom and centers `RudiCover.Centered` in between. Use it for hero sections and login pages; use `RudiCenter` for horizontal centering only.
- * Polymorphic through `as`; unrecognised DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
+ * Polymorphic through `as`; unrecognized DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
  *
  * @example
  * <RudiCover minHeight="100vh">

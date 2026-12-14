@@ -56,7 +56,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A medium control with the label shown above it. Change the props in the API reference below to try every option on this example.',
+          'A medium control with the label shown above it. Change the props in the API reference to try every option on this example.',
       },
     },
   },

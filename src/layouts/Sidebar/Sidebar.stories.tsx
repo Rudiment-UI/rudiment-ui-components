@@ -71,7 +71,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Put navigation, filters or a summary beside the main content. The sidebar keeps its preferred width and the content takes the rest. This layout is driven by its args, so the controls in the API reference below change it.',
+          'Put navigation, filters or a summary beside the main content. The sidebar keeps its preferred width and the content takes the rest. This layout is driven by its args, so the controls in the API reference change it.',
       },
     },
   },

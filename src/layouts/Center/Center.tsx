@@ -26,7 +26,7 @@ export interface RudiCenterProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * Horizontally centers its content in a column capped at a maximum width. Use it for article text, hero copy, and page-width wrappers; use `RudiBox` for padding and `RudiCover` for vertical centering. The max width is added to the gutters because the box uses `content-box` sizing.
- * Polymorphic through `as`; unrecognised DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
+ * Polymorphic through `as`; unrecognized DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
  *
  * @example
  * <RudiCenter maxWidth="40rem">

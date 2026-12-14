@@ -86,7 +86,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A primary, medium button. Change the props in the API reference below to try every option on this example.',
+          'A primary, medium button. Change the props in the API reference to try every option on this example.',
       },
     },
   },
@@ -118,7 +118,7 @@ export const PairingActions: Story = {
     docs: {
       description: {
         story:
-          'In a form or dialog footer, pair the primary action with a secondary one for the way out. Put the primary action last, at the end people read towards.',
+          'In a form or dialog footer, pair the primary action with a secondary one for the way out. Put the primary action last, at the end people read toward.',
       },
     },
   },
@@ -307,7 +307,7 @@ export const HoverBorder: Story = {
     docs: {
       description: {
         story:
-          'Secondary buttons change their fill on hover. Set `--rudi-component-button-secondary-hover-border` (and `--rudi-component-icon-button-secondary-hover-border` for icon buttons) when your design also darkens the outline. Both default to the resting border, so nothing changes until a theme sets them. Hover the buttons below to see it.',
+          'Secondary buttons change their fill on hover. Set `--rudi-component-button-secondary-hover-border` (and `--rudi-component-icon-button-secondary-hover-border` for icon buttons) when your design also darkens the outline. Both default to the resting border, so nothing changes until a theme sets them. Hover the buttons to see it.',
       },
       source: {
         code: `:root {

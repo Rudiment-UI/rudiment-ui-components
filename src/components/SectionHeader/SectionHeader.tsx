@@ -10,7 +10,7 @@ export interface RudiSectionHeaderProps
   title: React.ReactNode
   /** Supporting text below the title, in small body text. */
   description?: React.ReactNode
-  /** Content pinned to the inline-end, e.g. a "see all" link or button. */
+  /** Content pinned to the inline-end, for example a "see all" link or button. */
   action?: React.ReactNode
   /**
    * Heading level for the title. Defaults to 2.

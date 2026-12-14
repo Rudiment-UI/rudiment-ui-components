@@ -17,7 +17,7 @@ export interface RudiKanbanColumnProps {
   /** Renders one card; return a `RudiKanbanCard`. */
   renderCard: (item: RudiKanbanItem) => React.ReactNode
   /**
-   * Replaces the heading and count, e.g. to add a colored dot or a menu. Receives the column with its current cards, which update during a drag. The column's accessible name is still `title`.
+   * Replaces the heading and count, for example to add a colored dot or a menu. Receives the column with its current cards, which update during a drag. The column's accessible name is still `title`.
    */
   renderColumnHeader?: (column: RudiKanbanColumnData) => React.ReactNode
   /** Class merged onto the column element. */

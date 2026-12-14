@@ -75,7 +75,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Hover or focus the button and wait for the delay to pass. Change `delay` and `closeDelay` in the API reference below to try them on this example.',
+          'Hover or focus the button and wait for the delay to pass. Change `delay` and `closeDelay` in the API reference to try them on this example.',
       },
       source: {
         code: `<RudiTooltipTrigger>

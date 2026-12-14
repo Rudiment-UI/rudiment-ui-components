@@ -14,7 +14,7 @@ export const RadioVariantContext = createContext<'default' | 'card'>('default')
 /** Props for `RudiRadioGroup`. */
 export interface RudiRadioGroupProps {
   /**
-   * `id` for the group element (`role="radiogroup"`); `RudiForm` focuses its selected (or first) radio. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   * `id` for the group element (`role="radiogroup"`); `RudiForm` focuses its selected (or first) radio. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
   id?: string
   /** Group legend and accessible name. Required. */
@@ -45,7 +45,7 @@ export interface RudiRadioGroupProps {
   /** Called with the selected option's `value` (a string, not an event). */
   onChange?: (value: string) => void
   /**
-   * Lays the options out in a row or a column. Also sets arrow-key behaviour for assistive tech. Unset renders vertically.
+   * Lays the options out in a row or a column. Also sets arrow-key behavior for assistive tech. Unset renders vertically.
    */
   orientation?: 'horizontal' | 'vertical'
   /**
@@ -64,7 +64,7 @@ export interface RudiRadioGroupProps {
 }
 
 /**
- * A labelled set of mutually exclusive `RudiRadio` options. `label` is required. The value is the selected
+ * A labeled set of mutually exclusive `RudiRadio` options. `label` is required. The value is the selected
  * option's `value` string.
  *
  * @example

@@ -21,7 +21,7 @@ export interface RudiAvatarProps {
   status?: 'success' | 'warning' | 'error' | 'info'
   /** Text for the status, appended to the accessible name ("Ada Lovelace, Busy"). Only used when `status` is set. */
   statusLabel?: string
-  /** Iconify icon name shown instead of the initials when there is no loaded image, e.g. for an entity type rather than a person. Decorative: the accessible name still comes from `alt`, then `name`. */
+  /** Iconify icon name shown instead of the initials when there is no loaded image, for example for an entity type rather than a person. Decorative: the accessible name still comes from `alt`, then `name`. */
   icon?: string
   /** Accent color: the background becomes a translucent wash of it and the initials or icon take the color, deepened toward the text color so they stay readable. Any CSS color, including `var(...)` for theme-aware custom properties, or `'auto'` to pick one of the 8 categorical dataviz series colors from a stable hash of `name` (no tint without `name`). Unset keeps the neutral look. */
   tint?: string
@@ -59,7 +59,7 @@ function getInitials(name: string): string {
 
 /**
  * Circular representation of a person or entity: an image when `src` loads, otherwise an `icon` or initials derived from `name`. Falls back to the icon or initials if the image fails to load. Set `tint` for a colored tile.
- * Exposed as `role="img"` labelled by `alt`, then `name`. With neither, the avatar is decorative (`aria-hidden`, no role).
+ * Exposed as `role="img"` labeled by `alt`, then `name`. With neither, the avatar is decorative (`aria-hidden`, no role).
  * @example
  * ```tsx
  * <RudiAvatar name="Ada Lovelace" src="/ada.jpg" size="lg" status="success" />

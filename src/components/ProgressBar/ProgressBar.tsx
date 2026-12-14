@@ -51,7 +51,7 @@ export interface RudiProgressBarProps {
   color?: string
   /**
    * Percentage-driven fill color. The highest `at` the current percentage meets or exceeds wins; below every threshold the `variant` prop applies.
-   * e.g. `[{ at: 80, variant: 'warning' }, { at: 100, variant: 'error' }]`.
+   * For example, `[{ at: 80, variant: 'warning' }, { at: 100, variant: 'error' }]`.
    */
   thresholds?: RudiProgressBarThreshold[]
   /**

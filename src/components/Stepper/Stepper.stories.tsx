@@ -65,7 +65,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A horizontal track with two steps complete, one current, and one upcoming. Change the props in the API reference below to try every option on this example.',
+          'A horizontal track with two steps complete, one current, and one upcoming. Change the props in the API reference to try every option on this example.',
       },
     },
   },

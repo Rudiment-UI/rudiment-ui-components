@@ -63,7 +63,7 @@ const doc = (story: string) => ({ docs: { description: { story } } })
 
 export const Default: Story = {
   parameters: doc(
-    'Pin a header and footer to the edges of a tall region and center the main content between them. This cover is driven by its args, so the controls in the API reference below change it. Leave `minHeight` unset to fill the viewport (`100vh`).',
+    'Pin a header and footer to the edges of a tall region and center the main content between them. This cover is driven by its args, so the controls in the API reference change it. Leave `minHeight` unset to fill the viewport (`100vh`).',
   ),
   render: (args) => (
     <RudiCover {...args}>

@@ -56,7 +56,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Wrap a page or article in a column that stays centered and never grows past a maximum width. This wrapper is driven by its args, so the controls in the API reference below change it.',
+          'Wrap a page or article in a column that stays centered and never grows past a maximum width. This wrapper is driven by its args, so the controls in the API reference change it.',
       },
     },
   },

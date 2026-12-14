@@ -63,7 +63,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Initials from `name` when there is no image. Change the props in the API reference below to try every option on this example.',
+          'Initials from `name` when there is no image. Change the props in the API reference to try every option on this example.',
       },
     },
   },

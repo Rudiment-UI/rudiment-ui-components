@@ -45,7 +45,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Wrap related content in a card to group it on the page. Change the props in the API reference below to try every option on this example.',
+          'Wrap related content in a card to group it on the page. Change the props in the API reference to try every option on this example.',
       },
     },
   },

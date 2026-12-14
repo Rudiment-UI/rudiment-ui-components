@@ -113,7 +113,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A sidebar, a top bar and a main region. Resize the preview below 1024px to see the sidebar collapse into a drawer. The controls below change the shell itself.',
+          'A sidebar, a top bar and a main region. Resize the preview below 1024px to see the sidebar collapse into a drawer. The controls in the API reference change the shell itself.',
       },
     },
   },

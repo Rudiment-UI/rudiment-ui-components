@@ -68,7 +68,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A single info alert with a title. Change the props in the API reference below to try every option on this example.',
+          'A single info alert with a title. Change the props in the API reference to try every option on this example.',
       },
     },
   },

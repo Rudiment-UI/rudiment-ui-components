@@ -82,7 +82,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A secondary, medium icon button. Change the props in the API reference below to try every option on this example.',
+          'A secondary, medium icon button. Change the props in the API reference to try every option on this example.',
       },
     },
   },
@@ -143,6 +143,7 @@ export const Sizes: Story = {
 }
 
 export const Labelling: Story = {
+  name: 'Labeling',
   parameters: {
     docs: {
       description: {

@@ -17,7 +17,7 @@ import './number-field.css'
 /** Props for `RudiNumberField`. */
 export interface RudiNumberFieldProps {
   /**
-   * `id` for the `<input>`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   * `id` for the `<input>`. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
   id?: string
   /** Visible label and the field's accessible name. Required. */
@@ -48,7 +48,7 @@ export interface RudiNumberFieldProps {
   /** Increment for the stepper buttons and arrow keys; values snap to it. */
   step?: number
   /**
-   * Display format, e.g. `{ style: 'currency', currency: 'USD' }` or
+   * Display format, for example `{ style: 'currency', currency: 'USD' }` or
    * `{ style: 'percent' }`. Percent values are fractions (`0.25` shows `25%`).
    */
   formatOptions?: Intl.NumberFormatOptions

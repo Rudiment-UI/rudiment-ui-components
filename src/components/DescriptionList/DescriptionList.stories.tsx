@@ -57,7 +57,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Use it for read-only key and value details, such as the attributes of a record or an order summary. Change the props in the API reference below to try every option on this example.',
+          'Use it for read-only key and value details, such as the attributes of a record or an order summary. Change the props in the API reference to try every option on this example.',
       },
     },
   },

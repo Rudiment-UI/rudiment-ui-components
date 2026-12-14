@@ -59,7 +59,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Show one metric with a descriptive `label` and a prominent `value`. A number without a label ("12,450") has no meaning on its own. Change the props in the API reference below to try every option on this example.',
+          'Show one metric with a descriptive `label` and a prominent `value`. A number without a label ("12,450") has no meaning on its own. Change the props in the API reference to try every option on this example.',
       },
     },
   },

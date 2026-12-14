@@ -9,7 +9,7 @@ import { cn } from '@/utils/cn'
 /** Props for `RudiMenuSection`. Inherits `items` and `children` from React Aria's `MenuSection`. */
 export interface RudiMenuSectionProps<T extends object>
   extends AriaMenuSectionProps<T> {
-  /** Heading rendered above the section's items. Omit for an unlabelled group. */
+  /** Heading rendered above the section's items. Omit for an unlabeled group. */
   title?: string
   /** Class merged onto the section element. */
   className?: string

@@ -28,11 +28,11 @@ export interface RudiButtonProps
    */
   isLoading?: boolean
   /**
-   * Iconify name shown before the label, e.g. `"mdi:plus"`. Not rendered while `isLoading`.
+   * Iconify name shown before the label, for example `"mdi:plus"`. Not rendered while `isLoading`.
    */
   iconBefore?: string
   /**
-   * Iconify name shown after the label, e.g. `"mdi:arrow-right"`. Not rendered while `isLoading`.
+   * Iconify name shown after the label, for example `"mdi:arrow-right"`. Not rendered while `isLoading`.
    */
   iconAfter?: string
   /**

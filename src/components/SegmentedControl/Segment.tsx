@@ -15,7 +15,7 @@ export interface RudiSegmentProps {
    */
   children?: React.ReactNode
   /**
-   * Iconify name shown before the label, e.g. `"mdi:chart-line"`. With no `children` the segment shows only the icon.
+   * Iconify name shown before the label, for example `"mdi:chart-line"`. With no `children` the segment shows only the icon.
    */
   icon?: string
   /**

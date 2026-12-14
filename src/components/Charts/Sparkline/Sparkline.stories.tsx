@@ -43,7 +43,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A small trend inside a card, table cell or sentence. It has no axes or tooltip, so give it a descriptive `label`. The controls in the API reference below change this example.',
+          'A small trend inside a card, table cell or sentence. It has no axes or tooltip, so give it a descriptive `label`. The controls in the API reference change this example.',
       },
     },
   },

@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A horizontal bar that splits one track between several labelled values, such as budget spent per category. Use ProgressBar for a single value.',
+          'A horizontal bar that splits one track between several labeled values, such as budget spent per category. Use ProgressBar for a single value.',
       },
     },
   },
@@ -49,7 +49,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Show how one total divides between parts. With no `maxValue` the track is full and each part is its share of the sum. Change the props in the API reference below to try every option on this example.',
+          'Show how one total divides between parts. With no `maxValue` the track is full and each part is its share of the sum. Change the props in the API reference to try every option on this example.',
       },
     },
   },

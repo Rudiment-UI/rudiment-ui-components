@@ -12,7 +12,7 @@ export interface RudiTabProps
   children: ReactNode
   /** Iconify icon name rendered before the label. */
   icon?: string
-  /** Trailing content after the label, e.g. a count `RudiBadge`. Part of the accessible name. */
+  /** Trailing content after the label, for example a count `RudiBadge`. Part of the accessible name. */
   badge?: ReactNode
   /** Class merged onto the tab element. */
   className?: string

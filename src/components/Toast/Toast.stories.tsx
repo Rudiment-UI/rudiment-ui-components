@@ -109,7 +109,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Press a button to queue a toast of that variant. Keep titles short and put the detail in `description`. Change `placement` in the API reference below to move the region.',
+          'Press a button to queue a toast of that variant. Keep titles short and put the detail in `description`. Change `placement` in the API reference to move the region.',
       },
     },
   },

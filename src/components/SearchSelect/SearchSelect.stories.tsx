@@ -123,7 +123,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Countries grouped by region, each option showing a flag, a name and a code. Type in the search field to filter. A section with no matches is hidden. Change the props in the API reference below to try every option on this example.',
+          'Countries grouped by region, each option showing a flag, a name and a code. Type in the search field to filter. A section with no matches is hidden. Change the props in the API reference to try every option on this example.',
       },
     },
   },

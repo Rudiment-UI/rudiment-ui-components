@@ -75,7 +75,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Say what is empty and what to do next. Keep `description` to one or two sentences. Change the props in the API reference below to try every option on this example.',
+          'Say what is empty and what to do next. Keep `description` to one or two sentences. Change the props in the API reference to try every option on this example.',
       },
     },
   },

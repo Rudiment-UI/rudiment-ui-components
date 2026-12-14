@@ -55,7 +55,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A form with two fields and a submit button. Change the props in the API reference below to try every option on this example, such as adding `errors` to see the summary.',
+          'A form with two fields and a submit button. Change the props in the API reference to try every option on this example, such as adding `errors` to see the summary.',
       },
     },
   },
@@ -232,7 +232,7 @@ export const FieldRowAlignment: Story = {
     docs: {
       description: {
         story:
-          'Every single-line field and a medium button share one height (`--rudi-component-input-height`), so a filter row lines up. A field keeps that height when a neighbour\'s help text makes the grid row taller.',
+          'Every single-line field and a medium button share one height (`--rudi-component-input-height`), so a filter row lines up. A field keeps that height when a neighbor\'s help text makes the grid row taller.',
       },
     },
   },

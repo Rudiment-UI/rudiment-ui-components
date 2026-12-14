@@ -135,7 +135,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Type to filter the list, then press Enter or click to choose. Change the props in the API reference below to try every option on this example.',
+          'Type to filter the list, then press Enter or click to choose. Change the props in the API reference to try every option on this example.',
       },
     },
   },

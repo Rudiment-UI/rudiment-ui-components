@@ -64,7 +64,7 @@ function ScopedSvg({ data, idPrefix }: { data: NonNullable<ReturnType<typeof get
 
 /** Props for `RudiIcon`. */
 export interface RudiIconProps {
-  /** Iconify icon name in `prefix:name` form, e.g. `"mdi:close"` or `"lucide:check"`. */
+  /** Iconify icon name in `prefix:name` form, for example `"mdi:close"` or `"lucide:check"`. */
   icon: string
   /**
    * Preset size, or a number for an exact width and height in px.

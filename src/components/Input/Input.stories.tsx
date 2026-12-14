@@ -78,7 +78,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A text field with a label and a placeholder. Change the props in the API reference below to try every option on this example.',
+          'A text field with a label and a placeholder. Change the props in the API reference to try every option on this example.',
       },
     },
   },
@@ -205,7 +205,7 @@ export const HoverStyle: Story = {
     docs: {
       description: {
         story:
-          'Fields keep their resting look on hover until a theme sets `--rudi-component-input-hover-bg` and `--rudi-component-input-hover-border`. Set them once (repeated per theme, like any token override) rather than styling `:hover` yourself, so the guards stay: a focused, read-only, disabled or invalid field never takes the hover style. The textarea, select trigger, combo box, date picker and number field have matching tokens. Hover the first field below to see it.',
+          'Fields keep their resting look on hover until a theme sets `--rudi-component-input-hover-bg` and `--rudi-component-input-hover-border`. Set them once (repeated per theme, like any token override) rather than styling `:hover` yourself, so the guards stay: a focused, read-only, disabled or invalid field never takes the hover style. The textarea, select trigger, combo box, date picker and number field have matching tokens. Hover the first field to see it.',
       },
       source: {
         code: `:root {

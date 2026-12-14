@@ -34,7 +34,7 @@ export interface RudiSidebarProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * Two-panel layout where one panel has a set width and the other fills the rest, wrapping to a column when the content would drop below `contentMin`. Choose it for navigation or filters beside content. Use `RudiSwitcher` for panels of equal weight, and `RudiAppShell` for the application frame.
- * Polymorphic through `as`; unrecognised DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
+ * Polymorphic through `as`; unrecognized DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
  *
  * @example
  * <RudiSidebar sideWidth="16rem">

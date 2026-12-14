@@ -26,7 +26,7 @@ export interface RudiGridProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * Responsive grid of equal-width columns that adds or drops columns as the container width changes, with no breakpoints. Choose it for card grids, galleries, and dashboards of similar items. Use `RudiSwitcher` for a single row that stacks all at once, and `RudiSidebar` for two panels of different widths.
- * Polymorphic through `as`; unrecognised DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
+ * Polymorphic through `as`; unrecognized DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
  *
  * @example
  * <RudiGrid minCellWidth="16rem" space="content">

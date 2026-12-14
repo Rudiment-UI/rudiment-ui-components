@@ -13,7 +13,7 @@ export interface RudiTableBodyProps<T extends object>
 
 /**
  * The table body. Pass static `RudiTableRow` children, or `items` plus a render function.
- * `renderEmptyState` renders (full width) when there are no rows — e.g. a `RudiEmptyState`.
+ * `renderEmptyState` renders (full width) when there are no rows, for example a `RudiEmptyState`.
  *
  * @example
  * <RudiTableBody items={rows}>

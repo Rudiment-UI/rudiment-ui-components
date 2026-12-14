@@ -34,7 +34,7 @@ export interface RudiIconButtonProps
   isSelected?: boolean
   /** Extra class names, merged with the component's own classes. */
   className?: string
-  /** The icon element, e.g. `<RudiIcon icon="mdi:close" />`. Must be a single element. */
+  /** The icon element, for example `<RudiIcon icon="mdi:close" />`. Must be a single element. */
   children: React.ReactElement
 }
 

@@ -10,7 +10,7 @@ import './checkbox.css'
 /** Props for `RudiCheckbox`. */
 export interface RudiCheckboxProps {
   /**
-   * `id` for the `<input type="checkbox">`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   * `id` for the `<input type="checkbox">`. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
   id?: string
   /** Visible label, rendered next to the box. */
@@ -22,7 +22,7 @@ export interface RudiCheckboxProps {
   /** Initial checked state for an uncontrolled standalone checkbox. */
   defaultSelected?: boolean
   /**
-   * Shows the mixed state (e.g. a "select all" box when only some children are checked). Sets the native `indeterminate` property so assistive tech announces "mixed", and shows the dash. It does not change `isSelected`.
+   * Shows the mixed state (for example a "select all" box when only some children are checked). Sets the native `indeterminate` property so assistive tech announces "mixed", and shows the dash. It does not change `isSelected`.
    */
   isIndeterminate?: boolean
   /**
@@ -42,7 +42,7 @@ export interface RudiCheckboxProps {
   value?: string
   /** Form field name for a standalone checkbox. When checked, `name`=`value` is included in native form submission. */
   name?: string
-  /** Error shown under a standalone checkbox (e.g. an unaccepted agreement); marks it invalid. */
+  /** Error shown under a standalone checkbox (for example an unaccepted agreement); marks it invalid. */
   errorMessage?: string
   /**
    * Extra class names, merged with the component's own classes. Always applied to the outermost element: the label, or the wrapper when `errorMessage` is set.

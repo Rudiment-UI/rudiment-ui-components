@@ -7,7 +7,7 @@ import './checkbox.css'
 /** Props for `RudiCheckboxGroup`. */
 export interface RudiCheckboxGroupProps {
   /**
-   * `id` for the group element (`role="group"`); `RudiForm` focuses its first checkbox. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   * `id` for the group element (`role="group"`); `RudiForm` focuses its first checkbox. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
   id?: string
   /** Group legend and accessible name. Required. */
@@ -51,7 +51,7 @@ export interface RudiCheckboxGroupProps {
 }
 
 /**
- * A labelled set of `RudiCheckbox` options whose selection is a string array. `label` is required. Each child
+ * A labeled set of `RudiCheckbox` options whose selection is a string array. `label` is required. Each child
  * checkbox must have a `value`.
  *
  * @example

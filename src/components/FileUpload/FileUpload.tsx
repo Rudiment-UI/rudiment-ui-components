@@ -14,7 +14,7 @@ export type { RudiFileRejection, RudiFileRejectionReason } from './validateFiles
 /** Props for `RudiFileUpload`. */
 export interface RudiFileUploadProps {
   /**
-   * `id` for the Browse button. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. Generated when unset.
+   * `id` for the Browse button. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. Generated when unset.
    */
   id?: string
   /** Visible label and the field's accessible name. Required. */

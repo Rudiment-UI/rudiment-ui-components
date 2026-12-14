@@ -50,7 +50,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Lay out cards, thumbnails or other similar items in equal-width columns that appear and disappear as the container resizes. This grid is driven by its args, so the controls in the API reference below change it.',
+          'Lay out cards, thumbnails or other similar items in equal-width columns that appear and disappear as the container resizes. This grid is driven by its args, so the controls in the API reference change it.',
       },
     },
   },

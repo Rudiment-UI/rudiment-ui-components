@@ -11,11 +11,11 @@ export interface RudiEmptyStateProps {
   icon?: string
   /** Image URL for a spot illustration shown above the title in place of `icon`. Decorative (`alt=""`); its width follows `size` and its height is automatic. */
   illustration?: string
-  /** Short statement of what is empty, e.g. "No shipments yet". */
+  /** Short statement of what is empty, for example "No shipments yet". */
   title: string
   /** Supporting text explaining why, or what to do next. */
   description?: ReactNode
-  /** Call to action, e.g. a `RudiButton`. */
+  /** Call to action, for example a `RudiButton`. */
   action?: ReactNode
   /**
    * Semantic heading level for the title.

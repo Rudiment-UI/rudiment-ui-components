@@ -31,7 +31,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A menu of four actions that opens from a button. The API reference below lists the props of `RudiMenuTrigger`; set the props of `RudiMenu` and `RudiMenuItem` in the markup.',
+          'A menu of four actions that opens from a button. The API reference lists the props of `RudiMenuTrigger`; set the props of `RudiMenu` and `RudiMenuItem` in the markup.',
       },
     },
   },

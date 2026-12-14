@@ -39,7 +39,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A four-row text area with a label and a placeholder. Change the props in the API reference below to try every option on this example.',
+          'A four-row text area with a label and a placeholder. Change the props in the API reference to try every option on this example.',
       },
     },
   },

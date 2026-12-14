@@ -77,7 +77,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A bar at 60% with a visible label. `value` is required, and the bar is determinate only, so it suits work whose progress you can measure. Change the props in the API reference below to try every option on this example.',
+          'A bar at 60% with a visible label. `value` is required, and the bar is determinate only, so it suits work whose progress you can measure. Change the props in the API reference to try every option on this example.',
       },
     },
   },

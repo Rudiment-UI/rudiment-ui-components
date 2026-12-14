@@ -6,7 +6,7 @@ import '../charts.css'
 export interface RudiSparklineProps {
   /** Values in order, plotted left to right and scaled to fit the height. */
   data: number[]
-  /** Accessible name, e.g. "Temperature over the last 24 hours". */
+  /** Accessible name, for example "Temperature over the last 24 hours". */
   label: string
   /** Fixed width in px, or any CSS length when a string. Defaults to filling the container. */
   width?: number | string

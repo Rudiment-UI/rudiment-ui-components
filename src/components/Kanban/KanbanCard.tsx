@@ -10,12 +10,12 @@ export interface RudiKanbanCardProps {
   /** Matches the `id` of the card's `RudiKanbanItem`. */
   id: string
   /**
-   * Human name for the card (e.g. its title or reference). Names the drag handle
+   * Human name for the card (for example its title or reference). Names the drag handle
    * ("Move REF-1042") so screen-reader users hear which card they're on. Falls back to `id`.
    */
   label?: string
   /**
-   * Called when the card is pressed, e.g. to open its details. Makes the whole card a button (named by `label`, or by its content), separate from the drag handle. Links and controls inside the card keep their own behavior.
+   * Called when the card is pressed, for example to open its details. Makes the whole card a button (named by `label`, or by its content), separate from the drag handle. Links and controls inside the card keep their own behavior.
    */
   onPress?: () => void
   /**

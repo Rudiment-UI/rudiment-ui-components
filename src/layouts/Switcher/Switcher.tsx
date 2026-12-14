@@ -22,7 +22,7 @@ export interface RudiSwitcherProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * Row of children that switches to a single column, all at once, when the container is narrower than `threshold`. Choose it for form field groups and pricing cards. Use `RudiCluster` when items should wrap one by one, and `RudiGrid` for many equal cells in several rows.
- * Polymorphic through `as`; unrecognised DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
+ * Polymorphic through `as`; unrecognized DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
  *
  * @example
  * <RudiSwitcher threshold="40rem">

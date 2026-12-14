@@ -66,7 +66,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Show how a whole divides into a few parts, such as traffic by device. This chart is driven by its args, so the controls in the API reference below change it.',
+          'Show how a whole divides into a few parts, such as traffic by device. This chart is driven by its args, so the controls in the API reference change it.',
       },
     },
   },

@@ -7,7 +7,7 @@ export interface RudiTopBarProps extends React.HTMLAttributes<HTMLElement> {
   start?: React.ReactNode
   /** Content pinned to the inline-end of the bar. */
   end?: React.ReactNode
-  /** Optional strip rendered above the main row, e.g. an announcement. */
+  /** Optional strip rendered above the main row, for example an announcement. */
   announcement?: React.ReactNode
   /**
    * Whether the bar sticks to the top of its scroll container.

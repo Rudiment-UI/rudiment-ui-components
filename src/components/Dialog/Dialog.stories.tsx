@@ -59,7 +59,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A dialog is controlled: you own `isOpen` and clear it in `onClose`. Put the action buttons in `RudiDialog.Footer`, primary action last. Change the props in the API reference below to try them on this example.',
+          'A dialog is controlled: you own `isOpen` and clear it in `onClose`. Put the action buttons in `RudiDialog.Footer`, primary action last. Change the props in the API reference to try them on this example.',
       },
       source: {
         code: `const [isOpen, setIsOpen] = useState(false)

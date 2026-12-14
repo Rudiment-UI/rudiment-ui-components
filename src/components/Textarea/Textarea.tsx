@@ -14,7 +14,7 @@ import './textarea.css'
 /** Props for `RudiTextarea`. */
 export interface RudiTextareaProps {
   /**
-   * `id` for the `<textarea>`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   * `id` for the `<textarea>`. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
   id?: string
   /** Visible label and the field's accessible name. Required. */
@@ -50,7 +50,7 @@ export interface RudiTextareaProps {
   defaultValue?: string
   /** Called with the new text (a string, not an event) on every edit. */
   onChange?: (value: string) => void
-  /** Called when the field loses focus, e.g. to validate on blur. */
+  /** Called when the field loses focus, for example to validate on blur. */
   onBlur?: (event: React.FocusEvent<HTMLTextAreaElement>) => void
   /** Form field name, for native form submission. */
   name?: string
@@ -86,7 +86,7 @@ export interface RudiTextareaProps {
    */
   showCount?: boolean
   /**
-   * Builds the spoken text for the count, e.g. to translate it. Receives the current length and `maxLength`. The default reads "12 of 100 characters", or "12 characters" without `maxLength`.
+   * Builds the spoken text for the count, for example to translate it. Receives the current length and `maxLength`. The default reads "12 of 100 characters", or "12 characters" without `maxLength`.
    * @default defaultCharacterCountLabel
    */
   countLabel?: RudiCharacterCountLabel

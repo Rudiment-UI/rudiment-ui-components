@@ -9,7 +9,7 @@ export interface RudiDotProps {
    * @default 'default'
    */
   tone?: 'default' | 'success' | 'warning' | 'error' | 'info'
-  /** Explicit CSS color or token, e.g. `var(--rudi-color-dataviz-3)`, for domain accents. Overrides `tone`. */
+  /** Explicit CSS color or token, for example `var(--rudi-color-dataviz-3)`, for domain accents. Overrides `tone`. */
   color?: string
   /**
    * Diameter of the dot.
@@ -17,7 +17,7 @@ export interface RudiDotProps {
    */
   size?: 'sm' | 'md' | 'lg'
   /**
-   * Renders an animated halo to draw attention, e.g. for a "live" state.
+   * Renders an animated halo to draw attention, for example for a "live" state.
    * @default false
    */
   pulse?: boolean

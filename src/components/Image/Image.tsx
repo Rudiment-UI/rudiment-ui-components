@@ -10,7 +10,7 @@ export interface RudiImageProps {
   src: string
   /** Text alternative for the image. Use an empty string when the image is decorative. */
   alt: string
-  /** CSS aspect ratio for the frame, e.g. `'16 / 9'`, `'1 / 1'`, `'4 / 3'`. Without it the frame sizes to the image. */
+  /** CSS aspect ratio for the frame, for example `'16 / 9'`, `'1 / 1'`, `'4 / 3'`. Without it the frame sizes to the image. */
   aspectRatio?: CSSProperties['aspectRatio']
   /**
    * How the image fills the frame: `cover` crops to fill, `contain` shows the whole image.

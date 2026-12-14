@@ -74,7 +74,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Use the `body` variant for paragraphs of interface copy. This text is driven by its args, so the controls in the API reference below change it.',
+          'Use the `body` variant for paragraphs of interface copy. This text is driven by its args, so the controls in the API reference change it.',
       },
     },
   },

@@ -98,7 +98,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A horizontal list of three tabs with the first selected. Change the props in the API reference below to try every option on this example.',
+          'A horizontal list of three tabs with the first selected. Change the props in the API reference to try every option on this example.',
       },
     },
   },

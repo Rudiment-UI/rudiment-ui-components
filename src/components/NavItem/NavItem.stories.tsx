@@ -63,7 +63,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A navigation item with an icon and a label. Change the props in the API reference below to try every option on this example.',
+          'A navigation item with an icon and a label. Change the props in the API reference to try every option on this example.',
       },
     },
   },

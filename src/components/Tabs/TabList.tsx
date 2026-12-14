@@ -7,7 +7,7 @@ import { cn } from '@/utils/cn'
 /** Props for `RudiTabList`. */
 export interface RudiTabListProps<T extends object>
   extends Omit<AriaTabListProps<T>, 'className' | 'style' | 'aria-label'> {
-  /** Accessible name for the tab list, e.g. "Shipment status". */
+  /** Accessible name for the tab list, for example "Shipment status". */
   'aria-label': string
   /**
    * Visual treatment of the tabs.

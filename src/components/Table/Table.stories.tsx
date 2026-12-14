@@ -174,7 +174,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Give every table an `aria-label` (or `aria-labelledby`) and mark one column `isRowHeader` so screen readers announce each row by name. Set `align="end"` on numeric columns so digits line up. Change the props in the API reference below to try every option on this example.',
+          'Give every table an `aria-label` (or `aria-labelledby`) and mark one column `isRowHeader` so screen readers announce each row by name. Set `align="end"` on numeric columns so digits line up. Change the props in the API reference to try every option on this example.',
       },
     },
   },

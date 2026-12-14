@@ -48,7 +48,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A page title with a subtitle. Change the props in the API reference below to try every option on this example.',
+          'A page title with a subtitle. Change the props in the API reference to try every option on this example.',
       },
     },
   },

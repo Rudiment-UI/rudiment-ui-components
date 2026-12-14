@@ -42,7 +42,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Ten pages with the first selected. Change the props in the API reference below to try every option on this example.',
+          'Ten pages with the first selected. Change the props in the API reference to try every option on this example.',
       },
     },
   },

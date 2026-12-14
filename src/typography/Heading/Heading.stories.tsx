@@ -75,7 +75,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Pick `level` from where the heading sits in the page outline. This heading is driven by its args, so the controls in the API reference below change it.',
+          'Pick `level` from where the heading sits in the page outline. This heading is driven by its args, so the controls in the API reference change it.',
       },
     },
   },

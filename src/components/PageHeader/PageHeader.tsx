@@ -10,11 +10,11 @@ export interface RudiPageHeaderProps
   title: React.ReactNode
   /** Supporting line below the title, in caption text. */
   subtitle?: React.ReactNode
-  /** Content above the title, e.g. a breadcrumb or a small overline. Rendered in a `div`. */
+  /** Content above the title, for example a breadcrumb or a small overline. Rendered in a `div`. */
   eyebrow?: React.ReactNode
-  /** Content below the subtitle, e.g. a row of badges or key facts. Rendered in a `div`. */
+  /** Content below the subtitle, for example a row of badges or key facts. Rendered in a `div`. */
   meta?: React.ReactNode
-  /** Content pinned to the inline-end, e.g. primary page actions. */
+  /** Content pinned to the inline-end, for example primary page actions. */
   actions?: React.ReactNode
   /**
    * Heading level for the title. Defaults to 1.

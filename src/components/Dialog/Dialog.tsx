@@ -22,7 +22,7 @@ export interface RudiDialogProps {
   /** Heading text. Rendered as the `h2` that gives the dialog its accessible name. */
   title: string
   /**
-   * Iconify icon name shown above the title, e.g. `"lucide:trash-2"`. Decorative and hidden from
+   * Iconify icon name shown above the title, for example `"lucide:trash-2"`. Decorative and hidden from
    * assistive technology. It is a name string, like `icon` on `RudiAlert` and `RudiEmptyState`, so
    * bundle it with the icon tooling.
    */

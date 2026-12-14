@@ -20,7 +20,7 @@ export interface RudiTooltipTriggerProps {
    * @default 0
    */
   closeDelay?: number
-  /** Exactly two elements: the trigger (must accept a `ref`, e.g. `RudiButton`), then the `RudiTooltip`. */
+  /** Exactly two elements: the trigger (must accept a `ref`, for example `RudiButton`), then the `RudiTooltip`. */
   children: [React.ReactElement, React.ReactElement]
 }
 

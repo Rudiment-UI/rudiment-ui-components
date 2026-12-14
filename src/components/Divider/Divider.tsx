@@ -21,7 +21,7 @@ export interface RudiDividerProps {
 }
 
 /**
- * Thin rule that separates sections of content. Renders a native `hr` for a plain horizontal rule, and a `role="separator"` element when vertical or labelled.
+ * Thin rule that separates sections of content. Renders a native `hr` for a plain horizontal rule, and a `role="separator"` element when vertical or labeled.
  * A `label` only applies to horizontal dividers; it is ignored when `orientation="vertical"`.
  * @example
  * ```tsx

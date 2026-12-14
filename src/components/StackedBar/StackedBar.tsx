@@ -55,7 +55,7 @@ const SERIES_COUNT = 8
 const clean = (value: number) => (Number.isFinite(value) && value > 0 ? value : 0)
 
 /**
- * Horizontal bar that splits one track between several labelled values, such as budget spent per category. Use `RudiProgressBar` for a single value.
+ * Horizontal bar that splits one track between several labeled values, such as budget spent per category. Use `RudiProgressBar` for a single value.
  * Parts are separated by a gap, not just color, and a part never shrinks below a few pixels so a small value stays visible. Default colors come from the chart series tokens.
  * `label` names the group. The legend (on by default) lists every part as text; without it the bar becomes one image whose name lists the parts. It is not a `progressbar`, which holds a single value.
  * @example

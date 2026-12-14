@@ -58,7 +58,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A static label. Change the props in the API reference below to try every option on this example.',
+          'A static label. Change the props in the API reference to try every option on this example.',
       },
     },
   },

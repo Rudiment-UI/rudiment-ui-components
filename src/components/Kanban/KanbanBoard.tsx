@@ -64,7 +64,7 @@ export interface RudiKanbanBoardProps {
   /** Names a card in drag announcements ("Picked up REF-1042 from Pending"). Defaults to its id. */
   getCardLabel?: (item: RudiKanbanItem) => string
   /**
-   * Replaces each column's heading and count, e.g. to add a colored dot or a menu. Receives the column with its current cards, which update during a drag. The column's accessible name is still its `title`.
+   * Replaces each column's heading and count, for example to add a colored dot or a menu. Receives the column with its current cards, which update during a drag. The column's accessible name is still its `title`.
    */
   renderColumnHeader?: (column: RudiKanbanColumnData) => React.ReactNode
   /** Content after the last column, such as a "New column" button. It scrolls with the columns and is not a drop target. */

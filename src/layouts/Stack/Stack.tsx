@@ -26,7 +26,7 @@ export interface RudiStackProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * Vertical list of children with consistent spacing. Choose it for forms, card content, and page sections; use `RudiCluster` for items that run horizontally and wrap, and `RudiSwitcher` for a row that collapses to a column.
- * Polymorphic through `as` (use `"ul"` or `"ol"` for a list; bullets and indent are removed); unrecognised DOM props are spread onto the root element, and `className` is merged with the built-in class, not replaced.
+ * Polymorphic through `as` (use `"ul"` or `"ol"` for a list; bullets and indent are removed); unrecognized DOM props are spread onto the root element, and `className` is merged with the built-in class, not replaced.
  *
  * @example
  * <RudiStack space="content">

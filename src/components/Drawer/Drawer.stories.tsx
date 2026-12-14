@@ -74,7 +74,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'An edit form in a drawer that opens from the `end` edge, which suits details and editing while the page behind stays in view. Put the action buttons in `RudiDrawer.Footer`, primary action last. Change the props in the API reference below to try them.',
+          'An edit form in a drawer that opens from the `end` edge, which suits details and editing while the page behind stays in view. Put the action buttons in `RudiDrawer.Footer`, primary action last. Change the props in the API reference to try them.',
       },
       source: {
         code: `const [isOpen, setIsOpen] = useState(false)

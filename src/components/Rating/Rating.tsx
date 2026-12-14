@@ -8,7 +8,7 @@ import './rating.css'
 
 /** Props for `RudiRating`. */
 export interface RudiRatingProps {
-  /** Current rating. Supports halves (e.g. `4.5`) in static mode. When `onChange` is set the value is rounded to the nearest whole number for display and selection, so half stars appear only in static mode. */
+  /** Current rating. Supports halves (for example `4.5`) in static mode. When `onChange` is set the value is rounded to the nearest whole number for display and selection, so half stars appear only in static mode. */
   value: number
   /**
    * Number of stars.
@@ -23,11 +23,11 @@ export interface RudiRatingProps {
   /** Makes the rating interactive. Called with the new rating (1 to `max`) when a star is chosen by pointer or keyboard (Arrow keys move and select, Home and End jump to the first and last star); receives the value, not an event. */
   onChange?: (value: number) => void
   /**
-   * Shows the numeric value (e.g. `4.8`) beside the stars.
+   * Shows the numeric value (for example `4.8`) beside the stars.
    * @default false
    */
   showValue?: boolean
-  /** Review count rendered beside the stars, e.g. `(128)`. */
+  /** Review count rendered beside the stars, for example `(128)`. */
   count?: number
   /** Accessible name. Defaults to `"Rated {value} out of {max}"`. */
   label?: string

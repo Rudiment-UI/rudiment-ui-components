@@ -68,7 +68,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'An unchecked checkbox with a label. Change the props in the API reference below to try every option on this example.',
+          'An unchecked checkbox with a label. Change the props in the API reference to try every option on this example.',
       },
     },
   },

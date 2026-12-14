@@ -42,7 +42,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A mark with the product name. Change the props in the API reference below to try every option on this example.',
+          'A mark with the product name. Change the props in the API reference to try every option on this example.',
       },
     },
   },

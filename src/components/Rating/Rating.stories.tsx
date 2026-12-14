@@ -41,7 +41,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A read-only rating, exposed to assistive technology as a labeled image. Change the props in the API reference below to try every option on this example.',
+          'A read-only rating, exposed to assistive technology as a labeled image. Change the props in the API reference to try every option on this example.',
       },
     },
   },

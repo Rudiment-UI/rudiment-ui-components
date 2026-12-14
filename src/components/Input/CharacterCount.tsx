@@ -3,7 +3,7 @@ import { VisuallyHidden } from 'react-aria'
 import { cn } from '@/utils/cn'
 import './character-count.css'
 
-/** Builds the spoken text for a character count, e.g. `"12 of 100 characters"`. Pass your own to translate it. */
+/** Builds the spoken text for a character count, for example `"12 of 100 characters"`. Pass your own to translate it. */
 export type RudiCharacterCountLabel = (
   count: number,
   maxLength: number | undefined,

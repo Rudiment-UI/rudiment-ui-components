@@ -20,7 +20,7 @@ export interface RudiBoxProps extends React.HTMLAttributes<HTMLElement> {
    */
   invert?: boolean
   /**
-   * Stick to the top of the scroll container while scrolling. A string sets the top offset (e.g. `"1rem"`).
+   * Stick to the top of the scroll container while scrolling. A string sets the top offset (for example `"1rem"`).
    *
    * @default false
    */
@@ -37,7 +37,7 @@ export interface RudiBoxProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * Padded container with an optional border or inverted surface. Use it for cards, panels, and callouts; use `RudiStack` or `RudiCluster` to space the things inside it, and `RudiCenter` when you need a max-width rather than padding.
- * Polymorphic through `as`; unrecognised DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
+ * Polymorphic through `as`; unrecognized DOM props (`id`, `aria-*`, `data-*`, handlers) are spread onto the root element, and `className` is merged with the built-in class, not replaced.
  *
  * @example
  * <RudiBox padding="group" bordered>

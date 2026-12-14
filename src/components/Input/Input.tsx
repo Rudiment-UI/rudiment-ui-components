@@ -16,7 +16,7 @@ import './input.css'
 /** Props for `RudiInput`. */
 export interface RudiInputProps {
   /**
-   * `id` for the `<input>`. Set it to link to the field, e.g. from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
+   * `id` for the `<input>`. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
   id?: string
   /** Visible label and the field's accessible name. Required. */
@@ -62,13 +62,13 @@ export interface RudiInputProps {
   defaultValue?: string
   /** Called with the new text (a string, not an event) on every edit. */
   onChange?: (value: string) => void
-  /** Called when the field loses focus, e.g. to validate on blur. */
+  /** Called when the field loses focus, for example to validate on blur. */
   onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void
   /** Form field name, for native form submission and password managers. */
   name?: string
-  /** Autofill hint, e.g. `email`, `one-time-code`, `current-password`. */
+  /** Autofill hint, for example `email`, `one-time-code`, `current-password`. */
   autoComplete?: string
-  /** Virtual-keyboard hint, e.g. `numeric` for a one-time code. */
+  /** Virtual-keyboard hint, for example `numeric` for a one-time code. */
   inputMode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search'
   /** Maximum number of characters the user can enter. */
   maxLength?: number
@@ -115,7 +115,7 @@ export interface RudiInputProps {
    */
   showCount?: boolean
   /**
-   * Builds the spoken text for the count, e.g. to translate it. Receives the current length and `maxLength`. The default reads "12 of 100 characters", or "12 characters" without `maxLength`.
+   * Builds the spoken text for the count, for example to translate it. Receives the current length and `maxLength`. The default reads "12 of 100 characters", or "12 characters" without `maxLength`.
    * @default defaultCharacterCountLabel
    */
   countLabel?: RudiCharacterCountLabel

@@ -10,7 +10,7 @@ export interface RudiAlertProps {
   variant: 'info' | 'success' | 'warning' | 'error'
   /** Bold heading shown above the content. */
   title?: string
-  /** Iconify icon name shown at the inline-start, e.g. `"mdi:alert"`. Decorative and hidden from assistive technology. */
+  /** Iconify icon name shown at the inline-start, for example `"mdi:alert"`. Decorative and hidden from assistive technology. */
   icon?: string
   /**
    * Uses `role="status"` (polite announcement) instead of `role="alert"` (assertive).
@@ -18,13 +18,13 @@ export interface RudiAlertProps {
    */
   isPolite?: boolean
   /**
-   * Shows a close button labelled "Dismiss alert". The alert hides itself when it is pressed.
+   * Shows a close button labeled "Dismiss alert". The alert hides itself when it is pressed.
    * @default false
    */
   dismissible?: boolean
   /** Called after the user dismisses the alert. */
   onDismiss?: () => void
-  /** Content at the inline-end of the alert, e.g. a button. Wraps below the text when space is tight. */
+  /** Content at the inline-end of the alert, for example a button. Wraps below the text when space is tight. */
   action?: React.ReactNode
   /** Message body. */
   children: React.ReactNode

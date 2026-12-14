@@ -71,7 +71,7 @@ export const Spacing: Story = {
     docs: {
       description: {
         story:
-          'Pick the step that matches how related the items are: `inline` for tightly coupled items, `content` for fields and paragraphs, `section` for page sections. Each stack below carries its `space` value as a label.',
+          'Pick the step that matches how related the items are: `inline` for tightly coupled items, `content` for fields and paragraphs, `section` for page sections. Each stack carries its `space` value as a label.',
       },
     },
   },

@@ -53,7 +53,7 @@ function Caption({ children }: { children: React.ReactNode }) {
 
 export const Default: Story = {
   parameters: doc(
-    'Lay out two to four peers, such as form fields or pricing cards, that should sit side by side when there is room and stack when there is not. This switcher is driven by its args, so the controls in the API reference below change it.',
+    'Lay out two to four peers, such as form fields or pricing cards, that should sit side by side when there is room and stack when there is not. This switcher is driven by its args, so the controls in the API reference change it.',
   ),
   render: (args) => (
     <RudiSwitcher {...args}>

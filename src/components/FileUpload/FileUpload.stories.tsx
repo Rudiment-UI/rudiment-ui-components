@@ -57,7 +57,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Drag files onto the zone, or use the Browse button. The zone changes while files are over it. Change the props in the API reference below to try every option on this example.',
+          'Drag files onto the zone, or use the Browse button. The zone changes while files are over it. Change the props in the API reference to try every option on this example.',
       },
     },
   },

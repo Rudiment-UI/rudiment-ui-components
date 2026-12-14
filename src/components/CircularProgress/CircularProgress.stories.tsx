@@ -70,7 +70,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A ring at 65% with a visible label. `value` is required, and the ring is determinate only, so it suits goals and completion you can measure. Change the props in the API reference below to try every option on this example.',
+          'A ring at 65% with a visible label. `value` is required, and the ring is determinate only, so it suits goals and completion you can measure. Change the props in the API reference to try every option on this example.',
       },
     },
   },

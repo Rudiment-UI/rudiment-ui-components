@@ -20,7 +20,7 @@ import '../charts.css'
 
 /** Props for `RudiLineChart`. */
 export interface RudiLineChartProps {
-  /** Row data. Values may be `null` to represent gaps in a series (e.g. a burndown line that stops partway through the sprint). Strongly-typed data objects are accepted directly, with no cast required. */
+  /** Row data. Values may be `null` to represent gaps in a series (for example a burndown line that stops partway through the sprint). Strongly-typed data objects are accepted directly, with no cast required. */
   data: Array<Record<string, string | number | null>>
   /** Keys of `data` rows to plot, one line each. Colors come from the chart theme in order, unless `colors` sets one. */
   dataKeys: string[]
@@ -54,14 +54,14 @@ export interface RudiLineChartProps {
   /** Accessible name describing the chart. */
   label: string
   /**
-   * Horizontal guide lines, e.g. a temperature set-point or a target. The y axis extends to keep them in view.
+   * Horizontal guide lines, for example a temperature set-point or a target. The y axis extends to keep them in view.
    * @default []
    */
   referenceLines?: RudiChartReferenceLine[]
   /** Y-axis range; use `'auto'` for either end. Keeps reference lines in view. */
   yDomain?: [number | 'auto', number | 'auto']
   /**
-   * Unit suffix for tooltip values and, unless `formatYTick` is set, y-axis ticks, e.g. `°C`.
+   * Unit suffix for tooltip values and, unless `formatYTick` is set, y-axis ticks, for example `°C`.
    * `formatYTick` replaces the unit on the ticks only: the function returns the whole tick text. Tooltips keep the unit.
    */
   unit?: string
@@ -76,12 +76,12 @@ export interface RudiLineChartProps {
    */
   colors?: Record<string, string>
   /**
-   * Values at which the y axis draws ticks and grid lines, e.g. `[1, 2, 3, 4, 5]`. Unless `yDomain` is set, the y axis extends to include them.
+   * Values at which the y axis draws ticks and grid lines, for example `[1, 2, 3, 4, 5]`. Unless `yDomain` is set, the y axis extends to include them.
    * Without it Recharts picks the ticks.
    */
   yTicks?: number[]
   /**
-   * Formats each y-axis tick label, e.g. to turn `5` into `"Very happy"`. The axis widens to fit the longest label.
+   * Formats each y-axis tick label, for example to turn `5` into `"Very happy"`. The axis widens to fit the longest label.
    * Return the whole label: it replaces the `unit` on ticks. The tooltip and the hidden data table are not affected and keep the raw values.
    */
   formatYTick?: (value: number) => string
@@ -214,7 +214,7 @@ export function RudiLineChart({
           {showLegend && (
             <Legend
               wrapperStyle={{ color: theme.legendColor }}
-              // Recharts colours each label like its series; keep the swatch coloured
+              // Recharts colors each label like its series; keep the swatch colored
               // and the text readable (series hues can fall well under 4.5:1).
               formatter={(value) => <span style={{ color: theme.legendColor }}>{value}</span>}
             />

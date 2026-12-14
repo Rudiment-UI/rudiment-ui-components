@@ -11,7 +11,7 @@ export interface RudiLinkProps
   /** Destination URL. */
   href: string
   /**
-   * `default` inherits weight and uses the brand color; `subtle` is muted until hover; `standalone` is a self-contained link (e.g. "Learn more") in a heavier weight, laid out inline-flex so an icon child sits beside the text.
+   * `default` inherits weight and uses the brand color; `subtle` is muted until hover; `standalone` is a self-contained link (for example "Learn more") in a heavier weight, laid out inline-flex so an icon child sits beside the text.
    * @default 'default'
    */
   variant?: 'default' | 'subtle' | 'standalone'

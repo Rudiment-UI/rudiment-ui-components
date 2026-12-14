@@ -9,7 +9,7 @@ import './switch.css'
 export interface RudiSwitchProps {
   /** Visible label. Omit only when `aria-label` or `aria-labelledby` names the switch. */
   children?: React.ReactNode
-  /** Accessible name, for switches whose visible text repeats (e.g. one per table row). */
+  /** Accessible name, for switches whose visible text repeats (for example one per table row). */
   'aria-label'?: string
   /** Id of an element that names the switch, as an alternative to `aria-label`. */
   'aria-labelledby'?: string

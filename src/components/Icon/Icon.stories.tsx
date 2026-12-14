@@ -51,7 +51,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A single icon with an accessible label. Change the props in the API reference below to try every option on this example.',
+          'A single icon with an accessible label. Change the props in the API reference to try every option on this example.',
       },
     },
   },

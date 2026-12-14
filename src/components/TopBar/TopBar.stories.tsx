@@ -39,7 +39,7 @@ export const AppHeader: Story = {
     docs: {
       description: {
         story:
-          'Inside an application, put page-level titles or navigation in `children` and global actions in `end`. Keep `end` to a few actions and move the rest into a `RudiMenu`. The controls below change this example.',
+          'Inside an application, put page-level titles or navigation in `children` and global actions in `end`. Keep `end` to a few actions and move the rest into a `RudiMenu`. The controls in the API reference change this example.',
       },
     },
   },

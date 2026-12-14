@@ -44,7 +44,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A horizontal rule between two blocks of content. Change the props in the API reference below to try every option on this example.',
+          'A horizontal rule between two blocks of content. Change the props in the API reference to try every option on this example.',
       },
     },
   },

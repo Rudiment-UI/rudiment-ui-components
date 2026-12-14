@@ -57,7 +57,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Three notes with the open one marked by `isActive`, which also sets `aria-current`. Change the props in the API reference below to try every option on this example.',
+          'Three notes with the open one marked by `isActive`, which also sets `aria-current`. Change the props in the API reference to try every option on this example.',
       },
     },
   },

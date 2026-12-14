@@ -52,7 +52,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A neutral badge. Change the props in the API reference below to try every option on this example.',
+          'A neutral badge. Change the props in the API reference to try every option on this example.',
       },
     },
   },

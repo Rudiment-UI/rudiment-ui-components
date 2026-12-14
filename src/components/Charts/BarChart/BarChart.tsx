@@ -222,7 +222,7 @@ export function RudiBarChart({
           {showLegend && !dataKeys.every((key, i) => hasMixedColors(key, i)) && (
             <Legend
               wrapperStyle={{ color: theme.legendColor }}
-              // Recharts colours each label like its series; keep the swatch coloured
+              // Recharts colors each label like its series; keep the swatch colored
               // and the text readable (series hues can fall well under 4.5:1).
               formatter={(value) => <span style={{ color: theme.legendColor }}>{value}</span>}
             />

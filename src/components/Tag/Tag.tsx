@@ -33,7 +33,7 @@ export interface RudiTagProps {
 
 /**
  * Compact label for a keyword, filter, or selection. Becomes a button when `onPress` is set (the tag stays a non-interactive wrapper around two sibling buttons), and shows a remove control when `dismissible`. Use `RudiBadge` for status that is never interactive.
- * Dismissal is internal: the tag unmounts after the remove control is pressed. The remove button is labelled "Remove {children}" when `children` is a string, otherwise "Remove".
+ * Dismissal is internal: the tag unmounts after the remove control is pressed. The remove button is labeled "Remove {children}" when `children` is a string, otherwise "Remove".
  * @example
  * ```tsx
  * <RudiTag variant="info" dismissible onDismiss={() => removeFilter('open')}>

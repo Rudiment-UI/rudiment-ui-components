@@ -36,7 +36,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A four-level trail. Change the props in the API reference below to try every option on this example.',
+          'A four-level trail. Change the props in the API reference to try every option on this example.',
       },
     },
   },

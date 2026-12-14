@@ -53,9 +53,9 @@ const meta: Meta<SelectStoryArgs> = {
     },
   },
   args: {
-    label: 'Favourite colour',
+    label: 'Favorite color',
     items: colors,
-    placeholder: 'Choose a colour',
+    placeholder: 'Choose a color',
   },
   argTypes: {
     label: {
@@ -113,7 +113,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A select with a placeholder and no selection. Change the props in the API reference below to try every option on this example.',
+          'A select with a placeholder and no selection. Change the props in the API reference to try every option on this example.',
       },
     },
   },
@@ -163,16 +163,16 @@ export const Required: Story = {
   },
   args: {
     isRequired: true,
-    name: 'colour',
+    name: 'color',
   },
 }
 
-function ColourSelect() {
+function ColorSelect() {
   const [selectedKey, setSelectedKey] = useState<Key | null>('green')
   return (
     <RudiStack>
       <RudiSelect
-        label="Favourite colour"
+        label="Favorite color"
         items={colors}
         selectedKey={selectedKey}
         onSelectionChange={setSelectedKey}
@@ -192,12 +192,12 @@ export const Controlled: Story = {
           'Pass `selectedKey` and `onSelectionChange` when other parts of the page depend on the choice. Use `defaultSelectedKey` instead when you only need an initial value.',
       },
       source: {
-        code: `function ColourSelect() {
+        code: `function ColorSelect() {
   const [selectedKey, setSelectedKey] = useState<Key | null>('green')
 
   return (
     <RudiSelect
-      label="Favourite colour"
+      label="Favorite color"
       items={colors}
       selectedKey={selectedKey}
       onSelectionChange={setSelectedKey}
@@ -209,7 +209,7 @@ export const Controlled: Story = {
       },
     },
   },
-  render: () => <ColourSelect />,
+  render: () => <ColorSelect />,
 }
 
 export const Disabled: Story = {

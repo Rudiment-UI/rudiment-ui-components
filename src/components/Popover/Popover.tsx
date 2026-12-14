@@ -53,7 +53,7 @@ interface RudiPopoverBaseProps {
    */
   offset?: number
   /**
-   * Inner spacing of the panel.
+   * Inner spacing of the panel. `none` is for content that draws its own edges, such as a list. It cuts off the focus ring of anything that touches the edge, so leave at least 4px around fields and buttons.
    * @default 'md'
    */
   padding?: 'none' | 'sm' | 'md' | 'lg'

@@ -12,6 +12,7 @@
   --rudi-color-neutral-500: #7c7367;
   --rudi-color-neutral-600: #5a5249;
   --rudi-color-neutral-700: #423b33;
+  --rudi-color-neutral-750: #3b352d;
   --rudi-color-neutral-800: #2a2620;
   --rudi-color-neutral-900: #1c1813;
   --rudi-color-dataviz-series-2: #E879F9;
@@ -59,6 +60,7 @@
   --rudi-component-search-select-check-size: 1rem;
   --rudi-component-file-upload-border-style: dashed;
   --rudi-component-checkbox-control-size: 1rem;
+  --rudi-component-checkbox-control-radius: 0.25rem;
   --rudi-component-checkbox-chip-check-size: 1rem;
   --rudi-component-checkbox-chip-min-height: 1.75rem;
   --rudi-component-radio-control-size: 1rem;
@@ -307,6 +309,7 @@
   --rudi-component-select-option-padding-y: var(--rudi-component-input-padding-y);
   --rudi-component-select-option-radius: var(--rudi-radius-md);
   --rudi-component-select-option-font-size: var(--rudi-font-size-sm);
+  --rudi-component-select-option-hover-bg: var(--rudi-color-neutral-750);
   --rudi-component-select-label-font-weight: var(--rudi-font-weight-medium);
   --rudi-component-select-label-line-height: var(--rudi-font-line-height-normal);
   --rudi-component-select-description-font-size: var(--rudi-font-size-xs);
@@ -329,7 +332,6 @@
   --rudi-component-file-upload-description-font-size: var(--rudi-font-size-xs);
   --rudi-component-file-upload-error-font-size: var(--rudi-font-size-xs);
   --rudi-component-file-upload-field-gap: var(--rudi-spacing-1);
-  --rudi-component-checkbox-control-radius: var(--rudi-radius-md);
   --rudi-component-checkbox-chip-padding-y: var(--rudi-spacing-1);
   --rudi-component-checkbox-chip-padding-start: var(--rudi-spacing-2);
   --rudi-component-checkbox-chip-padding-end: var(--rudi-spacing-3);
@@ -523,6 +525,7 @@
   --rudi-component-menu-item-radius: var(--rudi-radius-md);
   --rudi-component-menu-item-font-size: var(--rudi-font-size-sm);
   --rudi-component-menu-item-line-height: var(--rudi-font-line-height-normal);
+  --rudi-component-menu-item-hover-bg: var(--rudi-color-neutral-750);
   --rudi-component-menu-item-destructive-hover-bg: var(--rudi-color-feedback-error-surface);
   --rudi-component-menu-item-gap: var(--rudi-spacing-2);
   --rudi-component-menu-item-description-font-size: var(--rudi-font-size-xs);
@@ -672,10 +675,12 @@
   --rudi-component-table-cell-padding-x: var(--rudi-spacing-4);
   --rudi-component-table-cell-padding-y-compact: var(--rudi-spacing-1);
   --rudi-component-table-cell-padding-x-compact: var(--rudi-spacing-3);
-  --rudi-component-table-row-hover-bg: var(--rudi-color-neutral-700);
+  --rudi-component-table-row-hover-bg: var(--rudi-color-neutral-750);
   --rudi-component-table-row-selected-bg: var(--rudi-color-feedback-info-surface);
   --rudi-component-table-sort-icon-gap: var(--rudi-spacing-1);
   --rudi-component-table-checkbox-size: var(--rudi-component-checkbox-control-size);
+  --rudi-component-table-checkbox-border: var(--rudi-color-neutral-400);
+  --rudi-component-table-checkbox-radius: var(--rudi-component-checkbox-control-radius);
   --rudi-component-table-empty-padding: var(--rudi-spacing-8);
   --rudi-component-table-transition-duration: var(--rudi-motion-duration-fast);
   --rudi-component-date-picker-gap: var(--rudi-spacing-1);
@@ -848,7 +853,6 @@
   --rudi-component-select-option-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-select-option-selected-bg: var(--rudi-color-brand-primary);
   --rudi-component-select-option-selected-text: var(--rudi-color-text-on-brand);
-  --rudi-component-select-option-hover-bg: var(--rudi-color-background-control);
   --rudi-component-select-option-disabled-text: var(--rudi-color-text-disabled);
   --rudi-component-select-label-color: var(--rudi-color-text-default);
   --rudi-component-select-description-color: var(--rudi-color-text-subtle);
@@ -865,6 +869,7 @@
   --rudi-component-search-select-option-radius: var(--rudi-component-select-option-radius);
   --rudi-component-search-select-option-font-size: var(--rudi-component-select-option-font-size);
   --rudi-component-search-select-check-color: var(--rudi-color-text-default);
+  --rudi-component-search-select-option-hover-bg: var(--rudi-component-select-option-hover-bg);
   --rudi-component-search-select-label-font-weight: var(--rudi-component-select-label-font-weight);
   --rudi-component-search-select-label-line-height: var(--rudi-component-select-label-line-height);
   --rudi-component-search-select-description-font-size: var(--rudi-component-select-description-font-size);
@@ -1005,7 +1010,7 @@
   --rudi-component-menu-popover-bg: var(--rudi-color-background-surface-raised);
   --rudi-component-menu-item-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-menu-item-text: var(--rudi-color-text-default);
-  --rudi-component-menu-item-hover-bg: var(--rudi-color-background-control);
+  --rudi-component-menu-item-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-menu-item-disabled-text: var(--rudi-color-text-disabled);
   --rudi-component-menu-item-destructive-text: var(--rudi-color-feedback-error);
   --rudi-component-menu-item-icon-color: var(--rudi-color-text-subtle);
@@ -1096,6 +1101,7 @@
   --rudi-component-combo-box-option-padding-y: var(--rudi-component-select-option-padding-y);
   --rudi-component-combo-box-option-radius: var(--rudi-component-select-option-radius);
   --rudi-component-combo-box-option-font-size: var(--rudi-component-select-option-font-size);
+  --rudi-component-combo-box-option-hover-bg: var(--rudi-component-select-option-hover-bg);
   --rudi-component-combo-box-empty-color: var(--rudi-color-text-subtle);
   --rudi-component-combo-box-label-font-weight: var(--rudi-component-input-label-font-weight);
   --rudi-component-combo-box-label-line-height: var(--rudi-component-input-label-line-height);
@@ -1123,7 +1129,6 @@
   --rudi-component-table-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-table-sort-icon-color: var(--rudi-color-text-disabled);
   --rudi-component-table-sort-icon-active-color: var(--rudi-color-text-default);
-  --rudi-component-table-checkbox-radius: var(--rudi-component-checkbox-control-radius);
   --rudi-component-table-empty-text: var(--rudi-color-text-subtle);
   --rudi-component-date-picker-label-color: var(--rudi-color-text-default);
   --rudi-component-date-picker-required-color: var(--rudi-color-feedback-error);
@@ -1259,7 +1264,6 @@
   --rudi-component-search-select-trigger-error-border: var(--rudi-component-select-trigger-error-border);
   --rudi-component-search-select-popover-bg: var(--rudi-component-select-popover-bg);
   --rudi-component-search-select-option-padding-x: var(--rudi-component-select-option-padding-x);
-  --rudi-component-search-select-option-hover-bg: var(--rudi-component-select-option-hover-bg);
   --rudi-component-search-select-label-color: var(--rudi-component-select-label-color);
   --rudi-component-search-select-description-color: var(--rudi-component-select-description-color);
   --rudi-component-search-select-error-text-color: var(--rudi-component-select-error-text-color);
@@ -1289,7 +1293,6 @@
   --rudi-component-combo-box-option-padding-x: var(--rudi-component-select-option-padding-x);
   --rudi-component-combo-box-option-selected-bg: var(--rudi-component-select-option-selected-bg);
   --rudi-component-combo-box-option-selected-text: var(--rudi-component-select-option-selected-text);
-  --rudi-component-combo-box-option-hover-bg: var(--rudi-component-select-option-hover-bg);
   --rudi-component-combo-box-label-color: var(--rudi-component-input-label-color);
   --rudi-component-combo-box-required-color: var(--rudi-component-input-required-color);
   --rudi-component-combo-box-description-color: var(--rudi-component-input-description-color);
@@ -1299,7 +1302,6 @@
   --rudi-component-toast-warning-text: var(--rudi-component-alert-warning-text);
   --rudi-component-toast-error-text: var(--rudi-component-alert-error-text);
   --rudi-component-table-bg: var(--rudi-color-background-surface);
-  --rudi-component-table-checkbox-border: var(--rudi-component-checkbox-control-border);
   --rudi-component-table-checkbox-bg: var(--rudi-component-checkbox-control-bg);
   --rudi-component-table-checkbox-checked-bg: var(--rudi-component-checkbox-checked-bg);
   --rudi-component-table-checkbox-checked-border: var(--rudi-component-checkbox-checked-border);

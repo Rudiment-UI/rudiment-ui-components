@@ -32,7 +32,7 @@ const meta: Meta<TooltipStoryArgs> = {
     docs: {
       description: {
         component:
-          'A small text label that appears on hover or focus to provide supplementary information. Configurable open and close delays.',
+          'A small text label that appears on hover or keyboard focus to provide supplementary information. You can set the open and close delays.',
       },
     },
   },
@@ -75,7 +75,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Hover or focus the button and wait for the delay to pass. Change `delay` and `closeDelay` in the API reference to try them on this example.',
+          'Hover over the button and wait for the delay to pass, or move keyboard focus to it to open the tooltip immediately. Change `delay` and `closeDelay` in the API reference to try them on this example.',
       },
       source: {
         code: `<RudiTooltipTrigger>
@@ -92,7 +92,7 @@ export const IconOnlyButton: Story = {
     docs: {
       description: {
         story:
-          'Use a tooltip to name or explain an icon-only button, and keep the text under 80 characters. The button still needs its own `aria-label`, because the tooltip is supplementary and only appears on hover or focus.',
+          'Use a tooltip to name or explain an icon-only button, and keep the text under 80 characters. The button still needs its own `aria-label`, because the tooltip is supplementary and only appears on hover or keyboard focus.',
       },
       source: {
         code: `<RudiTooltipTrigger>

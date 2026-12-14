@@ -12,6 +12,7 @@
   --rudi-color-neutral-500: #7c7367;
   --rudi-color-neutral-600: #5a5249;
   --rudi-color-neutral-700: #423b33;
+  --rudi-color-neutral-750: #3b352d;
   --rudi-color-neutral-800: #2a2620;
   --rudi-color-neutral-900: #1c1813;
   --rudi-color-background-surface-overlay: rgb(0 0 0 / 0.5);
@@ -48,6 +49,7 @@
   --rudi-component-search-select-check-size: 1rem;
   --rudi-component-file-upload-border-style: dashed;
   --rudi-component-checkbox-control-size: 1rem;
+  --rudi-component-checkbox-control-radius: 0.25rem;
   --rudi-component-checkbox-chip-check-size: 1rem;
   --rudi-component-checkbox-chip-min-height: 1.75rem;
   --rudi-component-radio-control-size: 1rem;
@@ -328,7 +330,6 @@
   --rudi-component-file-upload-description-font-size: var(--rudi-font-size-xs);
   --rudi-component-file-upload-error-font-size: var(--rudi-font-size-xs);
   --rudi-component-file-upload-field-gap: var(--rudi-spacing-1);
-  --rudi-component-checkbox-control-radius: var(--rudi-radius-md);
   --rudi-component-checkbox-chip-padding-y: var(--rudi-spacing-1);
   --rudi-component-checkbox-chip-padding-start: var(--rudi-spacing-2);
   --rudi-component-checkbox-chip-padding-end: var(--rudi-spacing-3);
@@ -642,6 +643,7 @@
   --rudi-component-table-cell-padding-x-compact: var(--rudi-spacing-3);
   --rudi-component-table-sort-icon-gap: var(--rudi-spacing-1);
   --rudi-component-table-checkbox-size: var(--rudi-component-checkbox-control-size);
+  --rudi-component-table-checkbox-radius: var(--rudi-component-checkbox-control-radius);
   --rudi-component-table-empty-padding: var(--rudi-spacing-8);
   --rudi-component-table-transition-duration: var(--rudi-motion-duration-fast);
   --rudi-component-date-picker-gap: var(--rudi-spacing-1);
@@ -1001,6 +1003,7 @@
   --rudi-component-menu-item-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-menu-item-text: var(--rudi-color-text-default);
   --rudi-component-menu-item-hover-bg: var(--rudi-color-background-control);
+  --rudi-component-menu-item-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-menu-item-disabled-text: var(--rudi-color-text-disabled);
   --rudi-component-menu-item-destructive-text: var(--rudi-color-feedback-error);
   --rudi-component-menu-item-destructive-hover-bg: var(--rudi-color-feedback-error-surface);
@@ -1117,7 +1120,6 @@
   --rudi-component-table-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-table-sort-icon-color: var(--rudi-color-text-disabled);
   --rudi-component-table-sort-icon-active-color: var(--rudi-color-text-default);
-  --rudi-component-table-checkbox-radius: var(--rudi-component-checkbox-control-radius);
   --rudi-component-table-empty-text: var(--rudi-color-text-subtle);
   --rudi-component-date-picker-label-color: var(--rudi-color-text-default);
   --rudi-component-date-picker-required-color: var(--rudi-color-feedback-error);

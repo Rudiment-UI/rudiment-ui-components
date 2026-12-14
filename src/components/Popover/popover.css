@@ -20,31 +20,37 @@
   max-inline-size: calc(100vw - 2 * var(--rudi-component-popover-viewport-margin));
 }
 
-/* The panel scrolls inside the room React Aria leaves (it sets max-height on the popover). */
+/* The panel scrolls inside the room React Aria leaves (it sets max-height on the popover). Scrolling also
+   clips, so padding under 4px, the room a focus ring needs (2px wide, 2px away), grows to 4px and the
+   margin takes the difference back. The content doesn't move. */
 .rudi-popover__dialog {
   display: flex;
   flex-direction: column;
   gap: var(--rudi-component-popover-gap);
   min-block-size: 0;
+  margin: min(0px, var(--popover-padding) - 4px);
+  padding: max(4px, var(--popover-padding));
   overflow-y: auto;
   outline: none;
   border-radius: inherit;
 }
 
+/* Edge-to-edge content has no padding to lend a focus ring, and the rounded corners need the clip at the edge. */
 .rudi-popover--padding-none .rudi-popover__dialog {
+  margin: 0;
   padding: 0;
 }
 
 .rudi-popover--padding-sm .rudi-popover__dialog {
-  padding: var(--rudi-component-popover-padding-sm);
+  --popover-padding: var(--rudi-component-popover-padding-sm);
 }
 
 .rudi-popover--padding-md .rudi-popover__dialog {
-  padding: var(--rudi-component-popover-padding-md);
+  --popover-padding: var(--rudi-component-popover-padding-md);
 }
 
 .rudi-popover--padding-lg .rudi-popover__dialog {
-  padding: var(--rudi-component-popover-padding-lg);
+  --popover-padding: var(--rudi-component-popover-padding-lg);
 }
 
 .rudi-popover__title {

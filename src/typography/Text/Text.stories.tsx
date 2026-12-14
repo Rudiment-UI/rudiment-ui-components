@@ -166,10 +166,17 @@ export const Weights: Story = {
 
 export const Tones: Story = {
   parameters: {
+    // WCAG 1.4.3 exempts text of inactive components, which is what the disabled tone is for. axe
+    // can't tell from a bare paragraph, so skip the contrast rule on that one element.
+    a11y: {
+      config: {
+        rules: [{ id: 'color-contrast', selector: '*:not(.rudi-text--tone-disabled)' }],
+      },
+    },
     docs: {
       description: {
         story:
-          '`tone` maps to semantic color tokens, so the color follows the theme. Use `subtle` for secondary text and the feedback tones for status messages, and say the status in words too rather than relying on color. `disabled` text is low contrast by design, so keep it for content that is unavailable.',
+          '`tone` maps to semantic color tokens, so the color follows the theme. Use `subtle` for secondary text and the feedback tones for status messages, and say the status in words too rather than relying on color. `disabled` text is low contrast by design. Use it only for text that belongs to an inactive control, such as the label of a disabled field, which WCAG exempts from its contrast minimum. For other content, such as a sold-out item, use `subtle` and say the status in words.',
       },
     },
   },
@@ -177,7 +184,7 @@ export const Tones: Story = {
     <div className="flex flex-col gap-2">
       <RudiText tone="default">default: primary body color</RudiText>
       <RudiText tone="subtle">subtle: secondary, supporting text</RudiText>
-      <RudiText tone="disabled">disabled: unavailable content</RudiText>
+      <RudiText tone="disabled">disabled: label of an inactive control</RudiText>
       <RudiText tone="brand">brand: brand accent</RudiText>
       <RudiText tone="success">success: Changes saved</RudiText>
       <RudiText tone="warning">warning: Your trial ends in 3 days</RudiText>

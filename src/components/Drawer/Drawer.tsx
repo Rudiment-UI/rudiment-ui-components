@@ -1,4 +1,4 @@
-import { Children, forwardRef, isValidElement } from 'react'
+import { forwardRef } from 'react'
 import {
   useDialog,
   useModalOverlay,
@@ -9,6 +9,7 @@ import {
 import { useExitAnimation, useObjectRef } from '@react-aria/utils'
 import type { OverlayTriggerState } from 'react-stately'
 import { cn } from '@/utils/cn'
+import { splitFooter } from '@/utils/splitFooter'
 import { RudiIconButton } from '@/components/IconButton/IconButton'
 import { RudiIcon } from '@/components/Icon/Icon'
 import './drawer.css'
@@ -76,7 +77,12 @@ const DrawerRoot = forwardRef<HTMLDivElement, RudiDrawerProps>(function RudiDraw
   // The panel mounts only while shown: useDialog resolves the title id on
   // mount, so mounting it closed would leave the drawer without a name.
   if (!props.isOpen && !isExiting) return null
-  return <RudiDrawerPanel {...props} panelRef={panelRef} isExiting={isExiting} />
+  // OverlayContainer renders nothing on the server, so the same goes for a drawer that starts open.
+  return (
+    <OverlayContainer>
+      <RudiDrawerPanel {...props} panelRef={panelRef} isExiting={isExiting} />
+    </OverlayContainer>
+  )
 })
 
 function RudiDrawerPanel({
@@ -113,47 +119,43 @@ function RudiDrawerPanel({
   )
   const { dialogProps, titleProps } = useDialog({}, panelRef)
 
-  const parts = Children.toArray(children)
-  const footer = parts.filter((child) => isValidElement(child) && child.type === RudiDrawerFooter)
-  const body = parts.filter((child) => !(isValidElement(child) && child.type === RudiDrawerFooter))
+  const { body, footer } = splitFooter(children, RudiDrawerFooter)
 
   return (
-    <OverlayContainer>
-      <div
-        {...underlayProps}
-        className={cn('rudi-drawer__overlay', `rudi-drawer__overlay--${placement}`)}
-        data-exiting={isExiting || undefined}
-      >
-        {/* Traps Tab inside the panel and returns focus to the trigger on unmount. */}
-        <FocusScope contain restoreFocus autoFocus>
-          <div
-            {...modalProps}
-            {...dialogProps}
-            ref={panelRef}
-            className={cn(
-              'rudi-drawer',
-              `rudi-drawer--${placement}`,
-              `rudi-drawer--${size}`,
-              className,
+    <div
+      {...underlayProps}
+      className={cn('rudi-drawer__overlay', `rudi-drawer__overlay--${placement}`)}
+      data-exiting={isExiting || undefined}
+    >
+      {/* Traps Tab inside the panel and returns focus to the trigger on unmount. */}
+      <FocusScope contain restoreFocus autoFocus>
+        <div
+          {...modalProps}
+          {...dialogProps}
+          ref={panelRef}
+          className={cn(
+            'rudi-drawer',
+            `rudi-drawer--${placement}`,
+            `rudi-drawer--${size}`,
+            className,
+          )}
+          data-exiting={isExiting || undefined}
+        >
+          <div className="rudi-drawer__header">
+            <h2 {...titleProps} className="rudi-drawer__title">
+              {title}
+            </h2>
+            {isDismissable && (
+              <RudiIconButton aria-label={closeLabel} variant="ghost" size="sm" onPress={onClose}>
+                <RudiIcon icon="lucide:x" />
+              </RudiIconButton>
             )}
-            data-exiting={isExiting || undefined}
-          >
-            <div className="rudi-drawer__header">
-              <h2 {...titleProps} className="rudi-drawer__title">
-                {title}
-              </h2>
-              {isDismissable && (
-                <RudiIconButton aria-label={closeLabel} variant="ghost" size="sm" onPress={onClose}>
-                  <RudiIcon icon="lucide:x" />
-                </RudiIconButton>
-              )}
-            </div>
-            <div className="rudi-drawer__body">{body}</div>
-            {footer}
           </div>
-        </FocusScope>
-      </div>
-    </OverlayContainer>
+          <div className="rudi-drawer__body">{body}</div>
+          {footer}
+        </div>
+      </FocusScope>
+    </div>
   )
 }
 

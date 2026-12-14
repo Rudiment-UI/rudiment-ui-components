@@ -1,0 +1,13 @@
+{
+  "component": {
+    "select": {
+      "option-hover-bg": { "$value": "{color.neutral.750}" }
+    },
+    "menu": {
+      "item-hover-bg": { "$value": "{color.neutral.750}" }
+    },
+    "table": {
+      "checkbox-border": { "$value": "{color.neutral.400}" }
+    }
+  }
+}

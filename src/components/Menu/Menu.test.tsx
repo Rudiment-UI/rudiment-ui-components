@@ -42,6 +42,17 @@ describe('Menu header', () => {
     expect(screen.getAllByRole('menuitem')).toHaveLength(3)
   })
 
+  it('marks the focused item for its focus ring with the keyboard, not on hover', async () => {
+    const user = userEvent.setup()
+    render(<Menu />)
+    await user.click(screen.getByRole('button', { name: 'Account' }))
+    const [first, second] = screen.getAllByRole('menuitem')
+    await user.hover(second)
+    expect(second).not.toHaveAttribute('data-focus-visible')
+    await user.keyboard('{Home}')
+    expect(first).toHaveAttribute('data-focus-visible')
+  })
+
   it('skips the header with arrow keys and typeahead', async () => {
     const user = userEvent.setup()
     render(<Menu header={<span>Sally header</span>} />)

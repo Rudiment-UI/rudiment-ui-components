@@ -196,6 +196,41 @@ describe('Tabs', () => {
     expect(navigate).toHaveBeenCalledWith('/shipments/active', undefined)
   })
 
+  it('points the selected tab at the rendered panel when one panel follows the route', async () => {
+    const user = userEvent.setup()
+    const routes = ['/shipments/pending', '/shipments/active', '/shipments/complete']
+    function RoutedTabs() {
+      const [path, setPath] = useState(routes[0])
+      return (
+        <RouterProvider navigate={setPath}>
+          <RudiTabs selectedKey={path}>
+            <RudiTabList aria-label="Shipment status">
+              {routes.map((route) => (
+                <RudiTab key={route} id={route} href={route}>
+                  {route}
+                </RudiTab>
+              ))}
+            </RudiTabList>
+            <RudiTabPanel id={path}>Current route: {path}</RudiTabPanel>
+          </RudiTabs>
+        </RouterProvider>
+      )
+    }
+    const { container } = render(<RoutedTabs />)
+    await user.tab()
+    // The last step wraps around to the first tab.
+    for (const route of [routes[1], routes[2], routes[0]]) {
+      await user.keyboard('{ArrowRight}')
+      const tab = screen.getByRole('tab', { selected: true })
+      const panel = screen.getByRole('tabpanel', { name: route })
+      expect(tab).toHaveTextContent(route)
+      expect(tab).toHaveFocus()
+      expect(panel).toHaveTextContent(`Current route: ${route}`)
+      expect(tab).toHaveAttribute('aria-controls', panel.id)
+      expect(await axe(container)).toHaveNoViolations()
+    }
+  })
+
   it('merges custom classNames on every part', () => {
     const { container } = render(
       <RudiTabs className="root-x">

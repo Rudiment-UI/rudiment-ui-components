@@ -1,11 +1,13 @@
 import { useState } from 'react'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import type { Key } from 'react-aria'
 import { RudiComboBox, type RudiComboBoxProps } from './ComboBox'
 import { RudiOption } from '../Select/Option'
+import { RudiDialog } from '../Dialog/Dialog'
+import { RudiDrawer } from '../Drawer/Drawer'
 
 interface Clinic {
   id: string
@@ -79,6 +81,18 @@ describe('RudiComboBox', () => {
     await user.type(screen.getByRole('combobox'), 'boston')
     expect(screen.getAllByRole('option')).toHaveLength(1)
     expect(screen.getByRole('option')).toHaveTextContent('Boston IVF')
+  })
+
+  it('marks the active option for its focus ring with the keyboard, not on hover', async () => {
+    const user = userEvent.setup()
+    renderComboBox()
+    await user.tab()
+    await user.keyboard('{ArrowDown}{ArrowDown}')
+    const active = document.getElementById(screen.getByRole('combobox').getAttribute('aria-activedescendant')!)
+    expect(active).toHaveAttribute('data-focus-visible')
+    const other = screen.getAllByRole('option').find((option) => option !== active)!
+    await user.hover(other)
+    expect(other).not.toHaveAttribute('data-focus-visible')
   })
 
   it('selects with arrow keys and Enter and calls onSelectionChange', async () => {
@@ -224,5 +238,74 @@ describe('RudiComboBox', () => {
     const input = screen.getByRole('combobox', { name: 'City' })
     expect(input).toHaveAttribute('id', 'city')
     expect(input).toHaveAccessibleDescription('Where it ships from.')
+  })
+
+  describe('when onSelectionChange opens an overlay', () => {
+    function Example({
+      Modal,
+      isControlled,
+      menuTrigger,
+    }: {
+      Modal: typeof RudiDialog | typeof RudiDrawer
+      isControlled?: boolean
+      menuTrigger?: 'focus' | 'input' | 'manual'
+    }) {
+      const [key, setKey] = useState<Key | null>(null)
+      const [isOpen, setIsOpen] = useState(false)
+      return (
+        <>
+          <RudiComboBox
+            label="Pickup clinic"
+            items={clinics}
+            menuTrigger={menuTrigger}
+            {...(isControlled && { selectedKey: key })}
+            onSelectionChange={(next) => {
+              setKey(next)
+              setIsOpen(true)
+            }}
+          >
+            {(c) => <RudiOption key={c.id}>{c.name}</RudiOption>}
+          </RudiComboBox>
+          <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Confirm">
+            Sure?
+          </Modal>
+        </>
+      )
+    }
+
+    it.each([
+      ['RudiDialog', 'mouse', 'uncontrolled', RudiDialog],
+      ['RudiDialog', 'keyboard', 'controlled', RudiDialog],
+      ['RudiDrawer', 'mouse', 'controlled', RudiDrawer],
+      ['RudiDrawer', 'keyboard', 'uncontrolled', RudiDrawer],
+    ])('returns focus to the input when the %s closes (%s, %s)', async (_, pick, mode, Modal) => {
+      const user = userEvent.setup()
+      render(<Example Modal={Modal} isControlled={mode === 'controlled'} />)
+      const input = screen.getByRole('combobox')
+      await user.type(input, 'chi')
+      if (pick === 'mouse') await user.click(screen.getByRole('option'))
+      else await user.keyboard('{ArrowDown}{Enter}')
+      expect(screen.getByRole('dialog')).toContainElement(document.activeElement as HTMLElement)
+      await user.keyboard('{Escape}')
+      await waitFor(() => expect(input).toHaveFocus())
+      expect(input).toHaveValue('Chicago Fertility')
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+    })
+
+    it('keeps the list closed when focus returns with menuTrigger "focus"', async () => {
+      const user = userEvent.setup()
+      render(<Example Modal={RudiDialog} menuTrigger="focus" />)
+      const input = screen.getByRole('combobox')
+      await user.click(input)
+      await user.click(screen.getByRole('option', { name: 'Boston IVF' }))
+      await user.keyboard('{Escape}')
+      await waitFor(() => expect(input).toHaveFocus())
+      expect(input).toHaveAttribute('aria-expanded', 'false')
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+      // Focusing the field again still opens the list.
+      await user.tab()
+      await user.click(input)
+      expect(screen.getByRole('listbox')).toBeInTheDocument()
+    })
   })
 })

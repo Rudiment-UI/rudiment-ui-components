@@ -7,3 +7,5 @@ dist/
 *.tsbuildinfo
 plans/
 tasks/
+.claude/agent*
+.claude/team

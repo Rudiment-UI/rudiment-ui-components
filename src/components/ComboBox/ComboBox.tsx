@@ -8,11 +8,14 @@ import {
   usePopover,
   useFilter,
   DismissButton,
+  Overlay,
   VisuallyHidden,
 } from 'react-aria'
+import { useEvent } from '@react-aria/utils'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
 import type { Key } from 'react-aria'
 import { cn } from '@/utils/cn'
+import { overlayTheme } from '@/utils/overlayTheme'
 import { RudiIcon } from '@/components/Icon/Icon'
 import '../Input/field-label.css'
 import './combo-box.css'
@@ -43,7 +46,11 @@ export interface RudiComboBoxProps<T extends object> {
   selectedKey?: Key | null
   /** The initially selected option key (uncontrolled). */
   defaultSelectedKey?: Key | null
-  /** Called with the newly selected key, or `null` when the selection is cleared. */
+  /**
+   * Called with the newly selected key, or `null` when the selection is cleared. When you control both
+   * `selectedKey` and `inputValue`, this also runs with the current key when the field loses focus, so
+   * that you can reset the text. Compare the key with the current one before you open a dialog or save.
+   */
   onSelectionChange?: (key: Key | null) => void
   /** The text in the input (controlled). */
   inputValue?: string
@@ -107,16 +114,27 @@ function Popover({ state, triggerRef, popoverRef, children }: PopoverInternalPro
     setTriggerWidth(triggerRef.current?.offsetWidth)
   }, [triggerRef])
 
+  const { theme, style: themeStyle } = overlayTheme(triggerRef.current)
   const style = {
+    ...themeStyle,
     ...popoverProps.style,
     ...(triggerWidth ? { '--trigger-width': `${triggerWidth}px` } : {}),
   } as CSSProperties
 
+  // A portal keeps the list clear of ancestors that clip or scroll, such as a table.
   return (
-    <div {...popoverProps} ref={popoverRef} style={style} className="rudi-combo-box__popover">
-      {children}
-      <DismissButton onDismiss={state.close} />
-    </div>
+    <Overlay disableFocusManagement>
+      <div
+        {...popoverProps}
+        data-theme={theme}
+        ref={popoverRef}
+        style={style}
+        className="rudi-combo-box__popover"
+      >
+        {children}
+        <DismissButton onDismiss={state.close} />
+      </div>
+    </Overlay>
   )
 }
 
@@ -148,7 +166,7 @@ interface OptionInternalProps {
 
 function Option({ item, state }: OptionInternalProps) {
   const optionRef = useRef<HTMLLIElement>(null)
-  const { optionProps, isSelected, isFocused, isDisabled } = useOption(
+  const { optionProps, isSelected, isFocused, isFocusVisible, isDisabled } = useOption(
     { key: item.key },
     state,
     optionRef,
@@ -159,6 +177,7 @@ function Option({ item, state }: OptionInternalProps) {
       ref={optionRef}
       className="rudi-combo-box__option"
       data-focused={isFocused}
+      data-focus-visible={isFocusVisible || undefined}
       data-disabled={isDisabled || undefined}
       aria-selected={isSelected}
     >
@@ -232,6 +251,14 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
     { ...(ariaProps as any), inputRef, buttonRef, listBoxRef, popoverRef },
     state,
   )
+
+  // When a dialog opened from here closes, its FocusScope sends this event to the input before it
+  // moves focus back. useComboBox cancels it, as a collection that focuses its own items would, and
+  // then focuses nothing. `setOpen` undoes the open that `menuTrigger="focus"` runs on every focus.
+  useEvent(inputRef, 'react-aria-focus-scope-restore', () => {
+    inputRef.current?.focus({ preventScroll: true })
+    state.setOpen(false)
+  })
 
   const { buttonProps } = useButton(triggerProps, buttonRef)
   const isEmpty = state.collection.size === 0

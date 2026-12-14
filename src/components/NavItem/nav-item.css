@@ -123,6 +123,8 @@
   font-size: var(--rudi-component-tooltip-font-size);
   line-height: var(--rudi-component-tooltip-line-height);
   border-radius: var(--rudi-component-tooltip-radius);
+  /* Clicks reach what's underneath. useTooltipBehavior.ts keeps it open while the pointer is over it. */
+  pointer-events: none;
 }
 
 /* Bottom bar: icon above label. */

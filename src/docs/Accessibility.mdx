@@ -25,22 +25,27 @@ You can operate these components without a mouse:
 | **Input**               | Standard text input behavior                                               |
 | **Checkbox / Switch**   | `Space` to toggle                                                          |
 | **RadioGroup**          | Arrow keys move between options and select them. `Space` selects the focused option when none is selected |
-| **Select**              | Arrow keys to navigate options, `Enter` to select, `Escape` to close       |
+| **Select**              | `Space`, `Enter`, or the up and down arrow keys open the list and move focus into it. Arrow keys, `Home`, `End`, or typing the start of an option move between options. `Space` or `Enter` selects, and `Escape` closes the list. Either one returns focus to the trigger. `Tab` stays in the open list |
+| **ComboBox**            | Typing filters the options and opens the list. The up and down arrow keys also open it and move between options, while focus stays in the input. `Enter` selects the active option. `Tab` also selects it, then moves to the next control. `Escape` closes the list |
 | **Dialog**              | `Tab` cycles focus within the dialog (focus is trapped), `Escape` to close |
-| **Tooltip**             | Appears on focus, `Escape` to dismiss                                      |
+| **Tooltip**             | Appears when its trigger gets keyboard focus and stays until focus leaves or another tooltip opens. `Escape` hides it. `Space` or `Enter` activates the trigger and also hides it |
 | **Tag**                 | With `onPress` and `dismissible`, the tag and its remove button are two separate buttons. `Tab` moves between them, and `Space` or `Enter` activates either. |
 | **Rating** (with `onChange`) | One tab stop for the whole group. Arrow keys move and select, and `Home`/`End` jump to the first or last star |
-| **NavItem**             | `Space` or `Enter` to activate (link or button), `Tab` to move between items. In a collapsed sidebar rail, focus shows the label in a tooltip and `Escape` hides it |
+| **NavItem**             | `Enter` to activate (`Space` too when the item is a button), `Tab` to move between items. In a collapsed sidebar rail, focus shows the label in a tooltip and `Escape` hides it |
 | **AppShell** (drawer)  | `Escape` closes the drawer and returns focus to the menu button. A closed drawer or hidden sidebar is out of the tab order |
 | **LinkList**            | `Tab` to move between rows, `Enter` to activate (`Space` too when the row is a button) |
 | **Breadcrumb**          | `Tab` to move between links, `Enter` to activate (the current page is plain text, marked `aria-current="page"`) |
 | **Pagination**          | `Tab` to move between page controls, `Space` or `Enter` to activate (the active page is marked `aria-current="page"`) |
-| **KanbanBoard**         | `Space` or `Enter` on a card's handle picks it up. Arrow keys move it within and across columns, `Space` drops it and `Escape` cancels. Each step is announced. |
+| **KanbanBoard**         | `Space` or `Enter` on a card's handle picks it up. Arrow keys move it within and across columns, `Space`, `Enter`, or `Tab` drops it, and `Escape` cancels. Each step is announced. |
 | **ProgressBar / CircularProgress** | Not interactive. They report progress to assistive technology with `aria-valuenow` |
 
 ## Focus indicators
 
 Interactive elements show a focus ring when you reach them with the keyboard. The ring is a CSS `outline`, so it also shows in forced-colors mode. Its default color, `color.border.focus`, has at least 3:1 contrast with the page background in every built-in theme, the minimum that Web Content Accessibility Guidelines (WCAG) 2.1 AA sets for interface elements.
+
+There is one exception. In a `RudiPopover` with `padding="none"`, the panel cuts off the ring of a control that touches its edge. Leave at least 4px around fields and buttons.
+
+In a `RudiComboBox` or `RudiSearchSelect` list, focus stays in the text field while you move through the options, and the active option shows a ring of its own.
 
 To change the ring in a custom theme, see [Theming](?path=/docs/getting-started-theme-theming--docs).
 
@@ -53,7 +58,7 @@ In every built-in theme, these token pairs meet the WCAG 2.1 AA minimums:
 
 These are below the minimums:
 
-- **Disabled text**, which WCAG exempts
+- **Disabled text.** WCAG exempts text in an inactive control, such as a disabled button. It doesn't exempt other text, so don't use the `disabled` tone of `RudiText` for content that people need to read.
 - **Decorative borders** in the light themes, such as card outlines and dividers
 - **Some chart series colors** in the light themes. Keep the legend or data labels on, so that color isn't the only way to tell series apart.
 
@@ -80,7 +85,13 @@ These components pair color with text or an icon:
 
 Most built-in control labels are props, so you can translate them. Examples are `closeLabel` on `RudiDialog` and `RudiToastRegion`, and `trendLabel` on `RudiStatCard`. Components that render their own navigation landmark, such as Breadcrumb, Pagination and BottomNav, take a `label` prop. Pagination's buttons take `previousLabel`, `nextLabel` and `getPageLabel`.
 
-Two labels are fixed in English: "Dismiss alert" on a dismissible `RudiAlert`, and "Remove" on a dismissible `RudiTag`.
+These labels are fixed in English:
+
+- **Alert:** "Dismiss alert" on the dismiss button.
+- **Tag:** "Remove" on the remove button.
+- **Rating** (with `onChange`): the name of each star, such as "3 stars".
+- **KanbanBoard:** "Move" on each card's handle, the drag instructions, and the drag announcements.
+- **Table:** "Select" as the header of the selection column when only one row can be selected.
 
 ## Progress reporting
 
@@ -99,8 +110,8 @@ Label an icon that conveys meaning on its own. Leave the label off when visible 
 
 Continuous integration runs two sets of automated checks, and a violation in either one fails the build:
 
-- **Story audits:** every story renders in Chromium and is checked with axe, including color contrast, in the default theme.
-- **Unit tests:** most components also run [vitest-axe](https://github.com/chaance/vitest-axe), which catches problems such as missing labels and invalid ARIA. It can't check contrast, because the test environment doesn't draw the page.
+- **Story audits:** every story renders in Chromium and is checked with axe, including color contrast. The audit covers each story as it first renders, in the default theme. It doesn't cover states that appear only after you interact with a story, such as an open list. The contrast check skips one sample, the `disabled` tone of `RudiText`. That tone is low contrast by design and is only for text that belongs to an inactive control, which WCAG exempts.
+- **Unit tests:** most component tests also run [vitest-axe](https://github.com/chaance/vitest-axe), which catches problems such as missing labels and invalid ARIA. It can't check contrast, because the test environment doesn't draw the page.
 
 To see the audit for a story, open it in Storybook and select the **Accessibility** tab.
 

@@ -12,6 +12,7 @@
 .rudi-dialog {
   position: relative;
   z-index: var(--rudi-z-modal);
+  box-sizing: border-box;
   width: 100%;
   background-color: var(--rudi-component-dialog-bg);
   border-radius: var(--rudi-component-dialog-radius);
@@ -63,10 +64,13 @@
   line-height: var(--rudi-component-dialog-body-line-height);
 }
 
-/* Tall content scrolls inside the body; header and footer stay put. */
+/* Tall content scrolls inside the body; header and footer stay put. Scrolling also clips, so the body
+   extends 4px past its content on every side: the room a focus ring needs (2px wide, 2px away). */
 .rudi-dialog__body {
   min-block-size: 0;
   overflow-y: auto;
+  margin: -4px;
+  padding: 4px;
 }
 
 .rudi-dialog__footer {

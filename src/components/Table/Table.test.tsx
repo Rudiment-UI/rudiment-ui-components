@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { useState } from 'react'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -299,5 +300,31 @@ describe('Table', () => {
     // Tab / Shift+Tab still leave the field (checked in Chrome: Shift+Tab lands on the
     // cell, then exits the table). jsdom's result depends on React Aria's global focus
     // modality left by earlier tests, so it isn't asserted here.
+  })
+})
+
+describe('Striped rows', () => {
+  // Vitest doesn't load component CSS, so add the stylesheet. jsdom resolves the cascade but not var(),
+  // so each background reads back as the token it uses.
+  const background = (element: HTMLElement) => getComputedStyle(element).backgroundColor
+
+  it('shows the hover and selected backgrounds on striped rows', async () => {
+    const style = document.createElement('style')
+    style.textContent = readFileSync('src/components/Table/table.css', 'utf8')
+    document.head.append(style)
+    try {
+      const user = userEvent.setup()
+      render(<Shipments striped selectionMode="multiple" />)
+      const striped = screen.getAllByRole('row')[2]
+      expect(background(striped)).toBe('var(--rudi-component-table-row-striped-bg)')
+      await user.hover(striped)
+      expect(striped).toHaveAttribute('data-hovered')
+      expect(background(striped)).toBe('var(--rudi-component-table-row-hover-bg)')
+      await user.click(striped)
+      expect(striped).toHaveAttribute('data-selected')
+      expect(background(striped)).toBe('var(--rudi-component-table-row-selected-bg)')
+    } finally {
+      style.remove()
+    }
   })
 })

@@ -116,6 +116,9 @@ export const SizeIndependentOfLevel: Story = {
       <RudiHeading level={1} size={3}>
         An h1 at size 3
       </RudiHeading>
+      <RudiHeading level={2} size={4}>
+        An h2 at size 4
+      </RudiHeading>
       <RudiHeading level={3} size={5}>
         An h3 at size 5
       </RudiHeading>

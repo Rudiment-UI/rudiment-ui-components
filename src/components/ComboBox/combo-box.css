@@ -95,15 +95,17 @@
   cursor: not-allowed;
 }
 
-/* Popover + listbox: same token references as RudiSelect */
+/* Popover + listbox: same token references as RudiSelect. Rendered in a portal, so it sets its own color. */
 .rudi-combo-box__popover {
   position: absolute;
   z-index: var(--rudi-z-popover);
+  box-sizing: border-box;
   width: var(--trigger-width, auto);
   min-width: 8rem;
   max-height: var(--rudi-component-combo-box-popover-max-height);
   overflow-y: auto;
   background-color: var(--rudi-component-combo-box-popover-bg);
+  color: var(--rudi-component-combo-box-text);
   border: 1px solid var(--rudi-component-combo-box-popover-border);
   border-radius: var(--rudi-component-combo-box-popover-radius);
   box-shadow: var(--rudi-component-combo-box-popover-shadow);
@@ -136,6 +138,18 @@
 
 .rudi-combo-box__option[data-focused='true']:not([aria-selected='true']) {
   background-color: var(--rudi-component-combo-box-option-hover-bg);
+}
+
+/* Focus stays in the input, so the active option draws its own ring. Inset, because the list clips. */
+.rudi-combo-box__option[data-focus-visible] {
+  outline: 2px solid var(--rudi-component-combo-box-focus-outline-color);
+  outline-offset: -2px;
+}
+
+/* In some themes the selected background is the ring color. */
+.rudi-combo-box__option[data-focus-visible][aria-selected='true'] {
+  outline-color: var(--rudi-component-combo-box-option-selected-text);
+  outline-offset: -3px;
 }
 
 .rudi-combo-box__option[data-disabled] {

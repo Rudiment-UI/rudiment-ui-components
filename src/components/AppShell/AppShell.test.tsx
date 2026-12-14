@@ -294,8 +294,11 @@ describe('RudiAppShell sidebar modes', () => {
       </>,
     )
     await user.tab()
-    await user.tab()
     const item = screen.getByRole('link', { name: /^Home/ })
+    // jsdom matches :focus-visible on the first Tab only.
+    const matches = item.matches.bind(item)
+    item.matches = (selector: string) => matches(selector === ':focus-visible' ? ':focus' : selector)
+    await user.tab()
     expect(item).toHaveFocus()
     const tooltip = screen.getByRole('tooltip')
     expect(tooltip).toHaveTextContent('Home')

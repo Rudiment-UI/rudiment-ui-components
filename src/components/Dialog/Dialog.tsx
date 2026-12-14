@@ -1,4 +1,4 @@
-import { Children, forwardRef, isValidElement, useRef } from 'react'
+import { forwardRef, useRef } from 'react'
 import {
   useDialog,
   useModalOverlay,
@@ -9,6 +9,7 @@ import {
 import { useObjectRef } from '@react-aria/utils'
 import type { OverlayTriggerState } from 'react-stately'
 import { cn } from '@/utils/cn'
+import { splitFooter } from '@/utils/splitFooter'
 import { RudiIconButton } from '@/components/IconButton/IconButton'
 import { RudiIcon } from '@/components/Icon/Icon'
 import './dialog.css'
@@ -82,7 +83,12 @@ const DialogRoot = forwardRef<HTMLDivElement, RudiDialogProps>(function RudiDial
   // title never existed at that moment and the dialog shipped with no
   // accessible name.
   if (!props.isOpen) return null
-  return <RudiDialogPanel {...props} forwardedRef={ref} />
+  // OverlayContainer renders nothing on the server, so the same goes for a dialog that starts open.
+  return (
+    <OverlayContainer>
+      <RudiDialogPanel {...props} forwardedRef={ref} />
+    </OverlayContainer>
+  )
 })
 
 function RudiDialogPanel({
@@ -121,10 +127,7 @@ function RudiDialogPanel({
 
   const { dialogProps, titleProps } = useDialog({}, dialogRef)
 
-  // RudiDialog.Footer children render after the scrolling body.
-  const parts = Children.toArray(children)
-  const footer = parts.filter((child) => isValidElement(child) && child.type === RudiDialogFooter)
-  const body = parts.filter((child) => !(isValidElement(child) && child.type === RudiDialogFooter))
+  const { body, footer } = splitFooter(children, RudiDialogFooter)
 
   const closeButton = isDismissable && (
     <RudiIconButton aria-label={closeLabel} variant="ghost" size="sm" onPress={onClose}>
@@ -133,52 +136,50 @@ function RudiDialogPanel({
   )
 
   return (
-    <OverlayContainer>
-      <div
-        {...underlayProps}
-        ref={underlayRef}
-        className="rudi-dialog__overlay"
-      >
-        {/* FocusScope provides tab trapping and restores focus on close */}
-        <FocusScope contain restoreFocus autoFocus>
-          <div
-            {...modalProps}
-            {...dialogProps}
-            ref={dialogRef}
-            className={cn(
-              'rudi-dialog',
-              `rudi-dialog--${size}`,
-              className,
-            )}
-          >
-            <div className="rudi-dialog__header">
-              {icon ? (
-                <div className="rudi-dialog__heading">
-                  <RudiIcon icon={icon} size="lg" className="rudi-dialog__icon" />
-                  <h2 {...titleProps} className="rudi-dialog__title">
-                    {title}
-                  </h2>
-                </div>
-              ) : (
+    <div
+      {...underlayProps}
+      ref={underlayRef}
+      className="rudi-dialog__overlay"
+    >
+      {/* FocusScope provides tab trapping and restores focus on close */}
+      <FocusScope contain restoreFocus autoFocus>
+        <div
+          {...modalProps}
+          {...dialogProps}
+          ref={dialogRef}
+          className={cn(
+            'rudi-dialog',
+            `rudi-dialog--${size}`,
+            className,
+          )}
+        >
+          <div className="rudi-dialog__header">
+            {icon ? (
+              <div className="rudi-dialog__heading">
+                <RudiIcon icon={icon} size="lg" className="rudi-dialog__icon" />
                 <h2 {...titleProps} className="rudi-dialog__title">
                   {title}
                 </h2>
-              )}
-              {headerActions ? (
-                <div className="rudi-dialog__actions">
-                  {headerActions}
-                  {closeButton}
-                </div>
-              ) : (
-                closeButton
-              )}
-            </div>
-            <div className="rudi-dialog__body">{body}</div>
-            {footer}
+              </div>
+            ) : (
+              <h2 {...titleProps} className="rudi-dialog__title">
+                {title}
+              </h2>
+            )}
+            {headerActions ? (
+              <div className="rudi-dialog__actions">
+                {headerActions}
+                {closeButton}
+              </div>
+            ) : (
+              closeButton
+            )}
           </div>
-        </FocusScope>
-      </div>
-    </OverlayContainer>
+          <div className="rudi-dialog__body">{body}</div>
+          {footer}
+        </div>
+      </FocusScope>
+    </div>
   )
 }
 

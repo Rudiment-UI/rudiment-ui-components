@@ -1,22 +1,22 @@
 import React, { forwardRef, useRef } from 'react'
-import {
-  useTooltipTrigger,
-  useTooltip as useTooltipAria,
-} from 'react-aria'
+import { useTooltip as useTooltipAria } from 'react-aria'
 import type { AriaTooltipProps } from 'react-aria'
-import { useTooltipTriggerState } from 'react-stately'
+import { useObjectRef } from '@react-aria/utils'
 import { cn } from '@/utils/cn'
+import { TrackFocusVisible, useTooltipBehavior } from './useTooltipBehavior'
 import './tooltip.css'
 
 /** Props for `RudiTooltipTrigger`. */
 export interface RudiTooltipTriggerProps {
   /**
-   * Milliseconds the pointer or focus must rest on the trigger before the tooltip opens.
+   * Milliseconds the pointer must rest on the trigger before the tooltip opens. Keyboard focus
+   * opens it immediately.
    * @default 500
    */
   delay?: number
   /**
-   * Milliseconds to wait before closing after the pointer or focus leaves.
+   * Milliseconds to wait before closing after the pointer leaves the trigger and the tooltip. When
+   * focus leaves, the tooltip closes immediately.
    * @default 0
    */
   closeDelay?: number
@@ -25,8 +25,10 @@ export interface RudiTooltipTriggerProps {
 }
 
 /**
- * Shows a `RudiTooltip` when its trigger is hovered or focused. Takes exactly two children, the
- * trigger element then the `RudiTooltip`. The trigger is linked to the tooltip with
+ * Shows a `RudiTooltip` when its trigger is hovered or gets keyboard focus. Pressing the trigger or
+ * `Escape` closes it. The pointer can move onto the tooltip without closing it, and clicks there go
+ * to whatever is underneath. A tooltip opened by focus stays open until focus leaves. Takes exactly
+ * two children, the trigger element then the `RudiTooltip`. The trigger is linked to the tooltip with
  * `aria-describedby`, so keep the tooltip to short supplementary text, not essential content or
  * interactive controls. The forwarded ref points at the wrapping `span`.
  *
@@ -38,21 +40,30 @@ export interface RudiTooltipTriggerProps {
  */
 export const RudiTooltipTrigger = forwardRef<HTMLSpanElement, RudiTooltipTriggerProps>(
   function RudiTooltipTrigger({ delay = 500, closeDelay = 0, children }, ref) {
-    const state = useTooltipTriggerState({ delay, closeDelay })
+    const wrapperRef = useObjectRef(ref)
     const triggerRef = useRef<HTMLElement>(null)
-    const { triggerProps, tooltipProps: triggerTooltipProps } =
-      useTooltipTrigger({ delay, closeDelay }, state, triggerRef)
+    const { state, isFocusVisibleRef, tooltipId, triggerProps } = useTooltipBehavior(
+      { delay, closeDelay },
+      wrapperRef,
+      () => wrapperRef.current?.querySelector('[role="tooltip"]'),
+    )
 
-    const [trigger, tooltip] = children
-    const { 'aria-describedby': ariaDescribedBy, tabIndex: _tabIndex, ...eventProps } = triggerProps
+    // A child rendered by a Server Component can arrive as a lazy reference, which cloneElement
+    // can't read. Children.toArray resolves it.
+    const [trigger, tooltip] = React.Children.toArray(children) as React.ReactElement<
+      Record<string, unknown>
+    >[]
+    const { 'aria-describedby': ariaDescribedBy, ...eventProps } = triggerProps
 
     return (
-      <span ref={ref} className="rudi-tooltip-trigger" {...eventProps}>
-        {React.cloneElement(trigger as React.ReactElement<Record<string, unknown>>, {
-          ref: triggerRef,
-          'aria-describedby': ariaDescribedBy,
-        })}
-        {state.isOpen && React.cloneElement(tooltip, triggerTooltipProps)}
+      <span
+        ref={wrapperRef}
+        className="rudi-tooltip-trigger"
+        {...eventProps}
+      >
+        <TrackFocusVisible isFocusVisibleRef={isFocusVisibleRef} />
+        {React.cloneElement(trigger, { ref: triggerRef, 'aria-describedby': ariaDescribedBy })}
+        {state.isOpen && React.cloneElement(tooltip, { id: tooltipId })}
       </span>
     )
   },

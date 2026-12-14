@@ -615,7 +615,7 @@
   --rudi-component-table-cell-padding-x: var(--rudi-spacing-4);
   --rudi-component-table-cell-padding-y-compact: var(--rudi-spacing-1);
   --rudi-component-table-cell-padding-x-compact: var(--rudi-spacing-3);
-  --rudi-component-table-row-hover-bg: var(--rudi-color-neutral-700);
+  --rudi-component-table-row-hover-bg: var(--rudi-color-neutral-750);
   --rudi-component-table-row-selected-bg: var(--rudi-color-feedback-info-surface);
   --rudi-component-table-sort-icon-gap: var(--rudi-spacing-1);
   --rudi-component-table-checkbox-size: var(--rudi-component-checkbox-control-size);
@@ -957,6 +957,7 @@
   --rudi-component-menu-item-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-menu-item-text: var(--rudi-color-text-default);
   --rudi-component-menu-item-hover-bg: var(--rudi-color-background-surface-raised);
+  --rudi-component-menu-item-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-menu-item-disabled-text: var(--rudi-color-text-disabled);
   --rudi-component-menu-item-destructive-text: var(--rudi-color-feedback-error);
   --rudi-component-menu-item-icon-color: var(--rudi-color-text-subtle);

@@ -6,12 +6,16 @@ import {
   useListBox,
   useOption,
   usePopover,
+  FocusScope,
   HiddenSelect,
+  Overlay,
 } from 'react-aria'
+import { useExitAnimation } from '@react-aria/utils'
 import type { RefObject } from 'react'
 import type { Key } from 'react-aria'
 import { VisuallyHidden } from 'react-aria'
 import { cn } from '@/utils/cn'
+import { overlayTheme } from '@/utils/overlayTheme'
 import { FieldLabelRow } from '../Input/FieldLabelRow'
 import './select.css'
 
@@ -116,18 +120,24 @@ function Popover({
   )
   // The hooks API doesn't set --trigger-width (only react-aria-components does), so supply it.
   const triggerWidth = triggerRef.current?.offsetWidth
+  const { theme, style: themeStyle } = overlayTheme(triggerRef.current)
+  // A portal keeps the list clear of ancestors that clip or scroll, such as a table.
   return (
-    <div
-      {...popoverProps}
-      style={{
-        ...popoverProps.style,
-        ...(triggerWidth ? { '--trigger-width': `${triggerWidth}px` } : {}),
-      } as React.CSSProperties}
-      ref={popoverRef}
-      className="rudi-select__popover"
-    >
-      {children}
-    </div>
+    <Overlay disableFocusManagement>
+      <div
+        {...popoverProps}
+        data-theme={theme}
+        style={{
+          ...themeStyle,
+          ...popoverProps.style,
+          ...(triggerWidth ? { '--trigger-width': `${triggerWidth}px` } : {}),
+        } as React.CSSProperties}
+        ref={popoverRef}
+        className="rudi-select__popover"
+      >
+        {children}
+      </div>
+    </Overlay>
   )
 }
 
@@ -192,6 +202,10 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
   const listBoxRef = useRef<HTMLUListElement>(null)
+  // Keeps the list mounted for one more render after it closes. If choosing an option opens a dialog,
+  // the dialog remembers the option as the place to return focus to. React Aria swaps that for the
+  // trigger when the list's FocusScope unmounts, but only if the dialog has mounted by then.
+  const isExiting = useExitAnimation(popoverRef, state.isOpen)
 
   const {
     labelProps,
@@ -255,9 +269,13 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
         </span>
         <ChevronIcon aria-hidden="true" />
       </button>
-      {state.isOpen && (
+      {(state.isOpen || isExiting) && (
         <Popover state={state} triggerRef={triggerRef} popoverRef={popoverRef}>
-          <ListBox {...menuProps} state={state} listBoxRef={listBoxRef} />
+          {/* Opening moves focus into the list and hides the rest of the page, so keep focus in
+              the list until it closes, then hand it back to the trigger. */}
+          <FocusScope contain={!isExiting} restoreFocus>
+            <ListBox {...menuProps} state={state} listBoxRef={listBoxRef} />
+          </FocusScope>
         </Popover>
       )}
       {props.description && !props.errorMessage && (

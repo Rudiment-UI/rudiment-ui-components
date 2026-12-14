@@ -268,10 +268,10 @@ function ShipmentLinkTabs() {
             <RudiTab id="/shipments/active" href="/shipments/active">Active</RudiTab>
             <RudiTab id="/shipments/complete" href="/shipments/complete">Complete</RudiTab>
           </RudiTabList>
+          <RudiTabPanel id={path}>
+            <RudiText noMargin>Current route: {path}</RudiText>
+          </RudiTabPanel>
         </RudiTabs>
-        <RudiText variant="caption" tone="subtle" noMargin>
-          Current route: {path}
-        </RudiText>
       </RudiStack>
     </RudiRouterProvider>
   )
@@ -283,7 +283,7 @@ export const LinkTabs: Story = {
     docs: {
       description: {
         story:
-          'When each tab is its own URL, give the tab an `href` and take `selectedKey` from the current route so the selected tab tracks the address bar. Tabs with `href` render as links and navigate through `RudiRouterProvider`.',
+          'When each tab is its own URL, give the tab an `href`, which navigates through `RudiRouterProvider`, and take `selectedKey` from the current route. Render the routed content in one `RudiTabPanel` whose `id` is that route, so the selected tab\'s `aria-controls` points to the panel. The panel\'s content remounts on every route change, so put content that must persist outside it.',
       },
       source: {
         code: `function ShipmentLinkTabs() {
@@ -297,6 +297,7 @@ export const LinkTabs: Story = {
           <RudiTab id="/shipments/active" href="/shipments/active">Active</RudiTab>
           <RudiTab id="/shipments/complete" href="/shipments/complete">Complete</RudiTab>
         </RudiTabList>
+        <RudiTabPanel id={pathname}>{/* your router's outlet */}</RudiTabPanel>
       </RudiTabs>
     </RudiRouterProvider>
   )

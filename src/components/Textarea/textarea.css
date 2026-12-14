@@ -27,6 +27,7 @@
 }
 
 .rudi-textarea__field {
+  box-sizing: border-box;
   width: 100%;
   padding: var(--rudi-component-textarea-padding-y)
     var(--rudi-component-textarea-padding-x);

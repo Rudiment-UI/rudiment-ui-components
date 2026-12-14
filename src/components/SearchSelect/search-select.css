@@ -115,9 +115,10 @@
   border-radius: var(--rudi-component-search-select-option-radius);
 }
 
+/* Drawn inside the box: the popover clips, and in the compressed themes it leaves 1px around the box. */
 .rudi-search-select__search:focus-within {
   outline: 2px solid var(--rudi-component-search-select-trigger-focus-outline-color);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
 .rudi-search-select__search-icon {
@@ -195,6 +196,12 @@
 .rudi-search-select__option[data-focused],
 .rudi-search-select__option[data-hovered] {
   background-color: var(--rudi-component-search-select-option-hover-bg);
+}
+
+/* Focus stays in the search field, so the active option draws its own ring. Inset, because the list clips. */
+.rudi-search-select__option[data-focus-visible] {
+  outline: 2px solid var(--rudi-component-search-select-trigger-focus-outline-color);
+  outline-offset: -2px;
 }
 
 /* Selection is shown by weight and a check mark, so rich option content needs no colors of its own. */

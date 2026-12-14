@@ -22,6 +22,7 @@
   --rudi-color-neutral-500: #737373;
   --rudi-color-neutral-600: #525252;
   --rudi-color-neutral-700: #404040;
+  --rudi-color-neutral-750: #383838;
   --rudi-color-neutral-800: #262626;
   --rudi-color-neutral-900: #171717;
   --rudi-color-red-50: #fef2f2;
@@ -1038,6 +1039,7 @@
   --rudi-component-menu-item-padding-x: var(--rudi-component-input-padding-x);
   --rudi-component-menu-item-text: var(--rudi-color-text-default);
   --rudi-component-menu-item-hover-bg: var(--rudi-color-background-surface-raised);
+  --rudi-component-menu-item-focus-outline-color: var(--rudi-color-border-focus);
   --rudi-component-menu-item-disabled-text: var(--rudi-color-text-disabled);
   --rudi-component-menu-item-destructive-text: var(--rudi-color-feedback-error);
   --rudi-component-menu-item-destructive-hover-bg: var(--rudi-color-feedback-error-surface);

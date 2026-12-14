@@ -37,6 +37,12 @@
   background-color: var(--rudi-component-menu-item-hover-bg);
 }
 
+/* Keyboard focus. Inset, because the menu clips. */
+.rudi-menu__item[data-focus-visible] {
+  outline: 2px solid var(--rudi-component-menu-item-focus-outline-color);
+  outline-offset: -2px;
+}
+
 /* Disabled state */
 .rudi-menu__item[aria-disabled='true'],
 .rudi-menu__item[data-disabled] {

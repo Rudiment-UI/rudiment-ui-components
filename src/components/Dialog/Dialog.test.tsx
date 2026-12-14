@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import { renderToString } from 'react-dom/server'
 import userEvent from '@testing-library/user-event'
-import { RudiDialog } from './Dialog'
+import { RudiDialog, RudiDialogFooter } from './Dialog'
 
 describe('Dialog', () => {
   it('renders nothing when isOpen is false', () => {
@@ -162,6 +163,54 @@ describe('Dialog', () => {
     const footer = screen.getByRole('button', { name: 'Cancel' }).parentElement!
     expect(footer).toHaveClass('rudi-dialog__footer')
     expect(screen.getByText('Body text').closest('.rudi-dialog__body')).not.toContainElement(footer)
+  })
+
+  // What a Server Component sends for a client child: its type is a lazy reference.
+  it('keeps the footer out of the scrolling body when its type is a lazy reference', async () => {
+    const asLazy = (type: typeof RudiDialogFooter) => lazy(() => Promise.resolve({ default: type }))
+    const Footer = asLazy(RudiDialogFooter)
+    const Other = asLazy(({ children }) => <p>{children}</p>)
+    await act(async () => {
+      render(
+        <Suspense>
+          <RudiDialog isOpen onClose={() => {}} title="Edit">
+            <Other>Body text</Other>
+            <Footer>Actions</Footer>
+          </RudiDialog>
+        </Suspense>,
+      )
+    })
+    const footer = screen.getByText('Actions')
+    expect(footer).toHaveClass('rudi-dialog__footer')
+    expect(footer.parentElement).toBe(screen.getByRole('dialog', { name: 'Edit' }))
+    expect(screen.getByText('Body text').parentElement).toHaveClass('rudi-dialog__body')
+  })
+
+  it('leaves a footer that is not a direct child in place, so it stays in its form', () => {
+    render(
+      <RudiDialog isOpen onClose={() => {}} title="Edit">
+        <form>
+          <RudiDialog.Footer>Actions</RudiDialog.Footer>
+        </form>
+      </RudiDialog>,
+    )
+    expect(screen.getByText('Actions').closest('form')).not.toBeNull()
+  })
+
+  it('is named by its title when it is open in the server-rendered page', async () => {
+    const ui = (
+      <RudiDialog isOpen onClose={() => {}} title="Edit">
+        <RudiDialog.Footer>Actions</RudiDialog.Footer>
+      </RudiDialog>
+    )
+    const container = document.createElement('div')
+    document.body.append(container)
+    container.innerHTML = renderToString(ui)
+    expect(container).toBeEmptyDOMElement()
+    const onRecoverableError = vi.fn()
+    render(ui, { container, hydrate: true, onRecoverableError })
+    expect(await screen.findByRole('dialog')).toHaveAccessibleName('Edit')
+    expect(onRecoverableError).not.toHaveBeenCalled()
   })
 
   it('has a close button when dismissable', async () => {

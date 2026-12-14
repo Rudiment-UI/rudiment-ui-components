@@ -118,7 +118,8 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    a11y: {},
+    // Fail the `storybook` test project on an accessibility violation. The addon's default only warns.
+    a11y: { test: 'error' },
     // Device presets for the toolbar's viewport tool, named by spacing breakpoint.
     viewport: { options: VIEWPORTS },
   },

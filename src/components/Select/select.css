@@ -60,10 +60,15 @@
   border-color: var(--rudi-component-select-trigger-error-border);
 }
 
+/* The list renders in a portal, so it is styled by its own classes, not as a child of the field. */
 .rudi-select__popover {
   position: absolute;
   z-index: var(--rudi-z-popover);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   background-color: var(--rudi-component-select-popover-bg);
+  color: var(--rudi-component-select-trigger-text);
   border: 1px solid var(--rudi-component-select-popover-border);
   border-radius: var(--rudi-component-select-popover-radius);
   box-shadow:
@@ -77,6 +82,9 @@
   list-style: none;
   margin: 0;
   padding: var(--rudi-component-select-popover-padding);
+  /* The popover is no taller than the room in the viewport, so a longer list scrolls inside it. */
+  min-block-size: 0;
+  overflow-y: auto;
 }
 
 .rudi-select__option {

@@ -18,6 +18,7 @@
   --rudi-drawer-offset: 100%;
   position: relative;
   z-index: var(--rudi-z-modal);
+  box-sizing: border-box;
   inline-size: 100%;
   block-size: 100%;
   background-color: var(--rudi-component-drawer-bg);
@@ -117,10 +118,13 @@
   margin: 0;
 }
 
-/* Tall content scrolls inside the body; header and footer stay put. */
+/* Tall content scrolls inside the body; header and footer stay put. Scrolling also clips, so the body
+   extends 4px past its content on every side: the room a focus ring needs (2px wide, 2px away). */
 .rudi-drawer__body {
   min-block-size: 0;
   overflow-y: auto;
+  margin: -4px;
+  padding: 4px;
   font-size: var(--rudi-component-drawer-body-font-size);
   color: var(--rudi-component-drawer-body-color);
   line-height: var(--rudi-component-drawer-body-line-height);

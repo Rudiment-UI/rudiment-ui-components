@@ -132,10 +132,10 @@ export const LandmarkElements: Story = {
   name: 'Landmark elements',
   args: { minHeight: '16rem' },
   parameters: doc(
-    'Render the cover as a `section` and use `header`, `main` and `footer` children so assistive technology gets landmarks. A child that is not `RudiCover.Centered` can take the `rudi-cover__centered` class to be centered the same way.',
+    'Use `header`, `main`, and `footer` children so that assistive technology finds landmarks. Keep the cover itself a `div`, because a `main` can\'t go inside another landmark, such as a labeled `section`. To center a child that isn\'t `RudiCover.Centered`, give it the `rudi-cover__centered` class.',
   ),
   render: (args) => (
-    <RudiCover {...args} as="section" aria-label="Welcome">
+    <RudiCover {...args}>
       <header className="border border-border-default rounded-md p-4 bg-surface-raised">
         Header
       </header>

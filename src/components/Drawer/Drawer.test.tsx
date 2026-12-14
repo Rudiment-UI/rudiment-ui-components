@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import { renderToString } from 'react-dom/server'
 import userEvent from '@testing-library/user-event'
-import { RudiDrawer } from './Drawer'
+import { RudiDrawer, RudiDrawerFooter } from './Drawer'
 
 function Harness({ initialOpen = false, ...props }: { initialOpen?: boolean; isDismissable?: boolean }) {
   const [isOpen, setOpen] = useState(initialOpen)
@@ -84,6 +85,54 @@ describe('Drawer', () => {
     const footer = screen.getByRole('button', { name: 'Done' }).parentElement!
     expect(footer).toHaveClass('rudi-drawer__footer')
     expect(screen.getByRole('button', { name: 'Inside' }).closest('.rudi-drawer__body')).not.toContainElement(footer)
+  })
+
+  // What a Server Component sends for a client child: its type is a lazy reference.
+  it('keeps the footer out of the scrolling body when its type is a lazy reference', async () => {
+    const asLazy = (type: typeof RudiDrawerFooter) => lazy(() => Promise.resolve({ default: type }))
+    const Footer = asLazy(RudiDrawerFooter)
+    const Other = asLazy(({ children }) => <p>{children}</p>)
+    await act(async () => {
+      render(
+        <Suspense>
+          <RudiDrawer isOpen onClose={() => {}} title="Edit">
+            <Other>Body text</Other>
+            <Footer>Actions</Footer>
+          </RudiDrawer>
+        </Suspense>,
+      )
+    })
+    const footer = screen.getByText('Actions')
+    expect(footer).toHaveClass('rudi-drawer__footer')
+    expect(footer.parentElement).toBe(screen.getByRole('dialog', { name: 'Edit' }))
+    expect(screen.getByText('Body text').parentElement).toHaveClass('rudi-drawer__body')
+  })
+
+  it('leaves a footer that is not a direct child in place, so it stays in its form', () => {
+    render(
+      <RudiDrawer isOpen onClose={() => {}} title="Edit">
+        <form>
+          <RudiDrawer.Footer>Actions</RudiDrawer.Footer>
+        </form>
+      </RudiDrawer>,
+    )
+    expect(screen.getByText('Actions').closest('form')).not.toBeNull()
+  })
+
+  it('is named by its title when it is open in the server-rendered page', async () => {
+    const ui = (
+      <RudiDrawer isOpen onClose={() => {}} title="Edit">
+        <RudiDrawer.Footer>Actions</RudiDrawer.Footer>
+      </RudiDrawer>
+    )
+    const container = document.createElement('div')
+    document.body.append(container)
+    container.innerHTML = renderToString(ui)
+    expect(container).toBeEmptyDOMElement()
+    const onRecoverableError = vi.fn()
+    render(ui, { container, hydrate: true, onRecoverableError })
+    expect(await screen.findByRole('dialog')).toHaveAccessibleName('Edit')
+    expect(onRecoverableError).not.toHaveBeenCalled()
   })
 
   it('moves focus into the drawer and returns it to the trigger on close', async () => {

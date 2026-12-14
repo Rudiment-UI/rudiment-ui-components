@@ -149,7 +149,7 @@
 }
 
 /* The control keeps its own outline from the card tokens, so a theme that hides the plain control's
-   border (compressed) does not make it vanish inside a card. */
+   border does not make it vanish inside a card. */
 .rudi-radio--card .rudi-radio__control {
   border-color: var(--rudi-component-radio-card-border);
 }

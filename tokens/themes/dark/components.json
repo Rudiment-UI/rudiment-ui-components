@@ -44,7 +44,7 @@
       "inverse-delta-neutral-color": { "$value": "{color.neutral.600}" }
     },
     "table": {
-      "row-hover-bg": { "$value": "{color.neutral.700}" }
+      "row-hover-bg": { "$value": "{color.neutral.750}" }
     },
     "card": {
       "bg": { "$value": "{color.background.surface-raised}" },

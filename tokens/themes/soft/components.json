@@ -34,7 +34,7 @@
       "option-hover-bg": { "$value": "{color.background.control}" }
     },
     "checkbox": {
-      "control-radius": { "$value": "{radius.md}" },
+      "control-radius": { "$value": "0.25rem", "$type": "dimension" },
       "control-bg": { "$value": "{color.background.control}" }
     },
     "radio": {

@@ -665,6 +665,7 @@
       "item-line-height": { "$value": "{font.lineHeight.normal}" },
       "item-text": { "$value": "{color.text.default}" },
       "item-hover-bg": { "$value": "{color.background.surface-raised}" },
+      "item-focus-outline-color": { "$value": "{color.border.focus}" },
       "item-disabled-text": { "$value": "{color.text.disabled}" },
       "item-destructive-text": { "$value": "{color.feedback.error}" },
       "item-destructive-hover-bg": { "$value": "{color.feedback.error-surface}" },

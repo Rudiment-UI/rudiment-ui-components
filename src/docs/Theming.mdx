@@ -5,98 +5,176 @@ import * as DocBlocks from '../../.storybook/docs/DocBlocks.stories'
 
 # Theming
 
-Rudiment UI's theming system is built on CSS custom properties generated from JSON token files. You can change every visual decision without touching component code.
+Every color, font, space, and radius in Rudiment UI is a `--rudi-*` CSS custom property. How you change one depends on how you use the library:
 
-## How theming works
+- **You installed the package:** [override the custom properties](#override-tokens-in-your-own-css) in your own stylesheet.
+- **You cloned the repository:** [edit the token files](#edit-the-token-files-in-a-fork) and rebuild the CSS.
 
-Rudiment UI generates CSS files from your token definitions:
+Both start from a built-in theme.
 
-| File | Selector | Purpose |
+## Built-in themes
+
+Set `data-theme` on `<html>` to choose a theme. With no attribute, the app uses the default light theme.
+
+```html
+<html lang="en" data-theme="dark">
+```
+
+| `data-theme` | Colors and typeface | Shape |
 |---|---|---|
-| `tokens/build/tokens.css` | `:root` | Base (light) theme |
-| `tokens/build/tokens-responsive.css` | `:root, [data-theme]` with `@media (min-width)` blocks | Named spacing steps and breakpoints, shared by every theme |
-| `tokens/build/tokens-dark.css` | `[data-theme="dark"]` | Dark theme overrides |
-| `tokens/build/tokens-auto-dark.css` | `[data-theme="auto"]` inside `@media (prefers-color-scheme: dark)` | Follows the OS: dark tokens when it prefers dark |
-| `tokens/build/tokens-roomy.css` | `[data-theme="roomy"]` | Roomy light theme |
-| `tokens/build/tokens-roomy-dark.css` | `[data-theme="roomy-dark"]` | Roomy dark theme |
-| `tokens/build/tokens-soft.css` | `[data-theme="soft"]` | Soft light theme |
-| `tokens/build/tokens-soft-dark.css` | `[data-theme="soft-dark"]` | Soft dark theme |
-| `tokens/build/tokens-compressed.css` | `[data-theme="compressed"]` | Compressed light theme |
-| `tokens/build/tokens-compressed-dark.css` | `[data-theme="compressed-dark"]` | Compressed dark theme |
+| None, or `dark` | Neutral grays with a near-black or near-white brand color, and IBM Plex Sans | Small radii |
+| `roomy`, `roomy-dark` | Warm neutrals, a slate brand color, and Rubik | Spacing about 1.5 times the default, and slightly larger radii |
+| `soft`, `soft-dark` | Warm neutrals, a periwinkle brand color, and Nunito | Large radii and pill-shaped buttons, with default spacing |
+| `compressed`, `compressed-dark` | Same as the default and `dark` themes | Very tight spacing and very small radii |
+| `auto` | Default or `dark`, following the operating system | Small radii |
 
-When a `data-theme` attribute is set on an ancestor element, CSS custom properties resolve to that theme's values. Components don't need any conditional logic because the cascade handles everything.
+In every built-in theme, text on the brand color has at least 4.5:1 contrast.
 
-## Customizing your brand
+You can also set `data-theme` on any element to theme that part of the page. Here is the same form in each theme, with each cell setting its own `data-theme`:
 
-### Change the brand color
+<Canvas of={DocBlocks.ThemeComparison} />
 
-Edit `tokens/semantic.json` to point brand tokens at a different primitive:
+### Fonts
 
-```json
-{
-  "color": {
-    "brand": {
-      "primary": {
-        "$value": "{color.blue.600}",
-        "$type": "color"
-      },
-      "primary-hover": {
-        "$value": "{color.blue.700}",
-        "$type": "color"
-      }
-    }
+Rudiment UI names its typefaces but doesn't include the font files. Until your app loads a font, text uses the system sans-serif. Load the one your theme names, or [point the token at your own font](#override-tokens-in-your-own-css):
+
+- **Default, `dark`, and `compressed` themes:** IBM Plex Sans, and IBM Plex Mono for monospaced text
+- **`roomy` themes:** Rubik
+- **`soft` themes:** Nunito
+
+## Dark mode
+
+### Follow the system preference
+
+Set `data-theme="auto"`. It uses the dark tokens when the operating system prefers dark, and the default light tokens otherwise.
+
+```html
+<html lang="en" data-theme="auto">
+```
+
+This works in CSS alone, so the page never loads in the wrong theme. Charts update their colors when the system setting changes.
+
+### Let people choose a theme
+
+This button switches between three themes and stores the choice. Add any other `data-theme` value to the list to offer it.
+
+```tsx
+import { useEffect, useState } from 'react'
+import { RudiButton } from 'rudiment-ui'
+
+const themes = ['auto', 'light', 'dark']
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') ?? 'auto')
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  const next = themes[(themes.indexOf(theme) + 1) % themes.length]
+
+  return <RudiButton onPress={() => setTheme(next)}>Theme: {theme}</RudiButton>
+}
+```
+
+No theme is named `light`. The value matches no theme block, so the default light theme applies.
+
+This component reads `localStorage` while it renders, so it only works in a client-rendered app. To avoid a flash of the wrong theme on load, set the attribute from an inline script in `<head>` too:
+
+```html
+<script>
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') ?? 'auto')
+</script>
+```
+
+## Override tokens in your own CSS
+
+Set the custom properties in a stylesheet that loads after `rudiment-ui/styles`:
+
+```css
+:root {
+  --rudi-color-brand-primary: #7c3aed;
+  --rudi-color-brand-primary-hover: #6d28d9;
+  --rudi-color-brand-primary-active: #5b21b6;
+}
+
+[data-theme='dark'] {
+  --rudi-color-brand-primary: #a78bfa;
+  --rudi-color-brand-primary-hover: #c4b5fd;
+  --rudi-color-brand-primary-active: #ddd6fe;
+}
+```
+
+Repeat the override for each theme you use. Each theme block declares its own values, so a `:root` override doesn't reach an element that sets its own `data-theme`.
+
+If you use `auto`, put its dark values in the same media query the library uses:
+
+```css
+@media (prefers-color-scheme: dark) {
+  [data-theme='auto'] {
+    --rudi-color-brand-primary: #a78bfa;
+    --rudi-color-brand-primary-hover: #c4b5fd;
+    --rudi-color-brand-primary-active: #ddd6fe;
   }
 }
 ```
 
-Every component that uses `--rudi-color-brand-primary` (buttons, links, focus rings) will update automatically.
+### Restyle one component
 
-### Change the color palette
+Override its component tokens. This changes primary buttons and leaves everything else that uses the brand color alone:
 
-To use an entirely different palette, edit the primitive values in `tokens/tokens.json`. For example, replace the blue ramp with your brand hues:
-
-```json
-{
-  "color": {
-    "blue": {
-      "50":  { "$value": "#EFF6FF", "$type": "color" },
-      "100": { "$value": "#DBEAFE", "$type": "color" },
-      "500": { "$value": "#3B82F6", "$type": "color" },
-      "600": { "$value": "#2563EB", "$type": "color" },
-      "700": { "$value": "#1D4ED8", "$type": "color" },
-      "900": { "$value": "#1E3A8A", "$type": "color" }
-    }
-  }
+```css
+:root {
+  --rudi-component-button-primary-bg: #7c3aed;
+  --rudi-component-button-primary-hover-bg: #6d28d9;
+  --rudi-component-button-primary-text: #ffffff;
 }
 ```
 
-Then rebuild:
+The **Customizing** section of each component's page lists its tokens.
+
+## Edit the token files in a fork
+
+In a clone of the repository, change the JSON files under `tokens/`, then rebuild the CSS:
 
 ```bash
 npm run build:tokens
 ```
 
-### Adjust typography
+Commit the regenerated files in `tokens/build/` with your change. To check the result, switch themes with the theme picker in the Storybook toolbar. The [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) page lists every token and file.
 
-Font families, sizes, weights, and line heights are all token-driven. Edit `tokens/tokens.json`:
+### Change the brand color
+
+In `tokens/semantic.json`, point the brand tokens at a different primitive:
 
 ```json
 {
-  "font": {
-    "family": {
-      "sans": { "$value": "'Inter', system-ui, sans-serif", "$type": "fontFamily" },
-      "mono": { "$value": "'JetBrains Mono', monospace", "$type": "fontFamily" }
+  "color": {
+    "brand": {
+      "primary": { "$value": "{color.blue.600}", "$type": "color" },
+      "primary-hover": { "$value": "{color.blue.700}", "$type": "color" },
+      "primary-active": { "$value": "{color.blue.800}", "$type": "color" }
     }
   }
 }
 ```
 
-### Adjust spacing and radii
+Primary buttons, links, selected controls, and everything else that uses the brand color change with it. Focus rings use a separate token, `color.border.focus`.
 
-Spacing and border-radius tokens follow the same pattern:
+For a color that isn't in the palette, change the primitive values in `tokens/tokens.json`. Keep every step of a color ramp, because other tokens refer to them.
+
+### Change fonts, spacing, or radii
+
+These are primitives too, in `tokens/tokens.json`:
 
 ```json
 {
+  "font": {
+    "family": {
+      "sans": { "$value": "'Inter', system-ui, sans-serif", "$type": "fontFamily" }
+    }
+  },
   "spacing": {
     "4": { "$value": "1rem", "$type": "dimension" }
   },
@@ -106,113 +184,40 @@ Spacing and border-radius tokens follow the same pattern:
 }
 ```
 
-## Dark mode
+### Change the dark theme
 
-### Enabling dark mode
+- `tokens/themes/dark/semantic.json` holds the dark values for text, backgrounds, borders, and feedback colors. The dark build reads this file instead of `tokens/semantic.json`, so keep every token in it. Removing one that a component uses fails the build.
+- `tokens/themes/dark/components.json` holds the few component tokens that need their own dark value.
 
-Set the `data-theme` attribute on your root element:
+### Add a theme
 
-```html
-<html data-theme="dark">
-```
+This example adds a theme named `high-contrast`.
 
-### Respecting system preference
+1. Create `tokens/themes/high-contrast/semantic.json` with only the tokens that differ from the default theme:
 
-Set `data-theme="auto"` to follow the OS setting. It uses the dark tokens when the system prefers dark and the default (light) tokens otherwise. This is pure CSS, so there is no flash of the wrong theme on load, and charts re-resolve their colors when the OS setting changes.
-
-```html
-<html data-theme="auto">
-```
-
-### Theme toggle in React
-
-A minimal toggle that cycles through all built-in themes:
-
-```tsx
-import { useState, useEffect } from 'react'
-
-const themes = [
-  'light', 'dark',
-  'roomy', 'roomy-dark',
-  'soft', 'soft-dark',
-  'compressed', 'compressed-dark',
-] as const
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState(() =>
-    document.documentElement.getAttribute('data-theme') || 'light'
-  )
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
-
-  const next = () =>
-    setTheme(t => themes[(themes.indexOf(t) + 1) % themes.length])
-
-  return <button onClick={next}>Theme: {theme}</button>
-}
-```
-
-If your app only needs light and dark mode, simplify the toggle to switch between two values instead.
-
-### Persisting the user's choice
-
-Store the selected theme in `localStorage` so it survives page reloads:
-
-```js
-// Read on load
-const saved = localStorage.getItem('rudi-theme')
-const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-const theme = saved || systemPref
-
-document.documentElement.setAttribute('data-theme', theme)
-
-// Save on change
-function setTheme(value) {
-  document.documentElement.setAttribute('data-theme', value)
-  localStorage.setItem('rudi-theme', value)
-}
-```
-
-This approach works with any `data-theme` value, so it handles custom themes you add later without changes.
-
-### Customizing dark mode tokens
-
-Dark mode overrides live in two files:
-
-- `tokens/themes/dark/semantic.json` — colors for text, backgrounds, borders, and feedback states
-- `tokens/themes/dark/components.json` — component-specific overrides (only needed when a component should differ beyond what semantic tokens provide)
-
-Edit these files and rebuild:
-
-```bash
-npm run build:tokens
-```
-
-You only need to define tokens that differ from the light theme. Any token not overridden inherits its light value.
-
-## Creating additional themes
-
-The same pattern used for dark mode extends to any number of themes. Here's how to add a high-contrast theme as an example:
-
-1. Create a new directory under `tokens/themes/` with your theme name:
-
-   ```
-   tokens/themes/high-contrast/
-     semantic.json
-     components.json   # optional
+   ```json
+   {
+     "color": {
+       "border": {
+         "default": { "$value": "{color.neutral.900}", "$type": "color" }
+       }
+     }
+   }
    ```
 
-   Define only the tokens that differ from the base theme.
-
-2. Copy `tokens/style-dictionary.config.dark.mjs` and adjust it for your new theme:
+2. Create `tokens/style-dictionary.config.high-contrast.mjs`:
 
    ```js
-   // tokens/style-dictionary.config.high-contrast.mjs
+   import { withoutResponsive } from './responsive-categories.mjs'
+
+   // Categories this theme doesn't change. They inherit from :root.
+   const INHERITED = new Set(['spacing', 'radius', 'font', 'motion', 'z'])
+
    export default {
+     log: { warnings: 'disabled' },
      source: [
        'tokens/tokens.json',
+       'tokens/responsive.json',
        'tokens/semantic.json',
        'tokens/components.json',
        'tokens/themes/high-contrast/**/*.json',
@@ -220,134 +225,43 @@ The same pattern used for dark mode extends to any number of themes. Here's how 
      platforms: {
        css: {
          transformGroup: 'css',
+         prefix: 'rudi',
          buildPath: 'tokens/build/',
-         files: [{
-           destination: 'tokens-high-contrast.css',
-           format: 'css/variables',
-           options: {
-             selector: '[data-theme="high-contrast"]',
+         files: [
+           {
+             destination: 'tokens-high-contrast.css',
+             format: 'css/variables',
+             options: {
+               selector: '[data-theme="high-contrast"]',
+               outputReferences: true,
+             },
+             filter: withoutResponsive((token) => !INHERITED.has(token.path[0])),
            },
-         }],
+         ],
        },
      },
    }
    ```
 
-3. Add the build step to your `build:tokens` script, then import the generated CSS:
+   To change spacing, radii, or fonts in the theme, remove that category from `INHERITED` and put the new values in `tokens/themes/high-contrast/tokens.json`.
+
+3. Add the build command to the `build:tokens` script in `package.json`, before `node scripts/check-token-refs.mjs`:
+
+   ```bash
+   style-dictionary build --config tokens/style-dictionary.config.high-contrast.mjs
+   ```
+
+4. Import the generated file in `src/styles.css`, which the package ships, and in `src/app.css`, which Storybook uses:
 
    ```css
-   /* src/app.css */
-   @import '../tokens/build/tokens.css';
-   @import '../tokens/build/tokens-dark.css';
    @import '../tokens/build/tokens-high-contrast.css';
    ```
 
-4. Activate the theme by setting the `data-theme` attribute:
+5. Run `npm run build:tokens`, then set `data-theme="high-contrast"`. To preview the theme in Storybook, add it to the toolbar list in `.storybook/preview.tsx`.
 
-   ```html
-   <html data-theme="high-contrast">
-   ```
+### Add an effect a token can't express
 
-## Built-in themes
-
-The same form in each built-in theme. Every cell is a wrapper with its own `data-theme`, so this also shows that themes work on any subtree, not only on `<html>`:
-
-<Canvas of={DocBlocks.ThemeComparison} />
-
-### Modifier themes: Roomy, Soft, and Compressed
-
-Three themes adjust the primitive `spacing`/`radius` scales (and, for Roomy and Soft, warm the palette and swap in a friendlier typeface), so the effect cascades to every component that references them, no component code required. Each ships light and dark, and every brand/text pairing meets WCAG AA contrast.
-
-| Theme | Palette + type | Shape |
-|---|---|---|
-| **Roomy** (`roomy`, `roomy-dark`) | Moderately soft warm neutrals, a muted slate brand accent, and Rubik (subtly rounded) | Enlarged `spacing` scale (about 1.5x) and a slightly larger `radius` scale: more padding, wider gaps, gently rounded corners |
-| **Soft** (`soft`, `soft-dark`) | Soft warm neutrals, a soft periwinkle brand accent, and Nunito (rounded, friendly) | Enlarged `radius` scale plus full-pill buttons: large rounded cards, inputs, and dialogs; spacing unchanged |
-| **Compressed** (`compressed`, `compressed-dark`) | Default palette and typeface (unchanged) | Very tight `spacing` scale and very small `radius` scale: dense, near-square components |
-
-These themes name web fonts (Rubik, Nunito) in their tokens, but Rudiment UI does not bundle them — you load them yourself. `.storybook/preview-head.html` ships a ready-to-use Google Fonts `<link>` for all of the themes' typefaces (currently commented out); uncomment it to preview the fonts in Storybook, and in a production app self-host or link the fonts your active themes reference. Until the fonts are loaded, text falls back to the system sans-serif. Roomy and Soft redefine the neutral ramp and add a small brand-accent ramp, while base status colors (red/green/amber) and layout tokens cascade from `:root`; Compressed leaves the palette and typeface untouched.
-
-```html
-<html data-theme="roomy">
-<html data-theme="soft-dark">
-```
-
-These themes work because component padding, gaps, and radii resolve through `var(--rudi-spacing-*)` and `var(--rudi-radius-*)`, and the layout primitives read their default spacing from `--rudi-layout-*` tokens that trace back to the same scale. A modifier theme redefines those scales and re-emits every token that references them. **Compressed** stops there — it changes only spacing and radius, so its palette and typeface fall through to `:root` (light) or the dark palette. Because it touches only spacing and radius, Compressed composes with any brand recolor you layer on top. **Roomy** and **Soft** go further: alongside the scale changes they also redefine the neutral ramp, add a brand-accent ramp, and swap the sans typeface, while base status colors (red/green/amber) still cascade from `:root`.
-
-The default `light` and `dark` themes use **IBM Plex Sans** (with IBM Plex Mono for figures) and the precise, small-radius scale that gives them an IBM-style-guide feel. Roomy swaps in **Rubik** and Soft swaps in **Nunito**, each adjusting the geometry around its own typeface; Compressed keeps IBM Plex and only tightens the scales.
-
-## Overriding tokens without modifying source files
-
-If you're consuming Rudiment UI as a dependency and don't want to fork the token files, you can override CSS custom properties directly:
-
-```css
-:root {
-  --rudi-color-brand-primary: #7C3AED;
-  --rudi-color-brand-primary-hover: #6D28D9;
-}
-
-[data-theme="dark"] {
-  --rudi-color-brand-primary: #A78BFA;
-  --rudi-color-brand-primary-hover: #8B5CF6;
-}
-```
-
-This works because CSS custom properties follow normal cascade rules — a later declaration wins.
-
-## Component-level overrides
-
-To restyle a single component, override its component tokens:
-
-```css
-:root {
-  --rudi-component-button-primary-bg: #7C3AED;
-  --rudi-component-button-primary-hover-bg: #6D28D9;
-  --rudi-component-button-primary-text: #FFFFFF;
-}
-```
-
-This changes only the button without affecting other components that use the brand color.
-
-## Previewing themes
-
-Use the theme picker in the Storybook toolbar to switch between the built-in themes (Default plus the Roomy, Soft, and Compressed modifier themes, each in light and dark) while developing. Every story renders inside a themed wrapper, so you can verify token changes across all themes without leaving the browser. To compare all of them at once, see the side-by-side grid under [Built-in themes](#built-in-themes), and to see what a theme changes token by token, use the theme picker on the [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) page.
-
-## Advanced theming
-
-The token system covers colors, typography, spacing, and radii, but some visual effects go beyond what a single CSS custom property can express. Two techniques let a theme reach further while still building on the token foundation.
-
-### Custom fonts
-
-A theme can override the sans typeface with a token in its `tokens.json`:
-
-```json
-{
-  "font": {
-    "family": {
-      "sans": { "$value": "'Satoshi', ui-sans-serif, system-ui, sans-serif", "$type": "fontFamily" }
-    }
-  }
-}
-```
-
-The default and dark theme configs exclude the `font` category from themed output, so a theme that overrides its typeface uses a config that lets `font.family` through:
-
-```js
-// Exclude spacing/radius/motion, but allow font-family to re-resolve per theme
-const PRIMITIVE_CATEGORIES = new Set(['spacing', 'radius', 'motion'])
-
-filter: (token) => {
-  const category = token.path[0]
-  if (PRIMITIVE_CATEGORIES.has(category)) return false
-  if (category === 'font') return token.path[1] === 'family'
-  // ... rest of filter
-}
-```
-
-Load the web font in your app `<head>` (or `.storybook/preview-head.html` for Storybook). Rebuild with `npm run build:tokens` and the theme's components pick up the new typeface automatically.
-
-### Component-level CSS treatments
-
-Some signature effects (layered focus rings, tinted elevation, tactile press) go beyond a single token. A theme can add one such treatment in the relevant component CSS under its `[data-theme]` selector. For example, a custom `my-theme` focus ring in `button.css`:
+For a layered focus ring, a gradient, or similar, add a rule to the component's stylesheet and scope it to your theme. For example, in `button.css`:
 
 ```css
 [data-theme='my-theme'] .rudi-button:focus-visible {
@@ -358,11 +272,12 @@ Some signature effects (layered focus rings, tinted elevation, tactile press) go
 }
 ```
 
-Because these rules are scoped to `[data-theme]`, they layer cleanly on top of the base component styles and only apply when that theme is active. The same pattern works for gradients, elevation, and other effects a plain custom property cannot hold.
+Browsers remove box shadows in forced-colors mode, so a focus ring made this way disappears there. Restore the outline for it:
 
-## End-to-end workflow
-
-1. Edit the JSON files under `tokens/`.
-2. Run `npm run build:tokens`.
-3. Toggle themes in Storybook to preview your changes.
-4. Import the generated CSS files in your app entry point and ship.
+```css
+@media (forced-colors: active) {
+  [data-theme='my-theme'] .rudi-button:focus-visible {
+    outline: 2px solid;
+  }
+}
+```

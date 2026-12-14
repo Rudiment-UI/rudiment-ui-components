@@ -12,45 +12,28 @@ import * as SwitcherStories from '../layouts/Switcher/Switcher.stories'
 
 # Layout Primitives
 
-## Philosophy
+Build page layouts from eight small primitives. Each one does a single job, and you nest them to make larger layouts. They respond to their content and container instead of media queries, an approach inspired by [Every Layout](https://every-layout.dev).
 
-Rudiment UI takes a **composition over configuration** approach to layout. Instead of one complex layout component with dozens of props, you get small, single-purpose primitives that combine to create any layout you need.
-
-This approach is inspired by [Every Layout](https://every-layout.dev) and uses intrinsic CSS, where layouts respond to their content and container rather than relying on media query breakpoints.
-
-## When to use each primitive
+## Choose a primitive
 
 | Primitive | What it does | Use it for |
 |---|---|---|
 | **Stack** | Vertical list with even spacing | Forms, card content, page sections |
 | **Box** | Container with padding and optional border | Cards, panels, callouts |
 | **Cluster** | Horizontal wrapping items | Tags, button groups, breadcrumbs |
-| **Grid** | Auto-fit responsive grid | Card grids, galleries, dashboards |
-| **Sidebar** | Two-panel layout (one fixed, one flexible) | Nav + content, filters + results |
+| **Grid** | Equal-width columns that fit the container | Card grids, galleries, dashboards. For a fixed set that should span the row, such as four stat cards, add `fillRow`. |
+| **Sidebar** | Two-panel layout (one fixed, one flexible) | Navigation beside content, filters beside results |
 | **Center** | Centered content with a max-width | Article content, hero text |
-| **Cover** | Full-height layout with a centered principal element | Hero sections, login pages |
+| **Cover** | Full-height layout with one vertically centered element | Hero sections, login pages. Wrap the centered element in `RudiCover.Centered`. |
 | **Switcher** | Row that switches to a column when space runs out, or always stacks once it has more than `limit` children | Form field groups, pricing cards |
 
-## Decision guide
+## Examples of each primitive
 
-Not sure which primitive to reach for? Start here:
-
-- **Stacking items vertically?** Use **Stack**
-- **Wrapping items in a row?** Use **Cluster**
-- **Need a responsive grid of equal items?** Use **Grid**. For a fixed set that should span the row, such as four stat cards, add `fillRow`.
-- **Two panels, one narrow and one wide?** Use **Sidebar**
-- **Centering content on the page?** Use **Center**
-- **Full-screen section with a centered hero?** Use **Cover**, and wrap the principal element in `RudiCover.Centered`
-- **Row that should become a column on small screens?** Use **Switcher**
-- **Need padding or a border around a section?** Use **Box**
-
-## See them in action
-
-Each example is the primitive's default story. Resize the browser to watch the intrinsic ones (Cluster, Grid, Sidebar, Switcher) reflow without media queries. Open a primitive's page under **Layouts** for its props and variants.
+Resize the browser to see Cluster, Grid, Sidebar, and Switcher change their arrangement. Open a primitive's page under **Layouts** for its props and variants.
 
 ### Stack
 
-Vertical rhythm between children.
+Even vertical spacing between children.
 
 <Canvas of={StackStories.Default} />
 
@@ -98,12 +81,13 @@ A row that becomes a column once the container is narrower than the threshold.
 
 ## Combining primitives
 
-The real power comes from nesting primitives together. Here is an example of a typical page layout:
+Nest primitives to build a page. This one has a header, then navigation beside an article:
 
 ```jsx
 <RudiStack space="section">
+  <RudiPageHeader title="Guides" />
   <RudiSidebar>
-    <nav>
+    <nav aria-label="Guides">
       {/* navigation links */}
     </nav>
     <RudiBox padding="content" bordered>
@@ -118,14 +102,14 @@ The real power comes from nesting primitives together. Here is an example of a t
 
 In this example:
 
-- **Stack** provides vertical spacing between page sections
-- **Sidebar** creates a two-panel layout (navigation beside content)
+- **Stack** separates the page header from the content
+- **Sidebar** puts the navigation beside the article
 - **Box** wraps the content area with padding and a border
 - A nested **Stack** spaces out the heading and text inside the box
 
 ## The `as` prop
 
-All layout primitives render as a `<div>` by default. Use the `as` prop to render as any HTML element for better semantic markup:
+All layout primitives render as a `<div>` by default. Use the `as` prop to render the HTML element that matches the content:
 
 ```jsx
 <RudiStack as="ul" space="inline">
@@ -133,13 +117,11 @@ All layout primitives render as a `<div>` by default. Use the `as` prop to rende
   <li>Second item</li>
 </RudiStack>
 
-<RudiCluster as="nav" space="content">
+<RudiCluster as="nav" aria-label="Main" space="content">
   <a href="/home">Home</a>
   <a href="/about">About</a>
 </RudiCluster>
 ```
-
-This keeps your HTML meaningful for accessibility and SEO without giving up the layout behavior.
 
 ## Spacing props
 
@@ -153,10 +135,4 @@ When the prop is omitted, each primitive uses a named step through its component
 
 ## Layout tokens
 
-Default spacing values used by layout primitives come from the design token system. This means:
-
-- Layouts stay consistent with the rest of the design system
-- Changing a spacing token updates every layout that relies on its default
-- Designers and developers reference the same spacing scale
-
-See [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) for details on how tokens work.
+Each primitive's default spacing is a design token, so changing the token updates every layout that uses the default. See [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) for details on how tokens work.

@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A vertical layout that fills a minimum height, pins an optional first and last child to the top and bottom, and centers its principal child in between. Ideal for hero sections and full-page layouts.',
+          'A vertical layout that fills a minimum height, pins an optional first and last child to the top and bottom, and centers its principal child in between. Use it for hero sections and full-page layouts.',
       },
     },
   },

@@ -109,7 +109,7 @@ export const Alignment: Story = {
     docs: {
       description: {
         story:
-          '`justify` places items along each row: centre a row of tags, or use `space-between` to push a first and last item to opposite edges, as in a toolbar. The default is `flex-start`.',
+          '`justify` places items along each row: center a row of tags, or use `space-between` to push a first and last item to opposite edges, as in a toolbar. The default is `flex-start`.',
       },
     },
   },

@@ -64,7 +64,7 @@ export const WithHeaderAndFooter: Story = {
     docs: {
       description: {
         story:
-          'Use `Card.Header` and `Card.Footer` to separate a title and actions from the body. Each part inherits the padding set on the card.',
+          'Use `RudiCard.Header` and `RudiCard.Footer` to separate a title and actions from the body. Each part inherits the padding set on the card.',
       },
     },
   },

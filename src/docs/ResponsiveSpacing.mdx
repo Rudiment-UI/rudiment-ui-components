@@ -57,7 +57,7 @@ The fixed steps are `0`, `1`, `2`, `3`, `4`, `6`, `8`, and `12`. They map to the
 
 Rules are mobile-first. A value set at `md` applies from 48rem upward until a larger breakpoint replaces it. Breakpoints measure the viewport.
 
-CSS can't read a custom property inside a media query condition. `@media (min-width: var(--rudi-breakpoint-md))` does not work. The breakpoint tokens exist for reference and for JavaScript (`getComputedStyle`). Write the value itself in your media queries.
+CSS can't read a custom property inside a media query condition, so `@media (min-width: var(--rudi-breakpoint-md))` doesn't work. The breakpoint tokens exist for reference and for JavaScript (`getComputedStyle`). Write the value itself in your media queries.
 
 ## Setting your own spacing rules
 
@@ -78,7 +78,7 @@ Override the step tokens in your own stylesheet. Load it after the Rudiment UI s
 }
 ```
 
-Every layout primitive that uses `group` or `section`, including the defaults described below, now follows these rules.
+Every layout primitive that uses `group` or `section`, including those that use it [by default](#layout-primitive-defaults), now follows these rules.
 
 Four rules keep overrides working:
 
@@ -115,7 +115,9 @@ These are starting points. Adjust them to your own screens. Each one is also a w
 - [Product Landing](?path=/docs/patterns-product-landing--docs): rules that open up on large screens, for a marketing page
 - [Patient Summary](?path=/docs/patterns-patient-summary--docs): a clinical summary that uses the library defaults with no spacing CSS
 
-A data-dense product, such as a trading desk, a claims queue, a clinical record, or a lab inventory. Spacing stays tight at every width so more rows fit on screen. Pair it with the `compressed` theme for smaller controls.
+#### Data-dense products
+
+Use these values for a trading desk, a claims queue, a clinical record, or a lab inventory. Spacing stays tight at every width so more rows fit on screen. Pair it with the `compressed` theme for smaller controls.
 
 ```css
 :root, [data-theme] {
@@ -133,7 +135,9 @@ A data-dense product, such as a trading desk, a claims queue, a clinical record,
 }
 ```
 
-A content or marketing product, such as a campaign site, a patient education portal, or a product tour. Section spacing grows on large screens. Pair it with the `roomy` theme for larger controls.
+#### Content and marketing products
+
+Use these values for a campaign site, a patient education portal, or a product tour. Section spacing grows on large screens. Pair it with the `roomy` theme for larger controls.
 
 ```css
 :root, [data-theme] {
@@ -159,7 +163,7 @@ A content or marketing product, such as a campaign site, a patient education por
 
 ## Device previews in Storybook
 
-Breakpoint rules respond to the width of the page that renders a story. Storybook shows the toolbar's **viewport** tool only in story view, not on docs pages. On a docs page, use the device buttons below, which render the story in a frame at the chosen width. The same switcher appears on each pattern's docs page.
+Breakpoint rules respond to the width of the page that renders a story. Storybook shows the toolbar's **viewport** tool only in story view, not on docs pages. On a docs page, use the device buttons on the example. They render the story in a frame at the chosen width. The same switcher appears on each pattern's docs page.
 
 <DevicePreview storyId="patterns-product-landing--default" />
 

@@ -34,7 +34,7 @@ Interactive components share React Aria code, so components imported together co
 | --- | --- |
 | `recharts` | `RudiLineChart`, `RudiBarChart`, `RudiDonutChart` |
 | `@dnd-kit` | `RudiKanbanBoard` |
-| `@internationalized/date` | `RudiDatePicker` |
+| `@internationalized/date` | `RudiDatePicker`, `RudiDateRangePicker` |
 
 To keep charts out of the first page load, import the chart from a separate file and load that file with `React.lazy` or Next.js `dynamic()`.
 
@@ -118,4 +118,4 @@ A Server Component can't render a compound part such as `RudiCard.Header`. Impor
 
 ## Size checks
 
-The sizes on this page come from `npm run size` in the Rudiment UI repository. It enforces a size budget for the package and for each import in the first table. It also checks that importing one component doesn't pull in another component's dependencies, such as `recharts` for a button. CI runs it on every pull request, so a change that breaks tree-shaking or exceeds a budget fails before release.
+The sizes on this page come from `npm run size` in the Rudiment UI repository. It enforces size budgets for the JavaScript, the stylesheet, and five of the imports listed in [JavaScript per import](#javascript-per-import). It also checks that importing one component doesn't pull in another component's dependencies, such as `recharts` for a button. CI runs it on every pull request, so a change that breaks tree-shaking or exceeds a budget fails before release.

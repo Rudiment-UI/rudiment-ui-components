@@ -118,7 +118,7 @@ export const LinksAndButtons: Story = {
     docs: {
       description: {
         story:
-          'Use `href` for real page navigation so the browser handles it and people can open it in a new tab. Use `onPress` for client-side navigation where you control the routing. Pass one or the other for the same action, not both.',
+          'Use `href` when the item goes to a page, so people can open it in a new tab. Under `RudiRouterProvider` it navigates without a page reload. Use `onPress` alone when the item runs your own code and has no URL.',
       },
     },
   },

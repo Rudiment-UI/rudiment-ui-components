@@ -16,7 +16,7 @@ const meta: Meta<DialogStoryArgs> = {
     docs: {
       description: {
         component:
-          'A modal dialog that overlays the page to capture user attention. Traps keyboard focus, prevents background scrolling, and supports three sizes.',
+          'A modal dialog for a task or decision that must be finished before people return to the page. It keeps keyboard focus inside, stops the page behind from scrolling, and comes in three sizes.',
       },
     },
   },

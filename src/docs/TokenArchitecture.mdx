@@ -19,7 +19,7 @@ Rudiment UI uses a three-tier token system. Each tier builds on the one below it
 
 **File:** `tokens/tokens.json`
 
-These are the raw values — the full palette of options available to the system.
+These are the raw values that every other token refers to.
 
 | Token | Value |
 |---|---|
@@ -28,9 +28,7 @@ These are the raw values — the full palette of options available to the system
 | `spacing.4` | `1rem` |
 | `motion.duration.base` | `150ms` |
 
-Think of primitives as the complete set of crayons in the box. You probably won't use all of them — that's fine.
-
-Every primitive, with its live value. Filter by name or value, pick a theme to see what it changes, and copy any token as a `var()` reference:
+This table lists every primitive with its live value. Filter by name or value, pick a theme to see what it changes, and copy any token as a `var()` reference:
 
 <Canvas of={DocBlocks.PrimitiveTokens} />
 
@@ -48,11 +46,11 @@ Timing and easing values used across all interactive components.
 
 #### Data visualization palette
 
-An 8-color categorical palette for chart series and data visualizations.
+Eight categorical colors for chart series.
 
 <Canvas of={DocBlocks.DatavizPalette} />
 
-Use the semantic aliases (`color.dataviz.series-1` through `series-8`) in your components so they automatically adjust per theme.
+Use the semantic aliases (`color.dataviz.series-1` through `series-8`) in your components so the colors follow the theme.
 
 ### 2. Semantic tokens
 
@@ -64,9 +62,9 @@ These give purpose-based names to primitive values. Instead of saying "use neutr
 |---|---|
 | `color.brand.primary` | `color.neutral.900` |
 | `color.text.default` | `color.neutral.900` |
-| `color.background.surface` | `color.neutral.0` |
+| `color.background.surface-base` | `color.neutral.0` |
 
-Semantic tokens are the layer that makes theming possible. A designer can say "change the brand color" and only this layer needs updating.
+Themes work at this layer. To change the brand color, you update `color.brand.*` and the components follow.
 
 The **Aliases** column shows the primitive each semantic token points to. Switch the theme to see the dark and modifier themes re-point them:
 
@@ -80,9 +78,9 @@ Surface tokens control background colors at different elevation levels.
 
 | Token | Usage |
 |---|---|
-| `color.background.surface-base` | Page-level background |
-| `color.background.surface-raised` | Cards, dialogs, popovers |
-| `color.background.surface-sunken` | Inset areas, wells |
+| `color.background.surface-base` | Page background. `color.background.surface`, which cards, dialogs, and popovers use, points to it. |
+| `color.background.surface-raised` | Hover states, table headers, and neutral badges and tags |
+| `color.background.surface-sunken` | Inset areas, such as Kanban columns and the segmented control track |
 | `color.background.surface-overlay` | Modal backdrops |
 
 ### 3. Component tokens
@@ -94,52 +92,29 @@ These are scoped to individual components and reference semantic tokens.
 | Token | References |
 |---|---|
 | `component.button.primary-bg` | `color.brand.primary` |
-| `component.input.border` | `color.border.default` |
+| `component.input.border` | `color.border.control` |
 
-Component tokens let you fine-tune a specific component without affecting the rest of the system.
+Change a component token to restyle one component without affecting the rest.
 
-They are grouped by component below. Open a group, or type in the filter to search them all:
+This table groups them by component. Open a group, or type in the filter to search them all:
 
 <Canvas of={DocBlocks.ComponentTokens} />
 
 ## Dark mode
 
-Rudiment UI supports dark mode through a `data-theme` attribute on the document root. Switching themes swaps the semantic token layer. Primitive values and component structure stay the same.
+The dark theme is a second set of custom properties under `[data-theme="dark"]`. It gives the semantic tokens new values and leaves the primitives alone.
 
-### How it works
+Component tokens refer to semantic tokens, so most need no dark value of their own. The few that do, such as the tooltip background, are in `tokens/themes/dark/components.json`.
 
-Dark mode is implemented as a separate set of CSS custom properties scoped to `[data-theme="dark"]`. These are generated from `tokens/themes/dark/semantic.json`, which overrides only the semantic tokens that differ between themes.
+[Theming](?path=/docs/getting-started-theme-theming--docs) shows how to turn on dark mode, follow the system preference, and change the dark values.
 
-Component tokens don't need separate dark values. Because they reference semantic tokens via CSS variables, they automatically resolve to dark values when the theme changes.
-
-### Enabling dark mode
-
-Set the `data-theme` attribute on your root element:
-
-```html
-<html data-theme="dark">
-```
-
-To auto-detect the user's system preference:
-
-```js
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light')
-```
-
-### Customizing dark mode
-
-Edit `tokens/themes/dark/semantic.json` to change how colors resolve in dark mode. For component-specific dark overrides, use `tokens/themes/dark/components.json`. Then run `npm run build:tokens` to regenerate.
-
-### Token resolution example
+### How a token resolves in each theme
 
 | Token | Light | Dark |
 |---|---|---|
 | `color.text.default` | `neutral.900` (#171717) | `neutral.50` (#FAFAFA) |
 | `color.background.surface` | `neutral.0` (#FFFFFF) | `neutral.900` (#171717) |
 | `color.border.default` | `neutral.200` (#E5E5E5) | `neutral.500` (#737373) |
-
-Components automatically adapt to the active theme without any changes to their code.
 
 ## Naming convention
 
@@ -169,26 +144,22 @@ All tokens become CSS custom properties following this pattern:
 | `tokens/components.json` | Component-scoped tokens |
 | `tokens/themes/dark/semantic.json` | Dark mode semantic overrides |
 | `tokens/themes/dark/components.json` | Dark mode component overrides |
-| `tokens/themes/roomy/{tokens,semantic}.json` | Roomy modifier: enlarged spacing + radius scales and warm palette |
+| `tokens/themes/roomy/{tokens,semantic}.json` | Roomy modifier: enlarged spacing and radius scales, warm palette, and Rubik |
 | `tokens/themes/roomy-dark/semantic.json` | Roomy dark palette overrides |
-| `tokens/themes/soft/{tokens,semantic,components}.json` | Soft modifier: enlarged radius scale, warm palette, pill-button component overrides |
+| `tokens/themes/soft/{tokens,semantic,components}.json` | Soft modifier: enlarged radius scale, warm palette, Nunito, and pill-shaped buttons |
 | `tokens/themes/soft-dark/semantic.json` | Soft dark palette overrides |
-| `tokens/themes/compressed/tokens.json` | Compressed modifier: very tight spacing + small radius scales |
+| `tokens/themes/compressed/tokens.json` | Compressed modifier: very tight spacing and small radius scales |
 
 **Generated CSS (do not edit)**
 
 `tokens/responsive.json` builds to `tokens-responsive.css`. It declares the named spacing steps on `:root, [data-theme]` with one `@media (min-width)` block per breakpoint. See [Responsive Spacing](?path=/docs/getting-started-theme-responsive-spacing--docs).
 
-Each source theme builds to a file in `tokens/build/`. Eight theme files are generated: `tokens.css` (light/base, `:root`) plus one per theme — `tokens-dark.css`, `tokens-roomy.css`, `tokens-roomy-dark.css`, `tokens-soft.css`, `tokens-soft-dark.css`, `tokens-compressed.css`, and `tokens-compressed-dark.css` — each scoped to its `[data-theme="…"]` selector.
+The other files in `tokens/build/` hold one theme each:
 
-## How to customize
+| File | Selector |
+|---|---|
+| `tokens.css` | `:root` (the default light theme) |
+| `tokens-<theme>.css`, such as `tokens-dark.css` or `tokens-roomy-dark.css` | `[data-theme="<theme>"]` |
+| `tokens-auto-dark.css` | `[data-theme="auto"]`, imported for `prefers-color-scheme: dark` |
 
-1. **Edit the JSON files** — change values in `tokens/tokens.json` (primitives), `tokens/semantic.json` (semantic), or `tokens/components.json` (component-scoped)
-2. **Build tokens** — run `npm run build:tokens` to generate updated CSS custom properties
-3. **See the result** — Storybook and your app will reflect the new values
-
-Use the theme toggle in the Storybook toolbar to preview both light and dark themes.
-
-## Why tokens matter for handoff
-
-When designers and developers use the same token names, handoff becomes much smoother. A design file that says "use `color.brand.primary`" translates directly to a CSS variable. No guessing, no mismatched hex codes.
+To change tokens in a fork, see [Edit the token files in a fork](?path=/docs/getting-started-theme-theming--docs) on the Theming page.

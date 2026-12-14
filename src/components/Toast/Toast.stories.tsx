@@ -158,7 +158,7 @@ export const Timeouts: Story = {
     docs: {
       description: {
         story:
-          'Pass `timeout` in milliseconds to change how long a toast stays, or `0` to keep it until closed. A toast always disappears eventually, so never make it the only path to a required action. Use an alert or a dialog for that.',
+          'Pass `timeout` in milliseconds to change how long a toast stays, or `0` to keep it until closed. People can miss or close a toast, so never make it the only path to a required action. Use an alert or a dialog for that.',
       },
     },
   },

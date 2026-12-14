@@ -1,2 +1,2 @@
 - **Do** provide a `label`. It's required for accessibility and helps everyone understand what the bar represents
-- **Don't** use ProgressBar for indeterminate loading, which requires a numeric `value`. Use a spinner or skeleton instead.
+- **Don't** use ProgressBar when you can't measure progress. It needs a numeric `value`. For an action that a button starts, set `isLoading` on `RudiButton`.

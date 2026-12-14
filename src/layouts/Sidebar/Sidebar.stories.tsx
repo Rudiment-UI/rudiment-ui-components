@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A two-panel layout with a fixed-width sidebar and a flexible content area. Automatically stacks vertically when the viewport becomes too narrow.',
+          'A two-panel layout with a fixed-width sidebar and a flexible content area. The two stack when their container is too narrow for both.',
       },
     },
   },

@@ -1,5 +1,6 @@
 - **Do** provide a `label` that describes the chart's purpose (for example, `label="Monthly revenue by product line"`). It sets the chart's accessible name.
-- **Do** use `BarChart` for categorical comparisons, `LineChart` for trends over time, `DonutChart` for part-to-whole relationships, and `Sparkline` for a small inline trend
+- **Do** use `RudiBarChart` for categorical comparisons, `RudiLineChart` for trends over time, `RudiDonutChart` for part-to-whole relationships, and `RudiSparkline` for a small inline trend
 - **Do** limit chart series to 8 or fewer to stay within the dataviz token palette
 - **Don't** mix chart types to represent the same data set. Pick the chart that best fits the data relationship.
-- **Don't** override series colors with custom hex values. The dataviz tokens are designed for accessible contrast in both light and dark mode.
+- **Don't** set series colors to fixed hex values. The dataviz tokens change with the theme, and a fixed color can be hard to see in light or dark mode.
+- **Don't** rely on color alone to tell series apart. Some series colors have low contrast in the light themes, so keep the legend or data labels on.

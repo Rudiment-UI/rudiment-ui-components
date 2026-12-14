@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A **Getting Started/Roadmap** docs page: ideas under consideration, such as using Baseline web platform features in place of some React Aria and custom JavaScript, and the browsers Rudiment targets. Nothing on it is a commitment.
 
+### Fixed
+
+- The **Theming** docs page: the steps for adding a theme now build (the old config was missing a token source and the `rudi` prefix), and overriding tokens from an installed package comes first. It also covers overrides under `data-theme="auto"`.
+- The **Accessibility** docs page: it no longer describes a focus style that no built-in theme has, and it names the token pairs that meet contrast minimums and those that don't.
+
 ## [0.15.0] - 2026-12-08
 
 ### Added

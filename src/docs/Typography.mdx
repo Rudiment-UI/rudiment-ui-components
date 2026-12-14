@@ -4,7 +4,11 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Typography
 
-Rudiment UI provides three typography components that cover all text needs. Each serves a distinct purpose, and together they give you full control over how text appears and behaves.
+Rudiment UI has three typography components:
+
+- **[Heading](#heading)** for headings, with the visual size set separately from the level
+- **[Text](#text)** for single pieces of interface text
+- **[Prose](#prose)** for long-form content, such as an article or rendered Markdown
 
 ## Heading
 
@@ -25,22 +29,17 @@ The `level` prop determines which HTML element is rendered:
 
 ### The `size` prop
 
-The `size` prop optionally overrides the visual appearance without changing the HTML element. This is useful when the design calls for a heading that looks different from its semantic level.
+The `size` prop changes how a heading looks without changing its HTML element. It matches `level` when you leave it out. This heading renders an `h2` that looks like an `h4`:
 
 ```jsx
-{
-  /* Renders an h2, but visually looks like an h4 */
-}
-;<RudiHeading level={2} size={4}>
+<RudiHeading level={2} size={4}>
   Section title
 </RudiHeading>
 ```
 
-### Best practice
+Use heading levels in order without skipping any, because screen reader users navigate by them. When a level looks too large or too small, change `size`, not `level`.
 
-Use heading levels in order (`h1`, then `h2`, then `h3`, and so on) for accessibility and correct document structure. Adjust the `size` prop when the visual design requires a different appearance.
-
-Heading also accepts the [shared style props](#shared-style-props) (`weight`, `tone`, `align`, `noMargin`) described below.
+Heading also accepts the [shared style props](#shared-style-props): `weight`, `tone`, `align`, and `noMargin`.
 
 ## Text
 
@@ -54,7 +53,7 @@ The **Text** component provides five variants for different text roles.
 | `overline`       | Uppercase small text    | Section labels, category names        |
 | `code`           | Monospace text          | Code references, technical values     |
 
-### Usage
+### Text examples
 
 ```jsx
 <RudiText>This is standard body text.</RudiText>
@@ -70,19 +69,17 @@ The **Text** component provides five variants for different text roles.
 
 ### The `as` prop
 
-By default, Text renders as a `<p>` element. Use the `as` prop to render as any HTML element:
+Text renders a `<p>` by default. Use the `as` prop to render the element the content needs:
 
 ```jsx
 <RudiText as="span">Inline text</RudiText>
-<RudiText as="label">Form label</RudiText>
+<RudiText as="label" htmlFor="email">Email</RudiText>
 <RudiText as="strong">Important text</RudiText>
 ```
 
-This is useful when you need a specific HTML element for semantics or styling but want to keep the typography consistent.
-
 ## Shared style props
 
-Both **Heading** and **Text** accept the same set of token-backed style props, so you can adjust common typographic details without inline styles or custom classes:
+**Heading** and **Text** accept the same style props. Each value maps to a design token, so colors follow the theme:
 
 | Prop       | Values                                                                                          | Purpose                                        |
 | ---------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
@@ -105,22 +102,11 @@ Both **Heading** and **Text** accept the same set of token-backed style props, s
 </RudiText>
 ```
 
-Because these map to design tokens, colors and weights stay consistent with the rest of the system and adapt across themes automatically.
-
 ## Prose
 
-The **Prose** component applies automatic vertical rhythm to long-form content. It handles spacing between paragraphs, headings, lists, and other block elements so you don't have to manage it manually.
+The **Prose** component styles plain HTML elements inside it: paragraphs, headings, lists, and other blocks. Use it for content you don't build element by element, such as blog posts, help articles, and terms and conditions.
 
-### When to use Prose
-
-Prose is designed for content-heavy sections where multiple elements need consistent spacing:
-
-- Blog posts
-- Documentation pages
-- Terms and conditions
-- Help articles
-
-### Three sizes
+### Prose sizes
 
 | Size             | Best for                             |
 | ---------------- | ------------------------------------ |
@@ -128,7 +114,7 @@ Prose is designed for content-heavy sections where multiple elements need consis
 | `base` (default) | Standard reading content             |
 | `lg`             | Feature pages, large-format articles |
 
-### Usage
+### Prose examples
 
 ```jsx
 <RudiProse>
@@ -150,10 +136,4 @@ Prose is designed for content-heavy sections where multiple elements need consis
 
 ## Typography tokens
 
-All font sizes, weights, and line heights come from the design token system. This means:
-
-- Typography stays consistent across every component and page
-- Changing a token value updates typography everywhere it is used
-- Designers and developers share the same type scale
-
-See [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) for details on how tokens work.
+Font sizes, weights, and line heights are design tokens, so changing a token updates the text everywhere it's used. See [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) for details on how tokens work.

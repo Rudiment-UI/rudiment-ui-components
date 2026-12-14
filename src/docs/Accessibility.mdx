@@ -6,25 +6,25 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 ## Built on React Aria
 
-Nearly every interactive component in Rudiment UI is built on Adobe's [React Aria](https://react-spectrum.adobe.com/react-aria/) library. React Aria is one of the most well-tested accessibility foundations available for React, handling the complex parts of accessible UI so you don't have to. A few simpler components, such as Breadcrumb, are made from native HTML elements like `<nav>` and `<a>`, which are accessible by default. Buttons inside other components, such as Pagination's page buttons and the dismiss buttons on Tag and Alert, use React Aria's `useButton`, so they handle mouse, touch and keyboard the same way.
+Nearly every interactive component in Rudiment UI is built on Adobe's [React Aria](https://react-spectrum.adobe.com/react-aria/) library. That includes the small buttons inside other components, such as Pagination's page buttons and the dismiss buttons on Tag and Alert, so they all handle mouse, touch, and keyboard the same way.
 
 ### What React Aria provides automatically
 
-- **Accessible Rich Internet Applications (ARIA) attributes:** correct roles, states, and properties applied to every component
-- **Keyboard navigation:** full keyboard support following WAI-ARIA design patterns
+- **Accessible Rich Internet Applications (ARIA) attributes:** roles, states, and properties
+- **Keyboard navigation:** key handling that follows the ARIA design patterns
 - **Focus management:** focus moves to the right place at the right time (for example, into a dialog when it opens)
-- **Screen reader support:** announcements, labels, and descriptions that work across screen readers
+- **Screen reader support:** announcements, labels, and descriptions
 
 ## Keyboard support by component
 
-Every component can be operated without a mouse. Here's what keyboard users can expect:
+You can operate these components without a mouse:
 
 | Component               | Keyboard behavior                                                          |
 | ----------------------- | -------------------------------------------------------------------------- |
 | **Button / IconButton** | `Space` or `Enter` to activate                                             |
 | **Input**               | Standard text input behavior                                               |
 | **Checkbox / Switch**   | `Space` to toggle                                                          |
-| **RadioGroup**          | Arrow keys to move between options, `Space` to select                      |
+| **RadioGroup**          | Arrow keys move between options and select them. `Space` selects the focused option when none is selected |
 | **Select**              | Arrow keys to navigate options, `Enter` to select, `Escape` to close       |
 | **Dialog**              | `Tab` cycles focus within the dialog (focus is trapped), `Escape` to close |
 | **Tooltip**             | Appears on focus, `Escape` to dismiss                                      |
@@ -40,20 +40,24 @@ Every component can be operated without a mouse. Here's what keyboard users can 
 
 ## Focus indicators
 
-All interactive elements display a visible focus ring when navigated to via keyboard. These focus indicators meet Web Content Accessibility Guidelines (WCAG) 2.1 AA requirements, so keyboard users always know where they are on the page.
+Interactive elements show a focus ring when you reach them with the keyboard. The ring is a CSS `outline`, so it also shows in forced-colors mode. Its default color, `color.border.focus`, has at least 3:1 contrast with the page background in every built-in theme, the minimum that Web Content Accessibility Guidelines (WCAG) 2.1 AA sets for interface elements.
 
-### Theme-specific focus styles
-
-The default theme uses a standard CSS `outline` for focus rings. Several industry themes replace this with a layered `box-shadow` ring that gives interactive elements a more sculpted look. Both approaches meet the same WCAG contrast requirements. If you create a custom theme, you can follow either pattern in your component CSS.
+To change the ring in a custom theme, see [Theming](?path=/docs/getting-started-theme-theming--docs).
 
 ## Color contrast
 
-Token values meet WCAG 2.1 AA contrast requirements:
+In every built-in theme, these token pairs meet the WCAG 2.1 AA minimums:
 
-- **Text on backgrounds:** 4.5:1 minimum contrast ratio
-- **UI elements** (borders, icons, controls): 3:1 minimum contrast ratio
+- **Text:** at least 4.5:1 for default, subtle, and placeholder text on their backgrounds, and for text on the brand color
+- **Form control borders:** at least 3:1 against the page background
 
-This applies to all built-in themes, in both light and dark variants.
+These are below the minimums:
+
+- **Disabled text**, which WCAG exempts
+- **Decorative borders** in the light themes, such as card outlines and dividers
+- **Some chart series colors** in the light themes. Keep the legend or data labels on, so that color isn't the only way to tell series apart.
+
+When you override a token, check the contrast of the new pair.
 
 ## Live regions
 
@@ -65,7 +69,7 @@ These components announce changes that appear dynamically, so screen reader user
 
 ## Meaning beyond color
 
-No status is shown by color alone:
+These components pair color with text or an icon:
 
 - **StatCard:** pairs the trend color with an icon and screen reader text, such as "Increased +12.5%". Use `trendLabel` to change the wording.
 - **Badge with `dot`:** still announces its children ("3 unread") as visually hidden text. A dot with no children is decorative.
@@ -74,7 +78,9 @@ No status is shown by color alone:
 
 ## Localizable labels
 
-Built-in control labels can be overridden for translation. Examples are `closeLabel` on `RudiDialog` and `RudiToastRegion`, and `trendLabel` on `RudiStatCard`. Components that render their own navigation landmark, such as Breadcrumb, Pagination and BottomNav, take a `label` prop. Pagination's buttons take `previousLabel`, `nextLabel` and `getPageLabel`.
+Most built-in control labels are props, so you can translate them. Examples are `closeLabel` on `RudiDialog` and `RudiToastRegion`, and `trendLabel` on `RudiStatCard`. Components that render their own navigation landmark, such as Breadcrumb, Pagination and BottomNav, take a `label` prop. Pagination's buttons take `previousLabel`, `nextLabel` and `getPageLabel`.
+
+Two labels are fixed in English: "Dismiss alert" on a dismissible `RudiAlert`, and "Remove" on a dismissible `RudiTag`.
 
 ## Progress reporting
 
@@ -84,16 +90,18 @@ Built-in control labels can be overridden for translation. Examples are `closeLa
 
 The **Icon** component supports two modes:
 
-- **Labeled:** pass a `label` prop to set `role="img"` and `aria-label`, making the icon announced by screen readers
+- **Labeled:** pass a `label` prop to set `role="img"` and `aria-label`, so screen readers announce the icon
 - **Decorative:** omit the `label` prop and the icon receives `aria-hidden="true"`, hiding it from assistive technology
 
-Use labeled icons when the icon conveys meaning on its own. Use decorative icons when accompanying visible text.
+Label an icon that conveys meaning on its own. Leave the label off when visible text beside it says the same thing.
 
 ## Testing
 
-Accessibility is verified at two levels:
+Continuous integration runs two sets of automated checks, and a violation in either one fails the build:
 
-- **Automated tests:** [vitest-axe](https://github.com/chaance/vitest-axe) runs accessibility checks on every component as part of the test suite. These catch common issues like missing labels, invalid ARIA usage, and contrast problems.
-- **Live audit in Storybook:** the Storybook a11y addon provides a real-time accessibility panel. Open any component story and check the "Accessibility" tab to see the current audit results.
+- **Story audits:** every story renders in Chromium and is checked with axe, including color contrast, in the default theme.
+- **Unit tests:** most components also run [vitest-axe](https://github.com/chaance/vitest-axe), which catches problems such as missing labels and invalid ARIA. It can't check contrast, because the test environment doesn't draw the page.
 
-Automated testing catches many issues, but it cannot catch everything. Manual testing with a keyboard and screen reader is always recommended for thorough coverage.
+To see the audit for a story, open it in Storybook and select the **Accessibility** tab.
+
+Automated checks can't find every problem. Test your own screens with a keyboard and a screen reader too.

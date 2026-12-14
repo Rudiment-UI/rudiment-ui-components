@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A page-level header: a title with an optional subtitle on the left and an actions slot on the right.',
+          'A page-level header: a title with an optional subtitle at the start and an actions slot at the end.',
       },
     },
   },
@@ -93,7 +93,7 @@ export const WithEyebrowAndMeta: Story = {
     docs: {
       description: {
         story:
-          'Use `eyebrow` for breadcrumbs above the title and `meta` for status badges beside it on detail pages. Use one `RudiPageHeader` per page: it renders the page `h1`, so use `RudiSectionHeader` for regions within it.',
+          'Use `eyebrow` for breadcrumbs above the title and `meta` for status badges below it on detail pages. Use one `RudiPageHeader` per page: it renders the page `h1`, so use `RudiSectionHeader` for regions within it.',
       },
     },
   },

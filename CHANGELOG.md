@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-14
+
 ### Added
 
 - A **Getting Started/Roadmap** docs page: ideas under consideration, such as using Baseline web platform features in place of some React Aria and custom JavaScript, and the browsers Rudiment targets. Nothing on it is a commitment.
+
+### Changed
+
+- The lists of `RudiSelect` and `RudiComboBox` are no longer cut off by a container that scrolls or clips, such as a short `RudiTable` or a dialog body. They now render in a portal at the end of `<body>`, like `RudiSearchSelect` and `RudiMenu`. A list inside a wrapper with its own `data-theme` keeps that theme and its typeface. **If you style the list through an ancestor**, such as `.my-form .rudi-select__popover`, that selector no longer matches. Use the list's own classes instead, or override the tokens. A token override on a wrapper no longer reaches the list either.
 
 ### Fixed
 
@@ -23,7 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RudiSelect` returns focus to its trigger when the list closes. Before, choosing an option or pressing `Escape` left focus on the page body, so the next `Tab` started from the top of the page. Pressing `Tab` while the list is open now keeps focus in the list instead of dropping it to the page body.
 - Closing a `RudiDialog` or `RudiDrawer` that `onSelectionChange` of a `RudiSelect` opened returns focus to the select's trigger. Before, focus dropped to the page body (WCAG 2.4.3).
 - Closing a `RudiDialog` or `RudiDrawer` that `onSelectionChange` of a `RudiComboBox` opened returns focus to the input. Before, focus dropped to the page body (WCAG 2.4.3). The list stays closed when focus returns, also with `menuTrigger="focus"`.
-- The lists of `RudiSelect` and `RudiComboBox` are no longer cut off by a container that scrolls or clips, such as a short `RudiTable` or a dialog body. They now render in a portal at the end of `<body>`, like `RudiSearchSelect` and `RudiMenu`. A list inside a wrapper with its own `data-theme` keeps that theme and its typeface. **If you style the list through an ancestor**, such as `.my-form .rudi-select__popover`, that selector no longer matches. Use the list's own classes instead, or override the tokens. A token override on a wrapper no longer reaches the list either.
 - In a selectable `RudiTable`, choosing a `RudiSelect` option with `Enter` chooses the option. Before, it selected the table row and left the value unchanged.
 - The option text of `RudiSelect` and `RudiComboBox` uses the field's text color instead of inheriting the page's. Before, it stayed black on a dark list when the page didn't set its own text color.
 - A `RudiSelect` list that is taller than the viewport scrolls. Before, the options past the edge couldn't be reached with the pointer.

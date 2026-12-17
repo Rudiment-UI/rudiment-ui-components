@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-17
+
 ### Added
 
 - `popoverClassName` on `RudiSelect`, `RudiComboBox`, `RudiSearchSelect`, `RudiMenu`, `RudiDatePicker` and `RudiDateRangePicker` styles the list in one part of a page. The list renders in `<body>`, so tokens set on a wrapper or on `className` don't reach it. Set the list's tokens on this class instead, in a stylesheet loaded after `rudiment-ui/styles`:

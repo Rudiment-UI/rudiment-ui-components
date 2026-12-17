@@ -5,6 +5,7 @@ import { useToggleState } from 'react-stately'
 import type { CheckboxGroupState } from 'react-stately'
 import { CheckboxGroupContext, CheckboxVariantContext } from './CheckboxGroupContext'
 import { cn } from '@/utils/cn'
+import type { DomRef } from '@/utils/domRef'
 import './checkbox.css'
 
 /** Props for `RudiCheckbox`. */
@@ -55,7 +56,7 @@ interface CheckboxViewProps {
   inputProps: React.InputHTMLAttributes<HTMLInputElement>
   isSelected: boolean
   isInvalid?: boolean
-  inputRef: React.RefObject<HTMLInputElement | null>
+  inputRef: DomRef<HTMLInputElement>
 }
 
 function CheckboxView({ props, inputProps, isSelected, isInvalid, inputRef }: CheckboxViewProps) {

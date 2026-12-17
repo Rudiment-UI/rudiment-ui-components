@@ -71,19 +71,21 @@
   color: var(--rudi-component-select-trigger-text);
   border: 1px solid var(--rudi-component-select-popover-border);
   border-radius: var(--rudi-component-select-popover-radius);
-  box-shadow:
-    0 4px 6px -1px rgb(0 0 0 / 0.1),
-    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  box-shadow: var(--rudi-component-select-popover-shadow);
   min-width: var(--trigger-width, 8rem);
   overflow: hidden;
 }
 
 .rudi-select__listbox {
+  box-sizing: border-box;
   list-style: none;
   margin: 0;
   padding: var(--rudi-component-select-popover-padding);
-  /* The popover is no taller than the room in the viewport, so a longer list scrolls inside it. */
+  /* React Aria writes the room in the viewport into the popover's inline max-height, which beats any
+     stylesheet rule there. The token caps the list instead, so the smaller of the two wins and a
+     longer list scrolls. */
   min-block-size: 0;
+  max-block-size: var(--rudi-component-select-popover-max-height);
   overflow-y: auto;
 }
 
@@ -104,6 +106,18 @@
 
 .rudi-select__option[data-focused='true']:not([aria-selected='true']) {
   background-color: var(--rudi-component-select-option-hover-bg);
+}
+
+/* Keyboard focus. Inset, because the list scrolls and clips at its edges. */
+.rudi-select__option[data-focus-visible] {
+  outline: 2px solid var(--rudi-component-select-trigger-focus-outline-color);
+  outline-offset: -2px;
+}
+
+/* In some themes the selected background is the ring color. */
+.rudi-select__option[data-focus-visible][aria-selected='true'] {
+  outline-color: var(--rudi-component-select-option-selected-text);
+  outline-offset: -3px;
 }
 
 .rudi-select__option[data-disabled] {

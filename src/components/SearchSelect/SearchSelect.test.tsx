@@ -192,3 +192,84 @@ describe('SearchSelect', () => {
     expect(container.querySelector('.rudi-search-select')).toHaveClass('rudi-search-select', 'mine')
   })
 })
+
+/**
+ * Fakes a running exit animation on elements that have `data-exiting`, so a React Aria popover stays
+ * mounted in its exit state until `finish` runs. jsdom has no Web Animations API.
+ */
+function holdExitAnimation() {
+  let finish!: () => void
+  const finished = new Promise<void>((resolve) => (finish = resolve))
+  const proto = HTMLElement.prototype as unknown as { getAnimations?: (this: HTMLElement) => unknown[] }
+  const original = proto.getAnimations
+  proto.getAnimations = function () {
+    return this.dataset.exiting !== undefined ? [{ finished }] : []
+  }
+  return {
+    finish: async () => {
+      finish()
+      await finished
+    },
+    restore: () => {
+      if (original) proto.getAnimations = original
+      else delete proto.getAnimations
+    },
+  }
+}
+
+describe('SearchSelect popoverClassName', () => {
+  const openPopover = async () => {
+    await userEvent.click(screen.getByRole('button', { name: /Country/ }))
+    await screen.findByRole('listbox')
+    return document.querySelector<HTMLElement>('.rudi-search-select__popover')!
+  }
+
+  it('merges popoverClassName onto the popover with its BEM class', async () => {
+    render(field({ popoverClassName: 'settings-list' }))
+    expect((await openPopover()).className).toBe('rudi-search-select__popover settings-list')
+  })
+
+  it('leaves the popover class list unchanged without popoverClassName', async () => {
+    render(field())
+    expect((await openPopover()).className).toBe('rudi-search-select__popover')
+  })
+
+  it('keeps className on the field wrapper, not the popover', async () => {
+    const { container } = render(field({ className: 'field-x', popoverClassName: 'settings-list' }))
+    const popover = await openPopover()
+    const wrapper = container.querySelector('.rudi-search-select')
+    expect(wrapper).toHaveClass('field-x')
+    expect(wrapper).not.toHaveClass('settings-list')
+    expect(popover).not.toHaveClass('field-x')
+  })
+
+  it('keeps the class on the popover while data-exiting is set', async () => {
+    const exit = holdExitAnimation()
+    try {
+      render(field({ popoverClassName: 'settings-list' }))
+      await openPopover()
+      await userEvent.keyboard('{Escape}')
+      const popover = document.querySelector('.rudi-search-select__popover')
+      expect(popover).toHaveAttribute('data-exiting')
+      expect(popover).toHaveClass('settings-list')
+      await exit.finish()
+      await vi.waitFor(() => expect(document.querySelector('.rudi-search-select__popover')).toBeNull())
+    } finally {
+      exit.restore()
+    }
+  })
+
+  it('carries a wrapper data-theme onto the portaled popover with the class', async () => {
+    render(<div data-theme="dark">{field({ popoverClassName: 'settings-list' })}</div>)
+    const popover = await openPopover()
+    expect(popover).toHaveAttribute('data-theme', 'dark')
+    expect(popover.className).toBe('rudi-search-select__popover settings-list')
+  })
+
+  it('has no axe violations with popoverClassName set', async () => {
+    const { container } = render(field({ popoverClassName: 'settings-list' }))
+    const popover = await openPopover()
+    expect(await axe(container)).toHaveNoViolations()
+    expect(await axe(popover)).toHaveNoViolations()
+  })
+})

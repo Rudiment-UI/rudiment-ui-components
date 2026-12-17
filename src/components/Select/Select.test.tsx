@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { useState } from 'react'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { RudiSelect } from './Select'
 import { RudiOption } from './Option'
 import { RudiComboBox } from '../ComboBox/ComboBox'
@@ -136,5 +138,114 @@ describe.each([
     } finally {
       document.documentElement.removeAttribute('data-theme')
     }
+  })
+})
+
+/**
+ * Fakes a running exit animation on elements that match `isExiting`, so the popover stays mounted in its
+ * exit state until `finish` runs. jsdom has no Web Animations API. Returns a cleanup function.
+ */
+function holdExitAnimation(isExiting: (el: HTMLElement) => boolean) {
+  let finish!: () => void
+  const finished = new Promise<void>((resolve) => (finish = resolve))
+  const proto = HTMLElement.prototype as unknown as { getAnimations?: (this: HTMLElement) => unknown[] }
+  const original = proto.getAnimations
+  proto.getAnimations = function () {
+    return isExiting(this) ? [{ finished }] : []
+  }
+  return {
+    finish: async () => {
+      finish()
+      await finished
+    },
+    restore: () => {
+      if (original) proto.getAnimations = original
+      else delete proto.getAnimations
+    },
+  }
+}
+
+describe('Select popoverClassName', () => {
+  const open = async () => {
+    await userEvent.click(screen.getByRole('button', { name: /Fruit/ }))
+    return document.querySelector<HTMLElement>('.rudi-select__popover')!
+  }
+
+  it('merges popoverClassName onto the popover with its BEM class', async () => {
+    render(field({ popoverClassName: 'settings-list' }))
+    expect((await open()).className).toBe('rudi-select__popover settings-list')
+  })
+
+  it('leaves the popover class list unchanged without popoverClassName', async () => {
+    render(field())
+    expect((await open()).className).toBe('rudi-select__popover')
+  })
+
+  it('keeps className on the field wrapper, not the popover', async () => {
+    const { container } = render(field({ className: 'field-x', popoverClassName: 'settings-list' }))
+    const popover = await open()
+    expect(container.firstElementChild).toHaveClass('rudi-select', 'field-x')
+    expect(container.firstElementChild).not.toHaveClass('settings-list')
+    expect(popover).not.toHaveClass('field-x')
+  })
+
+  it('keeps the class on the popover while it exits after closing', async () => {
+    const exit = holdExitAnimation((el) => el.classList.contains('rudi-select__popover'))
+    try {
+      render(field({ popoverClassName: 'settings-list' }))
+      await open()
+      await userEvent.keyboard('{Escape}')
+      // Closed, but still mounted for its exit: the render where isExiting is true.
+      expect(screen.getByRole('button', { name: /Fruit/ })).toHaveAttribute('aria-expanded', 'false')
+      expect(document.querySelector('.rudi-select__popover')).toHaveClass('settings-list')
+      await exit.finish()
+      await vi.waitFor(() => expect(document.querySelector('.rudi-select__popover')).toBeNull())
+    } finally {
+      exit.restore()
+    }
+  })
+
+  it('carries both the copied data-theme and the class', async () => {
+    render(<div data-theme="dark">{field({ popoverClassName: 'settings-list' })}</div>)
+    const popover = await open()
+    expect(popover).toHaveAttribute('data-theme', 'dark')
+    expect(popover).toHaveClass('settings-list')
+  })
+
+  it('has no axe violations with popoverClassName set', async () => {
+    const { container } = render(field({ popoverClassName: 'settings-list' }))
+    const popover = await open()
+    expect(await axe(container)).toHaveNoViolations()
+    expect(await axe(popover)).toHaveNoViolations()
+  })
+})
+
+describe('Select option focus ring', () => {
+  it('marks the focused option for its focus ring with the keyboard, not on hover', async () => {
+    const user = userEvent.setup()
+    render(field())
+    await user.tab()
+    await user.keyboard('{Enter}')
+    await user.keyboard('{ArrowDown}')
+    const active = document.activeElement as HTMLElement
+    expect(active).toHaveClass('rudi-select__option')
+    expect(active).toHaveAttribute('data-focus-visible')
+    const other = screen.getAllByRole('option').find((option) => option !== active)!
+    expect(other).not.toHaveAttribute('data-focus-visible')
+  })
+
+  it('sets no focus-visible mark when the pointer opens the list', async () => {
+    const user = userEvent.setup()
+    render(field())
+    await user.click(screen.getByRole('button', { name: /Fruit/ }))
+    for (const option of screen.getAllByRole('option')) expect(option).not.toHaveAttribute('data-focus-visible')
+  })
+
+  // The list scrolls and clips at its edges, so the ring is drawn inside the option, from a token.
+  it('draws an inset ring from the focus token', () => {
+    const css = readFileSync(resolve(__dirname, 'select.css'), 'utf8')
+    const ring = css.match(/\.rudi-select__option\[data-focus-visible\]\s*\{([^}]*)\}/)?.[1]
+    expect(ring).toMatch(/outline:\s*2px solid var\(--rudi-component-select-trigger-focus-outline-color\);/)
+    expect(ring).toMatch(/outline-offset:\s*-2px;/)
   })
 })

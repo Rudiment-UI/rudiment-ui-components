@@ -61,6 +61,7 @@
   --rudi-component-input-padding-y: 0.375rem;
   --rudi-component-input-height-lg: 2.75rem;
   --rudi-component-input-height-xl: 3.5rem;
+  --rudi-component-select-popover-max-height: 16rem;
   --rudi-component-search-select-popover-max-height: 20rem;
   --rudi-component-search-select-check-size: 1rem;
   --rudi-component-file-upload-border-style: dashed;
@@ -174,7 +175,6 @@
   --rudi-component-empty-state-illustration-width-md: 10rem;
   --rudi-component-empty-state-description-max-width: 28rem;
   --rudi-component-empty-state-inline-icon-size: 1.25rem;
-  --rudi-component-combo-box-popover-max-height: 16rem;
   --rudi-component-toast-width: 24rem;
   --rudi-component-toast-action-min-size: 1.5rem;
   --rudi-component-toast-region-z: 70;
@@ -289,6 +289,7 @@
   --rudi-component-select-trigger-line-height: var(--rudi-font-line-height-normal);
   --rudi-component-select-popover-radius: var(--rudi-radius-md);
   --rudi-component-select-popover-padding: var(--rudi-spacing-1);
+  --rudi-component-select-popover-shadow: var(--rudi-component-menu-popover-shadow);
   --rudi-component-select-option-padding-y: var(--rudi-component-input-padding-y);
   --rudi-component-select-option-radius: var(--rudi-radius-sm);
   --rudi-component-select-option-font-size: var(--rudi-font-size-sm);
@@ -634,6 +635,7 @@
   --rudi-component-combo-box-height: var(--rudi-component-input-height);
   --rudi-component-combo-box-button-padding-x: var(--rudi-spacing-2);
   --rudi-component-combo-box-popover-shadow: var(--rudi-component-menu-popover-shadow);
+  --rudi-component-combo-box-popover-max-height: var(--rudi-component-select-popover-max-height);
   --rudi-component-toast-radius: var(--rudi-radius-md);
   --rudi-component-toast-gap: var(--rudi-spacing-3);
   --rudi-component-toast-shadow: var(--rudi-component-menu-popover-shadow);

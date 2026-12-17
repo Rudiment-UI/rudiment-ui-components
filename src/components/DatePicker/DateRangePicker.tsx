@@ -5,11 +5,11 @@ import {
   DateSegment,
   Dialog,
   Group,
-  Popover,
   RangeCalendar,
 } from 'react-aria-components'
 import type { CalendarDate, DateValue } from '@internationalized/date'
 import { cn } from '@/utils/cn'
+import { ThemedPopover } from '@/utils/ThemedPopover'
 import {
   adaptIsDateUnavailable,
   formatDateValue,
@@ -80,8 +80,21 @@ export interface RudiDateRangePickerProps {
   startName?: string
   /** Form field name for the end date (submits `YYYY-MM-DD`). */
   endName?: string
-  /** Extra class names for the wrapper element, merged with the component's own classes. */
+  /**
+   * Extra class names for the wrapper element, merged with the component's own classes.
+   * The calendar renders in `<body>`, outside this element. To style it, use `popoverClassName`.
+   */
   className?: string
+  /**
+   * Extra class names for the calendar's popover, merged with `rudi-date-picker__popover`. The calendar renders
+   * in `<body>`, so tokens set on a wrapper don't reach it. Set `--rudi-component-date-picker-*` tokens on this
+   * class instead, in a stylesheet loaded after `rudiment-ui/styles`.
+   *
+   * @example
+   * // .settings-calendar { --rudi-component-date-picker-popover-bg: #f4f4f5; }
+   * <RudiDateRangePicker label="Stay" popoverClassName="settings-calendar" />
+   */
+  popoverClassName?: string
 }
 
 function parseRange(
@@ -121,6 +134,7 @@ export const RudiDateRangePicker = React.forwardRef<
     startName,
     endName,
     className,
+    popoverClassName,
   },
   ref,
 ) {
@@ -200,14 +214,17 @@ export const RudiDateRangePicker = React.forwardRef<
             errorMessage={errorMessage}
             isInvalid={isInvalid}
           />
-          <Popover className="rudi-date-picker__popover" placement="bottom start">
+          <ThemedPopover
+            className={cn('rudi-date-picker__popover', popoverClassName)}
+            placement="bottom start"
+          >
             <Dialog className="rudi-date-picker__dialog">
               <RangeCalendar className="rudi-date-picker__calendar rudi-date-picker__calendar--range">
                 <RudiCalendarHeader />
                 <RudiCalendarMonth />
               </RangeCalendar>
             </Dialog>
-          </Popover>
+          </ThemedPopover>
         </>
       )}
     </DateRangePicker>

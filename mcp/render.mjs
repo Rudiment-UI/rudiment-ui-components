@@ -24,12 +24,37 @@ function propTable(props) {
   return ['| Prop | Type | Default | Description |', '| --- | --- | --- | --- |', ...rows].join('\n')
 }
 
+/** Splits a component's tokens by the group prefix they belong to (longest prefix wins). */
+export function tokenGroups(c) {
+  const prefixes = [...(c.tokenPrefixes ?? [])].sort((a, b) => b.length - a.length)
+  const groups = new Map((c.tokenPrefixes ?? []).map((p) => [p, []]))
+  for (const t of c.tokens ?? []) {
+    const prefix = prefixes.find((p) => t.name.startsWith(p))
+    if (prefix) groups.get(prefix).push(t)
+  }
+  return [...groups].map(([prefix, tokens]) => ({ prefix, tokens }))
+}
+
+/** One line per token group, names only: "Tokens (--rudi-component-button-*): gap, radius, …". */
+export function tokenLines(c) {
+  return tokenGroups(c)
+    .map(({ prefix, tokens }) => `Tokens (${prefix}*): ${tokens.map((t) => t.name.slice(prefix.length)).join(', ')}`)
+    .join('\n')
+}
+
+/** Token rows as a Markdown table: name, default as written in tokens.css, themes that change it. */
+export function tokenTable(tokens) {
+  const rows = tokens.map((t) => `| \`${t.name}\` | \`${cell(t.default)}\` | ${t.themes.join(', ')} |`)
+  return ['| Token | Default | Differs in themes |', '| --- | --- | --- |', ...rows].join('\n')
+}
+
 /**
  * One component (and its compound parts) as Markdown.
  * `inheritedDetail: true` lists inherited React Aria props with types and summaries
- * instead of names only.
+ * instead of names only. `tokens: 'table'` lists the component's tokens with their
+ * defaults and themes; the default `'line'` gives their names on one line per group.
  */
-export function componentMarkdown(c, { depth = 3, inheritedDetail = false } = {}) {
+export function componentMarkdown(c, { depth = 3, inheritedDetail = false, tokens = 'line' } = {}) {
   const h = '#'.repeat(depth)
   const out = [`${h} ${c.name}`, '']
   if (c.reexportedFrom) out.push(`Re-exported unchanged from \`${c.reexportedFrom}\`.`, '')
@@ -59,6 +84,16 @@ export function componentMarkdown(c, { depth = 3, inheritedDetail = false } = {}
   if (c.ariaGlobals) extras.push(`Also accepts React Aria's global DOM props (\`${c.ariaGlobals.join('`, `')}\`).`)
   if (c.domAttributes?.length) extras.push(`Spreads remaining props onto the DOM element (\`${c.domAttributes.join('`, `')}\`).`)
   if (extras.length) out.push(extras.join(' '), '')
+  if (c.tokens?.length) {
+    if (tokens === 'table')
+      out.push(
+        `Tokens (${c.tokens.length}). Override them on the component's \`className\` or a wrapper element. A part that renders in \`<body>\` is outside any wrapper: for the list of a Select, ComboBox, SearchSelect, Menu or date picker, use its \`popoverClassName\`, and for a dialog, popover or toast, use \`:root, [data-theme]\`, after \`rudiment-ui/styles\`. A \`:root\` override loses inside a \`[data-theme]\` element, because every theme redeclares them. "Differs in themes" lists the themes where a token resolves to another value.`,
+        '',
+        tokenTable(c.tokens),
+        '',
+      )
+    else out.push(tokenLines(c), '')
+  }
   for (const part of c.parts ?? []) out.push(componentMarkdown(part, { depth: depth + 1, inheritedDetail }))
   return out.join('\n')
 }

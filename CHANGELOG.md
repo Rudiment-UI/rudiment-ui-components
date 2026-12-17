@@ -7,6 +7,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `popoverClassName` on `RudiSelect`, `RudiComboBox`, `RudiSearchSelect`, `RudiMenu`, `RudiDatePicker` and `RudiDateRangePicker` styles the list in one part of a page. The list renders in `<body>`, so tokens set on a wrapper or on `className` don't reach it. Set the list's tokens on this class instead, in a stylesheet loaded after `rudiment-ui/styles`:
+
+  ```css
+  .settings-list {
+    --rudi-component-select-popover-bg: #f4f4f5;
+    --rudi-component-select-popover-radius: 0;
+  }
+  ```
+
+  The class is merged onto the popover and stays on it until the list unmounts, through its closing animation. A submenu doesn't inherit it: give the submenu's `RudiMenu` its own.
+- Two `RudiSelect` tokens: `--rudi-component-select-popover-max-height` (`16rem`) and `--rudi-component-select-popover-shadow`, which follows the menu popover shadow. `--rudi-component-combo-box-popover-max-height` now points to the Select token, so overriding the Select one caps both lists.
+- The agent docs name the tokens that style each component, so a coding agent can restyle a component through its tokens instead of guessing names or overriding `.rudi-*` classes. The names come from `tokens/components.json` at build time.
+  - `llms-full.txt` adds one line under each component, such as `Tokens (--rudi-component-button-*): gap, font-weight, radius, …`. The build fails if these lines add more than 30,000 bytes.
+  - Each component in `components.json` has a `tokens` array of `{ name, default, themes }`, where `default` is the value as written in `tokens.css` and `themes` lists the themes where the token resolves to a different value. `tokenPrefixes` lists the token groups it reads.
+  - The MCP server's `get_component` ends with a token table, and a new `get_tokens` tool takes a `component`, a `query` (such as `"dialog width"`), or both, and returns at most 60 rows.
+  - `llms.txt` says to restyle one component through its own tokens, set on its `className` or a wrapper, and to set `--rudi-color-text-on-brand` whenever you change `--rudi-color-brand-primary`. For a part that renders in `<body>`, it points to `popoverClassName` for the select, menu and date picker lists, and to `:root, [data-theme]` for dialogs, popovers and toasts. The MCP token headers say the same.
+
+  | File | Before | After |
+  | --- | --- | --- |
+  | `llms-full.txt` | 227,860 bytes | 236,368 bytes (+8,508) |
+  | `components.json` | 430,390 bytes | 739,473 bytes (+309,083) |
+  | `llms.txt` | 19,905 bytes | 20,775 bytes (+870) |
+
+  In `llms-full.txt`, the token lines add 21,696 bytes and the shorter `useLoadingButton` signature (see Fixed) saves 16,807. The other 3,619 bytes are prose.
+
+### Changed
+
+- Rudiment UI supports React 18. The `react` and `react-dom` peer range is now `^18.2.0 || ^19.0.0`, up from `^19.0.0`, so npm no longer reports a peer conflict in a React 18 app. In TypeScript, you need `@types/react` 18.2.6 or later, the first version that exports `JSX` from `react/jsx-runtime`. Use 18.3 if you can: with `skipLibCheck: false`, some third-party types in the dependency tree fail on 18.2. A CI job runs the type check and every test on React 18, so a change that needs React 19 fails before it ships.
+- A `RudiSelect` list with more than about seven options now scrolls at 16rem (256px), the new `--rudi-component-select-popover-max-height`. Before, it grew to the height of the viewport. To keep a taller list, override the token.
+- The size budget for all library JS rises from 80 kB to 81 kB gzipped, to fit `popoverClassName` and the popover, menu, and tooltip fixes in this release. The per-import budgets don't change.
+
+  | Check | Before | After |
+  | --- | --- | --- |
+  | Library JS, all modules (budget) | 80 kB | 81 kB |
+  | Library JS, all modules (measured) | 79.45 kB | 80.05 kB |
+  | `import *` (everything) | 345.15 kB | 345.36 kB |
+
+### Fixed
+
+- `useLoadingButton` compiles against `@types/react` 18. Its `buttonProps` is now typed `ButtonHTMLAttributes<HTMLButtonElement>`, from your own React types.
+- `RudiTooltipTrigger` keeps a `ref` you put on its trigger. Before, the tooltip replaced it, so it stayed `null`. The trigger no longer has to accept a ref, so a function component without `forwardRef` works as a trigger, and React 18 no longer logs "Function components cannot be given refs". It still has to pass `aria-describedby` on to its focusable element.
+- `RudiTooltipTrigger` keeps an `aria-describedby` you set on its trigger, such as the id of a hint or an error message, and adds the tooltip's id after it. Before, the tooltip replaced it while open and removed it while closed, so screen readers lost that description (WCAG 1.3.1, 4.1.2).
+- Overriding `--rudi-component-combo-box-popover-max-height` or `--rudi-component-search-select-popover-max-height` had no effect. React Aria writes the room left in the viewport into the popover's inline `max-height`, which beat the token. The list now stops at the token or the viewport, whichever is smaller. The `RudiSearchSelect` list was 448px tall instead of its 20rem (320px).
+- The `RudiSelect` popover kept the light shadow in the dark themes. It now changes with the theme, as the ComboBox and SearchSelect popovers do.
+- A `data-theme` on a wrapper now reaches the `RudiSearchSelect`, `RudiMenu` (submenus included), `RudiDatePicker` and `RudiDateRangePicker` popovers, in the field's font, as it already did for `RudiSelect` and `RudiComboBox`. `RudiDialog`, `RudiDrawer` and `RudiPopover` still need the theme on `<html>`.
+- In a long `RudiComboBox` list, keyboard focus could move to an option that wasn't visible. The list now scrolls to keep it in view.
+- A `RudiMenu` taller than its popover was clipped with no scrolling, so items past the edge couldn't be reached by keyboard or mouse. The items now scroll, and a `header` stays in place above them (WCAG 2.4.11, 1.4.10).
+- `RudiSelect` options show a keyboard focus ring, drawn inside the option so the edge of the scrolling list doesn't clip it. Before, focus showed only as a background color, and not at all on the selected option.
+
 ## [0.16.0] - 2026-12-14
 
 ### Added

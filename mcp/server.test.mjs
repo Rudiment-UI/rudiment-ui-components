@@ -67,9 +67,9 @@ describe('rudiment-ui MCP server', () => {
     expect(result.protocolVersion).not.toBe('1999-01-01')
   })
 
-  it('lists four read-only tools with input schemas', async () => {
+  it('lists five read-only tools with input schemas', async () => {
     const { result } = await request('tools/list')
-    expect(result.tools.map((t) => t.name)).toEqual(['get_conventions', 'list_components', 'get_component', 'search'])
+    expect(result.tools.map((t) => t.name)).toEqual(['get_conventions', 'list_components', 'get_component', 'get_tokens', 'search'])
     for (const tool of result.tools) {
       expect(tool.inputSchema.type).toBe('object')
       expect(tool.annotations.readOnlyHint).toBe(true)
@@ -117,6 +117,56 @@ describe('rudiment-ui MCP server', () => {
     const result = await call('get_component', { name: 'Buton' })
     expect(result.isError).toBe(true)
     expect(result.content[0].text).toMatch(/Did you mean: RudiButton/)
+  })
+
+  it('get_component lists the component tokens with defaults and themes', async () => {
+    const text = (await call('get_component', { name: 'Button' })).content[0].text
+    expect(text).toMatch(/\| Token \| Default \| Differs in themes \|/)
+    expect(text).toMatch(/\| `--rudi-component-button-primary-bg` \| `var\(--rudi-color-brand-primary\)` \| [^|]*\bdark\b/)
+    expect(text).not.toMatch(/--rudi-component-icon-button-/)
+    const part = (await call('get_component', { name: 'card.header' })).content[0].text
+    expect(part).toMatch(/get_tokens with component "RudiCard"/)
+  })
+
+  it('get_tokens returns one component\'s tokens', async () => {
+    const result = await call('get_tokens', { component: 'Button' })
+    const text = result.content[0].text
+    expect(result.isError).toBeUndefined()
+    expect(text).toMatch(/^40 tokens for RudiButton\./)
+    expect(text).toMatch(/`--rudi-component-button-radius`/)
+    expect(text).not.toMatch(/icon-button/)
+  })
+
+  it('get_tokens finds a token by keyword without the component prefix', async () => {
+    const text = (await call('get_tokens', { query: 'dialog width' })).content[0].text
+    expect(text).toMatch(/`--rudi-component-dialog-max-width-md` \| `32rem`/)
+    expect(text).toMatch(/Used by: RudiDialog/)
+  })
+
+  it('get_tokens combines component and query, and a part resolves to its parent', async () => {
+    const text = (await call('get_tokens', { component: 'card.header', query: 'padding' })).content[0].text
+    expect(text).toMatch(/for RudiCard matching "padding"/)
+    expect(text).not.toMatch(/--rudi-component-(?!card-)/)
+  })
+
+  it('get_tokens caps a broad query at 60 rows and asks for a narrower one', async () => {
+    const text = (await call('get_tokens', { query: 'color' })).content[0].text
+    expect(text).toMatch(/showing the first 60\. Narrow your query/)
+    expect(text.match(/^\| `--rudi-/gm)).toHaveLength(60)
+  })
+
+  it('get_tokens with no arguments lists the components that have tokens', async () => {
+    const text = (await call('get_tokens')).content[0].text
+    expect(text).toMatch(/- `RudiButton` \(40\): `--rudi-component-button-\*`/)
+    expect(text).toMatch(/- `RudiStack` \(\d+\): `--rudi-layout-stack-\*`/)
+  })
+
+  it('get_tokens reports unknown components and empty matches', async () => {
+    const unknown = await call('get_tokens', { component: 'Buton' })
+    expect(unknown.isError).toBe(true)
+    expect(unknown.content[0].text).toMatch(/Did you mean: RudiButton/)
+    expect((await call('get_tokens', { query: 'zzz-nope' })).content[0].text).toMatch(/^No tokens matching/)
+    expect((await call('get_tokens', { component: 'RudiRouterProvider' })).content[0].text).toMatch(/has no tokens of its own/)
   })
 
   it('search finds props by behaviour', async () => {

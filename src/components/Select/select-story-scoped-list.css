@@ -1,0 +1,10 @@
+/* Story-only. An app stylesheet, loaded after rudiment-ui/styles, that styles one Select's list. */
+.settings-list {
+  /* Raised surface tinted toward the text color, so the list stands apart from the default one in every theme. */
+  --rudi-component-select-popover-bg: color-mix(
+    in srgb,
+    var(--rudi-color-background-surface-raised),
+    var(--rudi-color-text-default) 6%
+  );
+  --rudi-component-select-popover-radius: 0;
+}

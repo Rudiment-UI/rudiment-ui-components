@@ -1,6 +1,9 @@
 .rudi-menu__popover {
   position: absolute;
   z-index: var(--rudi-z-popover);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   background-color: var(--rudi-component-menu-popover-bg);
   border: 1px solid var(--rudi-component-menu-popover-border);
   border-radius: var(--rudi-component-menu-popover-radius);
@@ -14,6 +17,11 @@
   margin: 0;
   padding: var(--rudi-component-menu-popover-padding);
   outline: none;
+  box-sizing: border-box;
+  /* React Aria writes the room in the viewport into the popover's inline max-height. The popover
+     clips, so the list is the scroller: a long menu scrolls and keyboard focus stays in view. */
+  min-block-size: 0;
+  overflow-y: auto;
 }
 
 .rudi-menu__item {
@@ -152,4 +160,6 @@
   line-height: var(--rudi-component-menu-item-line-height);
   color: var(--rudi-component-menu-header-color);
   overflow-wrap: anywhere;
+  /* Stays whole above the scrolling list. */
+  flex-shrink: 0;
 }

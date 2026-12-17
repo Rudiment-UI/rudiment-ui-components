@@ -93,7 +93,6 @@
   display: flex;
   flex-direction: column;
   min-inline-size: var(--trigger-width, 12rem);
-  max-block-size: min(var(--rudi-component-search-select-popover-max-height), var(--popover-available-height, 100vh));
   background-color: var(--rudi-component-search-select-popover-bg);
   color: var(--rudi-component-search-select-trigger-text);
   border: 1px solid var(--rudi-component-search-select-popover-border);
@@ -101,6 +100,16 @@
   box-shadow: var(--rudi-component-search-select-popover-shadow);
   font-size: var(--rudi-component-search-select-option-font-size);
   overflow: hidden;
+}
+
+/* React Aria writes the room in the viewport into the popover's inline max-height, which beats any
+   stylesheet rule there. The panel holds the token, so the smaller of the two wins. */
+.rudi-search-select__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  max-block-size: var(--rudi-component-search-select-popover-max-height);
 }
 
 .rudi-search-select__search {

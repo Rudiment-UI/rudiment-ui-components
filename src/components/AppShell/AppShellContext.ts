@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type React from 'react'
+import type { DomRef } from '@/utils/domRef'
 
 export type SidebarMode = 'full' | 'rail' | 'hidden'
 
@@ -13,7 +13,7 @@ export interface AppShellContextValue {
   hasDrawer: boolean
   sidebarId: string
   mainId: string
-  menuButtonRef: React.RefObject<HTMLSpanElement | null>
+  menuButtonRef: DomRef<HTMLSpanElement>
 }
 
 /** Null outside `RudiAppShell`. In its own file so `RudiBottomNav` can read it without importing the shell. */

@@ -6,7 +6,6 @@ import {
   Input,
   Label,
   ListBox,
-  Popover,
   SearchField,
   Select,
   SelectStateContext,
@@ -16,6 +15,7 @@ import {
 import { VisuallyHidden, useFilter } from 'react-aria'
 import type { Key } from 'react-aria'
 import { cn } from '@/utils/cn'
+import { ThemedPopover } from '@/utils/ThemedPopover'
 import { RudiIcon } from '@/components/Icon/Icon'
 import '../Input/field-label.css'
 import './search-select.css'
@@ -78,8 +78,21 @@ export interface RudiSearchSelectProps {
   isRequired?: boolean
   /** Disables the field. */
   isDisabled?: boolean
-  /** Extra class names for the wrapper element, merged with the component's own classes. */
+  /**
+   * Extra class names for the wrapper element, merged with the component's own classes.
+   * The panel renders in `<body>`, outside this element. To style it, use `popoverClassName`.
+   */
   className?: string
+  /**
+   * Extra class names for the panel's popover, merged with `rudi-search-select__popover`. The panel renders in
+   * `<body>`, so tokens set on a wrapper don't reach it. Set `--rudi-component-search-select-popover-*` tokens on
+   * this class instead, in a stylesheet loaded after `rudiment-ui/styles`.
+   *
+   * @example
+   * // .settings-list { --rudi-component-search-select-popover-bg: #f4f4f5; }
+   * <RudiSearchSelect label="Country" popoverClassName="settings-list">…</RudiSearchSelect>
+   */
+  popoverClassName?: string
 }
 
 /** Escape closes the whole panel at once; the search field would otherwise clear its text first. */
@@ -139,6 +152,7 @@ export function RudiSearchSelect({
   isRequired,
   isDisabled,
   className,
+  popoverClassName,
 }: RudiSearchSelectProps) {
   const { contains } = useFilter({ sensitivity: 'base' })
   const isInvalid = !!errorMessage
@@ -193,17 +207,25 @@ export function RudiSearchSelect({
           {errorMessage}
         </Text>
       )}
-      <Popover placement="bottom start" offset={4} className="rudi-search-select__popover">
-        <Autocomplete filter={(textValue, input) => contains(textValue, input)}>
-          <SearchInput searchLabel={searchLabel} searchPlaceholder={searchPlaceholder} />
-          <ListBox
-            className="rudi-search-select__listbox"
-            renderEmptyState={() => <p className="rudi-search-select__empty">{emptyMessage}</p>}
-          >
-            {children}
-          </ListBox>
-        </Autocomplete>
-      </Popover>
+      <ThemedPopover
+        placement="bottom start"
+        offset={4}
+        className={cn('rudi-search-select__popover', popoverClassName)}
+      >
+        {/* The popover's inline max-height holds the room in the viewport. The panel holds the token, so
+            the smaller of the two wins. */}
+        <div className="rudi-search-select__panel">
+          <Autocomplete filter={(textValue, input) => contains(textValue, input)}>
+            <SearchInput searchLabel={searchLabel} searchPlaceholder={searchPlaceholder} />
+            <ListBox
+              className="rudi-search-select__listbox"
+              renderEmptyState={() => <p className="rudi-search-select__empty">{emptyMessage}</p>}
+            >
+              {children}
+            </ListBox>
+          </Autocomplete>
+        </div>
+      </ThemedPopover>
     </Select>
   )
 }

@@ -62,10 +62,62 @@ jobs:
           path: release
           if-no-files-found: error
 
+  # The peer range includes React 18. This job swaps React 18 in over the lockfile and runs the
+  # type check and both test projects, so code that needs React 19 fails here. The token,
+  # size and release steps stay in `check`: they don't depend on the React version.
+  react-18:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # Builds dist/ with the lockfile's React 19 types, the same .d.ts files that get published.
+      - run: npm ci
+
+      # --legacy-peer-deps: without it, npm re-resolves every package that peers on react
+      # (all of React Aria) to the newest version in range, so this job would test different
+      # dependencies than `check`.
+      - name: Install React 18 over the lockfile
+        run: npm install --no-save --legacy-peer-deps react@18 react-dom@18 @types/react@18 @types/react-dom@18
+
+      - name: Only React 18 and its dependencies differ from the lockfile
+        run: |
+          git diff --exit-code -- package.json package-lock.json
+          node -e '
+            const locked = require("./package-lock.json").packages
+            const installed = require("./node_modules/.package-lock.json").packages
+            const allowed = ["react", "react-dom", "scheduler", "@types/react", "@types/react-dom", "@types/prop-types", "loose-envify", "js-tokens"]
+            const drift = Object.keys(installed).filter((path) => installed[path].version !== locked[path]?.version)
+              .filter((path) => !allowed.includes(path.replace(/^node_modules\//, "")))
+            if (drift.length) { console.error("Differs from the lockfile:", drift); process.exit(1) }
+            console.log("Installed:", ["react", "react-dom", "@types/react", "@types/react-dom"].map((p) => `${p}@${require(`${p}/package.json`).version}`).join(" "))
+          '
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      # A consumer file compiled against the built dist/*.d.ts with @types/react 18.
+      - name: Consumer type check
+        run: npx tsc -p scripts/consumer-types
+
+      - name: Install Chromium for the storybook tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Unit tests
+        run: npx vitest run --project unit
+
+      - name: Storybook tests (every story in Chromium, with a11y checks)
+        run: npx vitest run --project storybook
+
   # Tags and releases every new package.json version that reaches main. Pushes that
-  # don't change the version find the release already there and do nothing.
+  # don't change the version find the release already there and do nothing. It waits for
+  # react-18 too: a version that fails on React 18 breaks the peer range it publishes.
   release:
-    needs: check
+    needs: [check, react-18]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
-import { lazy, Suspense } from 'react'
+import { createRef, lazy, Suspense, version as reactVersion } from 'react'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { RudiTooltip, RudiTooltipTrigger } from './Tooltip'
@@ -95,8 +95,10 @@ describe('TooltipTrigger', () => {
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
   })
 
-  // The lazy reference that a Server Component sends for a client child, as in `next dev`.
-  it('accepts children that arrive as lazy references', async () => {
+  // The lazy reference that a Server Component sends for a client child, as in `next dev`. Only React
+  // 19 sends these (Next's App Router bundles its own React 19), and only React 19's
+  // Children.toArray unwraps them, so the case can't arise on React 18.
+  it.skipIf(Number(reactVersion.split('.')[0]) < 19)('accepts children that arrive as lazy references', async () => {
     const asLazy = (element: React.ReactElement) =>
       lazy(() => Promise.resolve({ default: element as never })) as unknown as React.ReactElement
     const user = userEvent.setup()
@@ -113,6 +115,36 @@ describe('TooltipTrigger', () => {
     })
     await user.tab()
     expect(screen.getByRole('button', { name: 'Save' })).toHaveAccessibleDescription('Saves the draft')
+  })
+
+  it('keeps a ref the consumer put on the trigger', () => {
+    const ref = createRef<HTMLButtonElement>()
+    render(
+      <RudiTooltipTrigger>
+        <RudiButton ref={ref}>Save</RudiButton>
+        <RudiTooltip>Saves the draft</RudiTooltip>
+      </RudiTooltipTrigger>,
+    )
+    expect(ref.current).toBe(screen.getByRole('button'))
+  })
+
+  // React 18 warns when a function component without forwardRef is given a ref.
+  it('accepts a trigger that does not take a ref, without a warning', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    function PlainTrigger(props: { 'aria-describedby'?: string }) {
+      return <button type="button" {...props}>Save</button>
+    }
+    const user = userEvent.setup()
+    render(
+      <RudiTooltipTrigger delay={0}>
+        <PlainTrigger />
+        <RudiTooltip>Saves the draft</RudiTooltip>
+      </RudiTooltipTrigger>,
+    )
+    await user.tab()
+    expect(screen.getByRole('button')).toHaveAccessibleDescription('Saves the draft')
+    expect(consoleError).not.toHaveBeenCalled()
+    consoleError.mockRestore()
   })
 
   it('stays open on focus while the pointer passes over or another key is pressed, until blur', async () => {

@@ -4,7 +4,10 @@ import type { Key } from 'react-aria'
 import { RudiSelect, type RudiSelectProps } from './Select'
 import { RudiOption } from './Option'
 import { RudiStack } from '@/layouts/Stack/Stack'
+import { RudiGrid } from '@/layouts/Grid/Grid'
 import { RudiText } from '@/typography/Text/Text'
+import scopedListCss from './select-story-scoped-list.css?raw'
+import './select-story-scoped-list.css'
 
 interface SelectItem {
   id: string
@@ -79,6 +82,10 @@ const meta: Meta<SelectStoryArgs> = {
       table: { category: 'Content' },
     },
     className: {
+      control: 'text',
+      table: { category: 'Appearance' },
+    },
+    popoverClassName: {
       control: 'text',
       table: { category: 'Appearance' },
     },
@@ -277,4 +284,34 @@ export const LabelBesideTheSelect: Story = {
     },
   },
   args: { label: 'Sort by', items: sortOrders, labelPosition: 'start', defaultSelectedKey: 'newest', description: undefined },
+}
+
+export const StylingTheListInOneArea: Story = {
+  name: 'Styling the list in one area',
+  parameters: {
+    docs: {
+      description: {
+        story: `The list renders in \`<body>\`, so tokens you set on a wrapper or through \`className\` don't reach it. Put a class on the list with \`popoverClassName\` and set the \`--rudi-component-select-popover-*\` tokens on that class, in a stylesheet loaded after \`rudiment-ui/styles\`. Open both selects: only the second list changes.
+
+\`\`\`css
+${scopedListCss.replace(/^\/\*.*\*\/\n/, '').trim()}
+\`\`\``,
+      },
+    },
+  },
+  render: () => (
+    <RudiGrid minCellWidth="9rem" space="group">
+      <RudiSelect label="Default list" items={colors} placeholder="Choose a color">
+        {(item) => <RudiOption key={item.id}>{item.label}</RudiOption>}
+      </RudiSelect>
+      <RudiSelect
+        label="Settings list"
+        items={colors}
+        placeholder="Choose a color"
+        popoverClassName="settings-list"
+      >
+        {(item) => <RudiOption key={item.id}>{item.label}</RudiOption>}
+      </RudiSelect>
+    </RudiGrid>
+  ),
 }

@@ -305,3 +305,97 @@ describe('RudiDateRangePicker', () => {
     expect(screen.getByRole('group', { name: 'Stay' })).toHaveAttribute('data-readonly')
   })
 })
+
+/**
+ * Fakes a running exit animation on elements that have `data-exiting`, so a React Aria popover stays
+ * mounted in its exit state until `finish` runs. jsdom has no Web Animations API.
+ */
+function holdExitAnimation() {
+  let finish!: () => void
+  const finished = new Promise<void>((resolve) => (finish = resolve))
+  const proto = HTMLElement.prototype as unknown as { getAnimations?: (this: HTMLElement) => unknown[] }
+  const original = proto.getAnimations
+  proto.getAnimations = function () {
+    return this.dataset.exiting !== undefined ? [{ finished }] : []
+  }
+  return {
+    finish: async () => {
+      finish()
+      await finished
+    },
+    restore: () => {
+      if (original) proto.getAnimations = original
+      else delete proto.getAnimations
+    },
+  }
+}
+
+describe.each([
+  ['RudiDatePicker', RudiDatePicker],
+  ['RudiDateRangePicker', RudiDateRangePicker],
+] as const)('%s popoverClassName', (_, Picker) => {
+  const open = async () => {
+    await userEvent.click(screen.getByRole('button', { name: /calendar/i }))
+    await screen.findByRole('dialog')
+    return document.querySelector<HTMLElement>('.rudi-date-picker__popover')!
+  }
+
+  it('merges popoverClassName onto the popover with its BEM class', async () => {
+    render(<Picker label="Pickup date" popoverClassName="settings-calendar" />)
+    expect((await open()).className).toBe('rudi-date-picker__popover settings-calendar')
+  })
+
+  it('leaves the popover class list unchanged without popoverClassName', async () => {
+    render(<Picker label="Pickup date" />)
+    expect((await open()).className).toBe('rudi-date-picker__popover')
+  })
+
+  it('keeps className on the field wrapper, not the popover', async () => {
+    const { container } = render(
+      <Picker label="Pickup date" className="field-x" popoverClassName="settings-calendar" />,
+    )
+    const popover = await open()
+    const wrapper = container.querySelector('.rudi-date-picker')
+    expect(wrapper).toHaveClass('field-x')
+    expect(wrapper).not.toHaveClass('settings-calendar')
+    expect(popover).not.toHaveClass('field-x')
+  })
+
+  it('keeps the class on the popover while data-exiting is set', async () => {
+    const exit = holdExitAnimation()
+    try {
+      render(<Picker label="Pickup date" popoverClassName="settings-calendar" />)
+      await open()
+      await userEvent.keyboard('{Escape}')
+      const popover = document.querySelector('.rudi-date-picker__popover')
+      expect(popover).toHaveAttribute('data-exiting')
+      expect(popover).toHaveClass('settings-calendar')
+      await exit.finish()
+      await vi.waitFor(() => expect(document.querySelector('.rudi-date-picker__popover')).toBeNull())
+    } finally {
+      exit.restore()
+    }
+  })
+
+  it('carries a wrapper data-theme onto the portaled popover with the class', async () => {
+    render(
+      <div data-theme="dark">
+        <Picker label="Pickup date" popoverClassName="settings-calendar" />
+      </div>,
+    )
+    const popover = await open()
+    expect(popover).toHaveAttribute('data-theme', 'dark')
+    expect(popover.className).toBe('rudi-date-picker__popover settings-calendar')
+  })
+
+  it('adds no data-theme without a themed wrapper', async () => {
+    render(<Picker label="Pickup date" />)
+    expect(await open()).not.toHaveAttribute('data-theme')
+  })
+
+  it('has no axe violations with popoverClassName set', async () => {
+    const { baseElement } = render(<Picker label="Pickup date" popoverClassName="settings-calendar" />)
+    await open()
+    expect(await axe(baseElement)).toHaveNoViolations()
+  })
+})

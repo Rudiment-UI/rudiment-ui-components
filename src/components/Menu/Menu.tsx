@@ -2,9 +2,9 @@ import { useId } from 'react'
 import {
   Menu as AriaMenu,
   type MenuProps as AriaMenuProps,
-  Popover,
 } from 'react-aria-components'
 import { cn } from '@/utils/cn'
+import { ThemedPopover } from '@/utils/ThemedPopover'
 import './menu.css'
 
 /** Props for `RudiMenu`. Inherits the collection, selection and `onAction` props of React Aria's `Menu`. */
@@ -16,8 +16,22 @@ export interface RudiMenuProps<T extends object> extends AriaMenuProps<T> {
    * controls in it. Use a `RudiMenuItem` for anything the user can act on.
    */
   header?: React.ReactNode
-  /** Class merged onto the menu list element, not the popover. */
+  /**
+   * Class merged onto the menu list element, not the popover. The popover renders in `<body>`, outside
+   * the trigger. To style it, use `popoverClassName`.
+   */
   className?: string
+  /**
+   * Extra class names for the menu's popover, merged with `rudi-menu__popover`. The popover renders in
+   * `<body>`, so tokens set on a wrapper don't reach it. Set `--rudi-component-menu-*` tokens on this class
+   * instead, in a stylesheet loaded after `rudiment-ui/styles`. A submenu is its own `RudiMenu`: it doesn't
+   * inherit this class, so give it its own.
+   *
+   * @example
+   * // .toolbar-menu { --rudi-component-menu-popover-bg: #f4f4f5; }
+   * <RudiMenu popoverClassName="toolbar-menu">…</RudiMenu>
+   */
+  popoverClassName?: string
 }
 
 /**
@@ -31,13 +45,18 @@ export interface RudiMenuProps<T extends object> extends AriaMenuProps<T> {
  *   <RudiMenuItem id="edit" label="Edit" />
  * </RudiMenu>
  */
-export function RudiMenu<T extends object>({ className, header, ...props }: RudiMenuProps<T>) {
+export function RudiMenu<T extends object>({
+  className,
+  popoverClassName,
+  header,
+  ...props
+}: RudiMenuProps<T>) {
   const headerId = useId()
   const describedBy = [props['aria-describedby'], header ? headerId : undefined]
     .filter(Boolean)
     .join(' ')
   return (
-    <Popover className="rudi-menu__popover">
+    <ThemedPopover className={cn('rudi-menu__popover', popoverClassName)}>
       {header && (
         <div id={headerId} className="rudi-menu__header">
           {header}
@@ -48,6 +67,6 @@ export function RudiMenu<T extends object>({ className, header, ...props }: Rudi
         aria-describedby={describedBy || undefined}
         className={cn('rudi-menu__list', className)}
       />
-    </Popover>
+    </ThemedPopover>
   )
 }

@@ -155,7 +155,7 @@ Every release also ships the matching Figma library. Before merging a version bu
 Every version is tagged and released on GitHub. CI does both, so don't create the tag by hand:
 
 1. Merge the version bump, its CHANGELOG.md entry and the new `.fig` to `main`.
-2. When the checks pass, the `release` job in `.github/workflows/ci.yml` tags that commit `v<version>` and publishes a [GitHub release](https://github.com/Rudiment-UI/rudiment-ui-components/releases). The notes are the version's CHANGELOG.md entry, and the assets are the npm package (`rudiment-ui-<version>.tgz`) and the Figma library (`rudiment-ui-<version>.fig`).
+2. When the `check` and `react-18` jobs pass, the `release` job in `.github/workflows/ci.yml` tags that commit `v<version>` and publishes a [GitHub release](https://github.com/Rudiment-UI/rudiment-ui-components/releases). The notes are the version's CHANGELOG.md entry, and the assets are the npm package (`rudiment-ui-<version>.tgz`) and the Figma library (`rudiment-ui-<version>.fig`).
 3. Publish that same package to npm:
 
    ```bash

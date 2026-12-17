@@ -6,7 +6,7 @@
  * type checker, and writes:
  *   - dist/components.json  machine-readable manifest
  *   - dist/llms.txt         conventions + one-line component index (read first)
- *   - dist/llms-full.txt    conventions + every component's props, defaults, examples
+ *   - dist/llms-full.txt    conventions + every component's props, defaults, examples, token names
  *
  * Markdown rendering lives in `mcp/render.mjs` so the MCP server can ship it.
  * JSDoc on the source interfaces is the single source of truth. Run after
@@ -18,6 +18,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderMarkdown } from '../mcp/render.mjs'
+import { collectTokenGroups, tokensByComponent } from './component-tokens.mjs'
+
+/** Most bytes the per-component token lines may add to llms-full.txt. The build fails past it. */
+export const TOKEN_LINES_BUDGET = 30_000
 
 /**
  * React Aria interfaces that every component inherits and that say nothing
@@ -302,6 +306,14 @@ export function collectApi() {
       types.push(entry)
     }
   }
+  // Tier-3 tokens per component (scripts/component-tokens.mjs). Parts share their parent's.
+  const owned = tokensByComponent(collectTokenGroups(components.map((c) => c.name)))
+  for (const c of components) {
+    const groups = owned[c.name]
+    if (!groups) continue
+    c.tokenPrefixes = groups.map((g) => g.prefix)
+    c.tokens = groups.flatMap((g) => g.tokens)
+  }
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
   const conventions = fs
     .readFileSync(path.join(ROOT, 'scripts/llms-intro.md'), 'utf8')
@@ -327,12 +339,23 @@ export function buildManifest() {
   return api
 }
 
+/** Bytes the token lines add to llms-full.txt: the file rendered with and without them. */
+export function tokenLinesBytes(api) {
+  const bare = { ...api, components: api.components.map(({ tokens, tokenPrefixes, ...c }) => c) }
+  return Buffer.byteLength(renderMarkdown(api)) - Buffer.byteLength(renderMarkdown(bare))
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const outDir = path.join(ROOT, process.argv[2] ?? 'dist')
   const api = buildManifest()
+  const tokenBytes = tokenLinesBytes(api)
+  if (tokenBytes > TOKEN_LINES_BUDGET) {
+    console.error(`component-docs: token lines add ${tokenBytes} bytes to llms-full.txt, over the ${TOKEN_LINES_BUDGET}-byte budget.`)
+    process.exit(1)
+  }
   fs.mkdirSync(outDir, { recursive: true })
   fs.writeFileSync(path.join(outDir, 'components.json'), JSON.stringify(api, null, 2) + '\n')
   fs.writeFileSync(path.join(outDir, 'llms.txt'), renderMarkdown(api, { full: false }))
   fs.writeFileSync(path.join(outDir, 'llms-full.txt'), renderMarkdown(api))
-  console.log(`component-docs: ${api.components.length} components, ${api.functions.length} functions, ${api.types.length} types → ${path.relative(ROOT, outDir)}/`)
+  console.log(`component-docs: ${api.components.length} components, ${api.functions.length} functions, ${api.types.length} types → ${path.relative(ROOT, outDir)}/ (token lines: ${tokenBytes} of ${TOKEN_LINES_BUDGET} bytes)`)
 }

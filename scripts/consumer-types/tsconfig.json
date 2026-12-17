@@ -1,0 +1,18 @@
+{
+  // Type-checks consumer.tsx against the built dist/*.d.ts, through the package's own "exports",
+  // with whatever @types/react is installed. CI runs it with @types/react 18 in the react-18 job:
+  //   npx tsc -p scripts/consumer-types
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    // Check the package's .d.ts files too, which is the point of this project. Dependencies'
+    // .d.ts files are checked as well: a consumer with skipLibCheck off would see their errors.
+    "skipLibCheck": false,
+    "types": []
+  },
+  "files": ["consumer.tsx"]
+}

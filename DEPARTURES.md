@@ -134,7 +134,7 @@ Only one app uses the board, but all three gaps are basic board features.
 
 # Library Departures — Where Rudiment UI Broke Down in Real Screens
 
-> **Status (Unreleased).** The Storybook example pages (biotech, ecommerce, crm,
+> **Status (0.8.0).** The Storybook example pages (biotech, ecommerce, crm,
 > project-management) that Parts 1–5 audit have been removed. Vitrea, the app in Part 6, replaces
 > them as the library's stress test and is featured on the Storybook page **Getting Started →
 > Vitrea**. Parts 1–5 are kept as history: file paths under `src/stories/examples/` in them no
@@ -158,18 +158,30 @@ where an existing component's API falls short.
 
 ## Headline findings
 
-1. **Inline `style` is the only escape hatch anyone uses.** Across ~476 inline `style={{}}`
+1. ~~**Inline `style` is the only escape hatch anyone uses.** Across ~476 inline `style={{}}`
    attributes there are **zero `className` overrides** on Rudi components. The typography and
    layout primitives don't expose enough props, and the only way out that developers reached
-   for was inline style — the components offer no ergonomic class-merge/variant hook.
-2. **The typography primitives are the single biggest pain point.** `RudiText` has no `weight`,
+   for was inline style — the components offer no ergonomic class-merge/variant hook.~~ ✅ Resolved.
+   Every component that renders an element takes `className`, merged with its own classes by
+   `cn()` ([src/utils/cn.ts:6](src/utils/cn.ts#L6)). Only `RudiMenuTrigger`, `RudiSubmenuTrigger`
+   and `RudiRouterProvider`, which render no element of their own, don't.
+2. ~~**The typography primitives are the single biggest pain point.** `RudiText` has no `weight`,
    `color`/`tone`, or `align` prop; `RudiHeading` has no margin control, color, or display size.
    Every domain re-declares `medium`/`semibold` style objects and sprays `style={{ margin: 0 }}`
-   on nearly every heading. This one gap accounts for the largest share of all inline styling.
-3. **There is no data table.** All four domains hand-build tables — from raw `<table>` (pm) or
-   CSS-grid `<div>` rows (crm, biotech, ecommerce). This is the most-requested missing component.
-4. **There is no application chrome.** No header/navbar, footer, app-shell, sidebar-nav, top-bar,
-   page-header, or section-header. Every domain re-implements these from scratch in `shared.tsx`
+   on nearly every heading. This one gap accounts for the largest share of all inline styling.~~
+   ✅ Mostly resolved in 0.3.0: both take `weight`, `tone`, `align` and `noMargin` (CHANGELOG 0.3.0,
+   [Text.tsx:38-45](src/typography/Text/Text.tsx#L38-L45),
+   [Heading.tsx:15-22](src/typography/Heading/Heading.tsx#L15-L22)). **Still open:** no display
+   size. `RudiHeading` `size` stops at 1 (`--rudi-typography-heading-1-size`, `2xl`), so hero
+   headings still need an inline `fontSize`.
+3. ~~**There is no data table.** All four domains hand-build tables — from raw `<table>` (pm) or
+   CSS-grid `<div>` rows (crm, biotech, ecommerce). This is the most-requested missing component.~~
+   ✅ Resolved: `RudiTable` (CHANGELOG 0.4.0).
+4. ~~**There is no application chrome.** No header/navbar, footer, app-shell, sidebar-nav, top-bar,
+   page-header, or section-header.~~ ✅ Mostly resolved in 0.4.0: `RudiAppShell`, `RudiTopBar`,
+   `RudiPageHeader` and `RudiSectionHeader` are exported (CHANGELOG 0.4.0). **Still open:**
+   `RudiFooter` exists in `src/components/Footer/` but isn't exported from `src/index.ts`.
+   Every domain re-implemented these from scratch in `shared.tsx`
    (`BioHeader`/`BioFooter`, `StoreHeader`/`StoreFooter`, `CrmShell`, `PmShell`).
 5. ~~**Composed components leak their internals.** `RudiSelect` requires importing `Item` from
    `react-stately`; `RudiMenu` requires `Separator`/`Text` from `react-aria-components` and
@@ -186,28 +198,28 @@ Priority is driven by how many of the four domains hit the same wall.
 
 | Gap | Type | Domains affected | Priority |
 |---|---|---|---|
-| `RudiText` missing `weight` / `color`(tone) / `align` | API gap | biotech, ecommerce, crm, pm (4/4) | **Critical** |
-| `RudiHeading` missing `margin`/`noMargin`, `color`, display size | API gap | 4/4 | **Critical** |
+| ~~`RudiText` missing `weight` / `color`(tone) / `align`~~ ✅ 0.3.0 | API gap | biotech, ecommerce, crm, pm (4/4) | ~~Critical~~ Done |
+| ~~`RudiHeading` missing `margin`/`noMargin`, `color`~~ ✅ 0.3.0; display size still missing | API gap | 4/4 | Partial |
 | ~~Data table / DataGrid~~ ✅ `RudiTable` | Missing component | 4/4 | ~~Critical~~ Done |
-| App chrome: header/footer + app-shell/sidebar/top-bar | Missing component | 4/4 | **Critical** |
-| No `className`/variant escape hatch on components | Systemic API gap | 4/4 | **High** |
+| ~~App chrome: header + app-shell/sidebar/top-bar~~ ✅ `RudiAppShell`, `RudiTopBar` (0.4.0); `RudiFooter` not exported | Missing component | 4/4 | Partial |
+| ~~No `className`/variant escape hatch on components~~ ✅ `className` merged by `cn()` | Systemic API gap | 4/4 | ~~High~~ Done |
 | ~~`RudiSelect` requires external `react-stately` `Item`~~ ✅ `RudiOption` re-exported | Leaky API | 4/4 | ~~High~~ Done |
 | ~~Brand / logo lockup~~ ✅ `RudiBrand` | Missing component | 4/4 | ~~High~~ Done |
-| Page-header & section-header composites | Missing component | 4/4 | **High** |
-| `RudiBox` missing radius / surface-bg / full-bleed props | API gap | crm, pm, biotech, ecommerce (4/4) | **High** |
+| ~~Page-header & section-header composites~~ ✅ `RudiPageHeader`, `RudiSectionHeader` (0.4.0) | Missing component | 4/4 | ~~High~~ Done |
+| `RudiBox` missing radius / surface-bg props (no default border to undo now) | API gap | crm, pm, biotech, ecommerce (4/4) | Partial |
 | ~~Divider / Separator~~ ✅ `RudiDivider` | Missing component | biotech, pm, ecommerce (3/4) | ~~High~~ Done |
 | ~~Status / category dot indicator~~ ✅ `RudiDot` | Missing component | crm, pm, biotech (3/4) | ~~Medium~~ Done |
-| `RudiMenu` missing separator/label parts; leaks BEM classes | Leaky API | crm, pm (2/4) | **Medium** |
+| ~~`RudiMenu` missing separator/label parts; leaks BEM classes~~ ✅ `RudiMenuSeparator`, `RudiMenuItem` props (0.3.0) | Leaky API | crm, pm (2/4) | ~~Medium~~ Done |
 | ~~Image / media (aspect-ratio, object-fit, overlay)~~ ✅ `RudiImage` | Missing component | biotech, ecommerce (2/4) | ~~Medium~~ Done |
 | `RudiGrid` children missing `colSpan` | API gap | crm, pm (2/4) | **Medium** |
 | ~~`RudiProgressBar` missing per-value/threshold fill color~~ ✅ `thresholds` prop | API gap | pm, crm (2/4) | ~~Medium~~ Done |
-| Link component (`RudiLink`) | Missing component | ecommerce, biotech (2/4) | **Medium** |
+| ~~Link component (`RudiLink`)~~ ✅ `RudiLink` (0.3.0) | Missing component | ecommerce, biotech (2/4) | ~~Medium~~ Done |
 | ~~Chart data requires `as unknown as …` cast~~ ✅ (`string \| number \| null` values); legend still can't do reference series | API gap | crm, pm (2/4) | Partial |
 | ~~Textarea / multiline input~~ ✅ `RudiTextarea` | Missing component | biotech (1/4) | ~~Medium~~ Done |
 | ~~Stepper / timeline (discrete labeled steps)~~ ✅ `RudiStepper` | Missing component | ecommerce, biotech (2/4) | ~~Medium~~ Done |
 | Search / command-palette trigger | Missing component | crm, pm (2/4) | **Medium** |
-| `RudiCard` can't do media overlay / internal dividers / edge-bleed | API gap | ecommerce, biotech (2/4) | **Medium** |
-| ~~Breadcrumbs, pagination, rating~~ ✅ `RudiBreadcrumb`/`RudiPagination`/`RudiRating`; gallery, swatch, quantity stepper remain | Missing components | ecommerce (1/4) | Partial |
+| `RudiCard` can't do media overlay (dividers and edge-bleed now work) | API gap | ecommerce, biotech (2/4) | Partial |
+| ~~Breadcrumbs, pagination, rating, quantity stepper~~ ✅ `RudiBreadcrumb`/`RudiPagination`/`RudiRating`/`RudiNumberField`; gallery and swatch remain | Missing components | ecommerce (1/4) | Partial |
 | Gradient text, glass surface, glow/hero band | Missing (brand) | biotech (1/4) | **Low** |
 
 ---
@@ -232,7 +244,10 @@ No tabular primitive exists, so every data grid is hand-built:
 Implies `RudiTable` / `RudiDataGrid` with columns, header cells, alignment, row selection,
 zebra/hover, and built-in horizontal scroll.
 
-#### Application chrome: header, footer, app-shell, sidebar-nav, top-bar — **4/4 domains**
+#### Application chrome: header, footer, app-shell, sidebar-nav, top-bar — ✅ mostly shipped — **4/4 domains**
+✅ `RudiAppShell` (sidebar nav, drawer) and `RudiTopBar` are exported (CHANGELOG 0.4.0). **Still
+open:** `RudiFooter` is built (`src/components/Footer/`) but not exported from `src/index.ts`.
+
 The entire page frame is re-implemented per domain from raw `<aside>`/`<header>`/`<main>`:
 - biotech — `BioHeader` (sticky + announcement bar) and `BioFooter`:
   [shared.tsx:582-655](biotech/shared.tsx#L582-L655), [shared.tsx:657-754](biotech/shared.tsx#L657-L754)
@@ -254,7 +269,7 @@ Every domain builds an icon-tile + wordmark by hand: `HelexaLogo`
 ([ecommerce/shared.tsx:172-181](ecommerce/shared.tsx#L172-L181)), `WorkspaceMark`
 ([crm/shared.tsx:435-458](crm/shared.tsx#L435-L458), [pm/shared.tsx:425-447](project-management/shared.tsx#L425-L447)).
 
-#### Page-header & section-header composites — **4/4 domains**
+#### Page-header & section-header composites — ✅ `RudiPageHeader` and `RudiSectionHeader` shipped (CHANGELOG 0.4.0) — **4/4 domains**
 Title + subtitle + right-aligned actions, and overline + heading + "see all" — re-authored everywhere:
 `PageHeader`/`SectionHeading` in crm ([shared.tsx:587](crm/shared.tsx#L587), [shared.tsx:614](crm/shared.tsx#L614))
 and pm ([shared.tsx:589](project-management/shared.tsx#L589)), `SectionHead` in biotech
@@ -301,11 +316,14 @@ biotech clinical-`PhaseBar` ([shared.tsx:508-541](biotech/shared.tsx#L508-L541))
   [ProductPage.stories.tsx:97-129](ecommerce/ProductPage.stories.tsx#L97-L129)
 - **Color swatch picker** — raw `<button>` circles, hardcoded swatch hexes:
   [ProductPage.stories.tsx:172-189](ecommerce/ProductPage.stories.tsx#L172-L189)
-- **Quantity stepper / number input** — two `RudiIconButton`s + `RudiText` in a bordered cluster:
-  [ProductPage.stories.tsx:202-227](ecommerce/ProductPage.stories.tsx#L202-L227)
-- **Radio/selectable cards** — raw `<button aria-pressed>` with hand-drawn radio dot, because
-  `RudiRadioGroup` can't render rich label/detail/price rows:
-  [Checkout.stories.tsx:100-161](ecommerce/Checkout.stories.tsx#L100-L161)
+- ✅ **Quantity stepper / number input** — `RudiNumberField` shipped (CHANGELOG 0.4.0), with
+  increment and decrement buttons ([NumberField.tsx:111](src/components/NumberField/NumberField.tsx#L111)).
+  ~~two `RudiIconButton`s + `RudiText` in a bordered cluster:
+  [ProductPage.stories.tsx:202-227](ecommerce/ProductPage.stories.tsx#L202-L227)~~
+- ✅ **Radio/selectable cards** — `RudiRadioGroup variant="card"` shipped (CHANGELOG 0.15.0), with
+  rich children such as an icon, a title and supporting text. ~~raw `<button aria-pressed>` with
+  hand-drawn radio dot, because `RudiRadioGroup` can't render rich label/detail/price rows:
+  [Checkout.stories.tsx:100-161](ecommerce/Checkout.stories.tsx#L100-L161)~~
 
 ### Biotech-specific (brand-styling gaps)
 - ✅ **Textarea / multiline input** — `RudiTextarea` shipped; the contact form now uses it.
@@ -317,7 +335,10 @@ biotech clinical-`PhaseBar` ([shared.tsx:508-541](biotech/shared.tsx#L508-L541))
 - **Hero / branded dark section band** — `GlowSection` (dark canvas + radial glow + dot grid):
   [shared.tsx:371-399](biotech/shared.tsx#L371-L399)
 - **Icon tile / chip** (icon in a padded rounded background) — the same raw `<span>` re-implemented
-  ~7 times across biotech pages.
+  ~7 times across biotech pages. Partly covered: `RudiAvatar` takes `icon` and `tint` for entity
+  tiles (CHANGELOG 0.7.0). **Still open:** it has no shape prop, so a square tile beside round
+  avatars needs a scoped override of `--rudi-component-avatar-radius`
+  ([Avatar.tsx:10-29](src/components/Avatar/Avatar.tsx#L10-L29)).
 
 ---
 
@@ -325,7 +346,10 @@ biotech clinical-`PhaseBar` ([shared.tsx:508-541](biotech/shared.tsx#L508-L541))
 
 Every override below went through **inline `style`** — no `className` was used anywhere.
 
-### `RudiText` — no `weight`, `color`/`tone`, or `align` prop — **4/4 domains**
+### ~~`RudiText` — no `weight`, `color`/`tone`, or `align` prop~~ ✅ Resolved in 0.3.0 — **4/4 domains**
+Fixed: `weight`, `tone`, `align` and `noMargin` props (CHANGELOG 0.3.0,
+[Text.tsx:38-45](src/typography/Text/Text.tsx#L38-L45)). The history below is kept for context.
+
 The most pervasive gap. Each domain re-declares `medium`/`semibold` font-weight objects and applies
 them via `style=` dozens of times; subtle color and right-alignment likewise go inline.
 - weight: [crm/Customers.stories.tsx:32-33](crm/Customers.stories.tsx#L32-L33),
@@ -336,7 +360,12 @@ them via `style=` dozens of times; subtle color and right-alignment likewise go 
 - align: [crm/FinanceDashboard.stories.tsx:75](crm/FinanceDashboard.stories.tsx#L75),
   [crm/SalesDashboard.stories.tsx:188](crm/SalesDashboard.stories.tsx#L188)
 
-### `RudiHeading` — no margin reset, color, or display size — **4/4 domains**
+### `RudiHeading` — ~~no margin reset, color,~~ or display size — partly resolved — **4/4 domains**
+✅ `noMargin` and `tone` (`tone="inverted"` is `#ffffff` in the default theme, which covers the white hero heading) shipped in 0.3.0
+(CHANGELOG 0.3.0, [Heading.tsx:15-22](src/typography/Heading/Heading.tsx#L15-L22)). **Still open:**
+no display size. `size` stops at 1, which maps to `--rudi-typography-heading-1-size` (`2xl`), and
+there's no prop for a fluid `clamp()` size, `lineHeight` or `letterSpacing`.
+
 `style={{ margin: 0 }}` appears on nearly every heading to kill default margin
 ([crm/shared.tsx:599](crm/shared.tsx#L599), [pm/Dashboard.stories.tsx:63](project-management/Dashboard.stories.tsx#L63),
 [ecommerce/Checkout.stories.tsx:90](ecommerce/Checkout.stories.tsx#L90)); hero headings need inline
@@ -344,7 +373,12 @@ them via `style=` dozens of times; subtle color and right-alignment likewise go 
 ([biotech/Landing.stories.tsx:62-66](biotech/Landing.stories.tsx#L62-L66),
 [ecommerce/Landing.stories.tsx:82](ecommerce/Landing.stories.tsx#L82)).
 
-### `RudiBox` — no radius / surface-bg / full-bleed props — **4/4 domains**
+### `RudiBox` — no radius / surface-bg ~~/ full-bleed~~ props — partly resolved — **4/4 domains**
+✅ Box has no border or radius unless you set `bordered`, so chrome no longer has to undo them
+([box.css:2-10](src/layouts/Box/box.css#L2-L10)). **Still open:** the radius comes only with
+`bordered`, and there's no surface background prop, only `invert`
+([Box.tsx:7-36](src/layouts/Box/Box.tsx#L7-L36)).
+
 Used as a section surface, `Panel` must add `borderRadius` + `backgroundColor: var(--rudi-color-background-surface)`
 inline ([pm/shared.tsx:646-649](project-management/shared.tsx#L646-L649),
 [crm/shared.tsx:630](crm/shared.tsx#L630)). Used as header/footer chrome, Box must be *neutralized*
@@ -386,31 +420,49 @@ Fixed: `RudiLineChart`/`RudiBarChart` type `data` values as `string | number | n
 needs `showLegend={false}` + a custom dashed-line `ChartLegend` because the built-in legend can't render
 a reference series ([pm/Burndown.stories.tsx:32-50](project-management/Burndown.stories.tsx#L32-L50)).
 
-### `RudiCard` — no media overlay / internal dividers / edge-bleed — **ecommerce, biotech**
+### `RudiCard` — no media overlay ~~/ internal dividers / edge-bleed~~ — partly resolved — **ecommerce, biotech**
+✅ The card clips its content to its radius (`overflow: hidden`,
+[card.css:5](src/components/Card/card.css#L5)), so an edge-bleed image needs no wrapper, and
+`RudiCard.Header` and `RudiCard.Footer` draw dividers ([card.css:41](src/components/Card/card.css#L41),
+[card.css:50](src/components/Card/card.css#L50)). **Still open:** no slot for a badge or button
+over the media.
+
 Can't express a product tile's media + absolute badge/wishlist overlay
 ([ecommerce/shared.tsx:255-296](ecommerce/shared.tsx#L255-L296)); to bleed an image to the card edge
 you set `padding="none"` then wrap the image in a `<div>` with `overflow:hidden` +
 `borderStartStartRadius:'inherit'` ([biotech/Landing.stories.tsx:140-143](biotech/Landing.stories.tsx#L140-L143)).
 
 ### Smaller API gaps
-- **Subtree theming doesn't reach overlays.** `RudiDialog`, the `RudiSelect` popover, `RudiMenu`
-  and `RudiTooltip` portal to `<body>`, so a `data-theme` set on a wrapper (not `<html>`) leaves
-  them in the default theme. Found in the IVFCryo app smoke test: a light dialog over a dark page.
-  Workaround: put `data-theme` on `<html>`. Fix options: portal into the nearest themed ancestor,
-  or copy its `data-theme` onto the overlay container.
-- **`RudiText` / `RudiHeading` `as` prop doesn't type element attributes.** `as="a"` rejects
-  `href`, and `as="label"` rejects `htmlFor` (33 type errors across the example stories). The
-  polymorphic props need to be derived from the `as` element.
+- **Subtree theming doesn't reach overlays.** Mostly resolved. Overlays that portal to `<body>`
+  leave a `data-theme` set on a wrapper (not `<html>`) behind, so they fall back to the default
+  theme. Found in the IVFCryo app smoke test: a light dialog over a dark page. Workaround: put
+  `data-theme` on `<html>`. ✅ The `RudiSelect` and `RudiComboBox` lists copy the wrapper's
+  `data-theme` and typeface (CHANGELOG 0.16.0, [overlayTheme.ts:8](src/utils/overlayTheme.ts#L8)).
+  The `RudiSearchSelect`, `RudiMenu` (submenus included), `RudiDatePicker` and
+  `RudiDateRangePicker` popovers do too (CHANGELOG Unreleased,
+  [ThemedPopover.tsx](src/utils/ThemedPopover.tsx)). `RudiTooltip` renders beside its trigger, not
+  in a portal ([Tooltip.tsx](src/components/Tooltip/Tooltip.tsx)), so it keeps the theme.
+  **Still open:** `RudiDialog`, `RudiDrawer` and `RudiPopover` portal without it.
+- ~~**`RudiText` / `RudiHeading` `as` prop doesn't type element attributes.** `as="a"` rejects
+  `href`, and `as="label"` rejects `htmlFor` (33 type errors across the example stories).~~ ✅ Resolved
+  in 0.6.1: `RudiTextProps` extends `Omit<React.AllHTMLAttributes<HTMLElement>, 'as'>`, so `href`
+  and `htmlFor` type-check (CHANGELOG 0.6.1, [Text.tsx:25](src/typography/Text/Text.tsx#L25)).
+  `RudiHeading` has no `as`: `level` picks the element. The types are looser than derived ones:
+  any HTML attribute type-checks on any element, such as `href` with `as="p"`.
 - ~~**`RudiRadioGroup` — no exported option component.**~~ ✅ Resolved — `RudiRadio` is exported. Found while building the IVFCryo app: the group rendered nothing a consumer could select, and the only radio item was a story-local helper.
 - **`RudiButton` — no `fullWidth`/block prop.** Wrapped in `<div style={{flex:1,display:'grid'}}>` to stretch:
   [ecommerce/ProductPage.stories.tsx:229](ecommerce/ProductPage.stories.tsx#L229)
 - **`RudiInput` / `RudiSelect` — no width/size prop.** Wrapped in `<div style={{minWidth:…}}>`:
   [ecommerce/CategoryPage.stories.tsx:134](ecommerce/CategoryPage.stories.tsx#L134),
   [biotech/shared.tsx:719](biotech/shared.tsx#L719)
-- **`RudiBadge` — stretches in flex/stack context**, needs a bare `<div>` wrapper to stay inline-sized:
-  [biotech/Landing.stories.tsx:59-61](biotech/Landing.stories.tsx#L59-L61)
-- **`RudiNavItem` — no `href`/anchor support**, so real navigation isn't expressible:
-  [pm/shared.tsx:477-483](project-management/shared.tsx#L477-L483)
+- ~~**`RudiBadge` — stretches in flex/stack context**, needs a bare `<div>` wrapper to stay inline-sized:
+  [biotech/Landing.stories.tsx:59-61](biotech/Landing.stories.tsx#L59-L61)~~
+  ✅ Resolved in 0.4.0: the badge keeps its own width in stretching parents (CHANGELOG 0.4.0,
+  `width: fit-content` at [badge.css:5](src/components/Badge/badge.css#L5)).
+- ~~**`RudiNavItem` — no `href`/anchor support**, so real navigation isn't expressible:
+  [pm/shared.tsx:477-483](project-management/shared.tsx#L477-L483)~~ ✅ Resolved:
+  `href` renders a link ([NavItem.tsx:19](src/components/NavItem/NavItem.tsx#L19)), routed
+  client-side under `RudiRouterProvider` (CHANGELOG 0.4.0).
 - **`RudiCluster`/`RudiStack` — props don't cover** `flexWrap`, `rowGap`, `minWidth`/`maxWidth`,
   per-side padding, `borderBlockStart`, `textAlign`, forcing inline escapes throughout.
 
@@ -450,19 +502,19 @@ Each row is a component the library forced the examples to author themselves.
 
 | Component | Domain | Purpose | Library gap |
 |---|---|---|---|
-| `BioHeader` / `BioFooter` | biotech | Sticky dark header + full footer | No header/footer/navbar |
-| `StoreHeader` / `StoreFooter` | ecommerce | Sticky nav + multi-column footer | No header/footer/navbar |
-| `CrmShell` / `Sidebar` / `Topbar` | crm | Responsive app shell + nav rail + top bar (+ injected `SHELL_CSS`) | No app-shell |
-| `PmShell` / `Sidebar` / `Topbar` | pm | Same app shell as crm | No app-shell |
-| `HelexaLogo` / `StoreLogo` / `WorkspaceMark` | all | Brand icon-tile + wordmark | No logo/brand-mark |
-| `SectionHead` / `PageHeader` / `SectionHeading` | all | Page & section title composites | No page/section header |
+| `BioHeader` / `BioFooter` | biotech | Sticky dark header + full footer | ✅ `RudiTopBar` (0.4.0); `RudiFooter` not exported |
+| `StoreHeader` / `StoreFooter` | ecommerce | Sticky nav + multi-column footer | ✅ `RudiTopBar` (0.4.0); `RudiFooter` not exported |
+| ~~`CrmShell` / `Sidebar` / `Topbar`~~ | crm | Responsive app shell + nav rail + top bar (+ injected `SHELL_CSS`) | ✅ `RudiAppShell`, `RudiTopBar` (0.4.0) |
+| ~~`PmShell` / `Sidebar` / `Topbar`~~ | pm | Same app shell as crm | ✅ `RudiAppShell`, `RudiTopBar` (0.4.0) |
+| ~~`HelexaLogo` / `StoreLogo` / `WorkspaceMark`~~ | all | Brand icon-tile + wordmark | ✅ `RudiBrand` (0.4.0) |
+| ~~`SectionHead` / `PageHeader` / `SectionHeading`~~ | all | Page & section title composites | ✅ `RudiPageHeader`, `RudiSectionHeader` (0.4.0) |
 | `GlowSection` | biotech | Dark hero band w/ radial glow + dot grid | No hero/section band |
 | `GradientText` | biotech | Gradient-clipped text | No gradient text |
 | `Duotone` / ~~`StoreImage`~~ | biotech, ecommerce | Framed responsive image w/ object-fit | ✅ `StoreImage` now wraps `RudiImage` |
 | ~~`Stars`~~ | ecommerce | Star rating w/ half-stars | ✅ delegates to `RudiRating` |
 | `ProductCard` | ecommerce | Media + overlay + price + CTA tile | `RudiCard` can't do media overlay |
 | ~~`DeliveryTimeline`~~ | ecommerce | Discrete step timeline | ✅ delegates to `RudiStepper` |
-| `PhaseBar` | biotech | Segmented clinical-phase indicator | No segmented progress |
+| ~~`PhaseBar`~~ | biotech | Segmented clinical-phase indicator | ✅ `RudiStepper variant="segments"` (0.15.0) |
 | ~~`StatusDot` / `EpicDot`~~ | crm, pm, biotech | Colored status dot | ✅ delegate to `RudiDot` |
 | `Points` | pm | Fixed-width numeric counter pill | No counter/pill |
 | `IssueKey` | pm | Monospace key chip | No code/key chip |
@@ -470,7 +522,7 @@ Each row is a component the library forced the examples to author themselves.
 | `AvatarFor` / `AssigneeAvatar` | crm, pm | id → `RudiAvatar` lookup | Data-binding convenience |
 | `Panel` | crm, pm | Outlined surface over `RudiBox` | `RudiBox` lacks radius/surface; `RudiCard` didn't fit |
 | `ChartLegend` | pm | Solid/dashed line-swatch legend | Chart legend can't do reference series |
-| `SettingRow` / `DetailRow` / `InfoLine` / `BacklogRow` | pm | List/detail/settings rows | No list-row / description-list |
+| `SettingRow` / `DetailRow` / `InfoLine` / `BacklogRow` | pm | List/detail/settings rows | ✅ `RudiDescriptionList` (0.6.0) for detail rows, `RudiLinkList` (0.15.0) for link rows; no row for a setting with a control |
 | `FilterGroup` / `FilterRail` / `OrderSummary` | ecommerce | Filter panel + order summary | No filter/summary primitives |
 
 ---
@@ -536,24 +588,24 @@ story tests.
 
 **Shipped for the Vitrea redesign (0.6.0):** `RudiDescriptionList` (replaces the hand-rolled `<dl>` / detail rows), `RudiSparkline` (the live probe-temperature trend on a shipment's summary card), `RudiPageHeader` `eyebrow` / `meta`, `RudiAlert` `action`, and a `RudiStack` fix: a nested stack's `space` leaked into its spacing from the previous sibling, so spacing is now a `gap`. Still open: `RudiCard` has no `as`, so a card grid can't be a `<ul>` of card `<li>`s without wrapping each card in `RudiBox as="li"`.
 
-- ~~**`RudiAvatar` — no icon or color.**~~ ✅ Resolved (Unreleased) — avatars showed only an image or neutral initials, so colored entity tiles in page titles and tinted initials for clinics and people needed a local component. Found when Vitrea gave each entity type its own hue. Fixed with `icon` and `tint` (a CSS color or `'auto'`, hashed from `name` over the dataviz series).
-- ~~**`RudiEmptyState` — no illustration slot.**~~ ✅ Resolved (Unreleased) — only an Iconify `icon` could sit above the title, so spot illustrations meant building the empty state by hand. Found in the same Vitrea pass. Fixed with `illustration`, a decorative image sized per `size`.
-- ~~**No display font token.**~~ ✅ Resolved (Unreleased) — headings inherited the body family, so giving titles and big numbers a different typeface meant targeting `.rudi-heading` from app CSS. Found when Vitrea moved to a Figtree display face. Fixed with `--rudi-font-family-display`.
-- ~~**`RudiStepper` — check icon invisible on a filled node.**~~ ✅ Resolved (Unreleased) — node icons used the icon token (`text-default`) instead of the node's color, so the complete-step check was dark on the brand circle. Found on the Vitrea shipment page's chain-of-custody stepper. Related, still open: `RudiIcon`'s `color` JSDoc says it defaults to `currentColor`, but `icon.css` paints `--rudi-component-icon-color` (`text-default`), so any icon inside a colored container has the same problem.
+- ~~**`RudiAvatar` — no icon or color.**~~ ✅ Resolved (0.7.0) — avatars showed only an image or neutral initials, so colored entity tiles in page titles and tinted initials for clinics and people needed a local component. Found when Vitrea gave each entity type its own hue. Fixed with `icon` and `tint` (a CSS color or `'auto'`, hashed from `name` over the dataviz series).
+- ~~**`RudiEmptyState` — no illustration slot.**~~ ✅ Resolved (0.7.0) — only an Iconify `icon` could sit above the title, so spot illustrations meant building the empty state by hand. Found in the same Vitrea pass. Fixed with `illustration`, a decorative image sized per `size`.
+- ~~**No display font token.**~~ ✅ Resolved (0.6.2) — headings inherited the body family, so giving titles and big numbers a different typeface meant targeting `.rudi-heading` from app CSS. Found when Vitrea moved to a Figtree display face. Fixed with `--rudi-font-family-display`.
+- ~~**`RudiStepper` — check icon invisible on a filled node.**~~ ✅ Resolved (0.6.1) — node icons used the icon token (`text-default`) instead of the node's color, so the complete-step check was dark on the brand circle. Found on the Vitrea shipment page's chain-of-custody stepper. Related, ✅ resolved in 0.15.0: ~~`RudiIcon`'s `color` JSDoc says it defaults to `currentColor`, but `icon.css` paints `--rudi-component-icon-color` (`text-default`), so any icon inside a colored container has the same problem.~~ `--rudi-component-icon-color` is now `currentColor` (CHANGELOG 0.15.0).
 - ~~**Soft and Compressed — textarea outline darker than every other border.**~~ ✅ Resolved (0.10.1) — both themes drop the outline from text fields and selects, but `RudiTextarea` kept `border-control`, the dark 3:1 field outline, while the date picker and number field use the `border-default` hairline. The textarea was the only heavy outline on a form. Found on Vitrea's booking form. Fixed by giving the textarea `border-default` in both themes, to match the other outlined fields.
 - ~~**Fields and secondary buttons — no hover tokens.**~~ ✅ Resolved (0.12.0) — text fields had no hover state at all, and secondary buttons could only change their fill on hover, so a design system whose fields take a light fill and darker outline on hover, and whose secondary buttons darken their border, had no token to set. Found when Vitrea adopted a Figma design system. Fixed with `hover-bg` / `hover-border` tokens on the input, textarea, select trigger, combo box, date picker field and number field, and `secondary-hover-border` on `RudiButton` and `RudiIconButton`. Each defaults to the resting token, so nothing changes until a theme sets them.
-- ~~**`RudiStepper` — no error status.**~~ ✅ Resolved (Unreleased) — a step could only be complete, current or upcoming, so Vitrea's chain-of-custody timeline could say a pickup was overdue only in the step's description text. Steps now take `status: 'error'`: error-colored node, alert icon, error label color, and `aria-current="step"`. Logged in the app as U32.
-- ~~**`RudiRadioGroup` — empty controlled value unreachable by keyboard.**~~ ✅ Resolved (Unreleased) — `value` was typed `string`, so a form with nothing chosen passed `''`, which React Aria reads as a selection: every radio got `tabindex="-1"` and Tab skipped the group. Found when Vitrea's booking error summary linked to the Shipper group and had nothing to focus. `''` now means no selection, and `null` is accepted.
+- ~~**`RudiStepper` — no error status.**~~ ✅ Resolved (0.13.0) — a step could only be complete, current or upcoming, so Vitrea's chain-of-custody timeline could say a pickup was overdue only in the step's description text. Steps now take `status: 'error'`: error-colored node, alert icon, error label color, and `aria-current="step"`. Logged in the app as U32.
+- ~~**`RudiRadioGroup` — empty controlled value unreachable by keyboard.**~~ ✅ Resolved (0.13.0) — `value` was typed `string`, so a form with nothing chosen passed `''`, which React Aria reads as a selection: every radio got `tabindex="-1"` and Tab skipped the group. Found when Vitrea's booking error summary linked to the Shipper group and had nothing to focus. `''` now means no selection, and `null` is accepted.
 
 **Still open:**
-- **Text input:** no caret access to insert a placeholder at the cursor in `RudiInput` / `RudiTextarea`.
-- **Content:** no line-break-preserving `RudiText`, and no caption slot on `RudiStatCard`.
+- ~~**Text input:** no caret access to insert a placeholder at the cursor in `RudiInput` / `RudiTextarea`.~~ ✅ Resolved, no API needed: the `ref` reaches the `<input>` or `<textarea>` ([Input.tsx:130](src/components/Input/Input.tsx#L130), [Textarea.tsx:98](src/components/Textarea/Textarea.tsx#L98)), so an app reads `selectionStart` and `selectionEnd` from it and splices the placeholder into its controlled value.
+- **Content:** no line-break-preserving `RudiText`. ~~No caption slot on `RudiStatCard`.~~ ✅ Resolved: `children` renders below the value ([StatCard.tsx:30-31](src/components/StatCard/StatCard.tsx#L30-L31), [StatCard.tsx:89-91](src/components/StatCard/StatCard.tsx#L89-L91)).
 - **Missing component:** no address autocomplete.
-- **Theming:** subtree theming still doesn't reach portaled overlays.
+- **Theming:** subtree theming still doesn't reach `RudiDialog`, `RudiDrawer` or `RudiPopover`. The select, menu and date picker popovers carry it; see [Smaller API gaps](#smaller-api-gaps).
 
 ---
 
-## Part 7 — Storybook Patterns recipes (Unreleased)
+## Part 7 — Storybook Patterns recipes (0.8.0)
 
 The **Patterns** section in Storybook (`src/stories/patterns/`) has five recipes written only against the public API: a validated form, a filterable table, data states, a confirm dialog and a settings page. Writing them surfaced these gaps:
 
@@ -561,10 +613,10 @@ The **Patterns** section in Storybook (`src/stories/patterns/`) has five recipes
 - ~~**`RudiForm` summary entries can't link to their fields.**~~ ✅ Resolved (0.12.0) — `errors` was `string[]`, so the summary couldn't link each message to its field the way the GOV.UK error summary does, and users had to find the field themselves. Vitrea hit the same problem ("Choose a service." with no way to reach the field). Fixed with `RudiFormError` (`{ message, fieldId }`) entries that link to and focus the field, and an `id` prop on every field component. The Validated Form recipe now uses it.
 - **`RudiCard` takes no ARIA or DOM props.** Data States wraps the card in a raw `<div aria-busy>` because `RudiCard` has a closed prop interface. This is the same root cause as the missing `as` noted in Part 6.
 - **`RudiDialog` can't choose where focus goes on close.** When the action removes the trigger (deleting a row), focus falls to `<body>`. The Confirm Dialog recipe moves focus to the list heading in an effect after the close commits, because the heading is inert while the modal is open and a `setTimeout` can run before React commits. A `returnFocusTo` (or `onClosed`) prop would make this one line.
-- **`rudiToast` has no action button.** Toasts can't offer **Undo**, which is the usual alternative to a confirm dialog for reversible actions.
-- **`RudiOption` docs say "key (or id)", but `id` doesn't type-check.** It's react-stately's `Item`, which takes only `key`.
+- ~~**`rudiToast` has no action button.** Toasts can't offer **Undo**, which is the usual alternative to a confirm dialog for reversible actions.~~ ✅ Resolved (0.15.0) — `rudiToast` takes an `action` option, a button or a link, and a toast with an action stays until closed (CHANGELOG 0.15.0).
+- ~~**`RudiOption` docs say "key (or id)", but `id` doesn't type-check.** It's react-stately's `Item`, which takes only `key`.~~ ✅ Resolved (Unreleased) — the JSDoc now says to give it a `key` and that it takes no `id`.
 
-## Part 8 — Craft review of Vitrea (Unreleased)
+## Part 8 — Craft review of Vitrea (0.11.0)
 
 A craft review of Vitrea found three library defects, fixed together:
 
@@ -574,7 +626,7 @@ A craft review of Vitrea found three library defects, fixed together:
 - ~~**`RudiButton`/`RudiIconButton` accepted `href` and silently ignored it.**~~ ✅ The link props are omitted from the prop types, so it is a compile error. There is still no button-styled link: navigation that should look like a button has no component (`RudiLink` is text-styled).
 - ~~**No skip link.**~~ ✅ `RudiSkipLink`, built into `RudiAppShell`. Pages that don't use the shell have to render it themselves.
 - ~~**Charts exposed only `role="img"`.**~~ ✅ Hidden data table beside the graphic. Recharts' own keyboard navigation (`accessibilityLayer`) is switched off, so keyboard users now get the table rather than arrow-key tooltips. There is no shared visually-hidden utility: the clip rule is repeated in each stylesheet (dot, brand, checkbox, radio group, skip link, charts).
-- ~~**Button and IconButton target size, placeholder contrast, Soft field borders.**~~ ✅ See the changelog. `RudiDatePicker` and `RudiNumberField` borders now use `--rudi-color-border-control` in every theme. Compressed and Compressed Dark made the input, select, checkbox, radio and `RudiTable` selection checkbox borders transparent, and Compressed gave the textarea a 1.26:1 hairline. Both fail 1.4.11. (The Compressed Dark textarea was already 3.78:1.) These borders now use the same control and error borders as the other themes.
+- ~~**Button and IconButton target size, placeholder contrast, Soft field borders.**~~ ✅ See the changelog. `RudiDatePicker` and `RudiNumberField` borders now use `--rudi-color-border-control` in every theme. Compressed and Compressed Dark made the input, select, checkbox, radio and `RudiTable` selection checkbox borders transparent, and Compressed gave the textarea a 1.26:1 hairline. Both fail 1.4.11. (The Compressed Dark textarea was already 3.78:1.) These borders now use the same control and error borders as the other themes (fixed in 0.16.0, CHANGELOG 0.16.0).
 
 ## Recommended remediation order
 

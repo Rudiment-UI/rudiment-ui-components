@@ -78,7 +78,8 @@ args = ["--no", "rudiment-ui-mcp"]
 | ---- | --------- | ------- |
 | `get_conventions` | None | Library-wide rules: setup, `onPress`, `onChange` values, required `label`, icons, layout primitives, theming, and tokens. Agents call it once before writing UI code. |
 | `list_components` | `category`: `component`, `layout`, `typography`, or `chart`. `query`: a substring. Both optional. | Every component and compound part with a one-line summary |
-| `get_component` | `name`, such as `"RudiSelect"`, `"Select"`, `"card.header"`, or `"rudiToast"`. `includeInherited`: optional boolean. | Summary, examples, props table, parts, `ref` target, inherited React Aria props, and the import line. An unknown name returns close matches. |
+| `get_component` | `name`, such as `"RudiSelect"`, `"Select"`, `"card.header"`, or `"rudiToast"`. `includeInherited`: optional boolean. | Summary, examples, props table, parts, `ref` target, inherited React Aria props, a token table, and the import line. An unknown name returns close matches. |
+| `get_tokens` | `component`: a component name. `query`: keywords that must all match. Both optional. | The `--rudi-component-*` tokens (and `--rudi-layout-*`, `--rudi-typography-*`) that style a component, with each default and the themes where it differs, such as `{ "query": "dialog width" }`. Returns at most 60 rows. With no arguments, lists the components that have tokens. |
 | `search` | `query`: keywords that must all match. `limit`: optional. | Components, props, functions, and types whose name or description matches, such as `"sticky header"` or `"dismiss"` |
 
 The server also exposes two resources for clients that attach resources directly: `rudiment-ui://conventions` (Markdown) and `rudiment-ui://components.json` (the full manifest).

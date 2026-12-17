@@ -1,1 +1,2 @@
 - **Do** treat a tooltip as supplementary. People on touch devices and some assistive technology may never see it.
+- **Do** pass `aria-describedby` on to the focusable element when your own component is the trigger. If the trigger drops it, the tooltip still appears but screen readers don't announce it.

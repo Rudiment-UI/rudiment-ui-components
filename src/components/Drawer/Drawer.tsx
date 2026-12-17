@@ -9,6 +9,7 @@ import {
 import { useExitAnimation, useObjectRef } from '@react-aria/utils'
 import type { OverlayTriggerState } from 'react-stately'
 import { cn } from '@/utils/cn'
+import type { DomRef } from '@/utils/domRef'
 import { splitFooter } from '@/utils/splitFooter'
 import { RudiIconButton } from '@/components/IconButton/IconButton'
 import { RudiIcon } from '@/components/Icon/Icon'
@@ -97,7 +98,7 @@ function RudiDrawerPanel({
   panelRef,
   isExiting,
 }: RudiDrawerProps & {
-  panelRef: React.RefObject<HTMLDivElement | null>
+  panelRef: DomRef<HTMLDivElement>
   isExiting: boolean
 }) {
   usePreventScroll()

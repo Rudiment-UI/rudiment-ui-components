@@ -28,7 +28,7 @@ function isOnTooltipPath(x: number, y: number, trigger: DOMRect, tooltip: DOMRec
  * render again when the input method changes, which happens at the start of a press. An icon that
  * renders then gets a new element under the pointer, and the press is lost.
  */
-export function TrackFocusVisible({ isFocusVisibleRef }: { isFocusVisibleRef: React.RefObject<boolean> }) {
+export function TrackFocusVisible({ isFocusVisibleRef }: { isFocusVisibleRef: { current: boolean } }) {
   isFocusVisibleRef.current = useFocusVisible().isFocusVisible
   return null
 }

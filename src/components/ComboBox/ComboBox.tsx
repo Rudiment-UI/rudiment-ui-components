@@ -15,6 +15,7 @@ import { useEvent } from '@react-aria/utils'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
 import type { Key } from 'react-aria'
 import { cn } from '@/utils/cn'
+import type { DomRef } from '@/utils/domRef'
 import { overlayTheme } from '@/utils/overlayTheme'
 import { RudiIcon } from '@/components/Icon/Icon'
 import '../Input/field-label.css'
@@ -91,19 +92,33 @@ export interface RudiComboBoxProps<T extends object> {
    * @default 'No matches'
    */
   emptyMessage?: string
-  /** Extra class names for the wrapper element, merged with the component's own classes. */
+  /**
+   * Extra class names for the wrapper element, merged with the component's own classes.
+   * The list renders in `<body>`, outside this element. To style it, use `popoverClassName`.
+   */
   className?: string
+  /**
+   * Extra class names for the list's popover, merged with `rudi-combo-box__popover`. The list renders in
+   * `<body>`, so tokens set on a wrapper don't reach it. Set `--rudi-component-combo-box-popover-*` tokens on
+   * this class instead, in a stylesheet loaded after `rudiment-ui/styles`.
+   *
+   * @example
+   * // .settings-list { --rudi-component-combo-box-popover-bg: #f4f4f5; }
+   * <RudiComboBox label="City" popoverClassName="settings-list" items={cities}>…</RudiComboBox>
+   */
+  popoverClassName?: string
 }
 
 interface PopoverInternalProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state: ComboBoxState<any>
   triggerRef: RefObject<HTMLDivElement | null>
-  popoverRef: RefObject<HTMLDivElement | null>
+  popoverRef: DomRef<HTMLDivElement>
+  className?: string
   children: ReactNode
 }
 
-function Popover({ state, triggerRef, popoverRef, children }: PopoverInternalProps) {
+function Popover({ state, triggerRef, popoverRef, className, children }: PopoverInternalProps) {
   const { popoverProps } = usePopover(
     { triggerRef, popoverRef, isNonModal: true, placement: 'bottom start', offset: 4 },
     state,
@@ -129,7 +144,7 @@ function Popover({ state, triggerRef, popoverRef, children }: PopoverInternalPro
         data-theme={theme}
         ref={popoverRef}
         style={style}
-        className="rudi-combo-box__popover"
+        className={cn('rudi-combo-box__popover', className)}
       >
         {children}
         <DismissButton onDismiss={state.close} />
@@ -141,7 +156,7 @@ function Popover({ state, triggerRef, popoverRef, children }: PopoverInternalPro
 interface ListBoxInternalProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state: ComboBoxState<any>
-  listBoxRef: RefObject<HTMLUListElement | null>
+  listBoxRef: DomRef<HTMLUListElement>
   [key: string]: unknown
 }
 
@@ -209,6 +224,7 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
     emptyMessage = 'No matches',
     placeholder,
     className,
+    popoverClassName,
   } = props
 
   const { contains } = useFilter({ sensitivity: 'base' })
@@ -305,7 +321,12 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
         </button>
       </div>
       {state.isOpen && (
-        <Popover state={state} triggerRef={fieldRef} popoverRef={popoverRef}>
+        <Popover
+          state={state}
+          triggerRef={fieldRef}
+          popoverRef={popoverRef}
+          className={popoverClassName}
+        >
           <ListBox {...listBoxProps} state={state} listBoxRef={listBoxRef} />
           {isEmpty && <p className="rudi-combo-box__empty">{emptyMessage}</p>}
         </Popover>

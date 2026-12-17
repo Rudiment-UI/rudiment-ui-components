@@ -100,10 +100,11 @@
   position: absolute;
   z-index: var(--rudi-z-popover);
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: var(--trigger-width, auto);
   min-width: 8rem;
-  max-height: var(--rudi-component-combo-box-popover-max-height);
-  overflow-y: auto;
+  overflow: hidden;
   background-color: var(--rudi-component-combo-box-popover-bg);
   color: var(--rudi-component-combo-box-text);
   border: 1px solid var(--rudi-component-combo-box-popover-border);
@@ -112,9 +113,16 @@
 }
 
 .rudi-combo-box__listbox {
+  box-sizing: border-box;
   list-style: none;
   margin: 0;
   padding: var(--rudi-component-combo-box-popover-padding);
+  /* React Aria writes the room in the viewport into the popover's inline max-height, which beats any
+     stylesheet rule there. The token caps the list instead, so the smaller of the two wins and a
+     longer list scrolls. */
+  min-block-size: 0;
+  max-block-size: var(--rudi-component-combo-box-popover-max-height);
+  overflow-y: auto;
 }
 
 .rudi-combo-box__listbox:empty {
@@ -158,6 +166,7 @@
 }
 
 .rudi-combo-box__empty {
+  flex: none;
   margin: 0;
   padding: var(--rudi-component-combo-box-option-padding-y)
     var(--rudi-component-combo-box-option-padding-x);

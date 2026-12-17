@@ -17,19 +17,21 @@ import fs from 'node:fs'
 import path from 'node:path'
 import readline from 'node:readline'
 import { fileURLToPath } from 'node:url'
-import { componentIndex, componentMarkdown, firstSentence, functionMarkdown, typeMarkdown } from './render.mjs'
+import { componentIndex, componentMarkdown, firstSentence, functionMarkdown, tokenTable, typeMarkdown } from './render.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const MANIFEST = process.env.RUDIMENT_UI_MANIFEST ?? path.join(HERE, '../dist/components.json')
 const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const CATEGORIES = ['component', 'layout', 'typography', 'chart']
+const MAX_TOKEN_ROWS = 60
 
 const INSTRUCTIONS = `Reference for the rudiment-ui React component library, generated from the installed version's source.
 
 Workflow:
 1. Call get_conventions once before writing UI code with rudiment-ui. The library has rules that differ from other React libraries: onPress instead of onClick, onChange receives a value, label is a required prop, icons are Iconify name strings, and layout spacing takes CSS lengths.
 2. Call list_components to find candidates, or search when you know the behaviour you need but not the name (for example "drawer", "sortable", "required asterisk").
-3. Call get_component for each component before using it. It returns every prop with its type, default and description, along with examples and compound parts (RudiCard.Header, …).
+3. Call get_component for each component before using it. It returns every prop with its type, default and description, along with examples, compound parts (RudiCard.Header, …) and the component's --rudi-component-* tokens.
+4. To restyle a component, override its tokens. Call get_tokens to find them by component or keyword (for example "dialog width"). Use only names it returns; don't override .rudi-* classes.
 
 Prefer these answers over memory: they match the installed version exactly.`
 
@@ -51,7 +53,14 @@ function loadApi() {
   }
   for (const f of api.functions) entries.push({ kind: 'function', item: f })
   for (const t of api.types) entries.push({ kind: 'type', item: t })
-  cache = { api, entries }
+  // One row per token, with every component that reads it (field-label tokens serve three).
+  const tokens = new Map()
+  for (const c of api.components)
+    for (const t of c.tokens ?? []) {
+      if (!tokens.has(t.name)) tokens.set(t.name, { ...t, components: [] })
+      tokens.get(t.name).components.push(c.name)
+    }
+  cache = { api, entries, tokens: [...tokens.values()] }
   return cache
 }
 
@@ -163,11 +172,63 @@ const TOOLS = [
       if (entry.kind === 'function') return functionMarkdown(entry.item, 2)
       if (entry.kind === 'type') return typeMarkdown(entry.item, 2)
       const c = entry.item
-      const lines = [componentMarkdown(c, { depth: 2, inheritedDetail: includeInherited })]
+      const lines = [componentMarkdown(c, { depth: 2, inheritedDetail: includeInherited, tokens: 'table' })]
       const meta = [`Import: \`import { ${(entry.parent ?? c.name).split('.')[0]} } from 'rudiment-ui'\``]
       if (entry.parent) meta.push(`Part of \`${entry.parent}\`; use it as \`<${c.name}>\`.`)
+      if (entry.parent && loadApi().api.components.find((p) => p.name === entry.parent)?.tokens?.length)
+        meta.push(`Tokens: call get_tokens with component "${entry.parent}".`)
       if (c.source) meta.push(`Source: \`${c.source}\``)
       return `${lines.join('\n')}\n${meta.join('  \n')}\n`
+    },
+  },
+  {
+    name: 'get_tokens',
+    title: 'Get rudiment-ui component tokens',
+    description:
+      'The --rudi-component-* (and --rudi-layout-*, --rudi-typography-*) custom properties that style each component, with the default as written in tokens.css and the themes where the value differs. Filter by component, by keywords matched against the token name and default (e.g. "dialog width", "primary bg"), or both. With neither, lists every component that has tokens. Returns at most 60 rows.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        component: { type: 'string', description: 'Component name, with or without the Rudi prefix, e.g. "Button", "RudiDialog", "card.header".' },
+        query: { type: 'string', description: 'One or more keywords. All of them must appear in the token name, its default or the component name, e.g. "width" or "hover bg".' },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+    run({ component, query } = {}) {
+      const { api, tokens } = loadApi()
+      let rows = tokens
+      let scope = ''
+      if (component !== undefined) {
+        if (typeof component !== 'string' || !component.trim()) throw new ToolError('`component` must be a component name, e.g. "Button".')
+        const entry = findEntry(component)
+        if (!entry || entry.kind !== 'component') {
+          const near = suggestions(component)
+          throw new ToolError(`No component named "${component}".${near.length ? ` Did you mean: ${near.join(', ')}?` : ''} Call get_tokens with no arguments to list components with tokens.`)
+        }
+        const owner = entry.parent ?? entry.item.name
+        rows = rows.filter((t) => t.components.includes(owner))
+        scope = ` for ${owner}`
+        if (!rows.length)
+          return `${owner} has no tokens of its own.${entry.item.category === 'layout' ? ' Layout primitives also take spacing props.' : ''} Call get_tokens with a query to search every component's tokens.`
+      }
+      if (query !== undefined) {
+        if (typeof query !== 'string' || !query.trim()) throw new ToolError('`query` must be one or more keywords.')
+        const terms = query.toLowerCase().split(/[\s,]+/).filter(Boolean)
+        rows = rows.filter((t) => terms.every((term) => `${t.name} ${t.default} ${t.components.join(' ')}`.toLowerCase().includes(term)))
+        scope += ` matching "${query}"`
+        if (!rows.length) return `No tokens${scope}. Try fewer keywords, or get_tokens with a component name.`
+      }
+      if (component === undefined && query === undefined) {
+        const owners = api.components.filter((c) => c.tokens?.length)
+        return `${owners.length} components have tokens. Call get_tokens with a component or a query for names and defaults.\n\n${owners
+          .map((c) => `- \`${c.name}\` (${c.tokens.length}): ${c.tokenPrefixes.map((p) => `\`${p}*\``).join(', ')}`)
+          .join('\n')}`
+      }
+      const shown = rows.slice(0, MAX_TOKEN_ROWS)
+      const header = `${rows.length} token${rows.length === 1 ? '' : 's'}${scope}${rows.length > shown.length ? `, showing the first ${shown.length}. Narrow your query to see the rest: add a component, or another keyword such as "hover" or "padding"` : ''}.`
+      const usedBy = component === undefined ? `\n\nUsed by: ${[...new Set(shown.flatMap((t) => t.components))].join(', ')}.` : ''
+      return `${header} Override a token on the component's \`className\` or a wrapper element. A part that renders in \`<body>\` is outside any wrapper: for the list of a Select, ComboBox, SearchSelect, Menu or date picker, use its \`popoverClassName\`, and for a dialog, popover or toast, use \`:root, [data-theme]\`, after \`rudiment-ui/styles\`. A \`:root\` override loses inside a \`[data-theme]\` element, because every theme redeclares it.${usedBy}\n\n${tokenTable(shown)}\n`
     },
   },
   {

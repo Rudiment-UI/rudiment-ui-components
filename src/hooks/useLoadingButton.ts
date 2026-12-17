@@ -1,6 +1,6 @@
 import { useButton } from 'react-aria'
 import type { AriaButtonProps } from 'react-aria'
-import type { RefObject } from 'react'
+import type { ButtonHTMLAttributes, RefObject } from 'react'
 
 /**
  * Button behavior with a loading state, for building custom buttons. Wraps React Aria's `useButton`,
@@ -16,7 +16,9 @@ export function useLoadingButton(
   ariaProps: AriaButtonProps,
   isLoading: boolean,
   ref: RefObject<HTMLButtonElement | null>,
-) {
+  // Named, so the emitted .d.ts refers to the consumer's own React types. Inferred, it inlines every
+  // attribute as @types/react 19 spells it, which doesn't compile against @types/react 18.
+): { buttonProps: ButtonHTMLAttributes<HTMLButtonElement> } {
   const { buttonProps } = useButton(
     { ...ariaProps, isDisabled: ariaProps.isDisabled || isLoading },
     ref,

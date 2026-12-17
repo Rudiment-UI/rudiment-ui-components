@@ -309,3 +309,50 @@ describe('RudiComboBox', () => {
     })
   })
 })
+
+describe('RudiComboBox popoverClassName', () => {
+  const open = async () => {
+    await userEvent.click(screen.getByRole('button', { name: /Pickup clinic/ }))
+    return document.querySelector<HTMLElement>('.rudi-combo-box__popover')!
+  }
+
+  it('merges popoverClassName onto the popover with its BEM class', async () => {
+    renderComboBox({ popoverClassName: 'settings-list' })
+    expect((await open()).className).toBe('rudi-combo-box__popover settings-list')
+  })
+
+  it('leaves the popover class list unchanged without popoverClassName', async () => {
+    renderComboBox()
+    expect((await open()).className).toBe('rudi-combo-box__popover')
+  })
+
+  it('keeps className on the field wrapper, not the popover', async () => {
+    const { container } = renderComboBox({ className: 'field-x', popoverClassName: 'settings-list' })
+    const popover = await open()
+    expect(container.firstElementChild).toHaveClass('rudi-combo-box', 'field-x')
+    expect(container.firstElementChild).not.toHaveClass('settings-list')
+    expect(popover).not.toHaveClass('field-x')
+  })
+
+  // RudiComboBox has no exit state: the popover unmounts as soon as the list closes.
+
+  it('carries both the copied data-theme and the class', async () => {
+    render(
+      <div data-theme="dark">
+        <RudiComboBox label="Pickup clinic" items={clinics} popoverClassName="settings-list">
+          {(c) => <RudiOption key={c.id}>{c.name}</RudiOption>}
+        </RudiComboBox>
+      </div>,
+    )
+    const popover = await open()
+    expect(popover).toHaveAttribute('data-theme', 'dark')
+    expect(popover).toHaveClass('settings-list')
+  })
+
+  it('has no axe violations with popoverClassName set', async () => {
+    const { container } = renderComboBox({ popoverClassName: 'settings-list' })
+    const popover = await open()
+    expect(await axe(container)).toHaveNoViolations()
+    expect(await axe(popover)).toHaveNoViolations()
+  })
+})

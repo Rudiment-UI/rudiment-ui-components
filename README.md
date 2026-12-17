@@ -4,7 +4,7 @@
 
 > Rudiment is still in beta (not even beta, really) and should not be used in production. I'm happy to accept pull requests that help improve this tool.
 
-An accessible React 19 component library built on [React Aria](https://react-spectrum.adobe.com/react-aria/), styled with BEM classes and `--rudi-*` design-token custom properties, and documented in [Storybook](https://storybook.js.org/).
+An accessible component library for React 18 and 19, built on [React Aria](https://react-spectrum.adobe.com/react-aria/), styled with BEM classes and `--rudi-*` design-token custom properties, and documented in [Storybook](https://storybook.js.org/).
 
 Install it as a package, or clone it, swap the tokens, and ship your own design system.
 
@@ -32,7 +32,7 @@ npm install rudiment-ui
 npm install github:Rudiment-UI/rudiment-ui
 ```
 
-`react` and `react-dom` 19 are peer dependencies — install them alongside.
+`react` and `react-dom` 18.2 or later, or 19, are peer dependencies. Install them alongside it. If you use TypeScript, you also need `@types/react` 18.2.6 or later (18.3 recommended).
 
 Import the stylesheet once at your app's entry point:
 

@@ -15,6 +15,7 @@ import type { RefObject } from 'react'
 import type { Key } from 'react-aria'
 import { VisuallyHidden } from 'react-aria'
 import { cn } from '@/utils/cn'
+import type { DomRef } from '@/utils/domRef'
 import { overlayTheme } from '@/utils/overlayTheme'
 import { FieldLabelRow } from '../Input/FieldLabelRow'
 import './select.css'
@@ -75,8 +76,22 @@ export interface RudiSelectProps<T extends object> {
    * Keys of options that can't be chosen. They stay visible, look disabled, and arrow keys and typeahead skip them.
    */
   disabledKeys?: Iterable<Key>
-  /** Extra class names for the wrapper element, merged with the component's own classes. */
+  /**
+   * Extra class names for the wrapper element, merged with the component's own classes.
+   * The list renders in `<body>`, outside this element. To style it, use `popoverClassName`.
+   */
   className?: string
+  /**
+   * Extra class names for the list's popover, merged with `rudi-select__popover`. The list renders in
+   * `<body>`, so tokens set on a wrapper don't reach it. Set `--rudi-component-select-popover-*` tokens on
+   * this class instead, in a stylesheet loaded after `rudiment-ui/styles`. The class stays on the popover
+   * until it unmounts.
+   *
+   * @example
+   * // .settings-list { --rudi-component-select-popover-bg: #f4f4f5; }
+   * <RudiSelect label="Region" popoverClassName="settings-list" items={regions}>…</RudiSelect>
+   */
+  popoverClassName?: string
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -103,7 +118,8 @@ interface PopoverInternalProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state: SelectState<any>
   triggerRef: RefObject<HTMLButtonElement | null>
-  popoverRef: RefObject<HTMLDivElement | null>
+  popoverRef: DomRef<HTMLDivElement>
+  className?: string
   children: React.ReactNode
 }
 
@@ -111,6 +127,7 @@ function Popover({
   state,
   triggerRef,
   popoverRef,
+  className,
   children,
 }: PopoverInternalProps) {
   // usePopover centers under the trigger by default; anchor to its start edge instead.
@@ -133,7 +150,7 @@ function Popover({
           ...(triggerWidth ? { '--trigger-width': `${triggerWidth}px` } : {}),
         } as React.CSSProperties}
         ref={popoverRef}
-        className="rudi-select__popover"
+        className={cn('rudi-select__popover', className)}
       >
         {children}
       </div>
@@ -144,7 +161,7 @@ function Popover({
 interface ListBoxInternalProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state: SelectState<any>
-  listBoxRef: RefObject<HTMLUListElement | null>
+  listBoxRef: DomRef<HTMLUListElement>
   [key: string]: unknown
 }
 
@@ -168,7 +185,7 @@ interface OptionInternalProps {
 
 function Option({ item, state }: OptionInternalProps) {
   const optionRef = useRef<HTMLLIElement>(null)
-  const { optionProps, isSelected, isFocused, isDisabled } = useOption(
+  const { optionProps, isSelected, isFocused, isFocusVisible, isDisabled } = useOption(
     { key: item.key },
     state,
     optionRef,
@@ -179,6 +196,7 @@ function Option({ item, state }: OptionInternalProps) {
       ref={optionRef}
       className="rudi-select__option"
       data-focused={isFocused}
+      data-focus-visible={isFocusVisible || undefined}
       data-disabled={isDisabled || undefined}
       aria-selected={isSelected}
     >
@@ -270,7 +288,12 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
         <ChevronIcon aria-hidden="true" />
       </button>
       {(state.isOpen || isExiting) && (
-        <Popover state={state} triggerRef={triggerRef} popoverRef={popoverRef}>
+        <Popover
+          state={state}
+          triggerRef={triggerRef}
+          popoverRef={popoverRef}
+          className={props.popoverClassName}
+        >
           {/* Opening moves focus into the list and hides the rest of the page, so keep focus in
               the list until it closes, then hand it back to the trigger. */}
           <FocusScope contain={!isExiting} restoreFocus>

@@ -1,10 +1,17 @@
-import React, { forwardRef, useRef } from 'react'
+import React, { forwardRef } from 'react'
 import { useTooltip as useTooltipAria } from 'react-aria'
 import type { AriaTooltipProps } from 'react-aria'
 import { useObjectRef } from '@react-aria/utils'
 import { cn } from '@/utils/cn'
 import { TrackFocusVisible, useTooltipBehavior } from './useTooltipBehavior'
 import './tooltip.css'
+
+// Joins IDREF lists so the trigger keeps the consumer's own description (a hint, an error) next to
+// the tooltip's. Returns undefined when empty, so no empty attribute is rendered.
+function joinIds(...lists: unknown[]): string | undefined {
+  const ids = lists.flatMap((list) => (typeof list === 'string' ? list.split(/\s+/) : []))
+  return [...new Set(ids.filter(Boolean))].join(' ') || undefined
+}
 
 /** Props for `RudiTooltipTrigger`. */
 export interface RudiTooltipTriggerProps {
@@ -20,7 +27,7 @@ export interface RudiTooltipTriggerProps {
    * @default 0
    */
   closeDelay?: number
-  /** Exactly two elements: the trigger (must accept a `ref`, for example `RudiButton`), then the `RudiTooltip`. */
+  /** Exactly two elements: the trigger (a focusable element or component that passes `aria-describedby` on to it, for example `RudiButton`), then the `RudiTooltip`. If the trigger drops `aria-describedby`, the tooltip still appears but screen readers don't announce it. */
   children: [React.ReactElement, React.ReactElement]
 }
 
@@ -41,7 +48,6 @@ export interface RudiTooltipTriggerProps {
 export const RudiTooltipTrigger = forwardRef<HTMLSpanElement, RudiTooltipTriggerProps>(
   function RudiTooltipTrigger({ delay = 500, closeDelay = 0, children }, ref) {
     const wrapperRef = useObjectRef(ref)
-    const triggerRef = useRef<HTMLElement>(null)
     const { state, isFocusVisibleRef, tooltipId, triggerProps } = useTooltipBehavior(
       { delay, closeDelay },
       wrapperRef,
@@ -62,7 +68,9 @@ export const RudiTooltipTrigger = forwardRef<HTMLSpanElement, RudiTooltipTrigger
         {...eventProps}
       >
         <TrackFocusVisible isFocusVisibleRef={isFocusVisibleRef} />
-        {React.cloneElement(trigger, { ref: triggerRef, 'aria-describedby': ariaDescribedBy })}
+        {React.cloneElement(trigger, {
+          'aria-describedby': joinIds(trigger.props['aria-describedby'], ariaDescribedBy),
+        })}
         {state.isOpen && React.cloneElement(tooltip, { id: tooltipId })}
       </span>
     )

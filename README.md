@@ -379,7 +379,7 @@ function Providers({ children }) {
 
 ## Layout primitives
 
-Eight primitives handle spacing and composition. **Every spacing prop takes a raw CSS length string** — `"1rem"`, `"2rem"`, or `var(--rudi-spacing-6)` — not a numeric scale. The prop is `space` everywhere (never `gap`); `RudiBox` uses `padding`. All accept `as`, `className`, and any DOM attribute.
+Eight primitives handle spacing and composition. **Every spacing prop takes a named step** (`"inline"`, `"content"`, `"group"`, `"section"`, `"gutter"`), which follows the density theme and can change at breakpoints, a step of the fixed scale (`4` for `var(--rudi-spacing-4)`), or any CSS length (`"1.25rem"`). The prop is `space` everywhere (never `gap`); `RudiBox` uses `padding`. All accept `as`, `className`, and any DOM attribute.
 
 | Component  | Props                                                                                                                                                                          | Default                                            |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
@@ -393,11 +393,11 @@ Eight primitives handle spacing and composition. **Every spacing prop takes a ra
 | `RudiSwitcher` | `threshold?`, `space?`                                                                                                                                                         | threshold `30rem`, space `1.5rem`                  |
 
 ```tsx
-<RudiSidebar side="left" sideWidth="16rem" space="2rem">
+<RudiSidebar side="left" sideWidth="16rem" space="section">
   <nav>…</nav>
-  <RudiStack space="1.5rem">
+  <RudiStack space="group">
     <RudiHeading level={1}>Dashboard</RudiHeading>
-    <RudiGrid minCellWidth="18rem" space="1rem">
+    <RudiGrid minCellWidth="18rem" space="group">
       <RudiStatCard label="Revenue" value="$48.2k" delta="+12.5%" trend="up" />
       <RudiStatCard label="Users" value="1,284" delta="+3.1%" trend="up" />
     </RudiGrid>

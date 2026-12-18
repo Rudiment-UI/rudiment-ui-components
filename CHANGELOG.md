@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A **Getting Started/All of Rudiment** docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
-- `RudiSelect` and `RudiComboBox` accept a fixed list of `RudiOption` elements as children, with no `items`. This already worked at runtime, but TypeScript rejected it. `items` is now optional, and `children` takes static options or, as before, a function that renders each item. Code written against the old types still compiles. Typing in a `RudiComboBox` filters static options too.
+- `RudiSelect` and `RudiComboBox` accept a fixed list of `RudiOption` elements as children, with no `items`. This already worked at runtime, but TypeScript rejected it. `items` is now optional, and `children` takes static options or, as before, a function that renders each item. A `children` function without `items`, which throws at render, is a type error. Code written against the old types still compiles, with one exception: JSX that names the type argument (`<RudiSelect<City> items={cities}>`) now fails. Leave the argument out so TypeScript infers it, or pass the type of `items` as well (`<RudiSelect<City, City[]>`). Typing in a `RudiComboBox` filters static options too.
 
   ```tsx
   <RudiSelect label="Size" defaultSelectedKey="m">

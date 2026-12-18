@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
@@ -430,5 +430,36 @@ describe('RudiComboBox popoverClassName', () => {
     const popover = await open()
     expect(await axe(container)).toHaveNoViolations()
     expect(await axe(popover)).toHaveNoViolations()
+  })
+})
+
+// Type tests: `npx tsc --noEmit` checks these. The elements are created, never rendered.
+describe('RudiComboBox children types', () => {
+  const renderClinic = (c: Clinic): ReactNode => <RudiOption key={c.id}>{c.name}</RudiOption>
+  function SpreadWrapper(props: RudiComboBoxProps<Clinic>) {
+    return <RudiComboBox {...props} />
+  }
+  function RestWrapper({ children, ...rest }: RudiComboBoxProps<Clinic>) {
+    return <RudiComboBox {...rest}>{children}</RudiComboBox>
+  }
+
+  it('accepts items with a render function, or static options without items', () => {
+    const elements = [
+      <RudiComboBox label="Clinic" items={clinics}>{(c) => <RudiOption key={c.id}>{c.name}</RudiOption>}</RudiComboBox>,
+      <RudiComboBox label="Clinic" items={clinics}>{renderClinic}</RudiComboBox>,
+      <RudiComboBox label="Time zone">
+        <RudiOption key="utc">UTC</RudiOption>
+        <RudiOption key="est">Eastern Time</RudiOption>
+      </RudiComboBox>,
+      <SpreadWrapper label="Clinic" items={clinics}>{renderClinic}</SpreadWrapper>,
+      <RestWrapper label="Clinic" items={clinics}>{renderClinic}</RestWrapper>,
+    ]
+    expect(elements).toHaveLength(5)
+  })
+
+  it('rejects a render function without items, which would throw at render', () => {
+    // @ts-expect-error a `children` function needs `items`
+    const element = <RudiComboBox label="Clinic">{(c: Clinic) => <RudiOption key={c.id}>{c.name}</RudiOption>}</RudiComboBox>
+    expect(element).toBeTruthy()
   })
 })

@@ -21,8 +21,17 @@ import { RudiIcon } from '@/components/Icon/Icon'
 import '../Input/field-label.css'
 import './combo-box.css'
 
-/** Props for `RudiComboBox`. */
-export interface RudiComboBoxProps<T extends object> {
+// Static `RudiOption` children: react-stately's collection children minus the render function.
+type StaticOptions<T> = Exclude<ComboBoxStateOptions<T>['children'], undefined | ((item: T) => unknown)>
+
+/**
+ * Props for `RudiComboBox`.
+ *
+ * @typeParam T - The type of each item in `items`.
+ * @typeParam I - The type of `items` itself, inferred. A `children` function is allowed only when `items` is set,
+ * because React Aria needs the data to call it. Leave it out when you name the type, as in `RudiComboBoxProps<City>`.
+ */
+export interface RudiComboBoxProps<T extends object, I extends Iterable<T> | undefined = Iterable<T> | undefined> {
   /**
    * `id` for the `<input>`. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
@@ -43,11 +52,11 @@ export interface RudiComboBoxProps<T extends object> {
    * The options as data, rendered by a `children` function. Leave it out when `children` lists the options as
    * static `RudiOption` elements. Either way, give rich option content a `textValue` so it can be filtered.
    */
-  items?: Iterable<T>
+  items?: Iterable<T> & I
   /**
    * The options: static `RudiOption` elements for a fixed list, or, with `items`, a function that returns a `RudiOption` for each item.
    */
-  children: NonNullable<ComboBoxStateOptions<T>['children']> | ((item: T) => ReactNode)
+  children: StaticOptions<T> | (I extends undefined ? never : (item: T) => ReactNode)
   /** The selected option key (controlled). */
   selectedKey?: Key | null
   /** The initially selected option key (uncontrolled). */
@@ -224,7 +233,7 @@ function Option({ item, state }: OptionInternalProps) {
  *   <RudiOption key="pst">Pacific Time</RudiOption>
  * </RudiComboBox>
  */
-export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
+export function RudiComboBox<T extends object, I extends Iterable<T> | undefined = undefined>(props: RudiComboBoxProps<T, I>) {
   const {
     label,
     labelHidden = false,

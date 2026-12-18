@@ -13,7 +13,7 @@ Use this page when you need to show content over the page and have to decide how
 - **A small panel the user opens by pressing a button, such as filters or a share box:** a popover. Use `RudiPopover`, or the native `popover` attribute if you don't need the page behind it to be blocked.
 - **Anything longer, or with several steps:** a page, not an overlay.
 
-Native `<dialog>` is a good starting point. The HTML specification gives it the behavior a modal needs: the rest of the page becomes inert, focus moves in, and Escape closes it. Philipp Tautz's [`<dialog>` screen reader tests](https://othersmallcities.github.io/a11y-testing/modal.html) (retested 2023) and Scott O'Hara's ["Use the dialog element (reasonably)"](https://scottohara.me/blog/2023/01/26/use-the-dialog-element.html) both recommend it, opened with `showModal()` and given a name.
+Native `<dialog>` is a good starting point. The HTML specification gives it the behavior a modal needs: the rest of the page becomes inert, focus moves in, and Escape closes it. Scott O'Hara's ["Use the dialog element (reasonably)"](https://scottohara.me/blog/2023/01/26/use-the-dialog-element.html) recommends it over custom dialogs. Philipp Tautz's [`<dialog>` screen reader tests](https://othersmallcities.github.io/a11y-testing/modal.html) (retested 2023) recommend it too, opened with `showModal()` and given a name.
 
 ## What native HTML gives you
 
@@ -42,7 +42,7 @@ The [HTML specification](https://html.spec.whatwg.org/multipage/interactive-elem
 - An inert page behind it. Nothing outside the dialog can be focused or clicked.
 - Focus on the first focusable element inside, unless an element has `autofocus`.
 - Escape to close it. A `cancel` event fires first, so you can call `preventDefault()` for a dialog that must stay open.
-- Focus back on the element that opened it, when it closes.
+- Focus back on the element that had focus when it opened, usually the button that opened it, when it closes.
 - A `<form method="dialog">` that closes it, with the button's `value` as `dialog.returnValue`.
 
 You don't need `role="dialog"` or `aria-modal="true"`. The element provides both. Name it with `aria-labelledby` pointing at its heading.
@@ -88,9 +88,9 @@ This section describes expected behavior. **About this page**, at the end, says 
 {/* C1-1 */}
 
 - **Native `<dialog>`:** the first focusable element, which is the Close button in a dialog that has one. This is the specification's behavior, and it's what Chromium does.
-- **Native `popover`:** focus stays on the button that opened it. A screen reader user gets the button's expanded state, but nothing moves them into the panel.
+- **Native `popover`:** focus stays on the button that opened it. The button exposes an expanded state, but nothing moves the user into the panel.
 - **`RudiDialog` and `RudiDrawer`:** the first focusable element, as with native.
-- **`RudiPopover`:** the panel itself, which is a dialog named by its `title` or `aria-label`. The first field isn't focused yet.
+- **`RudiPopover`:** the panel itself, which is a dialog named by its `title` or `aria-label`. The first field isn't focused.
 
 What a screen reader says at this point is predicted from the role and name, and is unverified.
 
@@ -109,11 +109,11 @@ Because the page behind is inert, a screen reader's reading cursor should stay i
 
 {/* C1-6 */}
 
-Some dialogs ask for a required action. With native `<dialog>`, you call `preventDefault()` on the `cancel` event. The specification lets browsers limit how often a page can block a close request, so a second Escape may close it anyway. In Chromium it stayed open after two presses. Safari's behavior is unverified.
+Some dialogs ask for a required action. With native `<dialog>`, you call `preventDefault()` on the `cancel` event. The specification limits how often a page can block a close request without the user interacting in between, so a later Escape closes it anyway. In Chromium 159 it stayed open after two presses and closed on the third. Safari's behavior is unverified.
 
 `RudiDialog` and `RudiDrawer` take `isDismissable={false}`. Escape, a press outside and the close button are all off, however often the user tries, so put the way out in the footer.
 
-This is about who controls the behavior. Neither approach fails the Web Content Accessibility Guidelines (WCAG).
+This is about who controls the behavior. Neither approach is a keyboard trap under the Web Content Accessibility Guidelines (WCAG) 2.1.2, as long as the dialog has a button that closes it.
 
 ### Styling
 

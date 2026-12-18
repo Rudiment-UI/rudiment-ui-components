@@ -31,7 +31,7 @@ The preference for native `<select>` over a custom one comes from Sarah Higley's
 </select>
 ```
 
-A native `<select>` exposes its label, its selected value and its role to assistive technology, as the [HTML Accessibility API Mappings (HTML-AAM)](https://www.w3.org/TR/html-aam-1.0/) define. The keyboard and the option list come from the browser and the operating system, including type-ahead: typing a letter selects a matching option, even while the list is closed. Group a long list with `<optgroup>`.
+A native `<select>` exposes its label, its selected value and its role to assistive technology, as the [HTML Accessibility API Mappings (HTML-AAM)](https://www.w3.org/TR/html-aam-1.0/) define. The keyboard and the option list come from the browser and the operating system, including type-ahead. In Chromium, typing a letter selects a matching option, even while the list is closed. Safari's behavior is unverified. Group a long list with `<optgroup>`.
 
 For a required field with an error, the platform exposes `required`, `aria-invalid` and the error text linked by `aria-describedby`:
 
@@ -70,7 +70,7 @@ Since then:
 - Customizable select (`appearance: base-select`) lets you style a native `<select>` and its option list. MDN's compatibility data lists it in Chrome and Edge 135 and Safari 27, and behind a flag in Firefox (data of 17 December 2026). WebKit's [golden rule of customizable select](https://webkit.org/blog/18117/the-golden-rule-of-customizable-select/) is to keep every option in the markup.
 - Screen readers and browsers have had seven years of releases.
 
-We haven't repeated her study, and nothing on this page confirms or contradicts it. It remains the user research behind the advice to prefer native `<select>`.
+We haven't repeated her study, and nothing on this page tests her findings. It remains the user research behind the advice to prefer native `<select>`.
 
 ## Where native falls short
 
@@ -80,7 +80,7 @@ This section describes expected behavior. **About this page**, at the end, says 
 
 ### You can't style the option list everywhere
 
-The closed native `<select>` takes your field styles. The open list is drawn by the operating system, unless the browser supports customizable select. It also stays light in a dark theme unless you set `color-scheme: dark` on the page or the element. If the option list has to match your design in every browser, that's the case for a custom select.
+The closed native `<select>` takes your field styles. The open list is drawn by the browser or the operating system, unless you opt in to customizable select in a browser that supports it. It also stays light in a dark theme unless you set `color-scheme: dark` on the page or the element. If the option list has to match your design in every browser, that's the case for a custom select.
 
 ### There's no filtering
 
@@ -98,7 +98,7 @@ The macOS option list isn't part of the page, so its behavior with VoiceOver, in
 
 ### `RudiSelect`
 
-`RudiSelect` is a button that opens a listbox. It's the custom select that the advice to "prefer native" warns about, built on the full [APG Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) so the keyboard and the semantics are complete. Rudiment builds it to give the option list the same styling in every browser and theme.
+`RudiSelect` is a button that opens a listbox. It's the custom select that the advice to "prefer native" warns about, with a list that follows the [APG Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) for its keyboard and semantics. Rudiment builds it to give the option list the same styling in every browser and theme.
 
 ```tsx
 import { RudiOption, RudiSelect } from 'rudiment-ui'
@@ -123,12 +123,12 @@ What to expect, from the React Aria source and Chromium's accessibility tree:
 
 {/* C2-1, C2-2, C2-3, C2-4, C2-6 */}
 
-- **The name puts the value first.** The trigger is named "Medium Shirt size", where native reads the label first. React Aria does this on purpose, and both parts are there.
+- **The name puts the value first.** The trigger is named "Medium Shirt size". A native select is named by its label alone and exposes the value separately. React Aria does this on purpose, and both parts are there.
 - **Required is part of the name.** A button can't take `aria-required`, so a required select adds visually hidden "(required)" text to its label, worded by `requiredLabel`: "Medium Shirt size (required)". The open list is named "Shirt size (required)".
-- **Invalid uses `aria-invalid` on a button.** While `errorMessage` shows, the trigger sets `aria-invalid="true"` and the error text is its description. WAI-ARIA 1.2 deprecates `aria-invalid` on a button, so a screen reader may skip "invalid". That's unverified. The error text is spoken as the description either way, and it's what tells the user what went wrong.
-- **The keyboard follows the listbox pattern.** Space, Enter or the arrow keys open the list and move focus to the selected option. Enter selects and returns focus to the trigger. Escape closes it without changing the value. Arrow keys skip a disabled option. The page behind the open list is inert.
+- **Invalid uses `aria-invalid` on a button.** While `errorMessage` shows, the trigger sets `aria-invalid="true"` and the error text is its description. WAI-ARIA 1.2 deprecates `aria-invalid` on a button, so a screen reader may skip "invalid". That's unverified. The error text is exposed as the description either way, and it's what tells the user what went wrong.
+- **The keyboard follows the listbox pattern.** Space, Enter, Down Arrow or Up Arrow open the list and move focus to the selected option. Left Arrow and Right Arrow change the value without opening it. Enter selects and returns focus to the trigger. Escape closes it without changing the value. Arrow keys skip a disabled option. The page behind the open list is inert.
 
-Whether type-ahead on the closed trigger opens the list or changes the value in place is unverified. See [Select](?path=/docs/components-forms-select--docs).
+Type-ahead on the closed trigger changes the value in place, without opening the list, as in the React Aria source and in Chromium. See [Select](?path=/docs/components-forms-select--docs).
 
 ### `RudiComboBox`
 
@@ -142,7 +142,7 @@ On Apple devices, React Aria also announces the highlighted option through a liv
 
 ### `RudiRadioGroup`
 
-`RudiRadioGroup` follows the [APG Radio Group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), with the same keyboard as native radios. `label` names the group. `orientation` lays the radios out in a row or a column. `variant="card"` gives each option room for a title and supporting text, such as plans or delivery methods. `errorMessage` marks the group and each radio invalid and links the error text.
+`RudiRadioGroup` follows the [APG Radio Group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), with the same keyboard as native radios. `label` names the group. `orientation` lays the radios out in a row or a column. `variant="card"` gives each option room for a title and supporting text, such as plans or delivery methods. `errorMessage` marks the group invalid and links the error text to the group and to each radio.
 
 ```tsx
 import { RudiRadio, RudiRadioGroup } from 'rudiment-ui'

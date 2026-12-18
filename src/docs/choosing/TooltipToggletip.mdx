@@ -17,7 +17,7 @@ Answer these questions in order. Stop at the first yes.
 
 A tooltip never opens on hover alone. If hover is the only way your design can reveal it, use inline help or a toggletip instead.
 
-A toggletip is a button, usually an "i" icon, that shows a short explanation when the user activates it. It doesn't open on hover or focus. Heydon Pickering named the pattern in ["Tooltips & Toggletips"](https://inclusive-components.design/tooltips-toggletips/) (2017). Use one when the help is optional and the user should ask for it, or when touch users need to reach it.
+A toggletip is a button, usually an "i" icon, that shows a short explanation when the user activates it. It doesn't open on hover or focus. Heydon Pickering described the pattern in ["Tooltips & Toggletips"](https://inclusive-components.design/tooltips-toggletips/) (2017), crediting the name to Steve Faulkner. Use one when the help is optional and the user should ask for it, or when touch users need to reach it.
 
 ## What native HTML gives you
 
@@ -27,18 +27,18 @@ A toggletip is a button, usually an "i" icon, that shows a short explanation whe
 <button type="button" aria-label="More information" title="Additional context about this field">i</button>
 ```
 
-When `title` isn't the element's name, the [HTML Accessibility API Mappings](https://www.w3.org/TR/html-aam-1.0/) use it as the description. The browser draws the tooltip, so it's exempt from WCAG 1.4.13 Content on Hover or Focus, which covers content "controlled by the user agent".
+When `title` isn't the element's name, the [HTML Accessibility API Mappings](https://www.w3.org/TR/html-aam-1.0/) use it as the description. The browser draws the tooltip, so it's exempt from WCAG 1.4.13 Content on Hover or Focus, whose exception covers content "controlled by the user agent".
 
 That exemption doesn't make it a good tooltip. You can't style it or time it, and browsers decide when to show it. We expect Safari to show it on mouse hover and not on keyboard focus, and VoiceOver to read it as a description. Both are unverified.
 
 ### `popover="hint"` and `interestfor`
 
 ```html
-<button type="button" interestfor="tip" aria-label="More information">i</button>
+<button type="button" interestfor="tip" aria-label="More information" aria-describedby="tip">i</button>
 <div id="tip" popover="hint">Additional context about this field</div>
 ```
 
-A hint popover is meant for tooltips. It closes on Escape and on a click outside, and opening it doesn't close a menu or another auto popover that's already open. The `interestfor` attribute opens it on hover or focus, after a delay, with no script.
+A hint popover is meant for tooltips. It closes on Escape and on a click outside, and opening it doesn't close an auto popover that's already open, such as a menu. The `interestfor` attribute opens it on hover or focus, after a delay, with no script.
 
 Support is uneven. MDN's compatibility data (17 December 2026) lists:
 
@@ -47,7 +47,7 @@ Support is uneven. MDN's compatibility data (17 December 2026) lists:
 
 Where `popover="hint"` isn't supported, the [specification](https://html.spec.whatwg.org/multipage/popover.html) treats the unknown value as a manual popover. A manual popover doesn't close on Escape, so a script that shows it on focus has to close it on Escape too.
 
-It's also unclear what a hint popover gives assistive technology. Chrome's guidance says the target gets an implicit tooltip role, and a reading of the accessibility tree found no description on the trigger. Until that's settled, link the hint with `aria-describedby` yourself.
+It's also unsettled what a hint gives assistive technology. Chrome's guidance says a plain-text hint becomes the trigger's description, which Chromium 159's accessibility tree shows, but also that browsers and screen readers don't expose it consistently yet. A blog author reading the accessibility tree found no description on the trigger. Link the hint with `aria-describedby` yourself, as the example does.
 
 ### A toggletip with `popovertarget`
 
@@ -63,7 +63,7 @@ The button opens the popover and gets an expanded state. Focus stays on the butt
 
 ### Not a CSS-only tooltip
 
-A tooltip shown with `:hover` and `:focus-within` alone can't be dismissed with Escape, so it fails WCAG 1.4.13. Don't use Rudiment's `.rudi-tooltip` class on plain HTML as a tooltip: it has no hidden state, and the behavior lives in JavaScript.
+A tooltip shown with `:hover` and `:focus-within` alone can't be dismissed with Escape, so it fails WCAG 1.4.13 whenever it covers other content. Don't use Rudiment's `.rudi-tooltip` class on plain HTML as a tooltip: it has no hidden state, and the behavior lives in JavaScript.
 
 ## Where native falls short
 
@@ -77,12 +77,12 @@ This section describes expected behavior. **About this page**, at the end, says 
 
 {/* C3-2 */}
 
-- **`popover="hint"` needs a fallback.** In a browser without it, such as Safari 27.2, your popover becomes a manual one, and Escape doesn't close it unless your script does. Without that, it fails the "dismissible" part of WCAG 1.4.13. The Safari behavior is predicted from the support data and is unverified.
+- **`popover="hint"` needs a fallback.** In a browser without it, such as Safari 27.2, your popover becomes a manual one, and Escape doesn't close it unless your script does. Without that, it fails the "dismissible" part of WCAG 1.4.13 when it covers other content. The Safari behavior is predicted from the support data and is unverified.
 - **`interestfor` doesn't work in Safari or Firefox,** so you need a script to open the hint on hover and focus.
 
 {/* C3-5 */}
 
-- **A native toggletip's text isn't announced.** Focus stays on the button, and the user has to find the text.
+- **A native toggletip's text isn't brought to the user.** Focus stays on the button, and the user has to find the text. We expect it not to be announced, but that's unverified.
 
 ## Which Rudiment component closes the gap
 
@@ -146,7 +146,7 @@ It's still a popover, and that's more than a native toggletip does. In Chromium,
 
 ### Inline help needs no extra component
 
-`RudiInput`, `RudiSelect`, `RudiComboBox` and the other fields take `description`. It shows under the field and is linked with `aria-describedby`, so it's visible to everyone and read with the field.
+`RudiInput`, `RudiSelect`, `RudiComboBox` and the other fields take `description`. It shows under the field and is linked with `aria-describedby`, so it's visible to everyone and exposed as the field's description.
 
 ## When not to use any of them
 

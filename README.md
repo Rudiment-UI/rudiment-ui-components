@@ -71,7 +71,7 @@ Open [http://localhost:6006](http://localhost:6006) to browse components and doc
 import 'rudiment-ui/styles'
 ```
 
-That single import is the whole setup. There is no provider to mount — `RudiDialog` portals itself, and `useChartTheme` reads tokens straight off `document.documentElement`.
+That single import is the whole setup. There's no provider to mount. `RudiDialog` portals itself, and `useChartTheme` reads tokens from the element you pass it a ref to, or from `<html>` without one. The built-in charts pass their own root, so a `data-theme` or token override on a wrapper reaches them.
 
 ## API reference for AI agents and tooling
 
@@ -149,11 +149,11 @@ Themes are scoped by attribute rather than element, so you can theme a subtree �
 
 For OS-driven dark mode, set `data-theme="auto"`: it applies the dark tokens when the system prefers dark and the default tokens otherwise, in pure CSS.
 
-Charts follow theme changes automatically: `useChartTheme` re-resolves its colors when `data-theme` on `<html>` changes or the OS color scheme flips.
+Charts follow theme changes automatically: `useChartTheme` re-resolves its colors when `data-theme` changes on the chart's element or an ancestor, or the OS color scheme flips.
 
 ## Tokens
 
-Every visual value is a CSS custom property prefixed `--rudi-`, arranged in three tiers that resolve through `var()` chains. Overriding a tier cascades to everything below it.
+Every visual value is a CSS custom property prefixed `--rudi-`, arranged in three tiers that resolve through `var()` chains. An override flows to the tiers below it only on an element that declares them, which is `:root` or an element with `data-theme`. On any other wrapper, a semantic override doesn't reach the components inside it.
 
 ```css
 --rudi-color-neutral-900: #171717; /* 1. primitive  */
@@ -163,20 +163,24 @@ Every visual value is a CSS custom property prefixed `--rudi-`, arranged in thre
 ); /* 3. component  */
 ```
 
-Rebrand by overriding tier 2 in your own stylesheet, loaded after `rudiment-ui/styles`:
+To restyle one component, override its component tokens (`--rudi-component-<name>-*`). To rebrand everything, override the semantic tokens (`--rudi-color-*`) on `:root`, in your own stylesheet loaded after `rudiment-ui/styles`:
 
 ```css
 :root {
   --rudi-color-brand-primary: #7c3aed;
   --rudi-color-brand-primary-hover: #6d28d9;
   --rudi-color-brand-primary-active: #5b21b6;
+  --rudi-color-text-on-brand: #ffffff;
 }
 ```
 
-**Scope overrides per theme.** `:root` and `[data-theme="dark"]` have equal specificity, and the theme blocks come later in the stylesheet — so a plain `:root` override loses inside a themed subtree. Repeat it under each theme you use:
+When you change `--rudi-color-brand-primary`, set `--rudi-color-text-on-brand` too. The dark themes switch it to a dark color, which puts dark text on your brand color.
+
+**Overrides and themes.** `:root` and `[data-theme="…"]` have equal specificity, so a `:root` override loaded after the library wins in any theme set on `<html>`. It doesn't reach inside an element below `<html>` that has its own `data-theme`, because that theme declares its tokens on the element itself. Use `:root, [data-theme]` to cover those elements too, and add a block for any theme that needs its own values:
 
 ```css
-:root {
+:root,
+[data-theme] {
   --rudi-color-brand-primary: #7c3aed;
 }
 [data-theme='dark'] {
@@ -200,7 +204,7 @@ The tokens worth reaching for most often:
 | **Motion**   | `--rudi-motion-duration-{fast,base,slow}`, `--rudi-motion-easing-standard`                                                         |
 | **Layout**   | `--rudi-layout-sidebar-width`, `--rudi-layout-grid-min-cell`, `--rudi-layout-center-max-width`, `--rudi-layout-switcher-threshold` |
 
-Component-level tokens (`--rudi-component-*`) are available for surgical changes — `--rudi-component-button-primary-bg`, `--rudi-component-card-bg`, `--rudi-component-input-bg`, and so on — but prefer semantic overrides so the change carries across every component.
+Component tokens (`--rudi-component-*`), such as `--rudi-component-button-primary-bg`, `--rudi-component-card-bg` and `--rudi-component-input-bg`, change one component and leave the rest alone. The **Customizing** section of each component's Storybook page lists its tokens.
 
 ## Components
 
@@ -209,7 +213,7 @@ import { RudiButton, RudiInput, RudiStack } from 'rudiment-ui'
 
 function LoginForm() {
   return (
-    <RudiStack space="1.5rem">
+    <RudiStack space="content">
       <RudiInput label="Email" type="email" />
       <RudiInput label="Password" type="password" />
       <RudiButton variant="primary">Sign in</RudiButton>
@@ -220,7 +224,7 @@ function LoginForm() {
 
 ### Conventions worth knowing up front
 
-- **`onPress`, not `onClick`.** `RudiButton`, `RudiIconButton`, `RudiTag`, and `RudiNavItem` are built on React Aria and take `onPress`. React Aria handles pointer, touch, and keyboard activation in one event.
+- **Prefer `onPress` to `onClick`.** `RudiButton`, `RudiIconButton`, `RudiTag`, and `RudiNavItem` are built on React Aria and take `onPress`. React Aria handles pointer, touch, and keyboard activation in one event. `RudiButton` and `RudiIconButton` also accept `onClick`, but React Aria keeps it only for compatibility with other libraries.
 - **`onChange` gives you a value, not an event.** `RudiInput` calls `onChange(value: string)`, `RudiCheckbox` calls `onChange(isSelected: boolean)`, `RudiCheckboxGroup` calls `onChange(value: string[])`.
 - **Labels are required props, not children.** `RudiInput`, `RudiSelect`, `RudiRadioGroup`, `RudiCheckboxGroup`, `RudiProgressBar`, and the charts all take `label` as a string — it wires up the accessible name for you.
 - **Icons are Iconify names.** Any prop typed as an icon takes a `"collection:name"` string, e.g. `icon="mdi:close"`. No icon imports needed. Run `npx rudiment-ui-icons` and pass its output to `registerRudiIcons` to bundle your icons instead of loading them from the Iconify API.

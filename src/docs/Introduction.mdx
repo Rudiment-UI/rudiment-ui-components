@@ -94,7 +94,7 @@ See [Theming](?path=/docs/getting-started-theme-theming--docs).
 
 ## API conventions
 
-- **`onPress`, not `onClick`.** Interactive components use React Aria press events, which cover mouse, touch and keyboard.
+- **Prefer `onPress` to `onClick`.** Interactive components use React Aria press events, which fire the same way for mouse, touch and keyboard. `RudiButton` and `RudiIconButton` also accept `onClick`, but React Aria keeps it only for compatibility with other libraries.
 - **`onChange` receives a value**, not an event. For example, `RudiInput` passes a `string` and `RudiCheckbox` passes a `boolean`.
 - **`label` is a required prop** on form fields, progress indicators and charts. It becomes the accessible name.
 - **Icons are Iconify name strings**, such as `icon="mdi:close"`. You don't import icon components.

@@ -20,12 +20,20 @@ const colors: SelectItem[] = [
   { id: 'blue', label: 'Blue' },
   { id: 'yellow', label: 'Yellow' },
   { id: 'purple', label: 'Purple' },
+  { id: 'orange', label: 'Orange' },
+  { id: 'pink', label: 'Pink' },
+  { id: 'teal', label: 'Teal' },
 ]
 
 const roles: SelectItem[] = [
   { id: 'viewer', label: 'Viewer' },
   { id: 'editor', label: 'Editor' },
+  { id: 'commenter', label: 'Commenter' },
+  { id: 'contributor', label: 'Contributor' },
+  { id: 'reviewer', label: 'Reviewer' },
+  { id: 'billing', label: 'Billing manager' },
   { id: 'admin', label: 'Admin' },
+  { id: 'owner', label: 'Owner' },
 ]
 
 type SelectStoryArgs = Omit<RudiSelectProps<SelectItem>, 'children'>
@@ -138,10 +146,14 @@ export const FixedListOfOptions: Story = {
   },
   render: () => (
     <RudiSelect label="Shirt size" defaultSelectedKey="m">
+      <RudiOption key="xxs">Extra extra small</RudiOption>
+      <RudiOption key="xs">Extra small</RudiOption>
       <RudiOption key="s">Small</RudiOption>
       <RudiOption key="m">Medium</RudiOption>
       <RudiOption key="l">Large</RudiOption>
       <RudiOption key="xl">Extra large</RudiOption>
+      <RudiOption key="2xl">2XL</RudiOption>
+      <RudiOption key="3xl">3XL</RudiOption>
     </RudiSelect>
   ),
 }

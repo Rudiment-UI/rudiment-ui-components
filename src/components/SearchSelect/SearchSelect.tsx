@@ -12,7 +12,7 @@ import {
   SelectValue,
   Text,
 } from 'react-aria-components'
-import { VisuallyHidden, useFilter } from 'react-aria'
+import { VisuallyHidden, useFilter, useId } from 'react-aria'
 import type { Key } from 'react-aria'
 import { cn } from '@/utils/cn'
 import { ThemedPopover } from '@/utils/ThemedPopover'
@@ -29,7 +29,7 @@ export interface RudiSearchSelectProps {
   /** Visible label and the field's accessible name. Required. */
   label: string
   /**
-   * Hides the label visually. It stays the field's accessible name for screen readers.
+   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
    * @default false
    */
   labelHidden?: boolean
@@ -38,6 +38,11 @@ export interface RudiSearchSelectProps {
    * @default 'top'
    */
   labelPosition?: 'top' | 'start'
+  /**
+   * Word added, in parentheses and visually hidden, to the label of a required field, so the trigger button (which can't carry `aria-required`) still announces it. Used whenever `isRequired` is set, with a visible or hidden label. Translate it with the rest of the UI.
+   * @default 'required'
+   */
+  requiredLabel?: string
   /** The options: `RudiSearchSelectOption` and `RudiSearchSelectSection` elements. Each option needs a unique `id` and a `textValue`. */
   children: ReactNode
   /** Controlled selected option key. Pair with `onSelectionChange`. */
@@ -137,6 +142,7 @@ export function RudiSearchSelect({
   label,
   labelHidden = false,
   labelPosition = 'top',
+  requiredLabel = 'required',
   children,
   selectedKey,
   defaultSelectedKey,
@@ -156,6 +162,8 @@ export function RudiSearchSelect({
 }: RudiSearchSelectProps) {
   const { contains } = useFilter({ sensitivity: 'base' })
   const isInvalid = !!errorMessage
+  const requiredText = `(${requiredLabel})`
+  const listNameId = useId()
 
   return (
     <Select
@@ -178,20 +186,33 @@ export function RudiSearchSelect({
     >
       {labelHidden ? (
         <VisuallyHidden>
-          <Label>{label}</Label>
+          <Label>
+            {label}
+            {isRequired && ` ${requiredText}`}
+          </Label>
         </VisuallyHidden>
       ) : (
         <Label className="rudi-search-select__label">
           {label}
+          {/* The trigger is a button, which can't carry aria-required, so "(required)" goes in the
+              name. The space is its own text node: inside the hidden span it would be dropped. */}
           {isRequired && (
-            <span className="rudi-search-select__required" aria-hidden="true">
+            <>
+              <span className="rudi-search-select__required" aria-hidden="true">
+                {' '}
+                *
+              </span>
               {' '}
-              *
-            </span>
+              <VisuallyHidden elementType="span">{requiredText}</VisuallyHidden>
+            </>
           )}
         </Label>
       )}
-      <Button className="rudi-search-select__trigger">
+      {/* Button drops aria-invalid passed as a prop, so it goes on the element it renders. */}
+      <Button
+        className="rudi-search-select__trigger"
+        render={(domProps) => <button {...domProps} aria-invalid={isInvalid || undefined} />}
+      >
         <SelectValue<{ selectedContent?: ReactNode }> className="rudi-search-select__value">
           {({ selectedItem, defaultChildren }) => selectedItem?.selectedContent ?? defaultChildren}
         </SelectValue>
@@ -215,9 +236,17 @@ export function RudiSearchSelect({
         {/* The popover's inline max-height holds the room in the viewport. The panel holds the token, so
             the smaller of the two wins. */}
         <div className="rudi-search-select__panel">
+          {/* The list is named from this span, not the label: while the panel is open the page is
+              inert, and Chromium then drops the label's text. A `hidden` element referenced by
+              aria-labelledby still counts. */}
+          <span id={listNameId} hidden>
+            {label}
+            {isRequired ? ` ${requiredText}` : ''}
+          </span>
           <Autocomplete filter={(textValue, input) => contains(textValue, input)}>
             <SearchInput searchLabel={searchLabel} searchPlaceholder={searchPlaceholder} />
             <ListBox
+              aria-labelledby={listNameId}
               className="rudi-search-select__listbox"
               renderEmptyState={() => <p className="rudi-search-select__empty">{emptyMessage}</p>}
             >

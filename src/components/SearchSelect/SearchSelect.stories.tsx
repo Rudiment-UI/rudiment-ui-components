@@ -99,6 +99,7 @@ const meta = {
     children: { control: false, table: { category: 'Content' } },
     label: { control: 'text', table: { category: 'Content' } },
     placeholder: { control: 'text', table: { category: 'Content' } },
+    requiredLabel: { control: 'text', table: { category: 'Content' } },
     searchLabel: { control: 'text', table: { category: 'Content' } },
     searchPlaceholder: { control: 'text', table: { category: 'Content' } },
     emptyMessage: { control: 'text', table: { category: 'Content' } },
@@ -190,7 +191,7 @@ export const DescriptionAndErrors: Story = {
     docs: {
       description: {
         story:
-          'Use `description` for help text. Set `errorMessage` to mark the field invalid and replace the help text with the problem, and say how to fix it. Set `isRequired` when the form needs a value. Pass `id` and a matching `fieldId` on a `RudiForm` error to focus the trigger from the error summary.',
+          'Use `description` for help text. Set `errorMessage` to mark the field invalid and replace the help text with the problem, and say how to fix it. Set `isRequired` when the form needs a value. The label shows an asterisk, and screen readers hear "(required)" after the label instead, because the trigger is a button and can\'t carry `aria-required`. Translate that word with `requiredLabel`. Pass `id` and a matching `fieldId` on a `RudiForm` error to focus the trigger from the error summary.',
       },
     },
   },
@@ -236,7 +237,7 @@ export const HiddenLabel: Story = {
     docs: {
       description: {
         story:
-          'Set `labelHidden` when the surrounding layout already names the field, such as a filter bar. The label stays the accessible name.',
+          'Set `labelHidden` when the surrounding layout already names the field, such as a filter bar. The label stays the accessible name. A required field adds the word from `requiredLabel` to it.',
       },
     },
   },

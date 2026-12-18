@@ -273,3 +273,103 @@ describe('SearchSelect popoverClassName', () => {
     expect(await axe(popover)).toHaveNoViolations()
   })
 })
+
+describe('required and invalid state for assistive tech', () => {
+  // The name matcher receives the computed accessible name, so it can be read back.
+  const triggerName = () => {
+    let computed = ''
+    screen.getByRole('button', {
+      name: (name) => {
+        computed = name
+        return true
+      },
+    })
+    return computed
+  }
+
+  it('puts "(required)" in the name with a visible label', () => {
+    render(field({ isRequired: true }))
+    expect(screen.getByRole('button', { name: 'Select an option Country (required)' })).toBeInTheDocument()
+  })
+
+  it('puts "(required)" in the name with labelHidden', () => {
+    const { container } = render(field({ isRequired: true, labelHidden: true }))
+    expect(screen.getByRole('button', { name: 'Select an option Country (required)' })).toBeInTheDocument()
+    expect(container.querySelector('.rudi-search-select__required')).toBeNull()
+  })
+
+  it.each([false, true])('announces required once (labelHidden: %s)', (labelHidden) => {
+    render(field({ isRequired: true, labelHidden }))
+    expect(triggerName().match(/required/g)).toHaveLength(1)
+  })
+
+  it.each([false, true])('uses requiredLabel (labelHidden: %s)', (labelHidden) => {
+    render(field({ isRequired: true, labelHidden, requiredLabel: 'obligatoire' }))
+    expect(screen.getByRole('button', { name: 'Select an option Country (obligatoire)' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /required/ })).toBeNull()
+  })
+
+  it('adds no hidden text when not required', () => {
+    render(field())
+    expect(triggerName()).toBe('Select an option Country')
+  })
+
+  it('keeps the suffix after a selection', () => {
+    render(field({ isRequired: true, defaultSelectedKey: 'de' }))
+    expect(triggerName()).toBe('Germany Country (required)')
+  })
+
+  it('keeps the button role and adds no aria-required', () => {
+    render(field({ isRequired: true }))
+    expect(screen.getByRole('button')).not.toHaveAttribute('aria-required')
+    expect(screen.queryByRole('combobox')).toBeNull()
+  })
+
+  it('sets aria-invalid on the trigger while an error shows', () => {
+    render(field({ errorMessage: 'Pick a country' }))
+    const trigger = screen.getByRole('button')
+    expect(trigger).toHaveAttribute('aria-invalid', 'true')
+    expect(trigger).toHaveAccessibleDescription('Pick a country')
+  })
+
+  it('leaves aria-invalid off without an error', () => {
+    const { rerender } = render(field({ description: 'Where you live' }))
+    const trigger = screen.getByRole('button')
+    expect(trigger).not.toHaveAttribute('aria-invalid')
+    rerender(field({ errorMessage: 'Pick a country' }))
+    expect(trigger).toHaveAttribute('aria-invalid', 'true')
+    rerender(field({ description: 'Where you live' }))
+    expect(trigger).not.toHaveAttribute('aria-invalid')
+  })
+
+  // Chromium names the list from an inert label by keeping only its aria-hidden asterisk.
+  // jsdom doesn't model that, so this asserts the wiring that avoids it.
+  it.each([
+    [{ isRequired: true }, 'Country (required)'],
+    [{ isRequired: true, labelHidden: true }, 'Country (required)'],
+    [{}, 'Country'],
+  ] as const)('labels the open list from a hidden element inside the popover (%o)', async (props, text) => {
+    const user = userEvent.setup()
+    const { container } = render(field(props))
+    await user.click(screen.getByRole('button'))
+    const listbox = await screen.findByRole('listbox')
+    const labelId = container.querySelector('label')?.id
+    const ids = listbox.getAttribute('aria-labelledby')!.split(' ')
+    const targets = ids
+      .map((id) => document.getElementById(id))
+      .filter((el) => el?.hasAttribute('hidden') && el.closest('.rudi-search-select__popover'))
+    expect(targets).toHaveLength(1)
+    expect(targets[0]!.textContent).toBe(text)
+    expect(ids).not.toContain(labelId)
+    expect(screen.getByRole('listbox', { name: `Suggestions ${text}` })).toBeInTheDocument()
+  })
+
+  it.each([false, true])('has no axe violations when required and invalid (labelHidden: %s)', async (labelHidden) => {
+    const user = userEvent.setup()
+    const { container } = render(field({ isRequired: true, labelHidden, errorMessage: 'Pick a country' }))
+    expect(await axe(container)).toHaveNoViolations()
+    await user.click(screen.getByRole('button'))
+    await screen.findByRole('listbox')
+    expect(await axe(document.body)).toHaveNoViolations()
+  })
+})

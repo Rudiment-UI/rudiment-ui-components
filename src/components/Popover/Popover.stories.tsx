@@ -96,6 +96,31 @@ export const ClosingFromContent: Story = {
   },
 }
 
+export const ExplainingAFieldWithAToggletip: Story = {
+  name: 'Explaining a field with a toggletip',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Rudiment has no toggletip component. Build one from a `RudiIconButton` with an `aria-label` and a `RudiPopover` with an `aria-label` and one line of plain text. It is still a popover: focus moves into the panel when it opens, and Escape returns it to the button.',
+      },
+    },
+  },
+  render: () => (
+    <RudiCluster space={2} align="center">
+      <span>Billing email</span>
+      <RudiPopoverTrigger>
+        <RudiIconButton aria-label="More information" variant="ghost">
+          <RudiIcon icon="lucide:info" />
+        </RudiIconButton>
+        <RudiPopover aria-label="About billing email" placement="top" width={260}>
+          Invoices and payment receipts go to this address.
+        </RudiPopover>
+      </RudiPopoverTrigger>
+    </RudiCluster>
+  ),
+}
+
 export const ControlledOpenState: Story = {
   name: 'Controlled open state',
   parameters: {

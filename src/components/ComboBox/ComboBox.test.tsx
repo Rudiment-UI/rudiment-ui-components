@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { useState } from 'react'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -430,5 +432,31 @@ describe('RudiComboBox popoverClassName', () => {
     const popover = await open()
     expect(await axe(container)).toHaveNoViolations()
     expect(await axe(popover)).toHaveNoViolations()
+  })
+})
+
+describe('RudiComboBox required asterisk', () => {
+  // React Aria hides the label while the list is open, and Chromium then reads the aria-hidden
+  // asterisk inside it into the combobox and listbox names. Drawn with CSS, it has no text to read.
+  it('draws the required asterisk with CSS so it never enters a name', () => {
+    const { container } = renderComboBox({ isRequired: true })
+    const label = container.querySelector('.rudi-combo-box__label')!
+    expect(label.textContent).toBe('Pickup clinic')
+    const star = container.querySelector('.rudi-combo-box__required')
+    expect(star).toHaveAttribute('aria-hidden', 'true')
+    expect(star!.textContent).toBe('')
+  })
+
+  it('keeps the asterisk in the stylesheet with empty alt text', () => {
+    const css = readFileSync(resolve(__dirname, 'combo-box.css'), 'utf8')
+    expect(css).toMatch(/\.rudi-combo-box__required::before\s*\{[^}]*content:\s*" \*"\s*\/\s*""/)
+  })
+
+  it('names the open list and the input without an asterisk', async () => {
+    const user = userEvent.setup()
+    renderComboBox({ isRequired: true })
+    await user.click(screen.getByRole('button'))
+    expect(screen.getByRole('combobox', { name: 'Pickup clinic' })).toBeInTheDocument()
+    expect(await screen.findByRole('listbox', { name: 'Suggestions Pickup clinic' })).toBeInTheDocument()
   })
 })

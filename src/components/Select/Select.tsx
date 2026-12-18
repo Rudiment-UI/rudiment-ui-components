@@ -9,6 +9,7 @@ import {
   FocusScope,
   HiddenSelect,
   Overlay,
+  useId,
 } from 'react-aria'
 import { useExitAnimation } from '@react-aria/utils'
 import type { RefObject } from 'react'
@@ -237,6 +238,7 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
   const listBoxRef = useRef<HTMLUListElement>(null)
+  const listNameId = useId()
   // Keeps the list mounted for one more render after it closes. If choosing an option opens a dialog,
   // the dialog remembers the option as the place to return focus to. React Aria swaps that for the
   // trigger when the list's FocusScope unmounts, but only if the dialog has mounted by then.
@@ -318,10 +320,22 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
           popoverRef={popoverRef}
           className={props.popoverClassName}
         >
+          {/* The list is named from this span, not the label: while the list is open the page is
+              inert, and Chromium then names it from the label's aria-hidden asterisk and drops the
+              clipped "(required)". A `hidden` element referenced by aria-labelledby still counts. */}
+          <span id={listNameId} hidden>
+            {props.label}
+            {props.isRequired ? ` ${requiredText}` : ''}
+          </span>
           {/* Opening moves focus into the list and hides the rest of the page, so keep focus in
               the list until it closes, then hand it back to the trigger. */}
           <FocusScope contain={!isExiting} restoreFocus>
-            <ListBox {...menuProps} state={state} listBoxRef={listBoxRef} />
+            <ListBox
+              {...menuProps}
+              aria-labelledby={listNameId}
+              state={state}
+              listBoxRef={listBoxRef}
+            />
           </FocusScope>
         </Popover>
       )}

@@ -310,12 +310,9 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
       ) : (
         <label {...labelProps} className="rudi-combo-box__label">
           {label}
-          {isRequired && (
-            <span className="rudi-combo-box__required" aria-hidden="true">
-              {' '}
-              *
-            </span>
-          )}
+          {/* The asterisk is drawn in CSS with empty alt text. React Aria hides this label while the
+              list is open, and Chromium then reads aria-hidden text inside it into the names. */}
+          {isRequired && <span className="rudi-combo-box__required" aria-hidden="true" />}
         </label>
       )}
       <div

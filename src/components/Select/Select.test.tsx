@@ -384,6 +384,51 @@ describe('required and invalid state for assistive tech', () => {
     expect(await screen.findByRole('listbox', { name: 'Shirt size (required)' })).toBeInTheDocument()
   })
 
+  // Chromium names the list from an inert label by keeping the aria-hidden asterisk and dropping
+  // the clipped "(required)". jsdom models neither, so these assert the wiring that avoids it.
+  const openList = async (p: Record<string, unknown>) => {
+    const user = userEvent.setup()
+    const { container } = render(shirt(p))
+    await user.click(screen.getByRole('button'))
+    const listbox = await screen.findByRole('listbox')
+    const ids = listbox.getAttribute('aria-labelledby')!.split(' ')
+    const labelId = container.querySelector('label')?.id
+    return { listbox, ids, labelId }
+  }
+
+  it('labels the open list from a hidden element inside the popover', async () => {
+    const { listbox, ids, labelId } = await openList({ isRequired: true })
+    expect(ids).toHaveLength(1)
+    const target = document.getElementById(ids[0])!
+    expect(target).toHaveAttribute('hidden')
+    expect(target.closest('.rudi-select__popover')).not.toBeNull()
+    expect(target.textContent).toBe('Shirt size (required)')
+    expect(target.querySelector('[aria-hidden]')).toBeNull()
+    expect(ids).not.toContain(labelId)
+    expect(listbox).not.toHaveAttribute('aria-label')
+  })
+
+  it('labels the open list the same way with labelHidden', async () => {
+    const { ids, labelId } = await openList({ isRequired: true, labelHidden: true })
+    expect(ids).toHaveLength(1)
+    const target = document.getElementById(ids[0])!
+    expect(target).toHaveAttribute('hidden')
+    expect(target.closest('.rudi-select__popover')).not.toBeNull()
+    expect(target.textContent).toBe('Shirt size (required)')
+    expect(ids).not.toContain(labelId)
+  })
+
+  it('labels the open list without a suffix when not required', async () => {
+    const { ids } = await openList({})
+    expect(document.getElementById(ids[0])!.textContent).toBe('Shirt size')
+  })
+
+  it('uses requiredLabel in the open list name', async () => {
+    const { ids } = await openList({ isRequired: true, requiredLabel: 'obligatoire' })
+    expect(document.getElementById(ids[0])!.textContent).toBe('Shirt size (obligatoire)')
+    expect(screen.getByRole('listbox', { name: 'Shirt size (obligatoire)' })).toBeInTheDocument()
+  })
+
   it('sets aria-invalid on the trigger when an error message is shown', () => {
     render(shirt({ isRequired: true, errorMessage: 'Pick a size' }))
     const trigger = screen.getByRole('button')

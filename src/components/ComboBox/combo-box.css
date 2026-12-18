@@ -16,6 +16,13 @@
   color: var(--rudi-component-combo-box-required-color);
 }
 
+/* Generated so it never enters the field or list name. The first declaration is the fallback for
+   engines without alt text in `content`; the second gives the asterisk an empty alternative. */
+.rudi-combo-box__required::before {
+  content: " *";
+  content: " *" / "";
+}
+
 /* Field: the bordered box holding the input and the chevron button */
 .rudi-combo-box__field {
   box-sizing: border-box;

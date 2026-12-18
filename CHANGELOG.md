@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The README's first component example uses the named spacing step `space="content"` instead of a fixed length.
 - The README's layout section said spacing props take only CSS lengths, and its example used `"2rem"`, `"1.5rem"` and `"1rem"`. It now lists the named steps and the fixed scale, and the example uses `space="section"`, `"group"` and `"group"`.
 - The `RudiButton` and `RudiIconButton` descriptions said "`onPress`, not `onClick`". They now say to prefer `onPress` and that `onClick` also works, as React Aria's compatibility alias. `llms-full.txt` and `components.json` carry the new wording.
+- `RudiSelect` now tells screen readers when a field with a visible label is required or invalid. Before, the asterisk was hidden from assistive tech and nothing else carried the required state.
+  - A required select with a visible label gets visually hidden "(required)" text in its label (worded by `requiredLabel`, which used to apply only with `labelHidden`). The trigger is a button, which can't carry `aria-required`. The accessible name now ends in "(required)": `<RudiSelect label="Shirt size" isRequired>` is named "Select an option Shirt size (required)", not "Select an option Shirt size", and the open list is named "Shirt size (required)". Tests that query a required select by its exact name need updating. Regex and substring queries such as `{ name: /Shirt size/ }` still match. Selects with `labelHidden` already had the suffix and don't change.
+  - The trigger sets `aria-invalid="true"` while `errorMessage` is shown, as `RudiComboBox` does. The error text is still its description.
 
 ## [0.17.0] - 2026-12-17
 

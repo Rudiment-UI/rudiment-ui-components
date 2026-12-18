@@ -184,7 +184,7 @@ export const Required: Story = {
     docs: {
       description: {
         story:
-          'Mark the field `isRequired` when the form cannot be submitted without a choice. Set `name` when the select is inside a native form so the selected key is submitted with it.',
+          'Mark the field `isRequired` when the form cannot be submitted without a choice. The label shows an asterisk, and screen readers hear "(required)" after the label instead, because the trigger is a button and can\'t carry `aria-required`. Translate that word with `requiredLabel`. Set `name` when the select is inside a native form so the selected key is submitted with it.',
       },
     },
   },

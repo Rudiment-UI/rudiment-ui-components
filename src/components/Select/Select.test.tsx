@@ -302,3 +302,126 @@ describe('Select option focus ring', () => {
     expect(ring).toMatch(/outline-offset:\s*-2px;/)
   })
 })
+
+describe('required and invalid state for assistive tech', () => {
+  const sizes = [
+    { id: 's', name: 'Small' },
+    { id: 'm', name: 'Medium' },
+  ]
+  const shirt = (p: Record<string, unknown> = {}) => (
+    <RudiSelect label="Shirt size" items={sizes} {...p}>
+      {(s) => <RudiOption key={s.id}>{s.name}</RudiOption>}
+    </RudiSelect>
+  )
+  // The name matcher receives the computed accessible name, so it can be read back without
+  // importing dom-accessibility-api directly.
+  const triggerName = () => {
+    let computed = ''
+    screen.getByRole('button', {
+      name: (name) => {
+        computed = name
+        return true
+      },
+    })
+    return computed
+  }
+
+  it('puts "(required)" in the name of a select with a visible label', () => {
+    render(shirt({ isRequired: true }))
+    expect(
+      screen.getByRole('button', { name: 'Select an option Shirt size (required)' }),
+    ).toBeInTheDocument()
+  })
+
+  it('adds no aria-required and keeps the button role', () => {
+    render(shirt({ isRequired: true }))
+    expect(screen.getByRole('button')).not.toHaveAttribute('aria-required')
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+  })
+
+  it('keeps the asterisk visual-only', () => {
+    const { container } = render(shirt({ isRequired: true }))
+    const star = container.querySelector('.rudi-select__required')
+    expect(star).toHaveAttribute('aria-hidden', 'true')
+    expect(star).toHaveTextContent('*')
+  })
+
+  it.each([false, true])('announces "required" once (labelHidden: %s)', (labelHidden) => {
+    render(shirt({ isRequired: true, labelHidden }))
+    expect(triggerName().match(/required/g)).toHaveLength(1)
+  })
+
+  it('keeps the labelHidden name and renders no asterisk', () => {
+    const { container } = render(shirt({ isRequired: true, labelHidden: true }))
+    expect(
+      screen.getByRole('button', { name: 'Select an option Shirt size (required)' }),
+    ).toBeInTheDocument()
+    expect(container.querySelector('.rudi-select__required')).not.toBeInTheDocument()
+  })
+
+  it('uses requiredLabel with a visible label', () => {
+    render(shirt({ isRequired: true, requiredLabel: 'obligatoire' }))
+    expect(
+      screen.getByRole('button', { name: 'Select an option Shirt size (obligatoire)' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /required/ })).not.toBeInTheDocument()
+  })
+
+  it('adds no hidden text when not required', () => {
+    render(shirt())
+    expect(triggerName()).toBe('Select an option Shirt size')
+  })
+
+  it('keeps the suffix once an option is selected', () => {
+    render(shirt({ isRequired: true, defaultSelectedKey: 'm' }))
+    expect(triggerName()).toBe('Medium Shirt size (required)')
+  })
+
+  it('names the open list with the same suffix', async () => {
+    const user = userEvent.setup()
+    render(shirt({ isRequired: true }))
+    await user.click(screen.getByRole('button'))
+    expect(await screen.findByRole('listbox', { name: 'Shirt size (required)' })).toBeInTheDocument()
+  })
+
+  it('sets aria-invalid on the trigger when an error message is shown', () => {
+    render(shirt({ isRequired: true, errorMessage: 'Pick a size' }))
+    const trigger = screen.getByRole('button')
+    expect(trigger).toHaveAttribute('aria-invalid', 'true')
+    expect(trigger).toHaveAccessibleDescription('Pick a size')
+  })
+
+  it('leaves aria-invalid off without an error message', () => {
+    const { rerender } = render(shirt({ isRequired: true, description: 'Check the size chart' }))
+    const trigger = screen.getByRole('button')
+    expect(trigger).not.toHaveAttribute('aria-invalid')
+    expect(trigger).toHaveAccessibleDescription('Check the size chart')
+    rerender(shirt({ isRequired: true, errorMessage: 'Pick a size' }))
+    expect(trigger).toHaveAttribute('aria-invalid', 'true')
+    rerender(shirt({ isRequired: true }))
+    expect(trigger).not.toHaveAttribute('aria-invalid')
+  })
+
+  it.each([false, true])('has no axe violations when required and invalid (labelHidden: %s)', async (labelHidden) => {
+    const { container } = render(shirt({ isRequired: true, errorMessage: 'Pick a size', labelHidden }))
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('keeps the visible label text as "Shirt size *"', () => {
+    const { container } = render(shirt({ isRequired: true }))
+    const label = container.querySelector('label.rudi-select__label')!
+    const visible = [...label.childNodes]
+      .filter((n) => !(n instanceof HTMLElement && n.style.clip))
+      .map((n) => n.textContent)
+      .join('')
+    expect(visible.trim()).toBe('Shirt size *')
+    expect(screen.getByText('(required)').style.clip).not.toBe('')
+  })
+
+  it('renders the hidden "(required)" as a span inside the label', () => {
+    render(shirt({ isRequired: true }))
+    const hidden = screen.getByText('(required)')
+    expect(hidden.tagName).toBe('SPAN')
+    expect(hidden.parentElement?.tagName).toBe('LABEL')
+  })
+})

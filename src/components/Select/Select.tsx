@@ -41,7 +41,7 @@ export interface RudiSelectProps<T extends object> {
   /** Content at the end of the label row, such as a "Forgot password?" link. It comes before the field in the Tab order. */
   labelEnd?: React.ReactNode
   /**
-   * Word added to the hidden label of a required select, so a trigger button (which can't carry `aria-required`) still announces it. Only used when `labelHidden` and `isRequired` are both set. Translate it with the rest of the UI.
+   * Word added, in parentheses and visually hidden, to the label of a required select, so a trigger button (which can't carry `aria-required`) still announces it. Used whenever `isRequired` is set, with a visible or hidden label. Translate it with the rest of the UI.
    * @default 'required'
    */
   requiredLabel?: string
@@ -227,8 +227,13 @@ function Option({ item, state }: OptionInternalProps) {
  * </RudiSelect>
  */
 export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
+  // Invalid follows `errorMessage`, as in RudiComboBox. `useSelect` doesn't put `aria-invalid` on the
+  // trigger, so it's set on the <button> below.
+  const isInvalid = !!props.errorMessage
+  const requiredText = `(${props.requiredLabel ?? 'required'})`
+  const ariaProps = { ...props, isInvalid, validationBehavior: 'aria' as const }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const state = useSelectState(props as any)
+  const state = useSelectState(ariaProps as any)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
   const listBoxRef = useRef<HTMLUListElement>(null)
@@ -245,7 +250,7 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
     descriptionProps,
     errorMessageProps,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } = useSelect(props as any, state, triggerRef)
+  } = useSelect(ariaProps as any, state, triggerRef)
 
   const { buttonProps } = useButton(triggerProps, triggerRef)
 
@@ -262,17 +267,23 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
           <VisuallyHidden>
             <label {...labelProps}>
               {props.label}
-              {props.isRequired && ` (${props.requiredLabel ?? 'required'})`}
+              {props.isRequired && ` ${requiredText}`}
             </label>
           </VisuallyHidden>
         ) : (
           <label {...labelProps} className="rudi-select__label">
             {props.label}
+            {/* The trigger is a button, which can't carry aria-required, so "(required)" goes in the
+                name. The space is its own text node: inside the hidden span it would be dropped. */}
             {props.isRequired && (
-              <span className="rudi-select__required" aria-hidden="true">
+              <>
+                <span className="rudi-select__required" aria-hidden="true">
+                  {' '}
+                  *
+                </span>
                 {' '}
-                *
-              </span>
+                <VisuallyHidden elementType="span">{requiredText}</VisuallyHidden>
+              </>
             )}
           </label>
         )}
@@ -286,6 +297,7 @@ export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
       />
       <button
         {...buttonProps}
+        aria-invalid={isInvalid || undefined}
         ref={triggerRef}
         className={cn(
           'rudi-select__trigger',

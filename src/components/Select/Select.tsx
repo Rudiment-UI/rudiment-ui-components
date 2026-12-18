@@ -20,17 +20,8 @@ import { overlayTheme } from '@/utils/overlayTheme'
 import { FieldLabelRow } from '../Input/FieldLabelRow'
 import './select.css'
 
-// Static `RudiOption` children: react-stately's collection children minus the render function.
-type StaticOptions<T> = Exclude<SelectStateOptions<T>['children'], undefined | ((item: T) => unknown)>
-
-/**
- * Props for `RudiSelect`.
- *
- * @typeParam T - The type of each item in `items`.
- * @typeParam I - The type of `items` itself, inferred. A `children` function is allowed only when `items` is set,
- * because React Aria needs the data to call it. Leave it out when you name the type, as in `RudiSelectProps<City>`.
- */
-export interface RudiSelectProps<T extends object, I extends Iterable<T> | undefined = Iterable<T> | undefined> {
+/** Props for `RudiSelect`. */
+export interface RudiSelectProps<T extends object> {
   /**
    * `id` for the trigger `<button>`. Set it to link to the field, for example from a `RudiForm` error with a matching `fieldId`. The label and help text stay wired to it. Generated when unset.
    */
@@ -56,13 +47,14 @@ export interface RudiSelectProps<T extends object, I extends Iterable<T> | undef
   requiredLabel?: string
   /**
    * The options as data, rendered by a `children` function. Give items an `id` or `key` for stable selection.
-   * Leave it out when `children` lists the options as static `RudiOption` elements.
+   * A `children` function needs `items`: without it, React Aria throws at render. Leave it out when `children`
+   * lists the options as static `RudiOption` elements.
    */
-  items?: Iterable<T> & I
+  items?: Iterable<T>
   /**
    * The options: static `RudiOption` elements for a fixed list, or, with `items`, a function that returns a `RudiOption` for each item.
    */
-  children: StaticOptions<T> | (I extends undefined ? never : (item: T) => React.ReactNode)
+  children: NonNullable<SelectStateOptions<T>['children']> | ((item: T) => React.ReactNode)
   /** Controlled selected option key. Pair with `onSelectionChange`. */
   selectedKey?: Key | null
   /** Initial selected key for an uncontrolled select. */
@@ -234,7 +226,7 @@ function Option({ item, state }: OptionInternalProps) {
  *   <RudiOption key="l">Large</RudiOption>
  * </RudiSelect>
  */
-export function RudiSelect<T extends object, I extends Iterable<T> | undefined = undefined>(props: RudiSelectProps<T, I>) {
+export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const state = useSelectState(props as any)
   const triggerRef = useRef<HTMLButtonElement>(null)

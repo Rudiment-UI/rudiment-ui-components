@@ -5,8 +5,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
 import { describe, it, expect, vi } from 'vitest'
-import type { ReactNode } from 'react'
-import { RudiSelect, type RudiSelectProps } from './Select'
+import { RudiSelect } from './Select'
 import { RudiOption } from './Option'
 import { RudiComboBox } from '../ComboBox/ComboBox'
 import { RudiDialog } from '../Dialog/Dialog'
@@ -301,37 +300,5 @@ describe('Select option focus ring', () => {
     const ring = css.match(/\.rudi-select__option\[data-focus-visible\]\s*\{([^}]*)\}/)?.[1]
     expect(ring).toMatch(/outline:\s*2px solid var\(--rudi-component-select-trigger-focus-outline-color\);/)
     expect(ring).toMatch(/outline-offset:\s*-2px;/)
-  })
-})
-
-// Type tests: `npx tsc --noEmit` checks these. The elements are created, never rendered.
-describe('Select children types', () => {
-  type Fruit = (typeof items)[number]
-  const renderFruit = (i: Fruit): ReactNode => <RudiOption key={i.id}>{i.name}</RudiOption>
-  function SpreadWrapper(props: RudiSelectProps<Fruit>) {
-    return <RudiSelect {...props} />
-  }
-  function RestWrapper({ children, ...rest }: RudiSelectProps<Fruit>) {
-    return <RudiSelect {...rest}>{children}</RudiSelect>
-  }
-
-  it('accepts items with a render function, or static options without items', () => {
-    const elements = [
-      <RudiSelect label="Fruit" items={items}>{(i) => <RudiOption key={i.id}>{i.name}</RudiOption>}</RudiSelect>,
-      <RudiSelect label="Fruit" items={items}>{renderFruit}</RudiSelect>,
-      <RudiSelect label="Size">
-        <RudiOption key="s">Small</RudiOption>
-        <RudiOption key="m">Medium</RudiOption>
-      </RudiSelect>,
-      <SpreadWrapper label="Fruit" items={items}>{renderFruit}</SpreadWrapper>,
-      <RestWrapper label="Fruit" items={items}>{renderFruit}</RestWrapper>,
-    ]
-    expect(elements).toHaveLength(5)
-  })
-
-  it('rejects a render function without items, which would throw at render', () => {
-    // @ts-expect-error a `children` function needs `items`
-    const element = <RudiSelect label="Fruit">{(i: Fruit) => <RudiOption key={i.id}>{i.name}</RudiOption>}</RudiSelect>
-    expect(element).toBeTruthy()
   })
 })

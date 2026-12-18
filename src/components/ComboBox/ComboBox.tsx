@@ -1,5 +1,5 @@
 import { useRef, useState, useLayoutEffect } from 'react'
-import { useComboBoxState, type ComboBoxState } from 'react-stately'
+import { useComboBoxState, type ComboBoxState, type ComboBoxStateOptions } from 'react-stately'
 import {
   useComboBox,
   useButton,
@@ -39,10 +39,15 @@ export interface RudiComboBoxProps<T extends object> {
    * @default 'top'
    */
   labelPosition?: 'top' | 'start'
-  /** The options. Render each with `RudiOption`; give rich content a `textValue` so it can be filtered. */
-  items: Iterable<T>
-  /** Render function returning a `RudiOption` for each item. */
-  children: (item: T) => ReactNode
+  /**
+   * The options as data, rendered by a `children` function. Leave it out when `children` lists the options as
+   * static `RudiOption` elements. Either way, give rich option content a `textValue` so it can be filtered.
+   */
+  items?: Iterable<T>
+  /**
+   * The options: static `RudiOption` elements for a fixed list, or, with `items`, a function that returns a `RudiOption` for each item.
+   */
+  children: NonNullable<ComboBoxStateOptions<T>['children']> | ((item: T) => ReactNode)
   /** The selected option key (controlled). */
   selectedKey?: Key | null
   /** The initially selected option key (uncontrolled). */
@@ -203,12 +208,20 @@ function Option({ item, state }: OptionInternalProps) {
 
 /**
  * A searchable select: a text input that filters a list of options by case- and accent-insensitive substring
- * match. Options are `RudiOption` elements, the same as `RudiSelect`; prefer `RudiSelect` for short lists.
+ * match. Options are `RudiOption` elements, the same as `RudiSelect`: static children for a fixed list, or `items`
+ * plus a `children` function. Prefer `RudiSelect` for short lists.
  * `label` is required. The text in the input, not the selected key, is what a `name`d form field submits.
  *
  * @example
  * <RudiComboBox label="City" items={cities} onSelectionChange={setCity}>
  *   {(c) => <RudiOption key={c.id}>{c.name}</RudiOption>}
+ * </RudiComboBox>
+ *
+ * @example
+ * <RudiComboBox label="Time zone">
+ *   <RudiOption key="utc">UTC</RudiOption>
+ *   <RudiOption key="est">Eastern Time</RudiOption>
+ *   <RudiOption key="pst">Pacific Time</RudiOption>
  * </RudiComboBox>
  */
 export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
@@ -233,6 +246,8 @@ export function RudiComboBox<T extends object>(props: RudiComboBoxProps<T>) {
   // `items` is passed as `defaultItems`: react-stately treats `items` as
   // externally filtered and skips `defaultFilter`. The collection is still
   // rebuilt from it on every render, so changing `items` works as expected.
+  // With static children both are undefined and the collection, still
+  // filtered by `defaultFilter`, is built from the children.
   const ariaProps = {
     ...props,
     items: undefined,

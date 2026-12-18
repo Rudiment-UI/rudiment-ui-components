@@ -101,6 +101,59 @@ describe('Select', () => {
   })
 })
 
+describe('Select with static RudiOption children', () => {
+  const staticField = (props: Record<string, unknown> = {}) => (
+    <RudiSelect label="Size" {...props}>
+      <RudiOption key="s">Small</RudiOption>
+      <RudiOption key="m">Medium</RudiOption>
+      <RudiOption key="l">Large</RudiOption>
+    </RudiSelect>
+  )
+
+  it('renders the options and shows the default selection', async () => {
+    const user = userEvent.setup()
+    render(staticField({ defaultSelectedKey: 'm' }))
+    const trigger = screen.getByRole('button', { name: /Size/ })
+    expect(trigger).toHaveTextContent('Medium')
+    await user.click(trigger)
+    const options = screen.getAllByRole('option')
+    expect(options.map((o) => o.textContent)).toEqual(['Small', 'Medium', 'Large'])
+  })
+
+  it('selects an option with the pointer', async () => {
+    const user = userEvent.setup()
+    const onSelectionChange = vi.fn()
+    render(staticField({ onSelectionChange }))
+    await user.click(screen.getByRole('button', { name: /Size/ }))
+    await user.click(screen.getByRole('option', { name: 'Large' }))
+    expect(onSelectionChange).toHaveBeenCalledWith('l')
+    expect(screen.getByRole('button', { name: /Size/ })).toHaveTextContent('Large')
+  })
+
+  it('selects an option with the keyboard', async () => {
+    const user = userEvent.setup()
+    const onSelectionChange = vi.fn()
+    render(staticField({ onSelectionChange }))
+    await user.tab()
+    await user.keyboard('{Enter}')
+    await user.keyboard('{ArrowDown}{Enter}')
+    expect(onSelectionChange).toHaveBeenCalledWith('m')
+  })
+
+  it('submits the selected key under name in a native form', () => {
+    const { container } = render(<form>{staticField({ name: 'size', defaultSelectedKey: 'l' })}</form>)
+    expect(new FormData(container.querySelector('form')!).get('size')).toBe('l')
+  })
+
+  it('has no axe violations, closed or open', async () => {
+    const user = userEvent.setup()
+    const { container } = render(staticField())
+    expect(await axe(container)).toHaveNoViolations()
+    await user.click(screen.getByRole('button', { name: /Size/ }))
+    expect(await axe(screen.getByRole('listbox'))).toHaveNoViolations()
+  })
+})
+
 // jsdom does no layout, so these check where the list renders, not that its options are reachable.
 describe.each([
   ['RudiSelect', field()],

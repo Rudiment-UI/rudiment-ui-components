@@ -51,7 +51,7 @@ const meta: Meta<SelectStoryArgs> = {
     docs: {
       description: {
         component:
-          'A dropdown for choosing one option from a list. Pass `items` and a render function that returns a `RudiOption` for each. For a short list that people should compare at a glance, use [`RudiRadioGroup`](?path=/docs/components-forms-radiogroup--docs). For a long list people need to search, use [`RudiComboBox`](?path=/docs/components-forms-combobox--docs).',
+          'A dropdown for choosing one option from a list. List a fixed set of options as `RudiOption` children, or pass `items` and a render function that returns a `RudiOption` for each. For a short list that people should compare at a glance, use [`RudiRadioGroup`](?path=/docs/components-forms-radiogroup--docs). For a long list people need to search, use [`RudiComboBox`](?path=/docs/components-forms-combobox--docs).',
       },
     },
   },
@@ -124,6 +124,26 @@ export const Default: Story = {
       },
     },
   },
+}
+
+export const FixedListOfOptions: Story = {
+  name: 'Fixed list of options',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When the options are known when you write the code, list them as `RudiOption` children and leave out `items`. Use `items` with a render function when the options come from data, such as an API response or a list that changes.',
+      },
+    },
+  },
+  render: () => (
+    <RudiSelect label="Shirt size" defaultSelectedKey="m">
+      <RudiOption key="s">Small</RudiOption>
+      <RudiOption key="m">Medium</RudiOption>
+      <RudiOption key="l">Large</RudiOption>
+      <RudiOption key="xl">Extra large</RudiOption>
+    </RudiSelect>
+  ),
 }
 
 export const DescriptionAndErrors: Story = {

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useSelectState, type SelectState } from 'react-stately'
+import { useSelectState, type SelectState, type SelectStateOptions } from 'react-stately'
 import {
   useSelect,
   useButton,
@@ -46,11 +46,14 @@ export interface RudiSelectProps<T extends object> {
    */
   requiredLabel?: string
   /**
-   * The options as data. Each item is rendered by the `children` function; give items an `id` or `key` for stable selection.
+   * The options as data, rendered by a `children` function. Give items an `id` or `key` for stable selection.
+   * Leave it out when `children` lists the options as static `RudiOption` elements.
    */
-  items: Iterable<T>
-  /** Render function returning a `RudiOption` for each item. */
-  children: (item: T) => React.ReactNode
+  items?: Iterable<T>
+  /**
+   * The options: static `RudiOption` elements for a fixed list, or, with `items`, a function that returns a `RudiOption` for each item.
+   */
+  children: NonNullable<SelectStateOptions<T>['children']> | ((item: T) => React.ReactNode)
   /** Controlled selected option key. Pair with `onSelectionChange`. */
   selectedKey?: Key | null
   /** Initial selected key for an uncontrolled select. */
@@ -206,12 +209,20 @@ function Option({ item, state }: OptionInternalProps) {
 }
 
 /**
- * A dropdown for choosing one option from a list. Pass data via `items` and render each entry with a
- * `RudiOption` in `children`. `label` is required. Use `RudiComboBox` when the list is long enough to need search.
+ * A dropdown for choosing one option from a list. List a fixed set of options as `RudiOption` children, or pass
+ * data via `items` and render each entry with a `RudiOption` from a `children` function. `label` is required.
+ * Use `RudiComboBox` when the list is long enough to need search.
  *
  * @example
  * <RudiSelect label="Country" items={countries} onSelectionChange={setCountry}>
  *   {(c) => <RudiOption key={c.id}>{c.name}</RudiOption>}
+ * </RudiSelect>
+ *
+ * @example
+ * <RudiSelect label="Size" defaultSelectedKey="m">
+ *   <RudiOption key="s">Small</RudiOption>
+ *   <RudiOption key="m">Medium</RudiOption>
+ *   <RudiOption key="l">Large</RudiOption>
  * </RudiSelect>
  */
 export function RudiSelect<T extends object>(props: RudiSelectProps<T>) {

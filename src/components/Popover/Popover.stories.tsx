@@ -15,7 +15,7 @@ const meta: Meta<RudiPopoverProps> = {
     docs: {
       description: {
         component:
-          'A floating panel for interactive content, opened by pressing a trigger. Use it for small forms, pickers and rich cards. Use `RudiTooltip` for short text, `RudiMenu` for a list of actions and `RudiDialog` for a task that blocks the page.',
+          'A floating panel for interactive content, opened by pressing a trigger. Use it for small forms, pickers and rich cards. Use `RudiTooltip` to describe a control on hover and focus, `RudiMenu` for a list of actions and `RudiDialog` for a task that blocks the page.',
       },
     },
   },
@@ -102,7 +102,7 @@ export const ExplainingAFieldWithAToggletip: Story = {
     docs: {
       description: {
         story:
-          'Rudiment has no toggletip component. Build one from a `RudiIconButton` with an `aria-label` and a `RudiPopover` with an `aria-label` and one line of plain text. It is still a popover: focus moves into the panel when it opens, and Escape returns it to the button.',
+          'A toggletip shows one line of help when the user activates an icon button. Unlike a tooltip, it doesn\'t open on hover or focus. Rudiment has no toggletip component. Build one from a `RudiIconButton` with an `aria-label` and a `RudiPopover` with an `aria-label` and one line of plain text. It is still a popover: focus moves into the panel when it opens, and Escape returns it to the button.',
       },
     },
   },

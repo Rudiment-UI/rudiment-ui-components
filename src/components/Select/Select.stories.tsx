@@ -51,7 +51,7 @@ const meta: Meta<SelectStoryArgs> = {
     docs: {
       description: {
         component:
-          'A dropdown for choosing one option from a list. List a fixed set of options as `RudiOption` children, or pass `items` and a render function that returns a `RudiOption` for each. For a short list that people should compare at a glance, use [`RudiRadioGroup`](?path=/docs/components-forms-radiogroup--docs). For a long list people need to search, use [`RudiComboBox`](?path=/docs/components-forms-combobox--docs).',
+          'A dropdown for choosing one option from a list. List a fixed set of options as `RudiOption` children, or pass `items` and a render function that returns a `RudiOption` for each. For five options or fewer, use [`RudiRadioGroup`](?path=/docs/components-forms-radiogroup--docs). For a long list people need to search, use [`RudiComboBox`](?path=/docs/components-forms-combobox--docs).',
       },
     },
   },

@@ -1,5 +1,6 @@
-- **Do** use it when there are two to five mutually exclusive options
+- **Do** use it for two to five mutually exclusive options, so every choice stays visible
 - **Do** compose options with `RudiRadio` (`<RudiRadio value="express">Express</RudiRadio>`); it reads the group's state, so it must sit inside a `RudiRadioGroup`
-- **Don't** use for more than seven options. Use **Select** instead to save space.
+- **Do** choose by the layout for six or seven options. Keep the radio group when people need to compare the options and the form has room to list them. Use [Select](?path=/docs/components-forms-select--docs) when space is tight.
+- **Don't** use it for more than seven options. Use [Select](?path=/docs/components-forms-select--docs) instead to save space.
 - **Do** use `variant="card"` when each option needs a title and supporting text, such as plans or delivery methods. The whole card is the click target.
 - **Don't** use `variant="card"` for a short list of one-word options. Use **SegmentedControl** for those.

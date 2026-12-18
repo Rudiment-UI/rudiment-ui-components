@@ -1,0 +1,164 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Choosing Components/Tooltip or Toggletip" />
+
+# Tooltip, toggletip or `popover`
+
+Use this page when you want to show extra information next to a control or a form field. It compares the `title` attribute, the native `popover` attribute (including `popover="hint"`), inline help, `RudiTooltip`, and a toggletip built from `RudiPopover`.
+
+## The short answer
+
+Answer these questions in order. Stop at the first yes.
+
+1. **Does the user need it to complete the field, or should it stay visible while they work?** Use inline help: text on the page, under the field. In Rudiment, that's the `description` prop.
+2. **Does it have links, buttons or formatting?** If it's short, use a popover. If it's long, use a disclosure, such as `<details>`.
+3. **Is it longer than a sentence or two?** Use a disclosure.
+4. **Otherwise,** it's short, optional, plain text. Use a tooltip, which opens on hover and on keyboard focus.
+
+A tooltip never opens on hover alone. If hover is the only way your design can reveal it, use inline help or a toggletip instead.
+
+A toggletip is a button, usually an "i" icon, that shows a short explanation when the user activates it. It doesn't open on hover or focus. Heydon Pickering named the pattern in ["Tooltips & Toggletips"](https://inclusive-components.design/tooltips-toggletips/) (2017). Use one when the help is optional and the user should ask for it, or when touch users need to reach it.
+
+## What native HTML gives you
+
+### The `title` attribute
+
+```html
+<button type="button" aria-label="More information" title="Additional context about this field">i</button>
+```
+
+When `title` isn't the element's name, the [HTML Accessibility API Mappings](https://www.w3.org/TR/html-aam-1.0/) use it as the description. The browser draws the tooltip, so it's exempt from WCAG 1.4.13 Content on Hover or Focus, which covers content "controlled by the user agent".
+
+That exemption doesn't make it a good tooltip. You can't style it or time it, and browsers decide when to show it. We expect Safari to show it on mouse hover and not on keyboard focus, and VoiceOver to read it as a description. Both are unverified.
+
+### `popover="hint"` and `interestfor`
+
+```html
+<button type="button" interestfor="tip" aria-label="More information">i</button>
+<div id="tip" popover="hint">Additional context about this field</div>
+```
+
+A hint popover is meant for tooltips. It closes on Escape and on a click outside, and opening it doesn't close a menu or another auto popover that's already open. The `interestfor` attribute opens it on hover or focus, after a delay, with no script.
+
+Support is uneven. MDN's compatibility data (17 December 2026) lists:
+
+- `popover="hint"` in Chrome 151, Firefox 153 and Safari 27.3. Earlier Chrome and Firefox versions implement an older version of the specification.
+- `interestfor` in Chrome 142. Firefox and Safari don't support it.
+
+Where `popover="hint"` isn't supported, the [specification](https://html.spec.whatwg.org/multipage/popover.html) treats the unknown value as a manual popover. A manual popover doesn't close on Escape, so a script that shows it on focus has to close it on Escape too.
+
+It's also unclear what a hint popover gives assistive technology. Chrome's guidance says the target gets an implicit tooltip role, and a reading of the accessibility tree found no description on the trigger. Until that's settled, link the hint with `aria-describedby` yourself.
+
+### A toggletip with `popovertarget`
+
+```html
+<span>Billing email</span>
+<button type="button" popovertarget="billing-help" aria-label="More information">i</button>
+<div id="billing-help" popover>
+  <p>Invoices and payment receipts go to this address.</p>
+</div>
+```
+
+The button opens the popover and gets an expanded state. Focus stays on the button. Nothing moves the user to the text or announces it, so a screen reader user has to move on to read it. We expect it not to be read automatically, but that's unverified.
+
+### Not a CSS-only tooltip
+
+A tooltip shown with `:hover` and `:focus-within` alone can't be dismissed with Escape, so it fails WCAG 1.4.13. Don't use Rudiment's `.rudi-tooltip` class on plain HTML as a tooltip: it has no hidden state, and the behavior lives in JavaScript.
+
+## Where native falls short
+
+This section describes expected behavior. **About this page**, at the end, says what it's based on.
+
+{/* Result slot: the C3 results table goes here after the VoiceOver and Safari run. Label any Chrome cells. */}
+
+{/* C3-1, C3-3 */}
+
+- **`title` hides from keyboard users.** If the browser shows it on hover only, a sighted keyboard user never sees the text. A screen reader user may still hear it as the description. Unverified.
+
+{/* C3-2 */}
+
+- **`popover="hint"` needs a fallback.** In a browser without it, such as Safari 27.2, your popover becomes a manual one, and Escape doesn't close it unless your script does. Without that, it fails the "dismissible" part of WCAG 1.4.13. The Safari behavior is predicted from the support data and is unverified.
+- **`interestfor` doesn't work in Safari or Firefox,** so you need a script to open the hint on hover and focus.
+
+{/* C3-5 */}
+
+- **A native toggletip's text isn't announced.** Focus stays on the button, and the user has to find the text.
+
+## Which Rudiment component closes the gap
+
+### `RudiTooltip`
+
+`RudiTooltipTrigger` and `RudiTooltip` open the tooltip at once on keyboard focus, and after `delay` (500 ms by default) on hover. The pointer can move onto the tooltip without closing it. Escape or a press on the trigger closes it. While it's open, the trigger's `aria-describedby` points at it.
+
+```tsx
+import { RudiIcon, RudiIconButton, RudiTooltip, RudiTooltipTrigger } from 'rudiment-ui'
+
+export function RefreshButton({ onRefresh }: { onRefresh: () => void }) {
+  return (
+    <RudiTooltipTrigger>
+      <RudiIconButton aria-label="Refresh" variant="ghost" onPress={onRefresh}>
+        <RudiIcon icon="lucide:refresh-cw" />
+      </RudiIconButton>
+      <RudiTooltip>Reload the latest figures</RudiTooltip>
+    </RudiTooltipTrigger>
+  )
+}
+```
+
+Give the trigger its own `aria-label`. The tooltip is a description, not the name. Keep the two texts different: if both say the same thing, a screen reader may read it twice. That's unverified.
+
+{/* C3-1, C3-4 */}
+
+Two limits follow from rendering the tooltip only while it's open, and both are predictions, unverified with a screen reader:
+
+- The description appears a moment after focus, so a screen reader may read the button before the description is there.
+- If a screen reader moves its reading cursor to the button without moving keyboard focus, the tooltip never opens, and there's no description to read. The `title` attribute doesn't have this problem, because its text is always in the page.
+
+The APG [Tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) is still a work in progress, without task force consensus, so treat it as guidance. See [Tooltip](?path=/docs/components-overlays-tooltip--docs).
+
+### A toggletip from `RudiPopover`
+
+Rudiment has no toggletip component. Build one from a `RudiIconButton` and a `RudiPopover`, each with an `aria-label`, and one line of plain text:
+
+```tsx
+import { RudiCluster, RudiIcon, RudiIconButton, RudiPopover, RudiPopoverTrigger } from 'rudiment-ui'
+
+export function BillingEmailHelp() {
+  return (
+    <RudiCluster space={2} align="center">
+      <span>Billing email</span>
+      <RudiPopoverTrigger>
+        <RudiIconButton aria-label="More information" variant="ghost">
+          <RudiIcon icon="lucide:info" />
+        </RudiIconButton>
+        <RudiPopover aria-label="About billing email" placement="top" width={260}>
+          Invoices and payment receipts go to this address.
+        </RudiPopover>
+      </RudiPopoverTrigger>
+    </RudiCluster>
+  )
+}
+```
+
+{/* C3-5, C3-6, C3-7 */}
+
+It's still a popover, and that's more than a native toggletip does. In Chromium, Enter and Space open it, focus moves to the panel (a dialog named "About billing email"), the page behind is inert, and Escape closes it and returns focus to the button. With nothing focusable in the panel, Tab keeps focus there. Moving focus means the user lands on the named panel instead of having to look for it. Whether a screen reader then reads the line without another key press is unverified. See the [toggletip example](?path=/story/components-overlays-popover--explaining-a-field-with-a-toggletip).
+
+### Inline help needs no extra component
+
+`RudiInput`, `RudiSelect`, `RudiComboBox` and the other fields take `description`. It shows under the field and is linked with `aria-describedby`, so it's visible to everyone and read with the field.
+
+## When not to use any of them
+
+- **Required information, errors and instructions:** put them on the page. Don't hide them in a tooltip or a toggletip.
+- **Links, buttons or formatting:** a tooltip can't hold them. Use a popover, or a disclosure.
+- **Longer optional help:** use native `<details>` and `<summary>`. Rudiment has no disclosure or accordion component. An accordion based on `<details>` is listed as an idea on the [roadmap](?path=/docs/getting-started-roadmap--docs), not a plan.
+- **Anything important on a touch screen:** touch has no hover and no keyboard focus, so a tooltip may never appear there. This is design guidance. Nothing on this page was checked on a touch device.
+
+## About this page
+
+The behavior described on this page comes from the HTML specification, the WAI-ARIA Authoring Practices, the source of React Aria (which Rudiment UI builds on), and the accessibility tree in Chromium 159, checked on 18 December 2026. It hasn't been confirmed with a screen reader yet, so what a screen reader actually says may differ. We'd like to add VoiceOver and Safari results here after testing.
+
+Browser support comes from MDN's browser compatibility data as of 17 December 2026. Check it again before you rely on `popover="hint"` or `interestfor`.
+
+The `title` attribute is exempt from WCAG 1.4.13 as content the browser controls, so its gaps on this page aren't 1.4.13 failures.

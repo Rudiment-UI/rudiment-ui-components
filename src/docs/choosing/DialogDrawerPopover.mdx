@@ -1,0 +1,204 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Choosing Components/Dialog, Drawer or Popover" />
+
+# Dialog, drawer, popover or native `<dialog>`
+
+Use this page when you need to show content over the page and have to decide how much to interrupt. It compares the native `<dialog>` element and `popover` attribute with `RudiDialog`, `RudiDrawer` and `RudiPopover`.
+
+## The short answer
+
+- **One focused decision that must block the page:** a modal dialog. Use native `<dialog>` with `showModal()`, or `RudiDialog`.
+- **A form or a detail view that needs more room, while the page stays in view:** `RudiDrawer`. It's a modal dialog that slides in from the edge.
+- **A small panel the user opens by pressing a button, such as filters or a share box:** a popover. Use `RudiPopover`, or the native `popover` attribute if you don't need the page behind it to be blocked.
+- **Anything longer, or with several steps:** a page, not an overlay.
+
+Native `<dialog>` is a good starting point. The HTML specification gives it the behavior a modal needs: the rest of the page becomes inert, focus moves in, and Escape closes it. Philipp Tautz's [`<dialog>` screen reader tests](https://othersmallcities.github.io/a11y-testing/modal.html) (retested 2023) and Scott O'Hara's ["Use the dialog element (reasonably)"](https://scottohara.me/blog/2023/01/26/use-the-dialog-element.html) both recommend it, opened with `showModal()` and given a name.
+
+## What native HTML gives you
+
+### A modal dialog with `<dialog>` and `showModal()`
+
+```html
+<button type="button" id="open-dialog">Delete envelope</button>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete the Dining envelope?</h2>
+  <p>You'll keep its history.</p>
+  <form method="dialog">
+    <button value="cancel">Cancel</button>
+    <button value="delete">Delete</button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('confirm')
+  document.getElementById('open-dialog').addEventListener('click', () => dialog.showModal())
+</script>
+```
+
+The [HTML specification](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element) gives a dialog opened with `showModal()`:
+
+- An inert page behind it. Nothing outside the dialog can be focused or clicked.
+- Focus on the first focusable element inside, unless an element has `autofocus`.
+- Escape to close it. A `cancel` event fires first, so you can call `preventDefault()` for a dialog that must stay open.
+- Focus back on the element that opened it, when it closes.
+- A `<form method="dialog">` that closes it, with the button's `value` as `dialog.returnValue`.
+
+You don't need `role="dialog"` or `aria-modal="true"`. The element provides both. Name it with `aria-labelledby` pointing at its heading.
+
+### A drawer is the same element
+
+A native drawer is a `<dialog>` opened with `showModal()` and laid out against an edge:
+
+```css
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(28rem, 100vw);
+}
+```
+
+It behaves exactly like the modal dialog. The [WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) has no drawer pattern, so the Dialog (Modal) pattern applies. We found no published screen reader tests of drawers.
+
+### A popover with the `popover` attribute
+
+```html
+<button type="button" popovertarget="filters">Filters</button>
+<div id="filters" popover>
+  <h3>Filters</h3>
+  <label for="filter-search">Search</label>
+  <input id="filter-search" type="search">
+</div>
+```
+
+The [`popover` attribute](https://html.spec.whatwg.org/multipage/popover.html) opens the panel in the top layer, without script. It closes on Escape or a click outside, and the button gets an expanded state. It isn't modal. Focus stays on the button, and the rest of the page stays reachable. The closest APG pattern is [Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), not Dialog.
+
+These examples are unstyled on purpose. Rudiment's `.rudi-dialog` and `.rudi-popover` classes override the browser's rule that hides a closed dialog or popover, so a closed one shows on the page unless you add a rule of your own.
+
+## Where native falls short
+
+This section describes expected behavior. **About this page**, at the end, says what it's based on.
+
+{/* Result slot: the C1 results table goes here after the VoiceOver and Safari run. */}
+
+### Where focus lands when it opens
+
+{/* C1-1 */}
+
+- **Native `<dialog>`:** the first focusable element, which is the Close button in a dialog that has one. This is the specification's behavior, and it's what Chromium does.
+- **Native `popover`:** focus stays on the button that opened it. A screen reader user gets the button's expanded state, but nothing moves them into the panel.
+- **`RudiDialog` and `RudiDrawer`:** the first focusable element, as with native.
+- **`RudiPopover`:** the panel itself, which is a dialog named by its `title` or `aria-label`. The first field isn't focused yet.
+
+What a screen reader says at this point is predicted from the role and name, and is unverified.
+
+### Whether Tab stays inside
+
+{/* C1-2, C1-3 */}
+
+- **Native `<dialog>`:** the page behind is inert, so Tab can't reach it. Tab can still move from the last control to the browser's own toolbar. The specification allows that, and it isn't a keyboard trap. Whether Safari does it is unverified.
+- **Native `popover`:** Tab moves from the button into the panel, then on to the rest of the page.
+- **`RudiDialog` and `RudiDrawer`:** Tab wraps from the last control in the panel to the first. It never reaches the page or the browser toolbar.
+- **`RudiPopover`:** the page behind is inert to assistive technology, but Tab isn't held inside. When focus leaves the panel, the popover closes. In Chromium, a panel with nothing focusable keeps focus when you press Tab. Where focus goes in Safari is unverified.
+
+Because the page behind is inert, a screen reader's reading cursor should stay inside a native `<dialog>` and all three Rudiment overlays, and should be able to leave a native popover. That's expected from the markup and unverified with a screen reader.
+
+### A dialog that must not close on Escape
+
+{/* C1-6 */}
+
+Some dialogs ask for a required action. With native `<dialog>`, you call `preventDefault()` on the `cancel` event. The specification lets browsers limit how often a page can block a close request, so a second Escape may close it anyway. In Chromium it stayed open after two presses. Safari's behavior is unverified.
+
+`RudiDialog` and `RudiDrawer` take `isDismissable={false}`. Escape, a press outside and the close button are all off, however often the user tries, so put the way out in the footer.
+
+This is about who controls the behavior. Neither approach fails the Web Content Accessibility Guidelines (WCAG).
+
+### Styling
+
+A closed `<dialog class="rudi-dialog">` shows on the page until you add `dialog.rudi-dialog:not([open]) { display: none }`. A native popover sits in the middle of the viewport unless you position it with CSS anchor positioning.
+
+## Which Rudiment component closes the gap
+
+### `RudiDialog`
+
+`RudiDialog` holds Tab inside the panel, returns focus on close, locks page scroll, and takes a required `title` that becomes its `h2` and its accessible name. It's controlled: you own `isOpen` and clear it in `onClose`.
+
+```tsx
+import { useState } from 'react'
+import { RudiButton, RudiDialog } from 'rudiment-ui'
+
+export function DeleteEnvelope({ onDelete }: { onDelete: () => void }) {
+  const [isOpen, setIsOpen] = useState(false)
+  return (
+    <>
+      <RudiButton variant="destructive" onPress={() => setIsOpen(true)}>
+        Delete envelope
+      </RudiButton>
+      <RudiDialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Delete the Dining envelope?">
+        <p>You'll keep its history.</p>
+        <RudiDialog.Footer>
+          <RudiButton variant="secondary" onPress={() => setIsOpen(false)}>
+            Cancel
+          </RudiButton>
+          <RudiButton
+            variant="destructive"
+            onPress={() => {
+              onDelete()
+              setIsOpen(false)
+            }}
+          >
+            Delete
+          </RudiButton>
+        </RudiDialog.Footer>
+      </RudiDialog>
+    </>
+  )
+}
+```
+
+For a required action, add `isDismissable={false}`, as the [required action example](?path=/story/components-overlays-dialog--required-action) shows.
+
+### `RudiDrawer`
+
+`RudiDrawer` is the same modal dialog, sliding in from the start or end edge. `placement` is logical, so `end` is the right edge in a left-to-right layout and the left edge in a right-to-left one. It doesn't animate when the user asks for reduced motion.
+
+Choose a drawer over a dialog when the content needs more room than a dialog gives, and the user benefits from seeing the page behind it: a detail view of a row in a table, a set of filters, or an edit form for one record. When the task has several steps, or the user needs to leave and come back to it, give it its own page. See [Drawer](?path=/docs/components-overlays-drawer--docs).
+
+### `RudiPopover`
+
+`RudiPopover` moves focus into the panel when it opens and makes the page behind it inert to assistive technology. Escape and a press outside close it, and focus returns to the trigger. That's the main difference from native `popover`, which leaves the page reachable and focus on the button.
+
+```tsx
+import { RudiButton, RudiInput, RudiPopover, RudiPopoverTrigger } from 'rudiment-ui'
+
+export function Filters() {
+  return (
+    <RudiPopoverTrigger>
+      <RudiButton variant="secondary">Filters</RudiButton>
+      <RudiPopover title="Filters">
+        <RudiInput label="Search" />
+      </RudiPopover>
+    </RudiPopoverTrigger>
+  )
+}
+```
+
+It opens on press only, never on hover. It doesn't hold Tab inside, and it closes when focus leaves. Its trigger gets `aria-expanded` but not `aria-haspopup`: React Aria sets that only for menus and listboxes. Give every popover a `title` or an `aria-label`. See [Popover](?path=/docs/components-overlays-popover--docs).
+
+## When not to use any of them
+
+- **A multi-step flow or a long form:** use a page. A modal that holds a whole workflow becomes a cramped page that scrolls inside a scroll.
+- **Content that would fit on the page:** put it there.
+- **Information the user must not miss:** keep it in the page, not in a popover they might never open.
+- **A description of a control on hover and focus:** use a tooltip. One line of help the user asks for can go in a popover as a toggletip. See [Tooltip, toggletip or popover](?path=/docs/components-choosing-components-tooltip-or-toggletip--docs).
+- **A list of actions:** use [Menu](?path=/docs/components-navigation-menu--docs), which adds arrow keys and type-ahead.
+
+## About this page
+
+The behavior described on this page comes from the HTML specification, the WAI-ARIA Authoring Practices, the source of React Aria (which Rudiment UI builds on), and the accessibility tree in Chromium 159, checked on 18 December 2026. It hasn't been confirmed with a screen reader yet, so what a screen reader actually says may differ. We'd like to add VoiceOver and Safari results here after testing.
+
+The native behavior comes from the specification and one run of a plain HTML page in Chromium. None of it has been checked in Safari.
+
+We found no published comparison of a native element and a named library component with a screen reader, after about 12 searches. That's an absence of evidence, not proof that none exists.

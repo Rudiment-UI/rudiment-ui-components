@@ -82,6 +82,8 @@ const preview: Preview = {
           [
             'Overview',
             'Guidelines',
+            'Choosing Components',
+            ['Dialog, Drawer or Popover', 'Select, ComboBox or Radios', 'Tooltip or Toggletip'],
             'Elements',
             'Forms',
             'Data',

@@ -1,0 +1,173 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Components/Choosing Components/Select, ComboBox or Radios" />
+
+# Select, combobox, radio group or native `<select>`
+
+Use this page when you're building a form field where the user picks one value. It compares native `<select>` and native radios with `RudiSelect`, `RudiComboBox`, `RudiSearchSelect` and `RudiRadioGroup`.
+
+## The short answer
+
+Choose by the number of options, then by how much room you have:
+
+- **Two to five options:** a radio group, so every choice stays visible. Use native radios in a `<fieldset>`, or `RudiRadioGroup`.
+- **Six or seven options:** a radio group when people need to compare the options and the form has room to list them. A select when space is tight.
+- **More than seven options from a known list:** a select. Native `<select>` does the job when you don't need to style the option list. `RudiSelect` gives you a styled list.
+- **About 10 or more options, where typing helps:** a combobox. Use `RudiComboBox` when people type the value into the field or may enter one that isn't in the list. Use `RudiSearchSelect` to search a long list, or one with natural groups.
+- **In a toolbar or filter bar with no room to list them,** such as a "Sort by" control, a select is fine for five options or fewer.
+
+The preference for native `<select>` over a custom one comes from Sarah Higley's 2019 user study, covered in **Higley 2019, and what has changed since**.
+
+## What native HTML gives you
+
+### `<select>`
+
+```html
+<label for="size">Shirt size</label>
+<select id="size">
+  <option value="s">Small</option>
+  <option value="m" selected>Medium</option>
+  <option value="l">Large</option>
+</select>
+```
+
+A native `<select>` exposes its label, its selected value and its role to assistive technology, as the [HTML Accessibility API Mappings (HTML-AAM)](https://www.w3.org/TR/html-aam-1.0/) define. The keyboard and the option list come from the browser and the operating system, including type-ahead: typing a letter selects a matching option, even while the list is closed. Group a long list with `<optgroup>`.
+
+For a required field with an error, the platform exposes `required`, `aria-invalid` and the error text linked by `aria-describedby`:
+
+```html
+<label for="perm">Permission level</label>
+<select id="perm" required aria-invalid="true" aria-describedby="perm-error">
+  <option value="">Select a role</option>
+  <option value="viewer">Viewer</option>
+  <option value="editor">Editor</option>
+</select>
+<p id="perm-error">Select a role before you continue.</p>
+```
+
+### Radios in a `<fieldset>`
+
+```html
+<fieldset>
+  <legend>Shipping speed</legend>
+  <label><input type="radio" name="ship" value="standard"> Standard (5–7 days)</label>
+  <label><input type="radio" name="ship" value="express"> Express (2–3 days)</label>
+  <label><input type="radio" name="ship" value="overnight"> Overnight (next day)</label>
+</fieldset>
+```
+
+Radios that share a `name` form one group in the [HTML specification](https://html.spec.whatwg.org/multipage/input.html#radio-button-group). The group is one Tab stop, and the arrow keys move between radios and select them. The `<legend>` names the group. The [GOV.UK Design System](https://design-system.service.gov.uk/components/select/) goes further than this page and calls select a last resort, recommending radios where you can.
+
+These examples are unstyled. Rudiment's field classes work on a native `<select>` as they are, but its radio classes show the checked state from a class React sets, so native radios need CSS of their own.
+
+## Higley 2019, and what has changed since
+
+In 2019 Sarah Higley tested native and custom select variants with 12 people, including blind and low-vision, magnifier, keyboard-only and switch users. In ["`<select>` Your Poison part 2"](https://www.24a11y.com/2019/select-your-poison-part-2/), native single `<select>` was the most successful variant she tested, and native `<select multiple>` the least. She tested hand-built custom variants, not a library, and didn't record assistive technology or browser versions.
+
+Since then:
+
+- WAI-ARIA 1.2 became a W3C Recommendation in 2023, with a revised combobox pattern.
+- Customizable select (`appearance: base-select`) lets you style a native `<select>` and its option list. MDN's compatibility data lists it in Chrome and Edge 135 and Safari 27, and behind a flag in Firefox (data of 17 December 2026). WebKit's [golden rule of customizable select](https://webkit.org/blog/18117/the-golden-rule-of-customizable-select/) is to keep every option in the markup.
+- Screen readers and browsers have had seven years of releases.
+
+We haven't repeated her study, and nothing on this page confirms or contradicts it. It remains the user research behind the advice to prefer native `<select>`.
+
+## Where native falls short
+
+This section describes expected behavior. **About this page**, at the end, says what it's based on.
+
+{/* Result slot: the C2 and A1 results tables go here after the VoiceOver and Safari run. */}
+
+### You can't style the option list everywhere
+
+The closed native `<select>` takes your field styles. The open list is drawn by the operating system, unless the browser supports customizable select. It also stays light in a dark theme unless you set `color-scheme: dark` on the page or the element. If the option list has to match your design in every browser, that's the case for a custom select.
+
+### There's no filtering
+
+{/* C2-5 */}
+
+Type-ahead jumps to an option that starts with the letters typed. It doesn't narrow the list. For a long list people search, use a combobox.
+
+### Some screen reader behavior is unknown
+
+{/* C2-2, C2-6, C2-7 */}
+
+The macOS option list isn't part of the page, so its behavior with VoiceOver, including how it reads a disabled option, is unverified. Whether a screen reader reads a description linked to a `<fieldset>` varies by product and is unverified here too.
+
+## Which Rudiment component closes the gap
+
+### `RudiSelect`
+
+`RudiSelect` is a button that opens a listbox. It's the custom select that the advice to "prefer native" warns about, built on the full [APG Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) so the keyboard and the semantics are complete. Rudiment builds it to give the option list the same styling in every browser and theme.
+
+```tsx
+import { RudiOption, RudiSelect } from 'rudiment-ui'
+
+export function ShirtSize() {
+  return (
+    <RudiSelect label="Shirt size" defaultSelectedKey="m" isRequired>
+      <RudiOption key="xs">Extra small</RudiOption>
+      <RudiOption key="s">Small</RudiOption>
+      <RudiOption key="m">Medium</RudiOption>
+      <RudiOption key="l">Large</RudiOption>
+      <RudiOption key="xl">Extra large</RudiOption>
+      <RudiOption key="2xl">2XL</RudiOption>
+      <RudiOption key="3xl">3XL</RudiOption>
+      <RudiOption key="4xl">4XL</RudiOption>
+    </RudiSelect>
+  )
+}
+```
+
+What to expect, from the React Aria source and Chromium's accessibility tree:
+
+{/* C2-1, C2-2, C2-3, C2-4, C2-6 */}
+
+- **The name puts the value first.** The trigger is named "Medium Shirt size", where native reads the label first. React Aria does this on purpose, and both parts are there.
+- **Required is part of the name.** A button can't take `aria-required`, so a required select adds visually hidden "(required)" text to its label, worded by `requiredLabel`: "Medium Shirt size (required)". The open list is named "Shirt size (required)".
+- **Invalid uses `aria-invalid` on a button.** While `errorMessage` shows, the trigger sets `aria-invalid="true"` and the error text is its description. WAI-ARIA 1.2 deprecates `aria-invalid` on a button, so a screen reader may skip "invalid". That's unverified. The error text is spoken as the description either way, and it's what tells the user what went wrong.
+- **The keyboard follows the listbox pattern.** Space, Enter or the arrow keys open the list and move focus to the selected option. Enter selects and returns focus to the trigger. Escape closes it without changing the value. Arrow keys skip a disabled option. The page behind the open list is inert.
+
+Whether type-ahead on the closed trigger opens the list or changes the value in place is unverified. See [Select](?path=/docs/components-forms-select--docs).
+
+### `RudiComboBox`
+
+`RudiComboBox` is a text input with a filtered list, following the [APG Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/). Typing filters the list, and focus stays in the input while the arrow keys move through options. `aria-required` and `aria-invalid` sit on the input. Set `allowsCustomValue` to accept a value that isn't in the list, and `menuTrigger` to choose when the list opens.
+
+On Apple devices, React Aria also announces the highlighted option through a live region. Whether VoiceOver then reads each option once or twice is unverified. See [ComboBox](?path=/docs/components-forms-combobox--docs).
+
+### `RudiSearchSelect`
+
+`RudiSearchSelect` is a button that opens a search field above a list. Use it for a list too long to scan, or one with groups, such as countries by region. Group options with `RudiSearchSelectSection`, and give each option a plain-text `textValue`. `RudiSelect` and `RudiComboBox` have no sections. Like `RudiSelect`, a required field's name ends in "(required)", and an error sets `aria-invalid` on the trigger. See [SearchSelect](?path=/docs/components-forms-searchselect--docs).
+
+### `RudiRadioGroup`
+
+`RudiRadioGroup` follows the [APG Radio Group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), with the same keyboard as native radios. `label` names the group. `orientation` lays the radios out in a row or a column. `variant="card"` gives each option room for a title and supporting text, such as plans or delivery methods. `errorMessage` marks the group and each radio invalid and links the error text.
+
+```tsx
+import { RudiRadio, RudiRadioGroup } from 'rudiment-ui'
+
+export function ShippingSpeed() {
+  return (
+    <RudiRadioGroup label="Shipping speed" defaultValue="standard">
+      <RudiRadio value="standard">Standard (5–7 days)</RudiRadio>
+      <RudiRadio value="express">Express (2–3 days)</RudiRadio>
+      <RudiRadio value="overnight">Overnight (next day)</RudiRadio>
+    </RudiRadioGroup>
+  )
+}
+```
+
+Choose it over native radios when you want Rudiment's styling and error handling without writing the CSS for the checked state. See [RadioGroup](?path=/docs/components-forms-radiogroup--docs).
+
+## When not to use any of them
+
+- **A combobox for a few known options.** Four shipping speeds don't need typing to filter, and the extra machinery adds ways to fail. Use a radio group.
+- **A select built from `div` elements without the listbox pattern.** If you build your own, implement the whole pattern, keyboard included, or use native `<select>`.
+- **A yes-or-no choice.** That's usually a checkbox or a switch, not a picker. The **Checkbox vs Switch** section of the [component guidelines](?path=/docs/components-guidelines--docs) helps you choose.
+
+## About this page
+
+The behavior described on this page comes from the HTML specification, the WAI-ARIA Authoring Practices, the source of React Aria (which Rudiment UI builds on), and the accessibility tree in Chromium 159, checked on 18 December 2026. It hasn't been confirmed with a screen reader yet, so what a screen reader actually says may differ. We'd like to add VoiceOver and Safari results here after testing.
+
+Higley's study observed people using several screen readers, with no versions recorded. This page describes expected behavior from specifications, source code and one browser. It isn't a user study or a screen reader test.

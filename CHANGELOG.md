@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Three **Components/Choosing Components** docs pages that start from native HTML: "Dialog, drawer or popover", "Select, combobox or radios" and "Tooltip or toggletip". Each gives a short answer, what the native element or attribute does, where it falls short, which Rudiment component closes the gap, and when to use none of them. They describe expected behavior from the HTML specification, the WAI-ARIA Authoring Practices, React Aria's source and Chromium's accessibility tree, and say that it hasn't been confirmed with a screen reader yet. The Introduction and the Dialog, Drawer, Popover, Select, ComboBox, SearchSelect, RadioGroup and Tooltip guidelines link to them.
 - A **Getting Started/All of Rudiment** docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
 - `RudiSelect` and `RudiComboBox` accept a fixed list of `RudiOption` elements as children, with no `items`. This already worked at runtime, but TypeScript rejected it. `items` is now optional, and `children` takes static options or, as before, a function that renders each item, which needs `items`. Code written against the old types still compiles. Typing in a `RudiComboBox` filters static options too.
 

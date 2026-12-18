@@ -228,7 +228,7 @@ const TOOLS = [
       const shown = rows.slice(0, MAX_TOKEN_ROWS)
       const header = `${rows.length} token${rows.length === 1 ? '' : 's'}${scope}${rows.length > shown.length ? `, showing the first ${shown.length}. Narrow your query to see the rest: add a component, or another keyword such as "hover" or "padding"` : ''}.`
       const usedBy = component === undefined ? `\n\nUsed by: ${[...new Set(shown.flatMap((t) => t.components))].join(', ')}.` : ''
-      return `${header} Override a token on the component's \`className\` or a wrapper element. A part that renders in \`<body>\` is outside any wrapper: for the list of a Select, ComboBox, SearchSelect, Menu or date picker, use its \`popoverClassName\`, and for a dialog, popover or toast, use \`:root, [data-theme]\`, after \`rudiment-ui/styles\`. A \`:root\` override loses inside a \`[data-theme]\` element, because every theme redeclares it.${usedBy}\n\n${tokenTable(shown)}\n`
+      return `${header} Override a token on the component's \`className\` or a wrapper element. Overlays render in \`<body>\`, outside any wrapper, so set theirs on the overlay itself: \`className\` on a dialog, drawer or popover (the panel) and on \`RudiToastRegion\` (it holds every toast), and \`popoverClassName\` for the list of a Select, ComboBox, SearchSelect, Menu or date picker. The dialog and drawer backdrops sit outside the panel: set their tokens (\`dialog-overlay-*\`, \`drawer-overlay-bg\`, \`drawer-duration\`) on \`:root, [data-theme]\`. Load overrides after \`rudiment-ui/styles\`.${usedBy}\n\n${tokenTable(shown)}\n`
     },
   },
   {

@@ -415,6 +415,7 @@ describe('required and invalid state for assistive tech', () => {
     expect(target).toHaveAttribute('hidden')
     expect(target.closest('.rudi-select__popover')).not.toBeNull()
     expect(target.textContent).toBe('Shirt size (required)')
+    expect(target.querySelector('[aria-hidden]')).toBeNull()
     expect(ids).not.toContain(labelId)
   })
 

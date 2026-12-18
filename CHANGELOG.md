@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A **Getting Started/All of Rudiment** docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
+
 ## [0.17.0] - 2026-12-17
 
 ### Added

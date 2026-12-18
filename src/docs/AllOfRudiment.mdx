@@ -1,0 +1,173 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/All of Rudiment" />
+
+# All of Rudiment on one page
+
+Rudiment UI is one import and 15 rules. Learn them and you can read any example in these docs. Each component's own page lists its props.
+
+```tsx
+import { useState } from 'react'
+import { RudiButton, RudiInput, RudiStack } from 'rudiment-ui'
+
+export function Signup() {
+  const [email, setEmail] = useState('')
+  return (
+    <RudiStack space="content">
+      <RudiInput label="Email" type="email" value={email} onChange={setEmail} isRequired />
+      <RudiButton onPress={() => console.log(email)}>Sign up</RudiButton>
+    </RudiStack>
+  )
+}
+```
+
+## 1. Import the stylesheet once
+
+Import `rudiment-ui/styles` once, at your app's entry point, such as `main.tsx` or `app/layout.tsx`. Then import components from `rudiment-ui`.
+
+```tsx
+import 'rudiment-ui/styles'
+```
+
+The stylesheet holds every component's styles and the tokens for all eight themes, so it's the same file whichever theme you use. The [Performance](?path=/docs/getting-started-guides-performance--docs) page lists its size. It has no CSS reset and no bare-element selectors, so it doesn't change your app's own styles.
+
+## 2. Mount a provider only for toasts or routing
+
+No provider is required. Mount `RudiToastRegion` once if you call `rudiToast`. Wrap the app in `RudiRouterProvider` if you want `RudiLink` and the other link components to use your router. Without it, links do full-page loads.
+
+## 3. Every name starts with `Rudi`
+
+Every component and type starts with `Rudi`, such as `RudiButton` and `RudiButtonProps`, so typing "Rudi" in your editor lists everything. The helpers `rudiToast`, `cn`, `useChartTheme` and `useLoadingButton` are the exceptions.
+
+## 4. Use `onPress` for anything a person presses
+
+Use `onPress` for buttons and other pressable components. It fires the same way for a mouse, a finger or the keyboard, and its event tells you which one it was. `onClick` also works on buttons, but React Aria keeps it only for compatibility with other libraries.
+
+## 5. `onChange` gives you the value, not an event
+
+`onChange` gives you the new value itself: a string, a number, a boolean or a date string. Write `onChange={setName}`, not `e.target.value`.
+
+```tsx
+<RudiInput label="Name" value={name} onChange={setName} />
+```
+
+`RudiNumberField` reports when the user leaves the field. Use `onValueInput` if you need every keystroke.
+
+## 6. Picking from a list uses `selectedKey`
+
+Three pairs of props hold a component's current value. They're React Aria's names.
+
+| Components | Value | Handler |
+| --- | --- | --- |
+| `RudiSelect`, `RudiComboBox`, `RudiSearchSelect` | `selectedKey` | `onSelectionChange` |
+| `RudiCheckbox`, `RudiSwitch` | `isSelected` | `onChange` |
+| Everything else, such as `RudiInput`, `RudiRadioGroup` and `RudiDatePicker` | `value` | `onChange` |
+
+Give each `RudiOption` a `key`. It takes no `id`. `RudiMenuItem` and `RudiTableRow` take an `id`.
+
+## 7. State props start with `is`
+
+Write `isDisabled`, `isRequired` and `isSelected`, not the HTML `disabled` or `checked`.
+
+## 8. Every field needs a `label`
+
+Every field needs a `label`, because that's the name a screen reader reads out. If your design shows no label, keep the prop and add `labelHidden`.
+
+```tsx
+<RudiInput label="Search" labelHidden type="search" value={query} onChange={setQuery} />
+```
+
+`label` is a string, not children. Fields such as `RudiInput`, `RudiSelect` and `RudiDatePicker`, the radio and checkbox groups, progress indicators and charts all require it. A single `RudiCheckbox`, `RudiRadio` or `RudiSwitch` takes its label as children. Put validation text in `errorMessage`, which also marks the field invalid.
+
+## 9. Icons are name strings
+
+Name icons with a string such as `icon="lucide:plus"`. Icons the components use are built in. For your own icons, run `npx rudiment-ui-icons` once and pass the file it writes to `registerRudiIcons`, or they'll load from the Iconify servers while the page runs. The [Performance](?path=/docs/getting-started-guides-performance--docs) page has the setup.
+
+## 10. Spacing takes a named step
+
+Give spacing props a named step that says what the space separates: `inline` between controls, `content` between fields and paragraphs, `group` between blocks, `section` between page sections, `gutter` at the page edge. These follow the theme's density and the screen width. A fixed step, such as `space={4}`, or any CSS length also works. [Responsive Spacing](?path=/docs/getting-started-theme-responsive-spacing--docs) shows how to set each step per breakpoint.
+
+## 11. `className` adds classes, tokens change the look
+
+`className` adds your classes to the component's own. To change how a component looks, set its tokens rather than piling on classes. Tokens are `--rudi-*` CSS custom properties.
+
+## 12. Set component tokens to change one component
+
+To change one component, set its `--rudi-component-<name>-*` tokens. Each component's page lists them under **Customizing**.
+
+```css
+.checkout-button {
+  --rudi-component-button-primary-bg: #7c3aed;
+  --rudi-component-button-primary-hover-bg: #6d28d9;
+  --rudi-component-button-primary-pressed-bg: #5b21b6;
+  --rudi-component-button-primary-text: #ffffff;
+}
+```
+
+```tsx
+<RudiButton className="checkout-button" onPress={checkout}>Pay now</RudiButton>
+```
+
+To change your brand everywhere, set the `--rudi-color-*` tokens instead. If you change `--rudi-color-brand-primary`, set `--rudi-color-text-on-brand` too, because the dark themes switch it to a dark color. Repeat the override for each theme you use:
+
+```css
+:root {
+  --rudi-color-brand-primary: #7c3aed;
+  --rudi-color-text-on-brand: #ffffff;
+}
+
+[data-theme='dark'] {
+  --rudi-color-brand-primary: #a78bfa;
+  --rudi-color-text-on-brand: #171717;
+}
+```
+
+[Theming](?path=/docs/getting-started-theme-theming--docs) covers the hover and active tokens and the `auto` theme.
+
+## 13. Put token overrides where they win
+
+Load your overrides after `rudiment-ui/styles`. Your selectors and the library's have the same specificity, so the stylesheet that loads last wins.
+
+Where you set a token decides what it reaches:
+
+- **On a component's `className`, or on a wrapper**: reaches that component in every theme. A wrapper's tokens stop at any element inside it that sets its own `data-theme`.
+- **On `:root`**: reaches the whole page, but not the inside of an element with its own `data-theme`. Every theme declares every token again on the element that sets it. Use `:root, [data-theme]` to reach those too, or one block per theme to give each theme its own value.
+- **Lists that open from a field**: `RudiSelect`, `RudiComboBox`, `RudiSearchSelect`, `RudiMenu`, `RudiDatePicker` and `RudiDateRangePicker` render their list in `<body>`, outside your wrapper. Set the list's tokens on a class you pass as `popoverClassName`.
+- **Dialogs, drawers, popovers and toasts**: these also render in `<body>`. Their `className` lands on the dialog or drawer panel, the popover, or the toast region, so tokens set there reach them. The dialog and drawer backdrop sits outside the panel, so set `--rudi-component-dialog-overlay-bg` and `--rudi-component-drawer-overlay-bg` on `:root, [data-theme]`.
+
+```css
+.settings-list {
+  --rudi-component-select-popover-radius: 0;
+}
+```
+
+```tsx
+<RudiSelect label="Language" items={languages} popoverClassName="settings-list">
+  {(language) => <RudiOption key={language.id}>{language.name}</RudiOption>}
+</RudiSelect>
+```
+
+## 14. `data-theme` picks the theme
+
+Set `data-theme` on `<html>` for the whole app, or on any element to theme the part of the page inside it. The values are `dark`, `roomy`, `roomy-dark`, `soft`, `soft-dark`, `compressed`, `compressed-dark` and `auto`, which follows the operating system's light or dark setting.
+
+For the default theme, leave the attribute off. There's no `light` value: `data-theme="light"` matches no theme, so the default applies. The default theme is declared only on `:root`, so you can't switch part of a themed page back to it.
+
+A theme on a wrapper reaches the lists of `RudiSelect`, `RudiComboBox`, `RudiSearchSelect`, `RudiMenu`, `RudiDatePicker` and `RudiDateRangePicker`. `RudiDialog`, `RudiDrawer`, `RudiPopover` and toasts render in `<body>`, so they take the theme on `<html>`, not the wrapper's.
+
+## 15. Compound parts have two names
+
+`RudiCard.Header` and `RudiCardHeader` are the same component. Use the dotted form in client files and the named form in Next.js Server Components.
+
+```tsx
+<RudiCard>
+  <RudiCard.Header>Plan</RudiCard.Header>
+  <RudiCard.Body>Pro, billed yearly.</RudiCard.Body>
+</RudiCard>
+```
+
+## Next steps
+
+- [Install with Vite](?path=/docs/getting-started-installation-vite--docs) or [install with Next.js](?path=/docs/getting-started-installation-next-js--docs) to set up a new app.
+- [Theming](?path=/docs/getting-started-theme-theming--docs) for brand colors, dark mode and your own themes.
+- [Components](?path=/docs/components-overview--docs) for every component by category.

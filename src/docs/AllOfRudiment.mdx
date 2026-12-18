@@ -85,7 +85,7 @@ Name icons with a string such as `icon="lucide:plus"`. Icons the components use 
 
 ## 10. Spacing takes a named step
 
-Give spacing props a named step that says what the space separates: `inline` between controls, `content` between fields and paragraphs, `group` between blocks, `section` between page sections, `gutter` at the page edge. These follow the theme's density and the screen width. A fixed step, such as `space={4}`, or any CSS length also works. [Responsive Spacing](?path=/docs/getting-started-theme-responsive-spacing--docs) shows how to set each step per breakpoint.
+Give spacing props a named step that says what the space separates: `inline` between controls, `content` between fields and paragraphs, `group` between blocks, `section` between page sections, `gutter` at the page edge. All five follow the theme's density, and `section` and `gutter` also grow on wider screens. A fixed step, such as `space={4}`, or any CSS length also works. [Responsive Spacing](?path=/docs/getting-started-theme-responsive-spacing--docs) shows how to set each step per breakpoint.
 
 ## 11. `className` adds classes, tokens change the look
 
@@ -99,7 +99,6 @@ To change one component, set its `--rudi-component-<name>-*` tokens. Each compon
 .checkout-button {
   --rudi-component-button-primary-bg: #7c3aed;
   --rudi-component-button-primary-hover-bg: #6d28d9;
-  --rudi-component-button-primary-pressed-bg: #5b21b6;
   --rudi-component-button-primary-text: #ffffff;
 }
 ```
@@ -113,16 +112,20 @@ To change your brand everywhere, set the `--rudi-color-*` tokens instead. If you
 ```css
 :root {
   --rudi-color-brand-primary: #7c3aed;
+  --rudi-color-brand-primary-hover: #6d28d9;
+  --rudi-color-brand-primary-active: #5b21b6;
   --rudi-color-text-on-brand: #ffffff;
 }
 
 [data-theme='dark'] {
   --rudi-color-brand-primary: #a78bfa;
+  --rudi-color-brand-primary-hover: #c4b5fd;
+  --rudi-color-brand-primary-active: #ddd6fe;
   --rudi-color-text-on-brand: #171717;
 }
 ```
 
-[Theming](?path=/docs/getting-started-theme-theming--docs) covers the hover and active tokens and the `auto` theme.
+[Theming](?path=/docs/getting-started-theme-theming--docs) covers the `auto` theme and the other brand tokens.
 
 ## 13. Put token overrides where they win
 
@@ -131,7 +134,7 @@ Load your overrides after `rudiment-ui/styles`. Your selectors and the library's
 Where you set a token decides what it reaches:
 
 - **On a component's `className`, or on a wrapper**: reaches that component in every theme. A wrapper's tokens stop at any element inside it that sets its own `data-theme`.
-- **On `:root`**: reaches the whole page, but not the inside of an element with its own `data-theme`. Every theme declares every token again on the element that sets it. Use `:root, [data-theme]` to reach those too, or one block per theme to give each theme its own value.
+- **On `:root`**: reaches the whole page, but not the inside of an element with its own `data-theme`. A theme declares its tokens again on the element that sets it, all the component tokens included. Use `:root, [data-theme]` to reach those too, or one block per theme to give each theme its own value.
 - **Lists that open from a field**: `RudiSelect`, `RudiComboBox`, `RudiSearchSelect`, `RudiMenu`, `RudiDatePicker` and `RudiDateRangePicker` render their list in `<body>`, outside your wrapper. Set the list's tokens on a class you pass as `popoverClassName`.
 - **Dialogs, drawers, popovers and toasts**: these also render in `<body>`. Their `className` lands on the dialog or drawer panel, the popover, or the toast region, so tokens set there reach them. The dialog and drawer backdrop sits outside the panel, so set `--rudi-component-dialog-overlay-bg` and `--rudi-component-drawer-overlay-bg` on `:root, [data-theme]`.
 

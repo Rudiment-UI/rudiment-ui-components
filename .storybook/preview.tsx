@@ -64,6 +64,7 @@ const preview: Preview = {
           'Getting Started',
           [
             'Introduction',
+            'All of Rudiment',
             'Installation',
             ['Vite', 'Next.js'],
             'Figma',

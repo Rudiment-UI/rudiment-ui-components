@@ -141,6 +141,27 @@ export const Default: Story = {
   },
 }
 
+export const FixedListOfOptions: Story = {
+  name: 'Fixed list of options',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When the options are known when you write the code, list them as `RudiOption` children and leave out `items`. Typing still filters them. Use `items` with a render function when the options come from data, such as an API response.',
+      },
+    },
+  },
+  render: () => (
+    <RudiComboBox label="Time zone" placeholder="Search time zones">
+      <RudiOption key="utc">Coordinated Universal Time</RudiOption>
+      <RudiOption key="est">Eastern Time</RudiOption>
+      <RudiOption key="cst">Central Time</RudiOption>
+      <RudiOption key="mst">Mountain Time</RudiOption>
+      <RudiOption key="pst">Pacific Time</RudiOption>
+    </RudiComboBox>
+  ),
+}
+
 export const DescriptionAndErrors: Story = {
   name: 'Description and errors',
   parameters: {

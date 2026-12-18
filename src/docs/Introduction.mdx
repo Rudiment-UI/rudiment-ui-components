@@ -42,6 +42,8 @@ Rudiment UI is for teams that want a component library they can fit to their own
 
 There's no provider to mount. Every export is marked `'use client'`, so you can import it directly from a Next.js App Router Server Component.
 
+[All of Rudiment on one page](?path=/docs/getting-started-all-of-rudiment--docs) lists the 15 rules you need to use the library.
+
 Step-by-step guides cover a new [Vite](?path=/docs/getting-started-installation-vite--docs) app and a [Next.js](?path=/docs/getting-started-installation-next-js--docs) App Router app, including theme setup and client-side routing.
 
 ## Design in Figma
@@ -92,7 +94,7 @@ See [Theming](?path=/docs/getting-started-theme-theming--docs).
 
 ## API conventions
 
-- **`onPress`, not `onClick`.** Interactive components use React Aria press events, which cover mouse, touch and keyboard.
+- **Prefer `onPress` to `onClick`.** Interactive components use React Aria press events, which fire the same way for mouse, touch and keyboard. `RudiButton` and `RudiIconButton` also accept `onClick`, but React Aria keeps it only for compatibility with other libraries.
 - **`onChange` receives a value**, not an event. For example, `RudiInput` passes a `string` and `RudiCheckbox` passes a `boolean`.
 - **`label` is a required prop** on form fields, progress indicators and charts. It becomes the accessible name.
 - **Icons are Iconify name strings**, such as `icon="mdi:close"`. You don't import icon components.
@@ -122,6 +124,7 @@ The package ships an API reference generated from its TypeScript source and JSDo
 
 ## Related documentation
 
+- [All of Rudiment on one page](?path=/docs/getting-started-all-of-rudiment--docs): every convention you need, in 15 rules
 - [Install with Vite](?path=/docs/getting-started-installation-vite--docs) and [Install with Next.js](?path=/docs/getting-started-installation-next-js--docs): step-by-step setup for a new app
 - [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs): how the design token system works
 - [Theming](?path=/docs/getting-started-theme-theming--docs): brand colors, dark mode, and your own themes

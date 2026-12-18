@@ -39,7 +39,7 @@ export interface RudiIconButtonProps
 }
 
 /**
- * A button that shows only an icon. Requires `aria-label` since there is no visible text; use `RudiButton` with `iconBefore` when a text label fits. Handle activation with `onPress`, not `onClick`.
+ * A button that shows only an icon. Requires `aria-label` since there is no visible text; use `RudiButton` with `iconBefore` when a text label fits. Handle activation with `onPress`. `onClick` also works, as React Aria's compatibility alias, but prefer `onPress`.
  *
  * @example
  * <RudiIconButton aria-label="Close" onPress={close}>

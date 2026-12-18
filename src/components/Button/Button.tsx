@@ -48,7 +48,7 @@ export interface RudiButtonProps
 }
 
 /**
- * A text button built on React Aria's `useButton`. Use it for actions on the page (save, delete, open a dialog); use a link for navigation. Handle activation with `onPress`, not `onClick`. For an icon-only button use `RudiIconButton`.
+ * A text button built on React Aria's `useButton`. Use it for actions on the page (save, delete, open a dialog); use a link for navigation. Handle activation with `onPress`. `onClick` also works, as React Aria's compatibility alias, but prefer `onPress`. For an icon-only button use `RudiIconButton`.
  *
  * @example
  * <RudiButton variant="primary" iconBefore="mdi:plus" onPress={addItem}>

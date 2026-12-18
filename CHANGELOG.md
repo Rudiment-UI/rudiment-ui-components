@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A **Getting Started/All of Rudiment** docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
+- `RudiSelect` and `RudiComboBox` accept a fixed list of `RudiOption` elements as children, with no `items`. This already worked at runtime, but TypeScript rejected it. `items` is now optional, and `children` takes static options or, as before, a function that renders each item, which needs `items`. Code written against the old types still compiles. Typing in a `RudiComboBox` filters static options too.
+
+  ```tsx
+  <RudiSelect label="Size" defaultSelectedKey="m">
+    <RudiOption key="s">Small</RudiOption>
+    <RudiOption key="m">Medium</RudiOption>
+  </RudiSelect>
+  ```
+
+### Fixed
+
+- The Theming page and the README described the `:root` override caveat too broadly. A `:root` override loaded after `rudiment-ui/styles` wins in every theme set on `<html>`. It loses only inside an element below `<html>` that sets its own `data-theme`, or when it loads before the library. Both pages now say so and show `:root, [data-theme]` for nested themes. `llms.txt` and the MCP server's token text say the same and point overlay tokens to `className` except for the dialog and drawer backdrops.
+- The README no longer tells you to prefer semantic token overrides. It matches `llms.txt`: override component tokens to restyle one component and semantic `--rudi-color-*` tokens to rebrand everything. Its rebrand example now sets `--rudi-color-text-on-brand`, because the dark themes switch it to a dark color.
+- The README said `useChartTheme` reads tokens only from `<html>`. It reads them from the element you pass it a ref to, which the built-in charts do.
+- The Introduction and the README said "`onPress`, not `onClick`". `RudiButton` and `RudiIconButton` also accept `onClick`, which React Aria keeps for compatibility. Both pages now say to prefer `onPress`.
+- The Performance page's stylesheet size is remeasured at 99.2 kB gzipped, and the whole-package import at 345.4 kB.
+- The README's first component example uses the named spacing step `space="content"` instead of a fixed length.
+- The README's layout section said spacing props take only CSS lengths, and its example used `"2rem"`, `"1.5rem"` and `"1rem"`. It now lists the named steps and the fixed scale, and the example uses `space="section"`, `"group"` and `"group"`.
+- The `RudiButton` and `RudiIconButton` descriptions said "`onPress`, not `onClick`". They now say to prefer `onPress` and that `onClick` also works, as React Aria's compatibility alias. `llms-full.txt` and `components.json` carry the new wording.
+
 ## [0.17.0] - 2026-12-17
 
 ### Added

@@ -90,7 +90,7 @@ This component reads `localStorage` while it renders, so it only works in a clie
 
 ## Override tokens in your own CSS
 
-Set the custom properties in a stylesheet that loads after `rudiment-ui/styles`:
+Set the custom properties on `:root` in a stylesheet that loads after `rudiment-ui/styles`:
 
 ```css
 :root {
@@ -98,15 +98,21 @@ Set the custom properties in a stylesheet that loads after `rudiment-ui/styles`:
   --rudi-color-brand-primary-hover: #6d28d9;
   --rudi-color-brand-primary-active: #5b21b6;
 }
+```
 
+This override applies in every theme you set on `<html>`. The library's `[data-theme]` blocks have the same specificity as `:root`, so the rule that loads later wins. If your stylesheet loads before the library, the override loses.
+
+It doesn't reach inside an element below `<html>` that sets its own `data-theme`. That theme declares its tokens on the element itself, and a value declared on an element beats the one it inherits from `:root`. To cover those elements too, use `:root, [data-theme]` as the selector.
+
+To give a theme its own values, such as a lighter brand color in dark mode, add a block for it after the `:root` block:
+
+```css
 [data-theme='dark'] {
   --rudi-color-brand-primary: #a78bfa;
   --rudi-color-brand-primary-hover: #c4b5fd;
   --rudi-color-brand-primary-active: #ddd6fe;
 }
 ```
-
-Repeat the override for each theme you use. Each theme block declares its own values, so a `:root` override doesn't reach an element that sets its own `data-theme`.
 
 If you use `auto`, put its dark values in the same media query the library uses:
 

@@ -310,6 +310,82 @@ describe('RudiComboBox', () => {
   })
 })
 
+describe('RudiComboBox with static RudiOption children', () => {
+  const renderStatic = (props: Record<string, unknown> = {}) =>
+    render(
+      <RudiComboBox label="Time zone" {...props}>
+        <RudiOption key="utc">Coordinated Universal Time</RudiOption>
+        <RudiOption key="est">Eastern Time</RudiOption>
+        <RudiOption key="pst">Pacific Time</RudiOption>
+      </RudiComboBox>,
+    )
+
+  it('lists every option from the chevron button', async () => {
+    const user = userEvent.setup()
+    renderStatic()
+    await user.click(screen.getByRole('button'))
+    const options = within(screen.getByRole('listbox')).getAllByRole('option')
+    expect(options.map((o) => o.textContent)).toEqual([
+      'Coordinated Universal Time',
+      'Eastern Time',
+      'Pacific Time',
+    ])
+  })
+
+  it('filters the options as you type', async () => {
+    const user = userEvent.setup()
+    renderStatic()
+    await user.type(screen.getByRole('combobox'), 'TIME')
+    let options = within(screen.getByRole('listbox')).getAllByRole('option')
+    expect(options).toHaveLength(3)
+    await user.type(screen.getByRole('combobox'), '{Backspace>4}pac')
+    options = within(screen.getByRole('listbox')).getAllByRole('option')
+    expect(options.map((o) => o.textContent)).toEqual(['Pacific Time'])
+  })
+
+  it('shows the empty message when nothing matches', async () => {
+    const user = userEvent.setup()
+    renderStatic()
+    await user.type(screen.getByRole('combobox'), 'zzz')
+    expect(screen.getByText('No matches')).toBeInTheDocument()
+  })
+
+  it('selects with arrow keys and Enter', async () => {
+    const user = userEvent.setup()
+    const onSelectionChange = vi.fn()
+    renderStatic({ onSelectionChange })
+    const input = screen.getByRole('combobox')
+    await user.type(input, 'time')
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}')
+    expect(onSelectionChange).toHaveBeenCalledWith('est')
+    expect(input).toHaveValue('Eastern Time')
+  })
+
+  it('selects an option on click', async () => {
+    const user = userEvent.setup()
+    const onSelectionChange = vi.fn()
+    renderStatic({ onSelectionChange })
+    await user.type(screen.getByRole('combobox'), 'pac')
+    await user.click(screen.getByRole('option', { name: 'Pacific Time' }))
+    expect(onSelectionChange).toHaveBeenCalledWith('pst')
+    expect(screen.getByRole('combobox')).toHaveValue('Pacific Time')
+  })
+
+  it('shows the text of a default selected key', () => {
+    renderStatic({ defaultSelectedKey: 'utc' })
+    expect(screen.getByRole('combobox')).toHaveValue('Coordinated Universal Time')
+  })
+
+  it('has no accessibility violations, closed or open', async () => {
+    const user = userEvent.setup()
+    const { container } = renderStatic()
+    expect(await axe(container)).toHaveNoViolations()
+    await user.type(screen.getByRole('combobox'), 'e')
+    expect(screen.getByRole('listbox')).toBeInTheDocument()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
 describe('RudiComboBox popoverClassName', () => {
   const open = async () => {
     await userEvent.click(screen.getByRole('button', { name: /Pickup clinic/ }))

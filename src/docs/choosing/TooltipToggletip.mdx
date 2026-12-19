@@ -142,7 +142,7 @@ export function BillingEmailHelp() {
 
 {/* C3-5, C3-6, C3-7 */}
 
-It's still a popover, and that's more than a native toggletip does. In Chromium, Enter and Space open it, focus moves to the panel (a dialog named "About billing email"), the page behind is inert, and Escape closes it and returns focus to the button. With nothing focusable in the panel, Tab keeps focus there. Moving focus means the user lands on the named panel instead of having to look for it. Whether a screen reader then reads the line without another key press is unverified. See the [toggletip example](?path=/story/components-overlays-popover--explaining-a-field-with-a-toggletip).
+It's still a popover, and that's more than a native toggletip does: a dialog, with the page behind it made inert, for one line of text. In Chromium, Enter and Space open it, focus moves to the panel (a dialog named "About billing email"), the page behind is inert, and Escape closes it and returns focus to the button. With nothing focusable in the panel, Tab keeps focus there. Moving focus means the user lands on the named panel instead of having to look for it. Whether a screen reader then reads the line without another key press is unverified. See the [toggletip example](?path=/story/components-overlays-popover--explaining-a-field-with-a-toggletip).
 
 ### Inline help needs no extra component
 

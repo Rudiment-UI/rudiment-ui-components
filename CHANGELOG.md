@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ```
 
 - `requiredLabel` on `RudiSearchSelect`, as on `RudiSelect`: the word added, visually hidden and in parentheses, to the name of a required field. It defaults to `'required'`. Translate it with the rest of the UI.
-- `isRequired` on `RudiRadioGroup`: sets `aria-required` on the group and adds an asterisk to a visible label. It doesn't select an option, show an error or block native form submission. A new token, `--rudi-component-radio-group-required-color`, colors the asterisk and follows the input required color.
+- `isRequired` on `RudiRadioGroup`: sets `aria-required` on the group and adds an asterisk to a visible label. It doesn't select an option, show an error, or block native form submission. A new token, `--rudi-component-radio-group-required-color`, colors the asterisk. It defaults to `--rudi-component-input-required-color`.
 
 ### Fixed
 

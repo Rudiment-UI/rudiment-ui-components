@@ -192,7 +192,7 @@ export const RequiredChoice: Story = {
     docs: {
       description: {
         story:
-          'Set `isRequired` when the form can\'t go on without an answer. The label gets an asterisk, and the group is marked required for assistive tech. It doesn\'t select an option or show an error by itself: when the choice is missing on submit, set `errorMessage`, as in the next example.',
+          'Set `isRequired` when the form can\'t go on without an answer. The label gets an asterisk, and the group is marked required for assistive technology. It doesn\'t select an option, show an error, or block form submission. When the choice is missing on submit, set `errorMessage`, as the Validation example does.',
       },
     },
   },
@@ -210,7 +210,7 @@ export const Validation: Story = {
     docs: {
       description: {
         story:
-          'Set `errorMessage` to mark the group invalid and show the message beneath it. Use it when a required choice is missing, and write the message as a fix ("Choose a shipping speed").',
+          'Set `errorMessage` to mark the group invalid and show the message beneath it. Use it with `isRequired` when the choice is missing on submit, and write the message as a fix ("Choose a shipping speed").',
       },
     },
   },

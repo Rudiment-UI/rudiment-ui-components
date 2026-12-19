@@ -144,6 +144,8 @@ On Apple devices, React Aria also announces the highlighted option through a liv
 
 `RudiRadioGroup` follows the [APG Radio Group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), with the same keyboard as native radios. `label` names the group. `orientation` lays the radios out in a row or a column. `variant="card"` gives each option room for a title and supporting text, such as plans or delivery methods. `errorMessage` marks the group invalid and links the error text to the group and to each radio.
 
+Set `isRequired` when the form can't go on without an answer. It puts `aria-required` on the radiogroup, not on each radio, and adds an `aria-hidden` asterisk after a visible label. In the Chromium 159 accessibility tree, the group is required and its name, "Shipping speed", has no asterisk. With `labelHidden` there's no asterisk, and `aria-required` still carries the state. `isRequired` doesn't block form submission or show an error. When the choice is missing, set `errorMessage`. Native radios work differently: `required` goes on a radio input, and the browser blocks submission until a radio in the group is checked.
+
 ```tsx
 import { RudiRadio, RudiRadioGroup } from 'rudiment-ui'
 

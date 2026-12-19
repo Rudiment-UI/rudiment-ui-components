@@ -10,6 +10,10 @@
   line-height: var(--rudi-component-radio-label-line-height);
 }
 
+.rudi-radio-group__required {
+  color: var(--rudi-component-radio-group-required-color);
+}
+
 .rudi-radio-group__options {
   display: flex;
   flex-direction: column;

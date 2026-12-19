@@ -304,6 +304,7 @@
       "group-label-font-size-lg": { "$value": "{font.size.lg}" },
       "group-label-font-size-xl": { "$value": "{font.size.xl}" },
       "group-label-color": { "$value": "{color.text.default}" },
+      "group-required-color": { "$value": "{component.input.required-color}" },
       "group-description-color": { "$value": "{color.text.subtle}" },
       "group-description-font-size": { "$value": "{font.size.xs}" },
       "group-error-color": { "$value": "{color.feedback.error-text}" },

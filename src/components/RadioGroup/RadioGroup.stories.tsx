@@ -67,6 +67,10 @@ const meta = {
       control: 'boolean',
       table: { category: 'State' },
     },
+    isRequired: {
+      control: 'boolean',
+      table: { category: 'State' },
+    },
     value: {
       control: 'text',
       table: { category: 'State' },
@@ -182,6 +186,25 @@ export const Controlled: Story = {
   render: () => <ShippingChoice />,
 }
 
+export const RequiredChoice: Story = {
+  name: 'Required choice',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `isRequired` when the form can\'t go on without an answer. The label gets an asterisk, and the group is marked required for assistive tech. It doesn\'t select an option or show an error by itself: when the choice is missing on submit, set `errorMessage`, as in the next example.',
+      },
+    },
+  },
+  render: () => (
+    <RudiRadioGroup label="Shipping speed" isRequired>
+      <RudiRadio value="standard">Standard (5–7 days)</RudiRadio>
+      <RudiRadio value="express">Express (2–3 days)</RudiRadio>
+      <RudiRadio value="overnight">Overnight (next day)</RudiRadio>
+    </RudiRadioGroup>
+  ),
+}
+
 export const Validation: Story = {
   parameters: {
     docs: {
@@ -194,6 +217,7 @@ export const Validation: Story = {
   render: () => (
     <RudiRadioGroup
       label="Shipping speed"
+      isRequired
       errorMessage="Choose a shipping speed."
     >
       <RudiRadio value="standard">Standard (5–7 days)</RudiRadio>

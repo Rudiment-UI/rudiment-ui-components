@@ -20,7 +20,7 @@ export interface RudiRadioGroupProps {
   /** Group legend and accessible name. Required. */
   label: string
   /**
-   * Hides the label visually but keeps it as the accessible name. A required field is still announced as required.
+   * Hides the label visually but keeps it as the accessible name. With `isRequired`, the group keeps `aria-required`; only the asterisk goes.
    * @default false
    */
   labelHidden?: boolean
@@ -55,6 +55,11 @@ export interface RudiRadioGroupProps {
   variant?: 'default' | 'card'
   /** Disables every option in the group. */
   isDisabled?: boolean
+  /**
+   * Marks the group required for assistive tech (`aria-required` on the group) and adds an asterisk to the label. It does not select an option, show an error or block native form submission: set `errorMessage` when the choice is missing.
+   * @default false
+   */
+  isRequired?: boolean
   /** Error text shown under the group. Setting it marks the group invalid. */
   errorMessage?: string
   /** The `RudiRadio` elements. */
@@ -74,13 +79,16 @@ export interface RudiRadioGroupProps {
  * </RudiRadioGroup>
  */
 export function RudiRadioGroup(props: RudiRadioGroupProps) {
-  const { variant = 'default' } = props
+  const { variant = 'default', isRequired = false } = props
   // isInvalid links the error message to the group and marks it invalid for assistive tech.
   // React Aria treats any string, '' included, as a selection and drops the other radios from the Tab order.
   const ariaProps = {
     ...props,
     ...(props.value === '' && { value: null }),
     isInvalid: !!props.errorMessage,
+    // 'aria' keeps `required` off the inputs: no native validation bubble, no blocked submit,
+    // and no invalid state on an untouched group. aria-required goes on the radiogroup instead.
+    validationBehavior: 'aria' as const,
   }
   const state = useRadioGroupState(ariaProps)
   const { radioGroupProps, labelProps, descriptionProps, errorMessageProps } =
@@ -113,6 +121,12 @@ export function RudiRadioGroup(props: RudiRadioGroupProps) {
             )}
           >
             {props.label}
+            {isRequired && (
+              <span className="rudi-radio-group__required" aria-hidden="true">
+                {' '}
+                *
+              </span>
+            )}
           </span>
         )}
         {descriptionOnTop && description}

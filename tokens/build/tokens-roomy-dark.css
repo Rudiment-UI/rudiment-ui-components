@@ -1269,6 +1269,7 @@
   --rudi-component-checkbox-chip-bg: var(--rudi-color-background-surface);
   --rudi-component-radio-control-bg: var(--rudi-color-background-surface);
   --rudi-component-radio-card-bg: var(--rudi-color-background-surface);
+  --rudi-component-radio-group-required-color: var(--rudi-component-input-required-color);
   --rudi-component-switch-thumb-bg: var(--rudi-color-background-surface);
   --rudi-component-drawer-bg: var(--rudi-color-background-surface);
   --rudi-component-avatar-status-border-color: var(--rudi-color-background-surface);

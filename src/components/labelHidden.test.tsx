@@ -39,7 +39,7 @@ describe.each(cases)('%s labelHidden', (_name, make, labelSelector) => {
   })
 })
 
-// Radio and checkbox groups have no `isRequired` prop in this library.
+// `RudiCheckboxGroup` has no `isRequired` prop in this library.
 describe('hidden label on a required field', () => {
   it('RudiSelect adds a spoken "required" to the hidden label', () => {
     const { rerender } = render(
@@ -57,6 +57,15 @@ describe('hidden label on a required field', () => {
   it('RudiComboBox marks the input required', () => {
     render(<RudiComboBox label="Fruit" labelHidden isRequired items={items}>{options}</RudiComboBox>)
     expect(screen.getByRole('combobox', { name: 'Fruit' })).toBeRequired()
+  })
+
+  it('RudiRadioGroup marks the group required', () => {
+    render(
+      <RudiRadioGroup label="Fruit" labelHidden isRequired>
+        <RudiRadio value="a">A</RudiRadio>
+      </RudiRadioGroup>,
+    )
+    expect(screen.getByRole('radiogroup', { name: 'Fruit' })).toHaveAttribute('aria-required', 'true')
   })
 
   it('RudiDatePicker marks every segment required', () => {

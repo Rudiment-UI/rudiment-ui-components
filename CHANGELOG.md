@@ -21,9 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ```
 
 - `requiredLabel` on `RudiSearchSelect`, as on `RudiSelect`: the word added, visually hidden and in parentheses, to the name of a required field. It defaults to `'required'`. Translate it with the rest of the UI.
+- `isRequired` on `RudiRadioGroup`: sets `aria-required` on the group and adds an asterisk to a visible label. It doesn't select an option, show an error or block native form submission. A new token, `--rudi-component-radio-group-required-color`, colors the asterisk and follows the input required color.
 
 ### Fixed
 
+- A required `RudiRadioGroup` exposed no required state to assistive technology, because the group had no `isRequired` prop. Its `labelHidden` docs also said a required group was still announced as required. With the new `isRequired`, the group gets `aria-required`, and the `labelHidden` docs now say that only the asterisk is hidden.
 - The Theming page and the README described the `:root` override caveat too broadly. A `:root` override loaded after `rudiment-ui/styles` wins in every theme set on `<html>`. It loses only inside an element below `<html>` that sets its own `data-theme`, or when it loads before the library. Both pages now say so and show `:root, [data-theme]` for nested themes. `llms.txt` and the MCP server's token text say the same and point overlay tokens to `className` except for the dialog and drawer backdrops.
 - The README no longer tells you to prefer semantic token overrides. It matches `llms.txt`: override component tokens to restyle one component and semantic `--rudi-color-*` tokens to rebrand everything. Its rebrand example now sets `--rudi-color-text-on-brand`, because the dark themes switch it to a dark color.
 - The README said `useChartTheme` reads tokens only from `<html>`. It reads them from the element you pass it a ref to, which the built-in charts do.

@@ -271,3 +271,119 @@ describe('RadioGroup card variant', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('RadioGroup isRequired', () => {
+  it('is not required by default', () => {
+    const { container } = render(<RudiRadioGroup label="Shipping speed">{options}</RudiRadioGroup>)
+    expect(screen.getByRole('radiogroup')).not.toHaveAttribute('aria-required')
+    expect(container.querySelector('.rudi-radio-group__required')).toBeNull()
+  })
+
+  it('marks the group required', () => {
+    render(<RudiRadioGroup label="Shipping speed" isRequired>{options}</RudiRadioGroup>)
+    const group = screen.getByRole('radiogroup', { name: 'Shipping speed' })
+    expect(group).toHaveAttribute('aria-required', 'true')
+    expect(group).toBeRequired()
+  })
+
+  it('does not put required on the radios', () => {
+    render(<RudiRadioGroup label="Shipping speed" isRequired>{options}</RudiRadioGroup>)
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio).not.toHaveAttribute('required')
+      expect(radio).not.toHaveAttribute('aria-required')
+      expect(radio).not.toHaveAttribute('title')
+    }
+  })
+
+  it('shows an asterisk hidden from assistive tech', () => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping speed" isRequired>{options}</RudiRadioGroup>,
+    )
+    const asterisk = container.querySelector('.rudi-radio-group__label .rudi-radio-group__required')
+    expect(asterisk).not.toBeNull()
+    expect(asterisk).toHaveAttribute('aria-hidden', 'true')
+    expect(asterisk?.textContent?.trim()).toBe('*')
+    expect(screen.getByRole('radiogroup')).toHaveAccessibleName('Shipping speed')
+  })
+
+  it('with a hidden label, sets only the required state', () => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping speed" labelHidden isRequired>{options}</RudiRadioGroup>,
+    )
+    const group = screen.getByRole('radiogroup')
+    expect(container.querySelector('.rudi-radio-group__required')).toBeNull()
+    expect(group).toHaveAccessibleName('Shipping speed')
+    expect(group).toHaveAttribute('aria-required', 'true')
+    expect(container.textContent).not.toMatch(/required/i)
+  })
+
+  it('can be required and invalid together', () => {
+    render(
+      <RudiRadioGroup label="Shipping speed" isRequired errorMessage="Choose a shipping speed.">
+        {options}
+      </RudiRadioGroup>,
+    )
+    const group = screen.getByRole('radiogroup')
+    expect(group).toHaveAttribute('aria-required', 'true')
+    expect(group).toHaveAttribute('aria-invalid', 'true')
+    expect(group).toHaveAccessibleDescription('Choose a shipping speed.')
+    expect(group).toHaveAccessibleName('Shipping speed')
+  })
+
+  it('does not mark an empty required group invalid on its own', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <>
+        <RudiRadioGroup label="Shipping speed" isRequired>{options}</RudiRadioGroup>
+        <button type="button">Next</button>
+      </>,
+    )
+    await user.tab()
+    expect(screen.getAllByRole('radio')[0]).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+    expect(screen.getByRole('radiogroup')).not.toHaveAttribute('aria-invalid')
+    expect(container.querySelector('.rudi-radio-group__error')).toBeNull()
+  })
+
+  it('does not block native form submission', () => {
+    const { container } = render(
+      <form>
+        <RudiRadioGroup label="Shipping speed" isRequired {...({ name: 'speed' } as object)}>
+          {options}
+        </RudiRadioGroup>
+      </form>,
+    )
+    const form = container.querySelector('form') as HTMLFormElement
+    expect(form.checkValidity()).toBe(true)
+    for (const radio of screen.getAllByRole('radio') as HTMLInputElement[]) {
+      expect(radio.validity.valid).toBe(true)
+    }
+  })
+
+  it('keeps validation in ARIA even if validationBehavior is passed', () => {
+    render(
+      <RudiRadioGroup
+        label="Shipping speed"
+        {...({ isRequired: true, validationBehavior: 'native' } as object)}
+      >
+        {options}
+      </RudiRadioGroup>,
+    )
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio).not.toHaveAttribute('required')
+      expect(radio).not.toHaveAttribute('title')
+    }
+  })
+
+  it.each([
+    ['visible label', {}],
+    ['hidden label', { labelHidden: true }],
+    ['error', { errorMessage: 'Choose a shipping speed.' }],
+  ])('has no axe violations (%s)', async (_name, extra) => {
+    const { container } = render(
+      <RudiRadioGroup label="Shipping speed" isRequired {...extra}>{options}</RudiRadioGroup>,
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

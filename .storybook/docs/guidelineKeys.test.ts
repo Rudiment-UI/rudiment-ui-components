@@ -7,11 +7,6 @@ const guidelinesDir = join(root, 'src/docs/guidelines')
 const files = new Set(
   readdirSync(guidelinesDir).map((f) => f.replace(/\.mdx$/, '')),
 )
-const overview = readFileSync(
-  join(root, 'src/docs/ComponentGuidelines.mdx'),
-  'utf8',
-)
-
 function storyFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory()
@@ -35,14 +30,10 @@ describe('component usage guidelines', () => {
     expect(files).toContain(guidelineKey(title))
   })
 
-  it('every guidelines file is used by a component and the overview page', () => {
+  it('every guidelines file is used by a component', () => {
     const used = new Set(componentTitles.map(guidelineKey))
     for (const file of files) {
       expect(used, `${file}.mdx is not mapped to any story`).toContain(file)
-      expect(
-        overview,
-        `${file}.mdx is missing from ComponentGuidelines.mdx`,
-      ).toContain(`./guidelines/${file}.mdx`)
     }
   })
 

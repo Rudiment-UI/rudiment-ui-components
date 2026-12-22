@@ -17,7 +17,7 @@ function walk(dir: string, accept: (name: string) => boolean): string[] {
 
 const sourceDirs = [join(root, 'src'), join(root, '.storybook')]
 const storyFiles = sourceDirs.flatMap((d) => walk(d, (n) => /\.stories\.tsx?$/.test(n)))
-const mdxFiles = walk(join(root, 'src/docs'), (n) => n.endsWith('.mdx'))
+const mdxFiles = sourceDirs.flatMap((d) => walk(d, (n) => n.endsWith('.mdx')))
 
 const ids = new Set<string>()
 const componentTitles: string[] = []

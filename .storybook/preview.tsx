@@ -9,9 +9,6 @@ import { AutodocsPage } from './docs/AutodocsPage'
 import { VIEWPORTS } from './viewports'
 import { stripActionStubs } from './docs/sourceTransform'
 import { withDevicePreview } from './docs/withDevicePreview'
-import { listenForSearchScroll } from './search/scrollToHit'
-
-listenForSearchScroll()
 
 // Light docs theme so the "Show code" Source block renders the dark-on-light
 // `lightSyntaxColors` palette. Without it the block falls back to the dark
@@ -39,15 +36,8 @@ const preview: Preview = {
   parameters: {
     docs: {
       theme: docsTheme,
-      // Default autodocs plus each component's usage guidelines.
+      // Summary, docs site link, primary example and controls.
       page: AutodocsPage,
-      // "On this page" outline on every docs page. Headings inside rendered
-      // stories and live doc blocks (.docs-story) are skipped.
-      toc: {
-        title: 'On this page',
-        headingSelector: 'h2, h3',
-        ignoreSelector: '.docs-story *, .skip-toc, .sb-tokens *, .sb-matrix *',
-      },
       // Code under every example, open by default, the way Tailwind shows it.
       canvas: { sourceState: 'shown' },
       // Action argTypes render as `onPress={() => {}}` in generated code. They
@@ -61,29 +51,10 @@ const preview: Preview = {
       },
       storySort: {
         order: [
-          'Getting Started',
-          [
-            'Introduction',
-            'All of Rudiment',
-            'Installation',
-            ['Vite', 'Next.js'],
-            'Figma',
-            'Theme',
-            ['Token Architecture', 'Theming', 'Responsive Spacing'],
-            'Guides',
-            ['Accessibility', 'Performance', 'Tailwind CSS'],
-            'AI',
-            ['MCP Server', 'LLMs.txt'],
-            'Roadmap',
-            'Changelog',
-          ],
+          'Welcome',
           // Categories in task order; components alphabetical within each.
           'Components',
           [
-            'Overview',
-            'Guidelines',
-            'Choosing Components',
-            ['Dialog, Drawer or Popover', 'Select, ComboBox or Radios', 'Tooltip or Toggletip'],
             'Elements',
             'Forms',
             'Data',
@@ -94,9 +65,7 @@ const preview: Preview = {
             'App Layout',
           ],
           'Layouts',
-          ['Overview', '*'],
           'Typography',
-          ['Overview', '*'],
           'Patterns',
           [
             'Validated Form',
@@ -110,8 +79,6 @@ const preview: Preview = {
             'Product Landing',
             'Patient Summary',
           ],
-          // Demo apps built with Rudiment UI.
-          'Showcase',
         ],
       },
     },

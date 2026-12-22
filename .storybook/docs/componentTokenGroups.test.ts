@@ -1,7 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { componentTokenPrefixes, overrideSnippet, tokensFor } from './componentTokenGroups'
-import { neighbors } from './PrevNext'
 
 const root = resolve(__dirname, '../..')
 
@@ -22,7 +21,7 @@ const componentTitles = storyFiles(join(root, 'src/components'))
 // Components that genuinely have no tokens of their own.
 const NO_TOKENS = new Set<string>([])
 
-describe('component tokens on docs pages', () => {
+describe('component token groups', () => {
   it('found the component stories', () => {
     expect(componentTitles.length).toBeGreaterThan(40)
   })
@@ -35,7 +34,7 @@ describe('component tokens on docs pages', () => {
     },
   )
 
-  it('layouts and typography have no Customizing section', () => {
+  it('layouts and typography have no token group', () => {
     expect(componentTokenPrefixes('Layouts/Stack')).toEqual([])
     expect(componentTokenPrefixes('Typography/Text')).toEqual([])
   })
@@ -55,29 +54,5 @@ describe('component tokens on docs pages', () => {
     expect(css).toMatch(/:root,\n\[data-theme\] \{\n {2}--rudi-component-button-[\w-]+: #7c3aed;/)
     expect(css).toContain("[data-theme$='dark']")
     expect(css).toContain("[data-theme='auto']")
-  })
-
-})
-
-describe('previous / next pages', () => {
-  const entries = [
-    { id: 'a--docs', title: 'Getting Started/A', type: 'docs' },
-    { id: 'hidden--docs', title: 'Getting Started/Hidden', type: 'docs', tags: ['!dev'] },
-    { id: 'b--primary', title: 'Components/B', type: 'story' },
-    { id: 'b--docs', title: 'Components/B', type: 'docs' },
-    { id: 'c--docs', title: 'Components/C', type: 'docs' },
-  ]
-
-  it('skips stories and hidden pages', () => {
-    expect(neighbors(entries, 'b--docs')).toEqual({ prev: entries[0], next: entries[4] })
-  })
-
-  it('has no previous on the first page and no next on the last', () => {
-    expect(neighbors(entries, 'a--docs').prev).toBeUndefined()
-    expect(neighbors(entries, 'c--docs').next).toBeUndefined()
-  })
-
-  it('returns nothing for an unknown page', () => {
-    expect(neighbors(entries, 'nope--docs')).toEqual({})
   })
 })

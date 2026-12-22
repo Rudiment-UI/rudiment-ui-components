@@ -1,5 +1,5 @@
 // Rudiment UI brand: the single source for the Storybook presentation layer
-// (manager chrome, docs theme, Introduction hero). Nothing here reaches the
+// (manager chrome, docs theme, Welcome page). Nothing here reaches the
 // published package or the components; they style themselves from --rudi-*
 // tokens only. See BRAND.md for the identity guidelines.
 

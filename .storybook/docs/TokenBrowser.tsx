@@ -109,7 +109,7 @@ export function TokenBrowser({
   return (
     // `sb-unstyled` opts out of Storybook's docs typography, which otherwise
     // forces dark ink and light row stripes onto the table when the block sits
-    // directly on a docs page (the component "Customizing" section).
+    // directly on a docs page.
     <div
       ref={rootRef}
       className="sb-tokens sb-unstyled"

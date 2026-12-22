@@ -1,19 +1,15 @@
 import type { StorybookConfig } from '@storybook/react-vite'
-import type { InlineConfig, Plugin } from 'vite'
-import { createReadStream, existsSync } from 'node:fs'
-import path from 'node:path'
+import type { InlineConfig } from 'vite'
 import remarkGfm from 'remark-gfm'
 
 const config: StorybookConfig = {
   stories: [
-    // Top level only: src/docs/guidelines/*.mdx are snippets imported by
-    // pages, not pages themselves.
-    '../src/docs/*.mdx',
-    '../src/docs/installation/*.mdx',
-    '../src/docs/ai/*.mdx',
-    '../src/docs/choosing/*.mdx',
+    // The documentation is on https://rudimentui.netlify.app, which builds it
+    // from src/docs at each release. Storybook doesn't load those pages.
+    './Welcome.mdx',
     '../src/**/*.stories.@(ts|tsx)',
-    // Live blocks for the Getting Started pages (token browser, theme matrix).
+    // Live blocks that src/docs embeds (token browser, theme matrix). The docs
+    // site loads these stories, so their ids must stay.
     './docs/*.stories.@(ts|tsx)',
   ],
   addons: [
@@ -46,7 +42,6 @@ const config: StorybookConfig = {
   async viteFinal(config: InlineConfig) {
     return {
       ...config,
-      plugins: [...(config.plugins ?? []), agentDocs(), devSearchIndex()],
       server: {
         ...config.server,
         headers: {
@@ -55,84 +50,6 @@ const config: StorybookConfig = {
       },
     }
   },
-}
-
-/**
- * Serves the agent-facing API reference (the same files the package ships in
- * dist/) from the site root, so an agent can read /llms.txt from the Storybook
- * URL before installing anything. Generated from src on demand: on each
- * request in dev, once in `storybook build`. Vitest never requests or bundles
- * them, so the test run pays nothing.
- */
-function agentDocs(): Plugin {
-  const render = async () => {
-    // @ts-expect-error: untyped .mjs build scripts
-    const { buildManifest } = await import('../scripts/component-docs.mjs')
-    // @ts-expect-error: untyped .mjs build scripts
-    const { renderMarkdown } = await import('../mcp/render.mjs')
-    const api = buildManifest()
-    return {
-      'llms.txt': renderMarkdown(api, { full: false }),
-      'llms-full.txt': renderMarkdown(api),
-      'components.json': JSON.stringify(api, null, 2) + '\n',
-    } as Record<string, string>
-  }
-  const types: Record<string, string> = {
-    'llms.txt': 'text/plain; charset=utf-8',
-    'llms-full.txt': 'text/plain; charset=utf-8',
-    'components.json': 'application/json; charset=utf-8',
-  }
-  return {
-    name: 'rudiment-agent-docs',
-    configureServer(server) {
-      server.middlewares.use(async (req, res, next) => {
-        const file = req.url?.split('?')[0].replace(/^\//, '') ?? ''
-        if (!(file in types)) return next()
-        try {
-          const body = (await render())[file]
-          res.setHeader('Content-Type', types[file])
-          res.end(body)
-        } catch (error) {
-          next(error)
-        }
-      })
-    },
-    async generateBundle() {
-      for (const [fileName, source] of Object.entries(await render())) {
-        this.emitFile({ type: 'asset', fileName, source })
-      }
-    },
-  }
-}
-
-/**
- * In `storybook dev`, serves the search index from the last
- * `npm run build-storybook` (storybook-static/pagefind/) at /pagefind/, so the
- * search dialog works in dev once a build exists. Without one, the dialog says
- * how to build it. The static build writes the index itself
- * (scripts/search-index.mjs).
- */
-function devSearchIndex(): Plugin {
-  const dir = path.resolve('storybook-static/pagefind')
-  return {
-    name: 'rudiment-dev-search-index',
-    apply: 'serve',
-    configureServer(server) {
-      server.middlewares.use('/pagefind', (req, res, next) => {
-        const file = path.join(dir, decodeURIComponent((req.url ?? '/').split('?')[0]))
-        if (!file.startsWith(dir + path.sep) || !existsSync(file)) return next()
-        const type = SEARCH_TYPES[path.extname(file)]
-        if (type) res.setHeader('Content-Type', type)
-        createReadStream(file).pipe(res)
-      })
-    },
-  }
-}
-
-const SEARCH_TYPES: Record<string, string> = {
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.json': 'application/json',
 }
 
 function socialMeta() {

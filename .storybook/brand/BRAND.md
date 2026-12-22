@@ -1,7 +1,7 @@
 # Rudiment UI brand
 
 The brand applies to the Storybook presentation only: the manager chrome, the
-docs theme, and the Introduction hero. Components never read it. They are
+docs theme, and the Welcome page. Components never read it. They are
 styled by `--rudi-*` tokens alone and render the same with or without it.
 
 ## Idea
@@ -25,7 +25,7 @@ rudiments."
 | ---- | --- |
 | `brand.ts` | Colors, fonts, `markSvg()` and the sidebar lockup. This is the single source. |
 | `../public/favicon.svg` | Favicon. It inverts for dark OS appearance. |
-| `BrandHero.tsx`, `brand-hero.css` | Introduction hero and construction plate |
+| `WelcomeHero.tsx`, `welcome-hero.css` | Welcome page and construction plate |
 | `social-card.html` | Source for `../public/social-card.png`, the 1200×630 share image. Regenerate with `npm run build:social-card`. Tags are emitted by `managerHead` in `../main.ts`; set `STORYBOOK_SITE_URL` at build time so `og:image` is absolute. |
 | `readme-banner.html`, `readme-banner.tsx` | Source for `readme-banner.png`, the image at the top of the README. The panels are real components in two themes. Also the source for `github-social.png`, the repository's social preview (1280×640); upload it under the repo's Settings → General → Social preview. Regenerate both with `npm run build:readme-banner`. |
 | `../manager.ts` | Light and dark chrome themes, which follow the OS setting |

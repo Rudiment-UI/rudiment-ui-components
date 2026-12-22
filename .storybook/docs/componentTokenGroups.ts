@@ -1,5 +1,5 @@
-// Maps a docs page to the component token group(s) it documents, and builds
-// the override snippet its "Customizing" section shows.
+// Maps a component's story title to the component token group(s) it documents,
+// and builds a snippet that overrides them.
 // componentTokenGroups.test.ts checks that every mapped group exists.
 import { TOKENS } from './tokenData'
 

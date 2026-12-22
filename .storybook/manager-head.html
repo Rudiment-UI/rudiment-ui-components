@@ -1,3 +1,58 @@
+<meta name="robots" content="noindex" />
+<script id="docs-redirect">
+  // The documentation moved to the docs site. This is the only list of old
+  // Storybook docs pages and where each one went (docsRedirect.test.ts).
+  ;(function () {
+    var site = 'https://rudimentui.netlify.app'
+    var routes = {
+      'getting-started-introduction--docs': '/docs/introduction',
+      'getting-started-all-of-rudiment--docs': '/docs/all-of-rudiment',
+      'getting-started-installation-vite--docs': '/docs/installation/vite',
+      'getting-started-installation-next-js--docs': '/docs/installation/nextjs',
+      'getting-started-figma--docs': '/docs/figma',
+      'getting-started-theme-token-architecture--docs': '/docs/tokens',
+      'getting-started-theme-theming--docs': '/docs/theming',
+      'getting-started-theme-responsive-spacing--docs': '/docs/responsive-spacing',
+      'getting-started-guides-accessibility--docs': '/docs/accessibility',
+      'getting-started-guides-performance--docs': '/docs/performance',
+      'getting-started-guides-tailwind-css--docs': '/docs/tailwind',
+      'getting-started-ai-mcp-server--docs': '/docs/mcp-server',
+      'getting-started-ai-llms-txt--docs': '/docs/llms-txt',
+      'getting-started-roadmap--docs': '/docs/roadmap',
+      'getting-started-changelog--docs': '/docs/changelog',
+      'components-overview--docs': '/components',
+      'components-guidelines--docs': '/components',
+      // Not on the docs site until the next release. Point these at their own
+      // pages once rudiment-docs has them.
+      'components-choosing-components-dialog-drawer-or-popover--docs': '/components',
+      'components-choosing-components-select-combobox-or-radios--docs': '/components',
+      'components-choosing-components-tooltip-or-toggletip--docs': '/components',
+      'layouts-overview--docs': '/layouts',
+      'typography-overview--docs': '/typography',
+      'showcase-vitrea--docs': '/projects',
+    }
+
+    function redirect() {
+      var path = new URLSearchParams(location.search).get('path') || ''
+      var id = path.replace(/^\/docs\//, '')
+      if (id !== path && Object.prototype.hasOwnProperty.call(routes, id)) {
+        location.replace(site + routes[id] + location.hash)
+      }
+    }
+
+    // Links clicked inside Storybook change the URL without loading a page.
+    ;['pushState', 'replaceState'].forEach(function (method) {
+      var original = history[method]
+      history[method] = function () {
+        original.apply(this, arguments)
+        redirect()
+      }
+    })
+    addEventListener('popstate', redirect)
+    redirect()
+  })()
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link

@@ -13,7 +13,7 @@ npm install rudiment-ui
 claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp        # Claude Code
 ```
 
-Restart the agent (or run `/mcp` in Claude Code) and confirm that `rudiment-ui` is listed as connected. Then ask for UI as usual, for example "build a settings form with rudiment-ui". The server tells the agent to read the conventions first.
+Restart the agent (or run `/mcp` in Claude Code) and confirm that `rudiment-ui` is listed as connected. The server tells the agent to read the conventions first. To have it consult Rudiment UI for every interface change without being asked, add the [project rule](../README.md#connect-your-coding-agent).
 
 > **Why `npx --no`?** The `--no` flag stops npx from downloading anything when it can't find the binary. `rudiment-ui-mcp` is a binary inside the `rudiment-ui` package, not a package of its own on npm. Without the flag, a project that hasn't installed rudiment-ui would make npx try to fetch a package of that name from the registry.
 

@@ -84,17 +84,60 @@ The package ships a reference generated from the TypeScript source, so it always
 | `node_modules/rudiment-ui/dist/components.json` | The same data as JSON, including types and descriptions for inherited props |
 | `node_modules/rudiment-ui/dist/**/*.d.ts` | Type declarations with JSDoc on every component and prop, so editor hovers show the same descriptions |
 
-They are also exported as `rudiment-ui/llms.txt`, `rudiment-ui/llms-full.txt` and `rudiment-ui/components.json`. To point a coding agent at the library, add this to your project's `CLAUDE.md`, `AGENTS.md` or rules file:
+They are also exported as `rudiment-ui/llms.txt`, `rudiment-ui/llms-full.txt` and `rudiment-ui/components.json`.
+
+### Connect your coding agent
+
+Set this up once per project. After that, an ordinary feature request is enough: your agent looks up Rudiment UI before it changes the interface, builds with your project's theme, and reports what the library can't express.
+
+1. Connect the [MCP server](#mcp-server), if your agent supports MCP.
+2. Paste this rule into `AGENTS.md`. For Claude Code, add the line `@AGENTS.md` to `CLAUDE.md`, or paste the rule there.
+3. Fill in the theme lines, commit the file, and restart the agent.
 
 ```md
-UI components come from `rudiment-ui`. Before using one, read
-`node_modules/rudiment-ui/dist/llms.txt` for the conventions, then look the component
-up in `llms-full.txt` (search for `### RudiName`) for its props.
+## UI: Rudiment UI
+
+These rules apply to every change to what people see or use in this app, even
+when the request doesn't mention Rudiment UI.
+
+**Before you write UI code**
+
+- Components come from `rudiment-ui`. Look up each one you plan to use. Don't
+  rely on memory for names, props, or tokens.
+- With the `rudiment-ui` MCP server, call `get_conventions` once per session,
+  `search` to find a component, and `get_component` for its props.
+- Without it, read `node_modules/rudiment-ui/dist/llms.txt`, then find
+  `### RudiName` in `llms-full.txt` beside it.
+- Reuse this app's own components first, then Rudiment UI's. Don't rebuild what
+  they already have or add another UI library.
+
+**This project's theme**
+
+- Theme: [name, and the file that sets `data-theme`]
+- Token overrides: [file, or "none"]
+- Take colors, spacing, radii, and type from `--rudi-*` tokens, not fixed values.
+- Don't edit the theme or its override file unless the request asks for it. Put
+  other styles beside the component they belong to.
+
+**What Rudiment UI can't express**
+
+- If no component, prop, or token does what the request needs, build the
+  smallest accessible alternative from native HTML and `--rudi-*` tokens. Don't
+  hide the gap.
+- End your reply with "Rudiment gaps": what was needed, what you looked up, and
+  what you built instead, with its file. If there were none, write
+  "Rudiment gaps: none".
+```
+
+Your agent can do step 3 for you:
+
+```text
+Fill in the theme lines of the Rudiment UI rule in AGENTS.md from this project.
 ```
 
 ### MCP server
 
-The package also ships an [MCP](https://modelcontextprotocol.io) server, so agents can query the API instead of reading files. It runs locally from your `node_modules` and needs no network or extra install. It has four tools: `get_conventions`, `list_components`, `get_component` and `search`.
+The package also ships an [MCP](https://modelcontextprotocol.io) server, so agents can query the API instead of reading files. It runs locally from your `node_modules` and needs no network or extra install. It has five tools: `get_conventions`, `list_components`, `get_component`, `get_tokens` and `search`.
 
 ```bash
 # Claude Code, from your project root (add --scope project to share it via .mcp.json)

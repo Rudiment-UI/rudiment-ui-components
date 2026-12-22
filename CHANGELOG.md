@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `requiredLabel` on `RudiSearchSelect`, as on `RudiSelect`: the word added, visually hidden and in parentheses, to the name of a required field. It defaults to `'required'`. Translate it with the rest of the UI.
 - `isRequired` on `RudiRadioGroup`: sets `aria-required` on the group and adds an asterisk to a visible label. It doesn't select an option, show an error, or block native form submission. A new token, `--rudi-component-radio-group-required-color`, colors the asterisk. It defaults to `--rudi-component-input-required-color`.
 
+- A project rule for coding agents, in the README and on the **AI/LLMs.txt** page. Added once to `AGENTS.md` or `CLAUDE.md`, it tells an agent to look up Rudiment UI for every interface change, use the project's theme, and report what the library can't express. It replaces a shorter rule that only pointed to `llms.txt`.
+
 ### Fixed
 
 - A required `RudiRadioGroup` exposed no required state to assistive technology, because the group had no `isRequired` prop. Its `labelHidden` docs also said a required group was still announced as required. With the new `isRequired`, the group gets `aria-required`, and the `labelHidden` docs now say that only the asterisk is hidden.

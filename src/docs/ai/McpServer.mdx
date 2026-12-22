@@ -17,7 +17,7 @@ npm install rudiment-ui
 claude mcp add rudiment-ui -- npx --no rudiment-ui-mcp
 ```
 
-Restart the agent, or run `/mcp` in Claude Code, and check that `rudiment-ui` is listed as connected. Then ask for UI as usual, for example "build a settings form with rudiment-ui". The server tells the agent to read the conventions before it writes code.
+Restart the agent, or run `/mcp` in Claude Code, and check that `rudiment-ui` is listed as connected. The server tells the agent to read the conventions before it writes code. To have it consult Rudiment UI for every interface change without being asked, add the [project rule](?path=/docs/getting-started-ai-llms-txt--docs#agent-instructions).
 
 The `--no` flag stops npx from downloading a package when it can't find the binary. `rudiment-ui-mcp` is a binary inside `rudiment-ui` and has no npm package of its own.
 

@@ -20,15 +20,50 @@ This site serves the same files, generated from the current source, so an agent 
 
 ## Agent instructions
 
-Most agents read a project instruction file, such as `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex and Cursor. Point it at the installed file so the agent reads the conventions before it writes UI code.
+Most agents read a project instruction file, such as `CLAUDE.md` for Claude Code or `AGENTS.md` for Codex and Cursor. Add this rule once per project. After that, an ordinary feature request is enough: the agent looks up Rudiment UI before it changes the interface, builds with your project's theme, and reports what the library can't express.
 
 ```md
-## UI components
+## UI: Rudiment UI
 
-This app uses rudiment-ui. Before writing UI code, read
-node_modules/rudiment-ui/dist/llms.txt for its conventions and component index.
-Read node_modules/rudiment-ui/dist/llms-full.txt for a component's props.
+These rules apply to every change to what people see or use in this app, even
+when the request doesn't mention Rudiment UI.
+
+**Before you write UI code**
+
+- Components come from `rudiment-ui`. Look up each one you plan to use. Don't
+  rely on memory for names, props, or tokens.
+- With the `rudiment-ui` MCP server, call `get_conventions` once per session,
+  `search` to find a component, and `get_component` for its props.
+- Without it, read `node_modules/rudiment-ui/dist/llms.txt`, then find
+  `### RudiName` in `llms-full.txt` beside it.
+- Reuse this app's own components first, then Rudiment UI's. Don't rebuild what
+  they already have or add another UI library.
+
+**This project's theme**
+
+- Theme: [name, and the file that sets `data-theme`]
+- Token overrides: [file, or "none"]
+- Take colors, spacing, radii, and type from `--rudi-*` tokens, not fixed values.
+- Don't edit the theme or its override file unless the request asks for it. Put
+  other styles beside the component they belong to.
+
+**What Rudiment UI can't express**
+
+- If no component, prop, or token does what the request needs, build the
+  smallest accessible alternative from native HTML and `--rudi-*` tokens. Don't
+  hide the gap.
+- End your reply with "Rudiment gaps": what was needed, what you looked up, and
+  what you built instead, with its file. If there were none, write
+  "Rudiment gaps: none".
 ```
+
+Then ask your agent to fill in the theme lines:
+
+```text
+Fill in the theme lines of the Rudiment UI rule in AGENTS.md from this project.
+```
+
+Claude Code reads `CLAUDE.md`. Add the line `@AGENTS.md` to it, or paste the rule there.
 
 The conventions are the rules where Rudiment UI differs from other React libraries. Interactive components take `onPress`, and `onChange` receives a value. Form fields take a required `label` prop. Icons are Iconify name strings.
 

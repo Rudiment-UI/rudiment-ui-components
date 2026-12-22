@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-22
+
 ### Added
 
 - Three docs pages for choosing between similar components, starting from native HTML: "Dialog, drawer or popover", "Select, combobox or radios" and "Tooltip or toggletip". Each gives a short answer, what the native element or attribute does, where it falls short, which Rudiment component closes the gap, and when to use none of them. They describe expected behavior from the HTML specification, the WAI-ARIA Authoring Practices, React Aria's source and Chromium's accessibility tree, and say that it hasn't been confirmed with a screen reader yet. The Introduction and the Dialog, Drawer, Popover, Select, ComboBox, SearchSelect, RadioGroup and Tooltip guidelines link to them. Their source is in `src/docs/choosing/`, and the docs site publishes them when it updates to this release.

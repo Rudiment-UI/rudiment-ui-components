@@ -4,7 +4,9 @@
 
 > Rudiment is still in beta (not even beta, really) and should not be used in production. I'm happy to accept pull requests that help improve this tool.
 
-An accessible component library for React 18 and 19, built on [React Aria](https://react-spectrum.adobe.com/react-aria/), styled with BEM classes and `--rudi-*` design-token custom properties, and documented in [Storybook](https://storybook.js.org/).
+An accessible component library for React 18 and 19, built on [React Aria](https://react-spectrum.adobe.com/react-aria/), and styled with BEM classes and `--rudi-*` design-token custom properties.
+
+**Documentation:** [rudimentui.netlify.app](https://rudimentui.netlify.app). To try components and change their props, use the [Storybook](https://rudiment-ui.netlify.app).
 
 Install it as a package, or clone it, swap the tokens, and ship your own design system.
 
@@ -18,9 +20,9 @@ Install it as a package, or clone it, swap the tokens, and ship your own design 
 | **Typography**        | Heading, Text, Prose                                                                                                                                                                     |
 | **Layout Primitives** | Box, Stack, Cluster, Grid, Sidebar, Center, Cover, Switcher                                                                                                                              |
 
-Also included: a three-tier design token architecture, eight built-in themes (Default plus the Roomy, Soft, and Compressed modifier themes, each in light and dark variants), motion tokens, a data visualization palette, surface tokens, a Vitest test suite with accessibility checks, and interactive Storybook documentation.
+Also included: a three-tier design token architecture, eight built-in themes (Default plus the Roomy, Soft, and Compressed modifier themes, each in light and dark variants), motion tokens, a data visualization palette, surface tokens, and a Vitest test suite with accessibility checks.
 
-See it in a real app: [Vitrea](https://vitrea-rudiment.netlify.app), a demo cold-chain shipping app built entirely with Rudiment UI. Storybook's **Showcase → Vitrea** page walks through it.
+See it in a real app: [Vitrea](https://vitrea-rudiment.netlify.app), a demo cold-chain shipping app built entirely with Rudiment UI.
 
 ## Quick start
 
@@ -247,7 +249,7 @@ The tokens worth reaching for most often:
 | **Motion**   | `--rudi-motion-duration-{fast,base,slow}`, `--rudi-motion-easing-standard`                                                         |
 | **Layout**   | `--rudi-layout-sidebar-width`, `--rudi-layout-grid-min-cell`, `--rudi-layout-center-max-width`, `--rudi-layout-switcher-threshold` |
 
-Component tokens (`--rudi-component-*`), such as `--rudi-component-button-primary-bg`, `--rudi-component-card-bg` and `--rudi-component-input-bg`, change one component and leave the rest alone. The **Customizing** section of each component's Storybook page lists its tokens.
+Component tokens (`--rudi-component-*`), such as `--rudi-component-button-primary-bg`, `--rudi-component-card-bg` and `--rudi-component-input-bg`, change one component and leave the rest alone. The **Customizing** section of each component's page on the [docs site](https://rudimentui.netlify.app/components) lists its tokens.
 
 ## Components
 
@@ -541,7 +543,7 @@ src/
 ├── layouts/        # Layout primitives (Stack, Grid, Sidebar, etc.)
 ├── hooks/          # Custom React hooks (useLoadingButton, useChartTheme)
 ├── utils/          # Utility functions (cn)
-├── docs/           # Storybook MDX documentation pages
+├── docs/           # MDX source for the documentation site
 └── stories/        # Example page compositions
 
 tokens/
@@ -557,7 +559,7 @@ tokens/
 - **React Aria** handles accessibility (ARIA attributes, keyboard navigation, focus management)
 - **BEM classes + CSS custom properties** style every component; each component imports its own stylesheet, and the published CSS contains no Tailwind and no reset (Tailwind is used only inside Storybook)
 - **Style Dictionary 4** transforms design tokens into CSS custom properties
-- **Storybook 10** provides the documentation and development environment
+- **Storybook 10** provides the development environment and hosts the examples the documentation site embeds
 - **Vitest** with vitest-axe runs automated accessibility checks on every component
 
 ## Contributing

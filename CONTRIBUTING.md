@@ -49,14 +49,16 @@ Every story file must include:
 
 ### Writing Component Docs
 
-Each docs page is built from the story file by `.storybook/docs/AutodocsPage.tsx`, in this order: summary, the first story with its description, the API reference (its controls drive that first story), Customizing (the component's tokens), usage guidelines, a section for each remaining story under "Examples", then previous/next links. Make the first story the plain, args-driven one. The remaining stories are the page's sections, so write them for a reader with a task in mind, not as a prop-by-prop listing.
+The documentation is at [rudimentui.netlify.app](https://rudimentui.netlify.app). That site (the `rudiment-docs` repository) builds each component page from this repository at a release tag: the story file, the JSDoc, the guideline file in `src/docs/guidelines/`, and the tokens. Guides come from the MDX pages in `src/docs/`, which Storybook doesn't load. `.storybook/docs/mdxCompile.test.ts` compiles them so that a syntax error fails before a release.
+
+A Storybook docs page (`.storybook/docs/AutodocsPage.tsx`) shows only the summary, a link to the docs site, the first story, and its controls. Make the first story the plain, args-driven one. The remaining stories are the sections of the docs site page, so write them for a reader with a task in mind, not as a prop-by-prop listing. Don't remove `tags: ['autodocs']` or rename a released story: the docs site publishes only tagged stories and loads them by id from the deployed Storybook.
 
 1. **Name stories after tasks**: "Variants", "Sizes", "With icons", "Loading state", "Controlled", "Responsive". Avoid names that only echo a prop value, such as "Small" or "Large".
 2. **Describe every story**: set `parameters.docs.description.story` to 1–2 sentences saying when and why to use the example, not what the prop is called. `.storybook/docs/storyDocs.test.ts` fails on a story without one.
 3. **Compare side by side**: show the related options in one story (all four button variants in a row) rather than one story each. The storybook test project still renders every story with an a11y check, so a combined story must be valid markup and give each control an accessible name.
 4. **Put guidance next to its example**: when a do/don't from `src/docs/guidelines/<Name>.mdx` applies to one example, move it into that story's description. Leave only page-wide guidance in the guidelines file.
 5. **Keep the shown code clean**: code is shown by default, so leave empty-string defaults (`className: ''`) out of `meta.args`, and when a story sets `source.code` by hand, use the `Rudi`-prefixed names.
-6. **Make responsive examples previewable**: the docs page has no viewport tool, so a story whose behavior depends on screen width sets `parameters.devicePreview` (`{ height: 360 }`). On the docs page it then renders in a device-width frame with preset buttons, so its media queries respond (`.storybook/docs/withDevicePreview.tsx`). Story view renders it as usual.
+6. **Make responsive examples previewable**: a Storybook docs page has no viewport tool, so a story whose behavior depends on screen width sets `parameters.devicePreview` (`{ height: 360 }`). On a docs page it then renders in a device-width frame with preset buttons, so its media queries respond (`.storybook/docs/withDevicePreview.tsx`). Story view renders it as usual.
 
 ### Documenting the Public API
 

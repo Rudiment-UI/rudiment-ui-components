@@ -136,8 +136,7 @@ Only one app uses the board, but all three gaps are basic board features.
 
 > **Status (0.8.0).** The Storybook example pages (biotech, ecommerce, crm,
 > project-management) that Parts 1–5 audit have been removed. Vitrea, the app in Part 6, replaces
-> them as the library's stress test and is featured on the Storybook page **Getting Started →
-> Vitrea**. Parts 1–5 are kept as history: file paths under `src/stories/examples/` in them no
+> them as the library's stress test (live demo: https://vitrea-rudiment.netlify.app). Parts 1–5 are kept as history: file paths under `src/stories/examples/` in them no
 > longer exist. Log new gaps found in Vitrea in Part 6, and gaps found writing
 > the Storybook Patterns recipes in Part 7.
 

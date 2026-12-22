@@ -102,6 +102,26 @@ export function Greeting() {
 }
 ```
 
+`RudiSelect` and `RudiComboBox` need a client file too, even with a fixed list and no event handlers. `RudiOption` children written in a Server Component fail the build with `Unknown element <[object Object]> in collection`. Put the field and its options in the same `'use client'` file:
+
+```tsx
+// app/size-select.tsx
+'use client'
+
+import { RudiOption, RudiSelect } from 'rudiment-ui'
+
+export function SizeSelect() {
+  return (
+    <RudiSelect label="Size" defaultSelectedKey="m">
+      <RudiOption key="s">Small</RudiOption>
+      <RudiOption key="m">Medium</RudiOption>
+    </RudiSelect>
+  )
+}
+```
+
+A Server Component can then render `<SizeSelect />`. `RudiSearchSelect` and `RudiRadioGroup` don't have this limit.
+
 ## 5. Pick a theme (optional)
 
 With no attribute, the app uses the default light theme. Set `data-theme` on `<html>` in the root layout to use another one. `auto` follows the operating system's light or dark preference in CSS alone, so the server and client render the same markup and there's no hydration mismatch.

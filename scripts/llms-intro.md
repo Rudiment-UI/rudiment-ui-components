@@ -14,7 +14,7 @@ import { RudiButton, RudiInput, RudiStack } from 'rudiment-ui'
 ```
 
 - No provider is required. `RudiDialog` portals itself. Mount `RudiToastRegion` once if you use `rudiToast`. Wrap the app in `RudiRouterProvider` for client-side routing with links.
-- Every export is marked `'use client'`, so you can import it directly from a Next.js App Router Server Component. The dotted form of a compound part (`RudiCard.Header`) works only inside a `'use client'` file. In a Server Component import the part by name (`RudiCardHeader`, `RudiAppShellMain`, …), which is the same component. In a Server Component, import `cn` from `rudiment-ui/cn`, not from `rudiment-ui`.
+- Every export is marked `'use client'`, so you can import it directly from a Next.js App Router Server Component. Exception: write `RudiSelect` and `RudiComboBox` with their options in a `'use client'` file. Static `RudiOption` children written in a Server Component fail the build with `Unknown element <[object Object]> in collection`, and a Server Component can't pass a `children` function. The dotted form of a compound part (`RudiCard.Header`) works only inside a `'use client'` file. In a Server Component import the part by name (`RudiCardHeader`, `RudiAppShellMain`, …), which is the same component. In a Server Component, import `cn` from `rudiment-ui/cn`, not from `rudiment-ui`.
 - The stylesheet has no CSS reset and no bare-element selectors, so it won't change your app's own styles.
 
 ## Conventions (read before writing code)

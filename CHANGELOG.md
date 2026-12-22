@@ -9,9 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Three **Components/Choosing Components** docs pages that start from native HTML: "Dialog, drawer or popover", "Select, combobox or radios" and "Tooltip or toggletip". Each gives a short answer, what the native element or attribute does, where it falls short, which Rudiment component closes the gap, and when to use none of them. They describe expected behavior from the HTML specification, the WAI-ARIA Authoring Practices, React Aria's source and Chromium's accessibility tree, and say that it hasn't been confirmed with a screen reader yet. The Introduction and the Dialog, Drawer, Popover, Select, ComboBox, SearchSelect, RadioGroup and Tooltip guidelines link to them.
-- A **Getting Started/All of Rudiment** docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
-- `RudiSelect` and `RudiComboBox` accept a fixed list of `RudiOption` elements as children, with no `items`. This already worked at runtime, but TypeScript rejected it. `items` is now optional, and `children` takes static options or, as before, a function that renders each item, which needs `items`. Code written against the old types still compiles. Typing in a `RudiComboBox` filters static options too.
+- Three docs pages for choosing between similar components, starting from native HTML: "Dialog, drawer or popover", "Select, combobox or radios" and "Tooltip or toggletip". Each gives a short answer, what the native element or attribute does, where it falls short, which Rudiment component closes the gap, and when to use none of them. They describe expected behavior from the HTML specification, the WAI-ARIA Authoring Practices, React Aria's source and Chromium's accessibility tree, and say that it hasn't been confirmed with a screen reader yet. The Introduction and the Dialog, Drawer, Popover, Select, ComboBox, SearchSelect, RadioGroup and Tooltip guidelines link to them. Their source is in `src/docs/choosing/`, and the docs site publishes them when it updates to this release.
+- An [All of Rudiment](https://rudimentui.netlify.app/docs/all-of-rudiment) docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
+- `RudiSelect` and `RudiComboBox` accept a fixed list of `RudiOption` elements as children, with no `items`. This already worked at runtime, but TypeScript rejected it. `items` is now optional, and `children` takes static options or, as before, a function that renders each item, which needs `items`. Typing in a `RudiComboBox` filters static options too.
 
   ```tsx
   <RudiSelect label="Size" defaultSelectedKey="m">
@@ -20,10 +20,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   </RudiSelect>
   ```
 
+  - In a Next.js app, write the static options in a `'use client'` file. In a Server Component they fail the build with `Unknown element <[object Object]> in collection`.
+  - Existing code that renders either component, or passes its props through a wrapper, still compiles. Code that reads the two props from `RudiSelectProps` or `RudiComboBoxProps` might not. `items` can now be `undefined`, so iterating over it without a check is an error in strict mode (TS2488). `children` might not be a function, so calling it without narrowing the type is an error (TS2349).
+
 - `requiredLabel` on `RudiSearchSelect`, as on `RudiSelect`: the word added, visually hidden and in parentheses, to the name of a required field. It defaults to `'required'`. Translate it with the rest of the UI.
 - `isRequired` on `RudiRadioGroup`: sets `aria-required` on the group and adds an asterisk to a visible label. It doesn't select an option, show an error, or block native form submission. A new token, `--rudi-component-radio-group-required-color`, colors the asterisk. It defaults to `--rudi-component-input-required-color`.
+- A `RudiPopover` example, "Explaining a field with a toggletip": an icon button that opens one line of help. It's built from `RudiIconButton` and `RudiPopover`. There's no toggletip component.
+- A project rule for coding agents, in the README and on the LLMs.txt docs page. Added once to `AGENTS.md` or `CLAUDE.md`, it tells an agent to look up Rudiment UI for every interface change, use the project's theme, and report what the library can't express. It replaces a shorter rule that only pointed to `llms.txt`.
 
-- A project rule for coding agents, in the README and on the **AI/LLMs.txt** page. Added once to `AGENTS.md` or `CLAUDE.md`, it tells an agent to look up Rudiment UI for every interface change, use the project's theme, and report what the library can't express. It replaces a shorter rule that only pointed to `llms.txt`.
+### Changed
+
+- The documentation moved from Storybook to [rudimentui.netlify.app](https://rudimentui.netlify.app), which builds it from this repository at each release. [Storybook](https://rudiment-ui.netlify.app) keeps the live examples, controls, themes and accessibility checks, and links to the matching page on the docs site.
+  - Links to the old Storybook guide and overview pages redirect to the docs site. The Guidelines page redirects to the components index, because each component's guidelines are on its own page there. The Vitrea page redirects to Projects.
+  - `llms.txt`, `llms-full.txt` and `components.json` at the Storybook address redirect to the same files on the docs site. The copies in the npm package don't move.
+  - Component, layout, typography and pattern pages in Storybook keep their addresses. Each now shows a summary, a link to its docs site page and the first example, plus the props table on all but the pattern pages. The other examples are in the sidebar. The guidelines and component tokens are on the docs site.
+  - The package's `homepage` is now the docs site instead of the GitHub README.
+- The guidelines for `RudiRadioGroup`, `RudiSelect`, `RudiComboBox` and `RudiSearchSelect` now agree on which one to use for a number of options. Before, the Select guideline started at three options and the RadioGroup guideline allowed up to seven.
+
+  | Options | Use |
+  | --- | --- |
+  | Two to five | `RudiRadioGroup`. In a toolbar or filter bar with no room to list them, `RudiSelect`. |
+  | Six or seven | `RudiRadioGroup` when people need to compare the options and the form has room. `RudiSelect` when space is tight. |
+  | More than seven | `RudiSelect` |
+  | About 10 or more | `RudiComboBox` or `RudiSearchSelect`, so people can search the list. |
+
+- The Popover guideline allows short help text in a `RudiPopover` when it's a toggletip: an icon button the user activates, which opens one line of explanation. Before, it ruled out short help text. To describe a control on hover and focus, still use `RudiTooltip`.
+
+### Removed
+
+- Storybook's full-text search, including its `/` shortcut and **Search** toolbar button. The sidebar search still finds components and stories by name.
+- Storybook's Guidelines page, which collected every component's guidelines, and its Vitrea case study page. The [Vitrea demo](https://vitrea-rudiment.netlify.app) is still live.
 
 ### Fixed
 
@@ -31,16 +57,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Theming page and the README described the `:root` override caveat too broadly. A `:root` override loaded after `rudiment-ui/styles` wins in every theme set on `<html>`. It loses only inside an element below `<html>` that sets its own `data-theme`, or when it loads before the library. Both pages now say so and show `:root, [data-theme]` for nested themes. `llms.txt` and the MCP server's token text say the same and point overlay tokens to `className` except for the dialog and drawer backdrops.
 - The README no longer tells you to prefer semantic token overrides. It matches `llms.txt`: override component tokens to restyle one component and semantic `--rudi-color-*` tokens to rebrand everything. Its rebrand example now sets `--rudi-color-text-on-brand`, because the dark themes switch it to a dark color.
 - The README said `useChartTheme` reads tokens only from `<html>`. It reads them from the element you pass it a ref to, which the built-in charts do.
-- The Introduction and the README said "`onPress`, not `onClick`". `RudiButton` and `RudiIconButton` also accept `onClick`, which React Aria keeps for compatibility. Both pages now say to prefer `onPress`.
-- The Performance page's stylesheet size is remeasured at 99.2 kB gzipped, and the whole-package import at 345.4 kB.
+- The Introduction, the README and `llms.txt` said "`onPress`, not `onClick`". `RudiButton` and `RudiIconButton` also accept `onClick`, which React Aria keeps for compatibility. All three now say to prefer `onPress`.
+- The Performance page's stylesheet size is remeasured at 99.3 kB gzipped, and the whole-package import at 345.6 kB.
+- The README listed four MCP server tools. It now lists all five, including `get_tokens`.
 - The README's first component example uses the named spacing step `space="content"` instead of a fixed length.
 - The README's layout section said spacing props take only CSS lengths, and its example used `"2rem"`, `"1.5rem"` and `"1rem"`. It now lists the named steps and the fixed scale, and the example uses `space="section"`, `"group"` and `"group"`.
 - The `RudiButton` and `RudiIconButton` descriptions said "`onPress`, not `onClick`". They now say to prefer `onPress` and that `onClick` also works, as React Aria's compatibility alias. `llms-full.txt` and `components.json` carry the new wording.
 - `RudiSelect` now tells screen readers when a field with a visible label is required or invalid. Before, the asterisk was hidden from assistive tech and nothing else carried the required state.
-  - A required select with a visible label gets visually hidden "(required)" text in its label (worded by `requiredLabel`, which used to apply only with `labelHidden`). The trigger is a button, which can't carry `aria-required`. The accessible name now ends in "(required)": `<RudiSelect label="Shirt size" isRequired>` is named "Select an option Shirt size (required)", not "Select an option Shirt size", and the open list is named "Shirt size (required)". Tests that query a required select by its exact name need updating. Regex and substring queries such as `{ name: /Shirt size/ }` still match. Selects with `labelHidden` already had the suffix and don't change. This name change is meant for the next minor version, not a patch.
+  - A required select with a visible label gets visually hidden "(required)" text in its label (worded by `requiredLabel`, which used to apply only with `labelHidden`). The trigger is a button, which can't carry `aria-required`. The accessible name now ends in "(required)": `<RudiSelect label="Shirt size" isRequired>` is named "Select an option Shirt size (required)", not "Select an option Shirt size", and the open list is named "Shirt size (required)". Tests that query a required select by its exact name, or by a regex anchored to the end such as `{ name: /Shirt size$/ }`, need updating. Substring queries and regexes without an end anchor, such as `{ name: /Shirt size/ }`, still match. Selects with `labelHidden` already had the suffix and don't change. Because of this name change, the fix ships in a minor version, not a patch.
   - The trigger sets `aria-invalid="true"` while `errorMessage` is shown, as `RudiComboBox` does. The error text is still its description.
 - `RudiSearchSelect` now tells screen readers when a field is required or invalid. Before, the asterisk was hidden from assistive tech, nothing else carried the required state, and the trigger reported `aria-invalid="false"` while an error showed.
-  - A required field gets visually hidden "(required)" text in its label, visible or hidden, worded by the new `requiredLabel`. The accessible name now ends in "(required)": `<RudiSearchSelect label="Country" isRequired>` is named "Select an option Country (required)", not "Select an option Country", with either label style. Tests that query a required field by its exact name need updating. Regex and substring queries such as `{ name: /Country/ }` still match. Like the `RudiSelect` change, this is meant for the next minor version.
+  - A required field gets visually hidden "(required)" text in its label, visible or hidden, worded by the new `requiredLabel`. The accessible name now ends in "(required)": `<RudiSearchSelect label="Country" isRequired>` is named "Select an option Country (required)", not "Select an option Country", with either label style. Tests that query a required field by its exact name, or by a regex anchored to the end such as `{ name: /Country$/ }`, need updating. Substring queries and regexes without an end anchor, such as `{ name: /Country/ }`, still match. Like the `RudiSelect` change, this ships in a minor version, not a patch.
   - The trigger sets `aria-invalid="true"` while `errorMessage` is shown, and leaves the attribute off otherwise. The error text is still its description.
   - The open list was named "Suggestions *" in Chromium with a visible label and "Suggestions" with `labelHidden`, so the field's name was lost. It's now "Suggestions Country (required)" with either label style, from a hidden copy of the label inside the popover.
 - The open list of `RudiSelect` and `RudiComboBox` is named after the field without the asterisk, in Chromium too. While a required `RudiSelect` was open, Chromium named its list "Favorite color *": the page behind the list is inert, and Chromium read the label's hidden asterisk and dropped the hidden "(required)". The list is now named from a hidden copy of the label inside the popover, so it's "Favorite color (required)" with a visible or hidden label. `RudiComboBox` hides its label while the list is open, which made Chromium name the open combobox "Pickup clinic *" and its list "Suggestions Pickup clinic *". The asterisk is now drawn in CSS with empty alt text, so they're "Pickup clinic" and "Suggestions Pickup clinic". It looks the same as before.

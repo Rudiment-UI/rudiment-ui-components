@@ -49,11 +49,13 @@ export interface RudiSelectProps<T extends object> {
   /**
    * The options as data, rendered by a `children` function. Give items an `id` or `key` for stable selection.
    * A `children` function needs `items`: without it, React Aria throws at render. Leave it out when `children`
-   * lists the options as static `RudiOption` elements.
+   * lists the options as static `RudiOption` elements. Either way, in Next.js, write the options in a `'use client'` file.
    */
   items?: Iterable<T>
   /**
    * The options: static `RudiOption` elements for a fixed list, or, with `items`, a function that returns a `RudiOption` for each item.
+   * In Next.js, write either form in a `'use client'` file. Static `RudiOption` children written in a Server Component
+   * fail the build with an `Unknown element` error, and a Server Component can't pass a function.
    */
   children: NonNullable<SelectStateOptions<T>['children']> | ((item: T) => React.ReactNode)
   /** Controlled selected option key. Pair with `onSelectionChange`. */

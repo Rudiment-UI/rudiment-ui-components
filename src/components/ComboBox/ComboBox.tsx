@@ -42,11 +42,14 @@ export interface RudiComboBoxProps<T extends object> {
   /**
    * The options as data, rendered by a `children` function. A `children` function needs `items`: without it,
    * React Aria throws at render. Leave it out when `children` lists the options as static `RudiOption` elements.
-   * Either way, give rich option content a `textValue` so it can be filtered.
+   * Either way, give rich option content a `textValue` so it can be filtered, and in Next.js, write the options in a
+   * `'use client'` file.
    */
   items?: Iterable<T>
   /**
    * The options: static `RudiOption` elements for a fixed list, or, with `items`, a function that returns a `RudiOption` for each item.
+   * In Next.js, write either form in a `'use client'` file. Static `RudiOption` children written in a Server Component
+   * fail the build with an `Unknown element` error, and a Server Component can't pass a function.
    */
   children: NonNullable<ComboBoxStateOptions<T>['children']> | ((item: T) => ReactNode)
   /** The selected option key (controlled). */

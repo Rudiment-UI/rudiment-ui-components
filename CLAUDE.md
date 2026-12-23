@@ -111,6 +111,8 @@ Bugs where code and Figma disagree count too: fix the side that's wrong. Screens
 - **In the same task as the change:** document it fully here (JSDoc, a story, the guideline, the CHANGELOG entry), because that is what the site publishes. Then search `../rudiment-docs/content/site` and `../rudiment-docs/src` for hand-written text or code the change affects. Fix anything already wrong for the current release. In the summary, list what has to wait for the next release, including new MDX pages, which need an entry in `scripts/sync/config.mjs`.
 - **After a release is tagged and on npm:** update the site by following `../rudiment-docs/README.md` → "Updating to a new library release". A release isn't finished until the site documents it.
 
+`npm --prefix ../rudiment-docs run check:sync` reports whether the site matches the published release and what's waiting for the next one. Run it before you finish a library change.
+
 Don't hand-edit `../rudiment-docs/content/generated/`. If a change has no docs impact (tests, build tooling), say so in the summary.
 
 ## Docs

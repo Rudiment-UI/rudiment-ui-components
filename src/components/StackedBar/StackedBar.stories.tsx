@@ -12,7 +12,7 @@ const budget = [
 const meta = {
   title: 'Components/Data/StackedBar',
   component: RudiStackedBar,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {

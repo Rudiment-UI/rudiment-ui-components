@@ -162,4 +162,6 @@ The other files in `tokens/build/` hold one theme each:
 | `tokens-<theme>.css`, such as `tokens-dark.css` or `tokens-roomy-dark.css` | `[data-theme="<theme>"]` |
 | `tokens-auto-dark.css` | `[data-theme="auto"]`, imported for `prefers-color-scheme: dark` |
 
+In the published stylesheet, a token with the same value in `:root` and every theme is declared once, in a rule that lists all of their selectors. In browser developer tools, look for a theme's component tokens under that shared rule. `scripts/merge-theme-css.mjs` creates it during `npm run build`.
+
 To change tokens in a fork, see [Edit the token files in a fork](?path=/docs/getting-started-theme-theming--docs) on the Theming page.

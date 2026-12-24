@@ -8,7 +8,7 @@ import { RudiText } from '../../typography/Text/Text'
 const meta = {
   title: 'Components/Elements/FloatingActionButton',
   component: RudiFloatingActionButton,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
     devicePreview: { height: 320 },

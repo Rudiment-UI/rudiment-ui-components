@@ -102,6 +102,14 @@ describe('ComponentName', () => {
 })
 ```
 
+### Browser Tests
+
+Test behavior that depends on layout, focus, or pointer input in `ComponentName.browser.test.tsx`. jsdom has no layout, and it doesn't move focus or fire pointer events the way a browser does. These tests run in Chromium with real input and only the library's own CSS. The helpers are in `src/test-browser.tsx`.
+
+```bash
+npx vitest run --project browser
+```
+
 ## Updating Design Tokens
 
 1. Edit token values in `tokens/tokens.json` (primitives) or `tokens/semantic.json` (semantic/component)

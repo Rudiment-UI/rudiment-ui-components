@@ -2,6 +2,8 @@
 // (a package can import itself by name), so run `npm run build` first. Not part of the library.
 import { useRef, useState } from 'react'
 import {
+  RudiAccordion,
+  RudiAccordionItem,
   RudiButton,
   RudiCard,
   RudiCardHeader,
@@ -9,6 +11,7 @@ import {
   RudiInput,
   RudiOption,
   RudiSelect,
+  RudiSlider,
   RudiStack,
   RudiTooltip,
   RudiTooltipTrigger,
@@ -34,6 +37,9 @@ export function Consumer() {
   const inputRef = useRef<HTMLInputElement>(null)
   const chartRef = useRef<HTMLDivElement>(null)
   const [name, setName] = useState('')
+  const [open, setOpen] = useState<string[]>([])
+  const [volume, setVolume] = useState(60)
+  const [price, setPrice] = useState<[number, number]>([20, 80])
   const theme = useChartTheme(chartRef)
   const { buttonProps } = useLoadingButton({ 'aria-label': 'Save' }, false, buttonRef)
 
@@ -54,6 +60,12 @@ export function Consumer() {
         </RudiButton>
         <RudiTooltip>Moves focus to the name field</RudiTooltip>
       </RudiTooltipTrigger>
+      <RudiAccordion expandedKeys={open} onExpandedChange={setOpen}>
+        <RudiAccordion.Item id="a" title="A">Text</RudiAccordion.Item>
+        <RudiAccordionItem id="b" title="B">Text</RudiAccordionItem>
+      </RudiAccordion>
+      <RudiSlider label="Volume" value={volume} onChange={setVolume} />
+      <RudiSlider label="Price" value={price} onChange={setPrice} onChangeEnd={([low, high]) => setVolume(high - low)} />
       <SaveButton>Save</SaveButton>
       <button {...buttonProps} ref={buttonRef} />
       <div ref={chartRef} style={{ color: theme.colors[0] }} />

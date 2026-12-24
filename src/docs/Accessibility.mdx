@@ -31,6 +31,8 @@ You can operate these components without a mouse:
 | **Tooltip**             | Appears when its trigger gets keyboard focus and stays until focus leaves or another tooltip opens. `Escape` hides it. `Space` or `Enter` activates the trigger and also hides it |
 | **Tag**                 | With `onPress` and `dismissible`, the tag and its remove button are two separate buttons. `Tab` moves between them, and `Space` or `Enter` activates either. |
 | **Rating** (with `onChange`) | One tab stop for the whole group. Arrow keys move and select, and `Home`/`End` jump to the first or last star |
+| **Accordion**           | `Tab` moves between headers and through the content of open sections. `Enter` or `Space` opens or closes a section, and focus stays on its header. A disabled section's header is out of the tab order |
+| **Slider**              | Each thumb is a tab stop. The right and up arrow keys add one step, and the left and down arrow keys subtract one. `Page Up` and `Page Down` move about 10% of the range, or one step if that's larger. `Home` and `End` go to the lowest and highest value the thumb can reach. In a right-to-left locale, the left arrow key adds and the right arrow key subtracts |
 | **NavItem**             | `Enter` to activate (`Space` too when the item is a button), `Tab` to move between items. In a collapsed sidebar rail, focus shows the label in a tooltip and `Escape` hides it |
 | **AppShell** (drawer)  | `Escape` closes the drawer and returns focus to the menu button. A closed drawer or hidden sidebar is out of the tab order |
 | **LinkList**            | `Tab` to move between rows, `Enter` to activate (`Space` too when the row is a button) |

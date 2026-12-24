@@ -18,7 +18,7 @@ const items = (
 const meta = {
   title: 'Components/App Layout/BottomNav',
   component: RudiBottomNav,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
     devicePreview: { height: 320 },

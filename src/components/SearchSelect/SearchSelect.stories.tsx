@@ -73,7 +73,7 @@ const countryOptions = regions.map((region) => (
 const meta = {
   title: 'Components/Forms/SearchSelect',
   component: RudiSearchSelect,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   decorators: [
     (Story) => (
       <div style={{ maxWidth: '20rem', minHeight: '22rem' }}>

@@ -1,0 +1,248 @@
+.rudi-slider {
+  display: grid;
+  /* Keep the slider its own height when a grid row stretches it (a neighbour has help text). */
+  align-content: start;
+  gap: var(--rudi-component-slider-gap);
+  font-size: var(--rudi-component-slider-font-size);
+}
+
+.rudi-slider__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--rudi-component-slider-label-gap);
+  line-height: var(--rudi-component-slider-label-line-height);
+}
+
+.rudi-slider__label {
+  min-inline-size: 0;
+  color: var(--rudi-component-slider-label-color);
+  font-weight: var(--rudi-component-slider-label-font-weight);
+  overflow-wrap: anywhere;
+}
+
+.rudi-slider__value {
+  display: grid;
+  min-inline-size: 0;
+  margin-inline-start: auto;
+  color: var(--rudi-component-slider-value-color);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* The visible text and a hidden copy of the longest text it can hold share a grid cell, so the row
+   keeps its height and the track doesn't move while the value changes. */
+.rudi-slider__value::after {
+  content: attr(data-longest);
+  visibility: hidden;
+}
+
+.rudi-slider__value > output,
+.rudi-slider__value::after {
+  grid-area: 1 / 1;
+}
+
+.rudi-slider__value > output {
+  align-self: end;
+}
+
+/* The axis is the element React Aria measures. It is inset from the ends of the rail, so a thumb
+   at either end stays inside the component. */
+.rudi-slider__track {
+  --slider-inset: calc(var(--rudi-component-slider-thumb-size) / 2);
+  padding-inline: var(--slider-inset);
+}
+
+.rudi-slider--range .rudi-slider__track {
+  --slider-inset: var(--rudi-component-slider-thumb-size);
+}
+
+.rudi-slider__axis {
+  position: relative;
+  /* Keeps the thumbs' z-index inside the slider. */
+  isolation: isolate;
+  block-size: var(--rudi-component-slider-thumb-size);
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* The rail */
+.rudi-slider__axis::before {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  inset-inline: calc(-1 * var(--slider-inset));
+  inset-block: 0;
+  margin-block: auto;
+  block-size: var(--rudi-component-slider-rail-height);
+  border: 1px solid var(--rudi-component-slider-rail-border);
+  border-radius: var(--rudi-component-slider-rail-radius);
+  background-color: var(--rudi-component-slider-rail-bg);
+}
+
+/* Extends the press area over both ends of the rail. */
+.rudi-slider__axis::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--slider-inset));
+}
+
+.rudi-slider__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--slider-inset));
+  margin-block: auto;
+  inline-size: calc(var(--slider-high) + var(--slider-inset));
+  block-size: var(--rudi-component-slider-rail-height);
+  border-start-start-radius: var(--rudi-component-slider-rail-radius);
+  border-end-start-radius: var(--rudi-component-slider-rail-radius);
+  background-color: var(--rudi-component-slider-fill-bg);
+}
+
+.rudi-slider--range .rudi-slider__fill {
+  inset-inline-start: var(--slider-low);
+  inline-size: calc(var(--slider-high) - var(--slider-low));
+  border-radius: 0;
+}
+
+/* A disc with a page-colored border, which separates it from the rail, the fill and the focus ring. */
+.rudi-slider__thumb {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: calc(var(--slider-high) - var(--rudi-component-slider-thumb-size) / 2);
+  margin-block: auto;
+  inline-size: var(--rudi-component-slider-thumb-size);
+  block-size: var(--rudi-component-slider-thumb-size);
+  border: var(--rudi-component-slider-thumb-gap) solid var(--rudi-component-slider-thumb-gap-color);
+  border-radius: 50%;
+  background-color: var(--rudi-component-slider-thumb-bg);
+  touch-action: none;
+}
+
+/* `border-radius` makes the press area round, so pressing a corner of the box would reach the rail and
+   move the thumb. This makes the area a rectangle. It has no background, so it never shows. */
+.rudi-slider__thumb::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  inset-inline: calc(-1 * var(--rudi-component-slider-thumb-gap));
+  block-size: var(--rudi-component-slider-thumb-size);
+}
+
+/* In a range, each thumb's inner edge sits on its value, so thumbs at the same value are side by
+   side: both stay visible, and a pointer can pick either. */
+.rudi-slider--range .rudi-slider__thumb {
+  inset-inline-start: var(--slider-high);
+}
+
+.rudi-slider--range .rudi-slider__fill + .rudi-slider__thumb {
+  inset-inline-start: calc(var(--slider-low) - var(--rudi-component-slider-thumb-size));
+}
+
+/* The other thumb would cover part of the focus ring. */
+.rudi-slider__thumb:focus-within {
+  z-index: 2;
+}
+
+.rudi-slider__thumb:hover {
+  background-color: var(--rudi-component-slider-thumb-hover-bg);
+}
+
+/* As specific as the hover rule, which also matches during a drag. */
+.rudi-slider__thumb.rudi-slider__thumb--dragging {
+  background-color: var(--rudi-component-slider-thumb-pressed-bg);
+}
+
+.rudi-slider__thumb--focus-visible {
+  outline: 2px solid var(--rudi-component-slider-focus-outline-color);
+  /* A page-colored gap outside the ring too, so the ring never touches the rail or the fill. */
+  box-shadow: 0 0 0 calc(2px + var(--rudi-component-slider-thumb-gap)) var(--rudi-component-slider-thumb-gap-color);
+}
+
+/* Fills the thumb, so a screen reader user exploring by touch has a target to find. */
+.rudi-slider__input {
+  position: absolute;
+  inset: calc(-1 * var(--rudi-component-slider-thumb-gap));
+  inline-size: var(--rudi-component-slider-thumb-size);
+  block-size: var(--rudi-component-slider-thumb-size);
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rudi-slider__description,
+.rudi-slider__error {
+  margin: 0;
+  line-height: var(--rudi-font-line-height-normal);
+}
+
+.rudi-slider__description {
+  color: var(--rudi-component-slider-description-color);
+  font-size: var(--rudi-component-slider-description-font-size);
+}
+
+.rudi-slider__error {
+  color: var(--rudi-component-slider-error-text-color);
+  font-size: var(--rudi-component-slider-error-font-size);
+}
+
+.rudi-slider--invalid .rudi-slider__axis::before {
+  border-color: var(--rudi-component-slider-error-color);
+}
+
+.rudi-slider--invalid :is(.rudi-slider__fill, .rudi-slider__thumb) {
+  background-color: var(--rudi-component-slider-error-color);
+}
+
+.rudi-slider--disabled .rudi-slider__axis {
+  cursor: not-allowed;
+}
+
+/* Lets a swipe that starts here scroll the page. */
+.rudi-slider--disabled :is(.rudi-slider__axis, .rudi-slider__thumb) {
+  touch-action: auto;
+}
+
+.rudi-slider--disabled .rudi-slider__axis::before {
+  border-color: var(--rudi-component-slider-disabled-color);
+}
+
+.rudi-slider--disabled :is(.rudi-slider__fill, .rudi-slider__thumb) {
+  background-color: var(--rudi-component-slider-disabled-color);
+}
+
+@media (pointer: coarse) {
+  .rudi-slider__axis,
+  .rudi-slider__thumb::after {
+    block-size: var(--rudi-component-slider-touch-height);
+  }
+}
+
+/* Forced colors replace backgrounds. The borders of the rail and the thumbs survive; the fill doesn't. */
+@media (forced-colors: active) {
+  /* As specific as the error rule. */
+  .rudi-slider .rudi-slider__fill {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  /* The thumb's border shows here, so move the ring clear of it. */
+  .rudi-slider__thumb--focus-visible {
+    outline-offset: 2px;
+  }
+
+  .rudi-slider--disabled .rudi-slider__fill {
+    background-color: GrayText;
+  }
+
+  .rudi-slider--disabled .rudi-slider__axis::before,
+  .rudi-slider--disabled .rudi-slider__thumb {
+    border-color: GrayText;
+  }
+}

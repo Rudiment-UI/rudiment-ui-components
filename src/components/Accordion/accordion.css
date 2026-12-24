@@ -1,0 +1,91 @@
+.rudi-accordion__item + .rudi-accordion__item {
+  border-block-start: 1px solid var(--rudi-component-accordion-border);
+}
+
+.rudi-accordion__heading {
+  margin: 0;
+  font: inherit;
+  border-radius: var(--rudi-component-accordion-header-radius);
+}
+
+.rudi-accordion__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rudi-component-accordion-header-gap);
+  inline-size: 100%;
+  min-block-size: var(--rudi-component-accordion-header-min-height);
+  margin: 0;
+  padding: var(--rudi-component-accordion-header-padding-y) var(--rudi-component-accordion-header-padding-x);
+  border: 0;
+  border-radius: var(--rudi-component-accordion-header-radius);
+  background: none;
+  color: var(--rudi-component-accordion-header-text);
+  font-family: inherit;
+  font-size: var(--rudi-component-accordion-header-font-size);
+  font-weight: var(--rudi-component-accordion-header-font-weight);
+  line-height: var(--rudi-component-accordion-header-line-height);
+  text-align: start;
+  cursor: pointer;
+}
+
+.rudi-accordion__title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.rudi-accordion__icon {
+  flex-shrink: 0;
+  color: var(--rudi-component-accordion-icon-color);
+}
+
+.rudi-accordion__trigger[aria-expanded='true'] .rudi-accordion__icon {
+  transform: rotate(180deg);
+}
+
+.rudi-accordion__trigger:is(:hover, [data-pressed]):not(:focus-visible, :disabled) {
+  background-color: var(--rudi-component-accordion-header-hover-bg);
+}
+
+/* Only a disabled item's heading can take focus. */
+.rudi-accordion__heading:focus-visible,
+.rudi-accordion__trigger:focus-visible {
+  outline: 2px solid var(--rudi-component-accordion-focus-outline-color);
+  /* Inside the row, so no container clips it. */
+  outline-offset: -2px;
+}
+
+.rudi-accordion__trigger:disabled {
+  color: var(--rudi-component-accordion-header-disabled-text);
+  cursor: not-allowed;
+}
+
+.rudi-accordion__trigger:disabled .rudi-accordion__icon {
+  color: inherit;
+}
+
+/* A closing panel leaves the page in the same step as the state change. React Aria adds `hidden`
+   slightly later, and until then Tab could enter the panel and the page would measure too tall.
+   `:not([hidden])` keeps the box that links and find in page need. */
+.rudi-accordion__panel[aria-hidden='true']:not([hidden]) {
+  display: none;
+}
+
+/* The panel itself gets no padding, border or display: `hidden="until-found"` hides the content
+   but keeps this box, so padding would show as an empty strip. */
+.rudi-accordion__content {
+  padding: var(--rudi-component-accordion-content-padding-top) var(--rudi-component-accordion-header-padding-x)
+    var(--rudi-component-accordion-content-padding-bottom);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-accordion__icon {
+    transition: transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+  }
+
+  /* Not during visible focus: the ring fails contrast on the hover background in Soft. */
+  .rudi-accordion__trigger:not(:focus-visible) {
+    transition: background-color var(--rudi-motion-duration-fast) var(--rudi-motion-easing-standard);
+  }
+}

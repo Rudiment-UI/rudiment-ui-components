@@ -7,7 +7,7 @@ import { RudiStack } from '@/layouts/Stack/Stack'
 const meta = {
   title: 'Components/Forms/SegmentedControl',
   component: RudiSegmentedControl,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {

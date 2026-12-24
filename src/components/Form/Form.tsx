@@ -8,7 +8,8 @@ import './form.css'
 /**
  * One entry in `RudiForm`'s error summary. With a `fieldId`, the entry renders as a link to
  * `#<fieldId>`; activating it focuses that field (or the first focusable control inside it) and
- * scrolls it into view, as in the GOV.UK error summary. Every Rudi field takes an `id` for this.
+ * scrolls it into view, as in the GOV.UK error summary. A field in a closed `RudiAccordion` item opens
+ * the item first. Every Rudi field takes an `id` for this.
  */
 export interface RudiFormError {
   /** The problem, written as a fix ("Choose a service."). Shown in the summary. */
@@ -72,6 +73,11 @@ function focusField(id: string) {
   const reduceMotion =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Opens every closed `RudiAccordion` panel around the field, outermost first, as the browser does for a
+  // plain link. React Aria listens for this event and opens the panel before the next line runs.
+  document.querySelectorAll('[hidden="until-found"]').forEach((panel) => {
+    if (panel.contains(control)) panel.dispatchEvent(new Event('beforematch'))
+  })
   control.focus({ preventScroll: true })
   control.scrollIntoView?.({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' })
 }

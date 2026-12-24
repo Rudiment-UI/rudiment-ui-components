@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `RudiAccordion` and `RudiAccordionItem`: sections that open and close, each with a button inside a real heading. `headingLevel` sets the level.
+  - Any number of sections can be open. `expansionMode="single"` closes the open one when another opens, and keeps the header you pressed in view.
+  - Use `defaultExpandedKeys`, or control the open sections with `expandedKeys` and `onExpandedChange`. All three use plain arrays of `id`s.
+  - Closed content stays in the page, so fields keep their values and are submitted. A link on the same page to an `id` inside a closed section opens the section only in browsers that support `hidden="until-found"`. A link from another page, or opening the address directly, may leave it closed.
+  - If the app closes a section that holds focus, focus moves to its header.
+- `RudiSlider`: chooses a number, or a range when `value` or `defaultValue` is a `[low, high]` pair. It works by dragging, pressing the track, or using the keyboard.
+  - The value always shows as text. `formatOptions` or `formatValue` formats it on screen and for assistive technology.
+  - `thumbLabels` names the two thumbs of a range.
+  - `onChangeEnd` runs once with the final value, when a drag or track press ends, a key is pressed, or assistive technology changes the value. A form reset calls `onChange`, not `onChangeEnd`.
+  - In a right-to-left language, wrap the app in React Aria's `I18nProvider`. `dir` alone doesn't mirror the slider.
+- 42 design tokens: `--rudi-component-accordion-*` and `--rudi-component-slider-*`.
+
+### Changed
+
+- A `RudiForm` error with a `fieldId` now opens every closed `RudiAccordion` section around the field, then moves focus to it.
+- `rudiment-ui/styles` is 56% smaller with gzip, with the two new components included: 43.3 kB instead of 99.3 kB, and 423 kB instead of 973 kB before compression. With Brotli the download is slightly larger (27.9 kB instead of 27.1 kB), but the browser still has less than half as much CSS to parse. Tokens with the same value in every theme are now declared once, in a rule that lists every theme's selector, instead of once per theme. Every token keeps its name, value, and specificity, so themes, nested `data-theme`, and your overrides work as before.
+- The size budget for all library JS rises from 81 kB to 84.5 kB gzipped, to fit the two new components. The budget for the stylesheet drops from 103 kB to 45 kB. The per-import budgets don't change, and an app that doesn't import the new components doesn't download their JavaScript.
+
 ## [0.18.0] - 2026-12-22
 
 ### Added

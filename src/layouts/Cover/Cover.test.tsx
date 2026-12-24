@@ -7,7 +7,7 @@ describe('Cover', () => {
   it('renders the root with tunable properties', () => {
     const { container } = render(<RudiCover minHeight="50vh" space="2rem" />)
     expect(container.firstChild).toHaveClass('rudi-cover')
-    expect(container.firstChild).toHaveStyle({ '--cover-min-height': '50vh', '--cover-space': '2rem' })
+    expect(container.firstChild).toHaveStyle('--cover-min-height: 50vh; --cover-space: 2rem')
   })
 
   it('marks the centered part without consumers using internal classes', () => {

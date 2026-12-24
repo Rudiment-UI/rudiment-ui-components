@@ -1,0 +1,173 @@
+// Helpers for `*.browser.test.tsx`, which run in Chromium (the `browser` project in vite.config.ts).
+// React runs without `act`, and input goes through the browser's own event pipeline.
+import { createRoot, type Root } from 'react-dom/client'
+import { flushSync } from 'react-dom'
+import { afterEach } from 'vitest'
+import { cdp, userEvent } from 'vitest/browser'
+import type {} from '@vitest/browser-playwright'
+import './styles.css'
+
+let ended = new AbortController()
+const mounted: { root: Root; container: HTMLElement }[] = []
+
+/** Renders into the page. `rerender` replaces the element in one update. */
+export function mount(element: React.ReactNode) {
+  const container = document.body.appendChild(document.createElement('div'))
+  const root = createRoot(container)
+  mounted.push({ root, container })
+  const rerender = (next: React.ReactNode) => flushSync(() => root.render(next))
+  rerender(element)
+  return { container, rerender }
+}
+
+afterEach(async () => {
+  ended.abort()
+  ended = new AbortController()
+  for (const { root, container } of mounted.splice(0)) {
+    root.unmount()
+    container.remove()
+  }
+  document.head.querySelectorAll('style[data-test]').forEach((style) => style.remove())
+  document.documentElement.removeAttribute('data-theme')
+  history.replaceState(null, '', location.pathname + location.search)
+  window.scrollTo({ top: 0, behavior: 'instant' })
+  await emulateMedia({})
+  // Off the test's frame, so nothing in the next test starts out hovered.
+  await mouse.move(window.innerWidth + 100, 0)
+})
+
+/** Adds a stylesheet for the current test. */
+export function addStyle(css: string) {
+  const style = document.createElement('style')
+  style.dataset.test = ''
+  style.textContent = css
+  document.head.append(style)
+}
+
+export const nextFrame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve))
+
+/** Waits long enough for effects, promises and a paint to finish. */
+export async function settle() {
+  for (let i = 0; i < 4; i++) await nextFrame()
+}
+
+/** Calls `read` on each of the next `frames` frames. */
+export async function sample<T>(read: () => T, frames = 30) {
+  const values: T[] = []
+  for (let i = 0; i < frames; i++) {
+    await nextFrame()
+    values.push(read())
+  }
+  return values
+}
+
+/** Lists the property of every CSS transition that starts from now on, however short it is. */
+export function recordTransitions() {
+  const properties: string[] = []
+  document.addEventListener('transitionrun', (event) => properties.push(event.propertyName), { signal: ended.signal })
+  return properties
+}
+
+/** The WCAG contrast ratio of two CSS colors, as the browser paints them. */
+export function contrast(a: string, b: string) {
+  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+  const luminance = (color: string) => {
+    context.fillStyle = color
+    context.fillRect(0, 0, 1, 1)
+    const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((channel) => {
+      const value = channel / 255
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+  }
+  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+  return (light + 0.05) / (dark + 0.05)
+}
+
+export const themes = [
+  'default', 'dark', 'roomy', 'roomy-dark', 'soft', 'soft-dark', 'compressed', 'compressed-dark',
+]
+
+/** Presses a key, in user-event's syntax: `press('{Tab}')`. */
+export async function press(keys: string) {
+  await userEvent.keyboard(keys)
+  await settle()
+}
+
+/** Emulates media features, such as `{ 'prefers-reduced-motion': 'reduce' }`. Pass `{}` to reset. */
+export async function emulateMedia(features: Record<string, string>) {
+  await cdp().send('Emulation.setEmulatedMedia', {
+    features: Object.entries(features).map(([name, value]) => ({ name, value })),
+  })
+}
+
+/** Where the test's frame sits in the page. The browser takes mouse positions in page pixels. */
+function toPage(x: number, y: number) {
+  const frame = window.frameElement
+  if (!frame) return { x, y }
+  const box = frame.getBoundingClientRect()
+  return { x: box.left + (x * box.width) / window.innerWidth, y: box.top + (y * box.height) / window.innerHeight }
+}
+
+async function mouseEvent(type: 'mouseMoved' | 'mousePressed' | 'mouseReleased', x: number, y: number, isDown: boolean) {
+  await cdp().send('Input.dispatchMouseEvent', {
+    type,
+    ...toPage(x, y),
+    button: type === 'mouseMoved' && !isDown ? 'none' : 'left',
+    buttons: isDown ? 1 : 0,
+    clickCount: type === 'mouseMoved' ? 0 : 1,
+  })
+}
+
+/** A real mouse. Positions are viewport pixels, as in `getBoundingClientRect()`. */
+export const mouse = {
+  move: (x: number, y: number) => mouseEvent('mouseMoved', x, y, false),
+  down: (x: number, y: number) => mouseEvent('mousePressed', x, y, true),
+  up: (x: number, y: number) => mouseEvent('mouseReleased', x, y, false),
+  /** Moves to a point, then presses and releases there. */
+  async click(x: number, y: number) {
+    await mouseEvent('mouseMoved', x, y, false)
+    await mouseEvent('mousePressed', x, y, true)
+    await mouseEvent('mouseReleased', x, y, false)
+    await settle()
+  },
+  /** Drags in small steps, calling `onStep` after each. */
+  async drag(from: { x: number; y: number }, to: { x: number; y: number }, onStep?: (x: number) => void) {
+    await mouseEvent('mouseMoved', from.x, from.y, false)
+    await mouseEvent('mousePressed', from.x, from.y, true)
+    const steps = Math.max(1, Math.ceil(Math.abs(to.x - from.x) / 10))
+    for (let i = 1; i <= steps; i++) {
+      const x = from.x + ((to.x - from.x) * i) / steps
+      await mouseEvent('mouseMoved', x, from.y + ((to.y - from.y) * i) / steps, true)
+      await nextFrame()
+      onStep?.(x)
+    }
+    await mouseEvent('mouseReleased', to.x, to.y, false)
+    await settle()
+  },
+}
+
+/** Swipes with one finger. The browser scrolls the page unless `touch-action` prevents it. */
+export async function touchSwipe(from: { x: number; y: number }, to: { x: number; y: number }) {
+  const start = toPage(from.x, from.y)
+  const end = toPage(to.x, to.y)
+  await cdp().send('Input.synthesizeScrollGesture', {
+    ...start,
+    xDistance: end.x - start.x,
+    yDistance: end.y - start.y,
+    preventFling: true,
+    gestureSourceType: 'touch',
+  })
+  await settle()
+}
+
+/** The center of an element, for `mouse`. */
+export function centerOf(element: Element) {
+  const box = element.getBoundingClientRect()
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+}
+
+export async function click(element: Element) {
+  const { x, y } = centerOf(element)
+  await mouse.click(x, y)
+}

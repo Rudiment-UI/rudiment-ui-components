@@ -10,7 +10,7 @@ import { RudiGrid } from '@/layouts/Grid/Grid'
 const meta = {
   title: 'Components/Navigation/LinkList',
   component: RudiLinkList,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {

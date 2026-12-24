@@ -33,12 +33,15 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
-      - name: Install Chromium for the storybook tests
+      - name: Install Chromium for the browser and storybook tests
         run: npx playwright install --with-deps chromium
 
-      # Separate steps so the jsdom and browser projects don't compete for the CPU.
+      # Separate steps so the jsdom and Chromium projects don't compete for the CPU.
       - name: Unit tests
         run: npx vitest run --project unit
+
+      - name: Browser tests (layout, focus and pointer behavior in Chromium)
+        run: npx vitest run --project browser
 
       - name: Storybook tests (every story in Chromium, with a11y checks)
         run: npx vitest run --project storybook
@@ -63,7 +66,7 @@ jobs:
           if-no-files-found: error
 
   # The peer range includes React 18. This job swaps React 18 in over the lockfile and runs the
-  # type check and both test projects, so code that needs React 19 fails here. The token,
+  # type check and every test project, so code that needs React 19 fails here. The token,
   # size and release steps stay in `check`: they don't depend on the React version.
   react-18:
     runs-on: ubuntu-24.04
@@ -104,11 +107,14 @@ jobs:
       - name: Consumer type check
         run: npx tsc -p scripts/consumer-types
 
-      - name: Install Chromium for the storybook tests
+      - name: Install Chromium for the browser and storybook tests
         run: npx playwright install --with-deps chromium
 
       - name: Unit tests
         run: npx vitest run --project unit
+
+      - name: Browser tests (layout, focus and pointer behavior in Chromium)
+        run: npx vitest run --project browser
 
       - name: Storybook tests (every story in Chromium, with a11y checks)
         run: npx vitest run --project storybook

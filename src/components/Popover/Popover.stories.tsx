@@ -10,7 +10,7 @@ import { RudiCluster } from '@/layouts/Cluster/Cluster'
 const meta: Meta<RudiPopoverProps> = {
   title: 'Components/Overlays/Popover',
   component: RudiPopover as never,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {

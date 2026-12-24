@@ -330,3 +330,9 @@ export type { RudiDateRangePickerProps, RudiDateRange } from './components/DateP
 
 export { RudiNumberField } from './components/NumberField/NumberField'
 export type { RudiNumberFieldProps } from './components/NumberField/NumberField'
+
+export { RudiAccordion, RudiAccordionItem } from './components/Accordion/Accordion'
+export type { RudiAccordionProps, RudiAccordionItemProps } from './components/Accordion/Accordion'
+
+export { RudiSlider } from './components/Slider/Slider'
+export type { RudiSliderProps } from './components/Slider/Slider'

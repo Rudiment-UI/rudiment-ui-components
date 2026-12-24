@@ -1,0 +1,15 @@
+- **Do** use it for several sections of the same kind when most people read only a few, such as help topics or product details
+- **Do** use native `<details>` and `<summary>` for one piece of optional help. It needs no script and no heading.
+- **Do** set `headingLevel` one below the heading that introduces the accordion, so the page's outline stays in order
+- **Do** write a title that says what's inside. People decide whether to open a section from the title alone.
+- **Do** keep a section available and explain inside it when it has nothing to show yet. `isDisabled` takes its header out of the tab order, so the `Tab` key skips it. If you must disable a section, say why in text on the page.
+- **Don't** hide required information, errors, or terms in a closed section, and keep required fields outside the accordion when you can. If a field in a section has an error, link to it from the `RudiForm` summary with a `fieldId`, which opens the section. The link can't open a disabled section.
+- **Don't** use `expansionMode="single"` when people might compare two sections or need both at once. The HTML specification warns that showing one at a time can frustrate them. Use it only for long sections that each stand alone.
+- **Don't** put one accordion inside another. Use headings inside the panel instead.
+- **Don't** use it to switch between views of the same thing. Use [Tabs](?path=/docs/components-navigation-tabs--docs). For steps in order, use [Stepper](?path=/docs/components-navigation-stepper--docs).
+
+To link to a section, put an `id` on an element inside its panel, not on the item. A disabled section stays closed.
+
+- **From the same page:** the link opens the section and scrolls to the element in browsers that support `hidden="until-found"` (Chrome 102, Firefox 148, Safari 26.2, and later). In older browsers, the section stays closed.
+- **From another page, or from an address someone opens directly:** don't rely on it. The section can stay closed, and the page may not scroll to it. Some browsers open it, depending on when the page's scripts run.
+- **Find in page:** it's expected to open a section in those same browsers.

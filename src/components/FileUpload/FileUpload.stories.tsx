@@ -9,7 +9,7 @@ import { RudiText } from '@/typography/Text/Text'
 const meta = {
   title: 'Components/Forms/FileUpload',
   component: RudiFileUpload,
-  tags: ['autodocs', 'new'],
+  tags: ['autodocs'],
   decorators: [
     (Story) => (
       <div style={{ maxWidth: '28rem' }}>

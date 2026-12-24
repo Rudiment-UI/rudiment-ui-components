@@ -7,9 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev              # Storybook on :6006 — the primary dev environment
 npm run build:tokens     # Regenerate tokens/build/*.css from the token JSON (8 separate style-dictionary runs)
-npm run build            # Vite library build → dist/ (run build:tokens first if tokens changed)
+npm run build            # Vite library build, theme CSS merge and API reference → dist/ (run build:tokens first if tokens changed)
 npm run build-storybook  # Static Storybook
-npm run test             # Both vitest projects: unit + storybook
+npm run test             # All vitest projects: unit + browser + storybook
 npm run size             # After build: size budgets (.size-limit.json) + scripts/check-tree-shaking.mjs
 npm run build:icons      # Regenerate src/components/Icon/bundledIcons.ts after a component uses a new icon
 ```
@@ -19,13 +19,14 @@ Single test / focused runs:
 ```bash
 npx vitest run --project unit src/components/Button/Button.test.tsx
 npx vitest run --project unit -t "sets aria-busy"
+npx vitest run --project browser            # *.browser.test.tsx: layout, focus and real input in headless Chromium
 npx vitest run --project storybook          # Renders every story in headless Chromium with a11y checks
 npx tsc --noEmit                            # Type check (no lint tooling is configured in this repo)
 ```
 
-CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit and storybook vitest projects as separate steps, and `npm run size`. On `main` it then releases a new version (see Releases below).
+CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit, browser and storybook vitest projects as separate steps, and `npm run size`. A second job, `react-18`, installs React 18 and runs the type checks and the same three projects. When both jobs pass on `main`, CI releases a new version (see Releases below).
 
-The `unit` project is jsdom + Testing Library + vitest-axe. The `storybook` project uses `@storybook/addon-vitest` with a real Playwright Chromium browser and needs browsers installed (`npx playwright install chromium`); it smoke-renders every `*.stories.tsx` and runs the a11y addon against it, which is why stories carry no `play` functions.
+The `unit` project is jsdom + Testing Library + vitest-axe. The `browser` and `storybook` projects run in Playwright Chromium, which must be installed (`npx playwright install chromium`). The `browser` project runs `src/**/*.browser.test.tsx`, for behavior jsdom can't show: layout, scrolling, focus, forced colors, and real mouse, touch and keyboard input. It loads the library's own CSS without Tailwind, and its helpers are in `src/test-browser.tsx`. The `storybook` project uses `@storybook/addon-vitest`; it smoke-renders every `*.stories.tsx` and runs the a11y addon against it, which is why stories carry no `play` functions.
 
 ## Architecture
 
@@ -45,9 +46,11 @@ Components read **only** tier 3/tier 2 custom properties. No hardcoded colors, s
 
 ### Themes are token-filtered overlays
 
-Eight themes: default (`:root`, no attribute) plus `dark`, `roomy`, `roomy-dark`, `soft`, `soft-dark`, `compressed`, `compressed-dark`, each activated by `data-theme` on any ancestor element. Each theme has its own `tokens/style-dictionary.config.<theme>.mjs` whose `filter` decides which tokens get re-emitted under that selector; everything filtered out cascades from `:root`. Example: the `compressed` config emits only spacing/radius (colors and fonts inherit), while `dark` emits semantic + component colors but excludes theme-invariant primitives. `auto` is not a separate theme: the dark config also emits `tokens-auto-dark.css` under `[data-theme="auto"]`, which `src/styles.css` and `src/app.css` import inside `(prefers-color-scheme: dark)`. Adding a theme means adding a config, a `tokens/themes/<name>/` directory, an `@import` in both `src/styles.css` and `src/app.css`, a `build:tokens` entry in package.json, and a toolbar item in `.storybook/preview.tsx`.
+Eight themes: default (`:root`, no attribute) plus `dark`, `roomy`, `roomy-dark`, `soft`, `soft-dark`, `compressed`, `compressed-dark`, each activated by `data-theme` on any ancestor element. Each theme has its own `tokens/style-dictionary.config.<theme>.mjs` whose `filter` decides which tokens get re-emitted under that selector; everything filtered out cascades from `:root`. Example: the `compressed` config emits spacing, radius, and the component, layout and typography tokens (primitive and semantic colors and fonts inherit), while `dark` emits semantic + component colors but excludes theme-invariant primitives. `auto` is not a separate theme: the dark config also emits `tokens-auto-dark.css` under `[data-theme="auto"]`, which `src/styles.css` and `src/app.css` import inside `(prefers-color-scheme: dark)`. Adding a theme means adding a config, a `tokens/themes/<name>/` directory, an `@import` in both `src/styles.css` and `src/app.css`, a `build:tokens` entry in package.json, and a toolbar item in `.storybook/preview.tsx`.
 
 Because `:root` and `[data-theme=...]` have equal specificity and theme blocks come later in the stylesheet, a consumer's `:root` override loses inside a themed subtree — overrides must be repeated per theme.
+
+Every theme repeats the component, layout and typography tokens, because a custom property resolves its `var()` where it's declared. Most of those repeats are the same text in every theme, so `npm run build` runs `scripts/merge-theme-css.mjs` after Vite: in `dist/index.css`, each declaration that `:root` and all the themes share moves to one rule that lists all their selectors. Specificity doesn't change, and `[data-theme="auto"]` is left out. The script edits only `dist/index.css`, not `tokens/build`, and Storybook loads the unmerged token files through `src/app.css`. It fails the build if it finds no shared tokens, or anything but custom properties in a theme rule, which means the shape of the built CSS changed.
 
 ### CSS delivery: BEM, not Tailwind
 
@@ -61,7 +64,7 @@ Class names are BEM: `rudi-button`, `rudi-button--primary`, `rudi-button__icon`.
 
 ### Agent-facing API reference
 
-`npm run build` then runs `scripts/component-docs.mjs`, which walks every export of `src/index.ts` with the TypeScript checker and writes `dist/llms.txt` (`scripts/llms-intro.md` + a component index), `dist/llms-full.txt` (plus every prop table) and `dist/components.json`. All three ship in the package and are exported under the same names (`rudiment-ui/llms.txt`, …). **JSDoc on the Props interfaces is the single source.** Defaults are read from the props destructuring, compound parts from `Object.assign`, and inherited React Aria props are listed by name. The documentation site serves copies at its root. `.storybook/public/_redirects` sends the old Storybook URLs there, so the Storybook build must not emit files with those names (Netlify serves an existing file before a redirect). `mcp/server.mjs` (bin `rudiment-ui-mcp`) is a zero-dependency stdio MCP server that serves the same manifest with the shared renderer `mcp/render.mjs`. `mcp/server.test.mjs` drives it over stdio, and `mcp/README.md` covers client setup. `scripts/component-docs.test.mjs` (in the `unit` project) fails when an export, part, own prop, or exported type field has no description, or when a `@default` tag doesn't match the destructured default. Edit `scripts/llms-intro.md` when a library-wide convention changes.
+`npm run build` ends with `scripts/component-docs.mjs`, which walks every export of `src/index.ts` with the TypeScript checker and writes `dist/llms.txt` (`scripts/llms-intro.md` + a component index), `dist/llms-full.txt` (plus every prop table) and `dist/components.json`. All three ship in the package and are exported under the same names (`rudiment-ui/llms.txt`, …). **JSDoc on the Props interfaces is the single source.** Defaults are read from the props destructuring, compound parts from `Object.assign`, and inherited React Aria props are listed by name. The documentation site serves copies at its root. `.storybook/public/_redirects` sends the old Storybook URLs there, so the Storybook build must not emit files with those names (Netlify serves an existing file before a redirect). `mcp/server.mjs` (bin `rudiment-ui-mcp`) is a zero-dependency stdio MCP server that serves the same manifest with the shared renderer `mcp/render.mjs`. `mcp/server.test.mjs` drives it over stdio, and `mcp/README.md` covers client setup. `scripts/component-docs.test.mjs` (in the `unit` project) fails when an export, part, own prop, or exported type field has no description, or when a `@default` tag doesn't match the destructured default. Edit `scripts/llms-intro.md` when a library-wide convention changes.
 
 ## Component conventions
 

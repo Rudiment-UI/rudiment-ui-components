@@ -23,10 +23,10 @@ The table lists what an app ships for common imports. Sizes are minified and gzi
 | `{ RudiStack, RudiText }` | 8.8 kB |
 | `{ RudiButton }` | 25.0 kB |
 | `{ RudiKanbanBoard }` | 23.6 kB |
-| `{ RudiLineChart }` | 115.1 kB |
+| `{ RudiLineChart }` | 114.0 kB |
 | `{ RudiButton, RudiInput }` | 29.6 kB |
 | `{ RudiButton, RudiInput, RudiSelect, RudiCheckbox, RudiDialog }` | 58.3 kB |
-| Every export | 345.6 kB |
+| Every export | 349.9 kB |
 
 Interactive components share React Aria code, so components imported together cost less than the sum of their sizes alone. Three dependencies load only with the components that need them.
 
@@ -45,7 +45,7 @@ const RevenueChart = lazy(() => import('./RevenueChart'))
 
 ## Stylesheet
 
-`rudiment-ui/styles` is one stylesheet. It is 99.3 kB gzipped and holds every component's styles and the design tokens for all eight themes. Each theme's tokens are 8.7 to 9.9 kB gzipped. Import the stylesheet once, at the app's entry point, so the browser downloads it once and caches it.
+`rudiment-ui/styles` is one stylesheet. It is 43.3 kB gzipped, or 27.9 kB with Brotli, and holds every component's styles and the design tokens for all eight themes. Tokens with the same value in every theme are declared once. Import the stylesheet once, at the app's entry point, so the browser downloads it once and caches it.
 
 The stylesheet isn't split by theme or by component. An app that uses only the default theme still downloads the tokens for the other seven.
 

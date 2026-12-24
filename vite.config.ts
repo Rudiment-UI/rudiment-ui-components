@@ -20,7 +20,7 @@ export default defineConfig({
     tailwindcss(),
     dts({
       include: ['src'],
-      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.stories.{ts,tsx}', 'src/test-setup.ts', 'src/test-global-setup.ts', 'src/test-icons.d.ts', 'src/stories/**'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.stories.{ts,tsx}', 'src/test-setup.ts', 'src/test-global-setup.ts', 'src/test-icons.d.ts', 'src/test-browser.tsx', 'src/stories/**'],
     }),
   ],
   resolve: {
@@ -67,9 +67,28 @@ export default defineConfig({
           globalSetup: ['src/test-global-setup.ts'],
           setupFiles: ['src/test-setup.ts'],
           include: ['src/**/*.test.{ts,tsx}', '.storybook/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs', 'mcp/**/*.test.mjs', 'cli/**/*.test.mjs'],
+          exclude: ['**/*.browser.test.tsx'],
           // jsdom tests share CPU with the Storybook browser project in a full run;
           // the 5s default timed out cold first tests (Radio, DateRangePicker).
           testTimeout: 15_000,
+        },
+      },
+      {
+        // Behavior that needs layout, real focus or real input, which jsdom doesn't have. The page
+        // loads only the library's own CSS, so nothing here depends on Tailwind's reset.
+        extends: true,
+        test: {
+          name: 'browser',
+          include: ['src/**/*.browser.test.tsx'],
+          testTimeout: 30_000,
+          browser: {
+            enabled: true,
+            headless: true,
+            screenshotFailures: false,
+            viewport: { width: 1000, height: 720 },
+            provider: playwright({}),
+            instances: [{ browser: 'chromium' }],
+          },
         },
       },
       {

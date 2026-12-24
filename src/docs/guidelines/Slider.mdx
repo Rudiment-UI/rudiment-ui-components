@@ -1,0 +1,10 @@
+- **Do** use it when an approximate value is fine and seeing the range helps, such as volume or a price filter
+- **Do** pair it with [NumberField](?path=/docs/components-forms-numberfield--docs), sharing one value, when the exact number matters or the range has many steps. Dragging to an exact value is hard, and arrow keys move one step at a time.
+- **Do** choose a `step` that divides the range evenly. From 0 to 10 in steps of 3, the slider stops at 9.
+- **Do** save or load data from `onChangeEnd`. It runs once, with the final value, while `onChange` runs on every step of a drag.
+- **Do** handle a form reset as well if you load data from `onChangeEnd`. A reset calls `onChange`, not `onChangeEnd`, so load the default results from the form's `onReset`. After a React 19 form action, React resets the form without calling `onReset`, so load them at the end of the action. If you use `onChange` instead, one reset can call it several times, and the last call has the default value.
+- **Do** name both thumbs of a range with `thumbLabels`, in the language of the page. Each one comes before the label in the thumb's accessible name, as in "Minimum Price". For times, "Start" and "End" are clearer than the defaults.
+- **Do** use `formatOptions` or `formatValue` so the value reads as people say it: "$20", "15%", "Medium"
+- **Don't** use it for two or three options. Use [SegmentedControl](?path=/docs/components-forms-segmentedcontrol--docs) or [RadioGroup](?path=/docs/components-forms-radiogroup--docs), which show every choice.
+- **Don't** rely on `dir="rtl"` for a right-to-left language. The slider follows the locale from React Aria's `I18nProvider`, so wrap the app in one. Add `react-aria` to your own dependencies to import it.
+- **Don't** mark it as required in the label. A slider always has a value, so there's no `isRequired` prop.

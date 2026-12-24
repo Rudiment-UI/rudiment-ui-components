@@ -27,7 +27,7 @@ rudiments."
 | `../public/favicon.svg` | Favicon. It inverts for dark OS appearance. |
 | `WelcomeHero.tsx`, `welcome-hero.css` | Welcome page and construction plate |
 | `social-card.html` | Source for `../public/social-card.png`, the 1200×630 share image. Regenerate with `npm run build:social-card`. Tags are emitted by `managerHead` in `../main.ts`; set `STORYBOOK_SITE_URL` at build time so `og:image` is absolute. |
-| `readme-banner.html`, `readme-banner.tsx` | Source for `readme-banner.png`, the image at the top of the README. The panels are real components in two themes. Also the source for `github-social.png`, the repository's social preview (1280×640); upload it under the repo's Settings → General → Social preview. Regenerate both with `npm run build:readme-banner`. |
+| `readme-banner.html`, `readme-banner.tsx` | Source for `readme-banner.png`, a banner that the README no longer shows. The README's image is the Figma cover, `.storybook/public/figma/cover.webp`. The panels are real components in two themes. Also the source for `github-social.png`, the repository's social preview (1280×640); upload it under the repo's Settings → General → Social preview. Regenerate both with `npm run build:readme-banner`. |
 | `../manager.ts` | Light and dark chrome themes, which follow the OS setting |
 | `../preview-head.html` | Typography for docs prose |
 

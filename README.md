@@ -1,6 +1,6 @@
 # Rudiment UI
 
-![Rudiment UI: Build from the rudiments. Accessible React components on React Aria, themed by design tokens. The same form is shown in the default and soft-dark themes.](.storybook/brand/readme-banner.png)
+![Rudiment UI: Build from the rudiments. React Aria components styled by design tokens, with three token tiers, eight themes, and a Figma library that mirrors the code. Beside the text is the Rudiment mark, a lowercase "r" with a red dot that has two eyes.](.storybook/public/figma/cover.webp)
 
 > Rudiment is still in beta (not even beta, really) and should not be used in production. I'm happy to accept pull requests that help improve this tool.
 

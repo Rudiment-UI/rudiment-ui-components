@@ -151,13 +151,14 @@ export const mouse = {
 export async function touchSwipe(from: { x: number; y: number }, to: { x: number; y: number }) {
   const start = toPage(from.x, from.y)
   const end = toPage(to.x, to.y)
-  await cdp().send('Input.synthesizeScrollGesture', {
-    ...start,
-    xDistance: end.x - start.x,
-    yDistance: end.y - start.y,
-    preventFling: true,
-    gestureSourceType: 'touch',
-  })
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', touchPoints: { x: number; y: number }[]) =>
+    cdp().send('Input.dispatchTouchEvent', { type, touchPoints })
+  await send('touchStart', [start])
+  for (let i = 1; i <= 15; i++) {
+    await send('touchMove', [{ x: start.x + ((end.x - start.x) * i) / 15, y: start.y + ((end.y - start.y) * i) / 15 }])
+    await nextFrame()
+  }
+  await send('touchEnd', [])
   await settle()
 }
 

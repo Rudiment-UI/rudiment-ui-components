@@ -372,18 +372,21 @@ describe('callbacks (S28)', () => {
 })
 
 describe('touch', () => {
-  /** Swipes up from the middle of the track and returns how far the page scrolled. */
-  async function swipe() {
-    const { x, y } = centerOf(query('.rudi-slider__axis'))
+  /** Swipes up from the middle of an element and returns how far the page scrolled. */
+  async function swipe(selector = '.rudi-slider__axis') {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    const { x, y } = centerOf(query(selector))
     await touchSwipe({ x, y }, { x, y: y - 150 })
     return window.scrollY
   }
   const page = (isDisabled: boolean) => (
-    <div style={{ paddingBlock: '300px 3000px' }}><RudiSlider label="Volume" defaultValue={50} isDisabled={isDisabled} /></div>
+    <div style={{ paddingBlock: '300px 3000px' }}><p className="beside">Text</p><RudiSlider label="Volume" defaultValue={50} isDisabled={isDisabled} /></div>
   )
 
   it('scrolls the page from a disabled slider, and not from an enabled one', async () => {
     const { rerender } = mount(page(false))
+    // Shows that a swipe scrolls at all, or the next line would prove nothing.
+    expect(await swipe('.beside')).toBeGreaterThan(50)
     expect(await swipe()).toBe(0)
     rerender(page(true))
     expect(await swipe()).toBeGreaterThan(50)

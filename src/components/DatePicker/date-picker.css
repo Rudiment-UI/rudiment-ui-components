@@ -65,6 +65,8 @@
 .rudi-date-picker__input {
   display: inline-flex;
   align-items: center;
+  /* The segments may use the field's padding, so their target size doesn't make a compact field taller. */
+  margin-block: calc(-1 * var(--rudi-component-date-picker-field-padding-y));
   font-variant-numeric: tabular-nums;
 }
 
@@ -75,6 +77,15 @@
 .rudi-date-picker__segment {
   border-radius: var(--rudi-component-date-picker-segment-radius);
   outline: none;
+}
+
+/* WCAG 2.5.8 target size. The slashes between the segments can't be pressed, so they stay narrow. */
+.rudi-date-picker__segment:not([data-type='literal']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--rudi-component-date-picker-segment-min-target);
+  min-block-size: var(--rudi-component-date-picker-segment-min-target);
 }
 
 .rudi-date-picker__segment[data-placeholder] {

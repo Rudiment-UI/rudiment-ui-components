@@ -24,7 +24,7 @@ export interface RudiIconButtonProps
    */
   size?: 'sm' | 'md' | 'lg'
   /**
-   * Sets `aria-busy` and disables the button so it cannot be pressed again. Unlike `RudiButton`, it shows no spinner.
+   * Sets `aria-busy` and `aria-disabled`, and ignores presses. The button keeps keyboard focus. Unlike `RudiButton`, it shows no spinner.
    * @default false
    */
   isLoading?: boolean

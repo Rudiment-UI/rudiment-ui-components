@@ -9,5 +9,5 @@ it.each([
   ['Patterns/Multi-Pane App', '/patterns/multi-pane-app'],
   ['Patterns/Validated Form', '/patterns/validated-form'],
 ])('%s links to %s', (title, path) => {
-  expect(docsSiteUrl(title)).toBe(`https://rudimentui.netlify.app${path}`)
+  expect(docsSiteUrl(title)).toBe(`https://rudimentui.com${path}`)
 })

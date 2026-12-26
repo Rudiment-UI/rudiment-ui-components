@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm'
 
 const config: StorybookConfig = {
   stories: [
-    // The documentation is on https://rudimentui.netlify.app, which builds it
+    // The documentation is on https://rudimentui.com, which builds it
     // from src/docs at each release. Storybook doesn't load those pages.
     './Welcome.mdx',
     '../src/**/*.stories.@(ts|tsx)',

@@ -6,7 +6,7 @@
 
 An accessible component library for React 18 and 19, built on [React Aria](https://react-spectrum.adobe.com/react-aria/), and styled with BEM classes and `--rudi-*` design-token custom properties.
 
-**Documentation:** [rudimentui.netlify.app](https://rudimentui.netlify.app). To try components and change their props, use the [Storybook](https://rudiment-ui.netlify.app).
+**Documentation:** [rudimentui.com](https://rudimentui.com). To try components and change their props, use the [Storybook](https://storybook.rudimentui.com).
 
 Install it as a package, or clone it, swap the tokens, and ship your own design system.
 
@@ -249,7 +249,7 @@ The tokens worth reaching for most often:
 | **Motion**   | `--rudi-motion-duration-{fast,base,slow}`, `--rudi-motion-easing-standard`                                                         |
 | **Layout**   | `--rudi-layout-sidebar-width`, `--rudi-layout-grid-min-cell`, `--rudi-layout-center-max-width`, `--rudi-layout-switcher-threshold` |
 
-Component tokens (`--rudi-component-*`), such as `--rudi-component-button-primary-bg`, `--rudi-component-card-bg` and `--rudi-component-input-bg`, change one component and leave the rest alone. The **Customizing** section of each component's page on the [docs site](https://rudimentui.netlify.app/components) lists its tokens.
+Component tokens (`--rudi-component-*`), such as `--rudi-component-button-primary-bg`, `--rudi-component-card-bg` and `--rudi-component-input-bg`, change one component and leave the rest alone. The **Customizing** section of each component's page on the [docs site](https://rudimentui.com/components) lists its tokens.
 
 ## Components
 
@@ -512,7 +512,7 @@ import { RudiKanbanBoard, RudiKanbanCard, type RudiKanbanCardMoveEvent } from 'r
 
 **`useChartTheme()`** returns the resolved chart palette for the active theme — `{ colors, axisColor, gridColor, labelColor, legendColor, tooltipBg, tooltipText, tooltipBorder, chartBg }`. Use it to style custom Recharts compositions so they match the built-in charts. It's SSR-safe and re-resolves on theme change.
 
-**`useLoadingButton(ariaProps, isLoading, ref)`** returns `{ buttonProps }` with disabled and `aria-busy` handled. Useful if you're building a custom button rather than using `RudiButton`.
+**`useLoadingButton(ariaProps, isLoading, ref)`** returns `{ buttonProps }` for a custom button. While loading, the button ignores presses, keeps keyboard focus, and sets `aria-busy` and `aria-disabled`. Style it with `[aria-disabled='true']`, because it isn't `disabled`.
 
 ## Customizing the tokens at source
 

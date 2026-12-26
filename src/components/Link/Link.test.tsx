@@ -43,6 +43,12 @@ describe('Link', () => {
     expect(link).toHaveAttribute('rel', 'noreferrer noopener')
   })
 
+  it('describes an external link that has its own aria-label with the new tab', () => {
+    render(<><p id="note">PDF</p><RudiLink href="https://example.com" external aria-label="Read the changelog" aria-describedby="note">More</RudiLink></>)
+    const link = screen.getByRole('link', { name: 'Read the changelog' })
+    expect(link).toHaveAccessibleDescription('PDF (opens in a new tab)')
+  })
+
   it('says that external links open in a new tab, in text you can translate', () => {
     const { rerender } = render(
       <RudiLink href="https://example.com" external>

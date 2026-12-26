@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Types under TypeScript's `node16` and `nodenext` module resolution. Every component's props were silently `any`, because the type files imported each other without a file extension.
 - Windows contrast themes (`forced-colors`): states and shapes drawn only with a fill, a shadow or a transparent border no longer disappear. This covers:
-  - Selected, checked and mixed states in switches, checkboxes, radio buttons, toggle buttons, tabs, menus, selects, combo boxes, calendars and tables, plus the current page in navigation items, link lists and pagination.
+  - Selected, checked and mixed states in switches, checkboxes, radio buttons, toggle buttons, tabs, menus, selects, combo boxes, calendars and tables, with or without checkboxes, plus the current page in navigation items, link lists and pagination.
   - The focused date segment, today, and the option under the mouse or the arrow keys.
   - Progress bars, circular progress, stacked bars, steppers, dots, badges, avatars, dividers, and chart text, axes and lines.
   - The edges of cards, dialogs, drawers, tooltips, kanban columns, inverted boxes, inline empty states and image placeholders.
@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RudiKanbanBoard` announces where the card is while you move it within a column, and where it lands. Before, it always announced the position the card started in. It also says "Picked up", with the starting position, which the next message used to cut off.
 - `RudiButton` and `RudiIconButton` keep keyboard focus while `isLoading`, and ignore presses. They used to be disabled, so focus was lost and the next key press after loading did nothing. They now set `aria-disabled` and `aria-busy` instead of `disabled`, unless `isDisabled` is set too.
 - `RudiDatePicker` and `RudiDateRangePicker`: each part of the date you can press is at least 24 by 24 px. The field keeps its height. A new token, `--rudi-component-date-picker-segment-min-target`, sets the size.
-- An `external` `RudiLink` tells screen reader users that it opens in a new tab. Its name now ends with "(opens in a new tab)". Translate the text with the new `externalLabel` prop. Tests that find an external link by its exact name need the new name.
+- An `external` `RudiLink` tells screen reader users that it opens in a new tab. Its name now ends with "(opens in a new tab)". If you name it with `aria-label`, that text becomes its description instead. Translate the text with the new `externalLabel` prop. Tests that find an external link by its exact name need the new name.
+- `RudiComboBox`, `RudiSelect` and `RudiSearchSelect`: the list stays inside the page when the field reaches the page's edges. With `react-aria-components` 1.23, which new installs get, a `RudiComboBox` in that position closed as soon as it opened.
 - An open `RudiMenu` has a name in Chromium. It was meant to take its trigger's name, but Chromium drops that name while the menu is open.
 - `RudiKanbanBoard`: Orca now speaks the "Picked up" message. The instructions on each card also say to turn on the screen reader's focus mode if the arrow keys read the page instead of moving the card.
 - Orca reads a toast's text once instead of four times. The toast's outer element is now a `group` instead of an `alertdialog`. Its content is still an `alert`. Tests that find a toast by the `alertdialog` role need `group`.

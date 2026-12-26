@@ -106,7 +106,7 @@ function holdExitAnimation() {
   const proto = HTMLElement.prototype as unknown as { getAnimations?: (this: HTMLElement) => unknown[] }
   const original = proto.getAnimations
   proto.getAnimations = function () {
-    return this.dataset.exiting !== undefined ? [{ finished }] : []
+    return this.dataset.exiting !== undefined ? [{ finished, playState: 'running' }] : []
   }
   return {
     finish: async () => {

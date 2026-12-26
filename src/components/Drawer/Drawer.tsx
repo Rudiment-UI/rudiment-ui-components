@@ -7,7 +7,7 @@ import {
   FocusScope,
 } from 'react-aria'
 import { useExitAnimation, useObjectRef } from '@react-aria/utils'
-import type { OverlayTriggerState } from 'react-stately'
+import { useOverlayTriggerState } from 'react-stately'
 import { cn } from '@/utils/cn'
 import type { DomRef } from '@/utils/domRef'
 import { splitFooter } from '@/utils/splitFooter'
@@ -103,13 +103,8 @@ function RudiDrawerPanel({
 }) {
   usePreventScroll()
 
-  const state: OverlayTriggerState = {
-    isOpen: true,
-    close: onClose,
-    open: () => {},
-    toggle: () => {},
-    setOpen: () => {},
-  }
+  // Always open: the parent decides when to stop rendering it.
+  const state = useOverlayTriggerState({ isOpen: true, onOpenChange: (isOpen) => !isOpen && onClose() })
 
   // panelRef points at the panel (not the backdrop) so useModalOverlay treats
   // a click on the backdrop as an outside click.

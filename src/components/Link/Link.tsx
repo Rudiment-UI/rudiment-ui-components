@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useId } from 'react'
 import { mergeProps, useLink, VisuallyHidden } from 'react-aria'
 import { useObjectRef } from '@react-aria/utils'
 import { cn } from '@/utils/cn'
@@ -26,7 +26,7 @@ export interface RudiLinkProps
    */
   external?: boolean
   /**
-   * Added to an `external` link's name, visually hidden and in parentheses. Override it to translate. An `aria-label` replaces the whole name, so mention the new tab there too.
+   * Added to an `external` link's name, visually hidden and in parentheses. Override it to translate. With an `aria-label`, which replaces the whole name, it becomes the link's description instead.
    * @default 'opens in a new tab'
    */
   externalLabel?: string
@@ -61,6 +61,10 @@ export const RudiLink = React.forwardRef<HTMLAnchorElement, RudiLinkProps>(
     forwardedRef,
   ) {
     const ref = useObjectRef(forwardedRef)
+    const newTabId = useId()
+    // The hidden text isn't part of a name that comes from `aria-label`, so describe the link with it.
+    const isNamed = Boolean(rest['aria-label'] || rest['aria-labelledby'])
+    const describedBy = [rest['aria-describedby'], external && isNamed ? newTabId : undefined].filter(Boolean).join(' ')
     const externalProps = external
       ? { target: '_blank', rel: 'noreferrer noopener' }
       : {}
@@ -72,6 +76,7 @@ export const RudiLink = React.forwardRef<HTMLAnchorElement, RudiLinkProps>(
       <a
         {...mergeProps(rest, linkProps)}
         {...externalProps}
+        aria-describedby={describedBy || undefined}
         ref={ref}
         href={href}
         className={cn(
@@ -90,7 +95,7 @@ export const RudiLink = React.forwardRef<HTMLAnchorElement, RudiLinkProps>(
               className="rudi-link__external-icon"
             />
             {/* A block, so the name has a space before it. A space in the text would show, or collapse. */}
-            <VisuallyHidden elementType="span" style={{ display: 'block' }}>
+            <VisuallyHidden elementType="span" id={isNamed ? newTabId : undefined} style={{ display: 'block' }}>
               ({externalLabel})
             </VisuallyHidden>
           </>

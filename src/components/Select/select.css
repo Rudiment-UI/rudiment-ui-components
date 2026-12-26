@@ -72,7 +72,8 @@
   border: 1px solid var(--rudi-component-select-popover-border);
   border-radius: var(--rudi-component-select-popover-radius);
   box-shadow: var(--rudi-component-select-popover-shadow);
-  min-width: var(--trigger-width, 8rem);
+  /* React Aria keeps the list 12px from each edge of the page. Wider than that, it would scroll the page sideways. */
+  min-width: min(var(--trigger-width, 8rem), 100% - 24px);
   overflow: hidden;
 }
 

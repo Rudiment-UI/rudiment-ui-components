@@ -228,6 +228,20 @@
     background-color: ButtonText;
   }
 
+  /* A bar, because the row's tint is gone and a border would move the cells. */
+  .rudi-table__row[data-selected] > :first-child {
+    position: relative;
+  }
+
+  .rudi-table__row[data-selected] > :first-child::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    background-color: Highlight;
+  }
+
   .rudi-table__row[data-disabled] {
     color: GrayText;
   }

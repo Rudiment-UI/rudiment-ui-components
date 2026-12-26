@@ -110,6 +110,8 @@
   display: flex;
   flex-direction: column;
   width: var(--trigger-width, auto);
+  /* React Aria keeps the list 12px from each edge of the page. Wider than that, it would scroll the page sideways. */
+  max-width: calc(100% - 24px);
   min-width: 8rem;
   overflow: hidden;
   background-color: var(--rudi-component-combo-box-popover-bg);

@@ -147,6 +147,11 @@ describe.skipIf(!can.forceColors).each(schemes)('in a %s contrast theme', (schem
       <SelectableTable selected={['1']} />,
       <SelectableTable selected={[]} />,
     ],
+    [
+      'Table: a selected row without checkboxes',
+      <SelectableTable selected={['1']} selectionBehavior="replace" />,
+      <SelectableTable selected={[]} selectionBehavior="replace" />,
+    ],
     ...([
       ['Input', Rudi.RudiInput],
       ['Input with a slot', (props: { label: string; errorMessage?: string }) => <Rudi.RudiInput {...props} end="kg" />],
@@ -390,9 +395,9 @@ describe.skipIf(!can.forceColors).each(schemes)('in a %s contrast theme', (schem
   })
 })
 
-function SelectableTable({ selected }: { selected: string[] }) {
+function SelectableTable({ selected, selectionBehavior }: { selected: string[]; selectionBehavior?: 'replace' }) {
   return (
-    <Rudi.RudiTable aria-label="Orders" selectionMode="multiple" selectedKeys={selected}>
+    <Rudi.RudiTable aria-label="Orders" selectionMode="multiple" selectionBehavior={selectionBehavior} selectedKeys={selected}>
       <Rudi.RudiTableHeader><Rudi.RudiTableColumn isRowHeader>Name</Rudi.RudiTableColumn></Rudi.RudiTableHeader>
       <Rudi.RudiTableBody>
         <Rudi.RudiTableRow id="1"><Rudi.RudiTableCell>One</Rudi.RudiTableCell></Rudi.RudiTableRow>

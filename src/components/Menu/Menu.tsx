@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type RefObject } from 'react'
 import {
   Menu as AriaMenu,
   PopoverContext,
@@ -48,8 +48,8 @@ function nameOf(trigger: Element): string {
  * is `inert` while the menu is open, and Chromium then drops the trigger's text and leaves the menu unnamed.
  * A `hidden` copy inside the popover still counts.
  */
-function TriggerName({ id }: { id: string }) {
-  const trigger = useSlottedContext(PopoverContext)?.triggerRef?.current
+function TriggerName({ id, triggerRef }: { id: string; triggerRef?: RefObject<Element | null> }) {
+  const trigger = triggerRef?.current
   return (
     <span id={id} hidden>
       {trigger && nameOf(trigger)}
@@ -76,13 +76,15 @@ export function RudiMenu<T extends object>({
 }: RudiMenuProps<T>) {
   const headerId = useId()
   const nameId = useId()
+  // Read out here, because newer versions of React Aria empty this context inside the popover.
+  const triggerRef = useSlottedContext(PopoverContext)?.triggerRef
   const isNamed = Boolean(props['aria-label'] || props['aria-labelledby'])
   const describedBy = [props['aria-describedby'], header ? headerId : undefined]
     .filter(Boolean)
     .join(' ')
   return (
     <ThemedPopover className={cn('rudi-menu__popover', popoverClassName)}>
-      {!isNamed && <TriggerName id={nameId} />}
+      {!isNamed && <TriggerName id={nameId} triggerRef={triggerRef} />}
       {header && (
         <div id={headerId} className="rudi-menu__header">
           {header}

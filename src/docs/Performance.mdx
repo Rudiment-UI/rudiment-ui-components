@@ -10,7 +10,7 @@ Render performance, such as memoization and list virtualization, is left to the 
 
 ## JavaScript per import
 
-The package publishes one ES module per source file. A production bundler such as Vite, Next.js, Rollup, or esbuild keeps only the files an app imports, along with their dependencies. Always import from the package root. The bundler removes the rest.
+The package publishes one ES module per source file. A production bundler such as Vite, Next.js, Rollup, or esbuild keeps only the files an app imports, along with their dependencies. The one exception is a Next.js Server Component, where you import from [a component's own path](#one-path-per-component) instead.
 
 ```tsx
 import { RudiButton, RudiStack } from 'rudiment-ui'
@@ -43,11 +43,47 @@ To keep charts out of the first page load, import the chart from a separate file
 const RevenueChart = lazy(() => import('./RevenueChart'))
 ```
 
+## One path per component
+
+Every component, layout, typography component, and hook has its own import path and its own stylesheet.
+
+```tsx
+import 'rudiment-ui/styles/button'
+import { RudiButton } from 'rudiment-ui/button'
+```
+
+The path is the component's name without `Rudi`, in kebab case. A component's parts, functions, and types come from the same path: `RudiCardHeader` is at `rudiment-ui/card`, and `rudiToast` is at `rudiment-ui/toast`.
+
+What you save depends on the bundler. This is everything the browser downloads for a page with one `RudiButton`, React and the framework included, minified and gzipped.
+
+| App | JavaScript, root import | JavaScript, own path | CSS, full stylesheet | CSS, own stylesheet |
+| --- | --- | --- | --- | --- |
+| Next.js Server Component, Turbopack | 429 kB | 166 kB | 43.2 kB | 3.5 kB |
+| Next.js Server Component, webpack | 228 kB | 163 kB | 43.2 kB | 3.5 kB |
+| Vite | 94.0 kB | 93.8 kB | 43.2 kB | 3.6 kB |
+
+In a Server Component, use the component's own path. With Turbopack, a Server Component that imports from `rudiment-ui` sends every component in the library to the browser. With webpack, it sends every component that any Server Component in the app imports from `rudiment-ui`. The test app also imports a stack, text, and a date picker on other pages. An empty page in the same app is 137 kB with Turbopack and 134 kB with webpack. In a client file, and in Vite, the root import is already as small, and the separate stylesheet is the only saving.
+
 ## Stylesheet
 
 `rudiment-ui/styles` is one stylesheet. It is 43.3 kB gzipped, or 27.9 kB with Brotli, and holds every component's styles and the design tokens for all eight themes. Tokens with the same value in every theme are declared once. Import the stylesheet once, at the app's entry point, so the browser downloads it once and caches it.
 
-The stylesheet isn't split by theme or by component. An app that uses only the default theme still downloads the tokens for the other seven.
+To download less, import the stylesheet of each component you use instead. Most are under 5 kB gzipped. The largest is `rudiment-ui/styles/app-shell`, at 8.8 kB. A page with a button, input, select, checkbox, dialog, stack, and text needs 19.6 kB.
+
+```tsx
+// Once, in src/main.tsx or app/layout.tsx, before your own CSS
+import 'rudiment-ui/styles/button'
+import 'rudiment-ui/styles/dialog'
+import 'rudiment-ui/styles/stack'
+```
+
+- Load one stylesheet for each path you import from. Every path has one, and it includes the styles of the components it renders inside.
+- The order of these files doesn't matter. They look the same as the full stylesheet in any order, and beside it.
+- Load them before your own CSS, so your overrides win.
+- Import `rudiment-ui/styles/tokens` too if your own CSS uses `--rudi-*` tokens. A component's stylesheet has only the tokens that component needs. This file has the primitive and semantic tokens, and adds 2.4 kB.
+- When your app uses most of the library, the full stylesheet is simpler and smaller, because each separate file repeats the tokens it shares with the others.
+
+The stylesheets aren't split by theme. An app that uses only the default theme still downloads the tokens for the other seven.
 
 ## Icons
 
@@ -112,10 +148,10 @@ The `sm`, `md`, and `lg` sizes set an icon's width and height, so the surroundin
 
 ## Next.js client components
 
-Every module in the package starts with `'use client'`, so any export can be imported directly from a Server Component. Layout primitives and typography still render to HTML on the server. Their JavaScript is also sent to the browser and hydrated, which adds about 9 kB gzipped for `RudiStack` and `RudiText`.
+Every module in the package starts with `'use client'`, so any export can be imported directly from a Server Component. Import it from [its own path](#one-path-per-component), so the page doesn't load the rest of the library. Layout primitives and typography still render to HTML on the server. Their JavaScript is also sent to the browser and hydrated, which adds about 9 kB gzipped for `RudiStack` and `RudiText`.
 
 A Server Component can't render a compound part such as `RudiCard.Header`. Import it by name (`RudiCardHeader`) instead, as the [Next.js guide](?path=/docs/getting-started-installation-next-js--docs) shows.
 
 ## Size checks
 
-The sizes on this page come from `npm run size` in the Rudiment UI repository. It enforces size budgets for the JavaScript, the stylesheet, and five of the imports listed in [JavaScript per import](#javascript-per-import). It also checks that importing one component doesn't pull in another component's dependencies, such as `recharts` for a button. CI runs it on every pull request, so a change that breaks tree-shaking or exceeds a budget fails before release.
+The sizes on this page come from `npm run size` in the Rudiment UI repository. It enforces size budgets for the JavaScript, the stylesheets, and several of the imports on this page. It also checks that importing one component doesn't pull in another component's dependencies, such as `recharts` for a button, and that each component's own path loads only its own files. A separate test compares every story's computed styles under the full stylesheet with those under the separate ones. CI runs it on every pull request, so a change that breaks tree-shaking or exceeds a budget fails before release.

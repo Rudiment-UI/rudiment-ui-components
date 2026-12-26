@@ -18,6 +18,8 @@ Import Rudiment's stylesheet into a cascade layer, from the same CSS file that i
 @import 'rudiment-ui/styles' layer(rudiment);
 ```
 
+To load only the styles you use, import each component's stylesheet into the same layer instead, such as `@import 'rudiment-ui/styles/button' layer(rudiment);`.
+
 Then import only this file in your app, and remove any `import 'rudiment-ui/styles'` from your JavaScript. This works with Tailwind's Vite plugin and, in Next.js, its PostCSS plugin.
 
 The order in the first line decides which rules win:

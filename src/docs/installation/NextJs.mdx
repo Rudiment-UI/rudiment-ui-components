@@ -41,13 +41,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
+To download only the styles you use, import the stylesheet of each component here instead. Keep them above `globals.css`. Their order among themselves doesn't matter.
+
+```tsx
+// app/layout.tsx
+import 'rudiment-ui/styles/center'
+import 'rudiment-ui/styles/heading'
+import 'rudiment-ui/styles/link'
+import './globals.css'
+```
+
+Add `rudiment-ui/styles/tokens` if your own CSS uses `--rudi-*` tokens.
+
 ## 4. Use a component
 
-Every export is a Client Component: the package starts with a `'use client'` directive. You can import components straight into a Server Component and pass them serializable props such as strings and numbers.
+Every export is a Client Component: each module starts with a `'use client'` directive. You can import components straight into a Server Component and pass them serializable props such as strings and numbers.
+
+In a Server Component, import each component from its own path. The path is the component's name without `Rudi`, in kebab case. With Turbopack, the Next.js default, importing from `rudiment-ui` in a Server Component sends every component in the library to the browser.
 
 ```tsx
 // app/page.tsx (a Server Component)
-import { RudiCenter, RudiHeading, RudiLink } from 'rudiment-ui'
+import { RudiCenter } from 'rudiment-ui/center'
+import { RudiHeading } from 'rudiment-ui/heading'
+import { RudiLink } from 'rudiment-ui/link'
 
 export default function Page() {
   return (
@@ -63,7 +79,7 @@ A Server Component can render a component but can't reach a part through it, so 
 
 ```tsx
 // app/page.tsx (a Server Component)
-import { RudiCard, RudiCardBody, RudiCardHeader } from 'rudiment-ui'
+import { RudiCard, RudiCardBody, RudiCardHeader } from 'rudiment-ui/card'
 
 export default function Page() {
   return (
@@ -81,7 +97,7 @@ To merge class names in a Server Component, import `cn` from `rudiment-ui/cn`. T
 import { cn } from 'rudiment-ui/cn'
 ```
 
-Event handlers such as `onPress` and `onChange` are functions, which a Server Component can't pass. Put the interactive part in its own file that starts with `'use client'`:
+Event handlers such as `onPress` and `onChange` are functions, which a Server Component can't pass. Put the interactive part in its own file that starts with `'use client'`. In a client file, importing from `rudiment-ui` is just as small:
 
 ```tsx
 // app/greeting.tsx

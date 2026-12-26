@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev              # Storybook on :6006 — the primary dev environment
 npm run build:tokens     # Regenerate tokens/build/*.css from the token JSON (8 separate style-dictionary runs)
-npm run build            # Vite library build, theme CSS merge and API reference → dist/ (run build:tokens first if tokens changed)
+npm run build            # Vite library build, theme CSS merge, per-component paths and API reference → dist/ (run build:tokens first if tokens changed)
 npm run build-storybook  # Static Storybook
 npm run test             # All vitest projects: unit + browser + storybook
 npm run size             # After build: size budgets (.size-limit.json) + scripts/check-tree-shaking.mjs
@@ -61,6 +61,18 @@ Class names are BEM: `rudi-button`, `rudi-button--primary`, `rudi-button__icon`.
 ### Library build
 
 `vite.config.ts` externalizes every bare specifier (only relative and `@/` imports stay bundled), so consumers resolve their own React Aria copy — duplicates break React Aria's context. Output is one ES module per source file (`preserveModules`), each with a `'use client'` banner, so the package drops into a Next.js App Router Server Component and bundlers drop whole files a consumer doesn't import. A single file defeated tree-shaking in Vite/Rollup/esbuild because top-level `forwardRef`/`Object.assign`/`createContext` calls look like side effects; `npm run size` (`.size-limit.json` budgets + `scripts/check-tree-shaking.mjs`) guards it after a build. A Server Component can't dot into a compound part (`RudiCard.Header`), so each part is also exported by name (`RudiCardHeader`). `vite-plugin-dts` emits types from `src`, excluding tests, stories, and `src/stories/**`.
+
+### Per-component paths and stylesheets
+
+Every value export of `src/index.ts` also has a path of its own (`rudiment-ui/button`) with a stylesheet (`rudiment-ui/styles/button`). `scripts/build-entries.mjs` writes them to `dist/entries/`, and `package.json` exports that folder with the patterns `./*` and `./styles/*`. Nothing lists the paths by hand. A component's folder decides its path, and `scripts/entries/source-graph.mjs` holds the few exceptions, such as `date-range-picker`.
+
+Separate stylesheets can load in any order, so no rule may win by coming later. `scripts/entries/cascade.mjs` finds each pair of rules from different stylesheets that have the same specificity, set the same property, and can match the same element. It makes the earlier rule step aside with `:not(:where(…))`, which adds no specificity, or repeats the later declaration after it. It reads which classes can share an element from the TSX: `className` passed to another component, and `as`. The component stylesheets themselves stay ordinary CSS. Three limits apply to them:
+
+- No nested rules, and no at-rules other than `@media`, `@container`, `@supports` and `@keyframes`. The build fails on the rest.
+- Every `@keyframes` name is unique across the library.
+- A token name that TSX builds at runtime must start with a literal `--rudi-…-` prefix, such as `` `--rudi-spacing-${step}` ``, so the build knows which tokens to include.
+
+The token rules in separate stylesheets use `:where()`, so an app's `:root` override wins whichever loads last. The build fails if the component stylesheets don't add up to `dist/index.css`. `scripts/entries/*.test.mjs` cover the paths and the cascade. `src/component-styles.browser.test.tsx` renders every story and compares its computed styles under the full stylesheet with those under the separate ones, in shuffled order.
 
 ### Agent-facing API reference
 

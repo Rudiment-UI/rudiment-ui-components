@@ -46,6 +46,8 @@ This ships the component styles plus all eight themes. It does **not** include T
 
 Every export is marked `"use client"`, so the package can be imported directly into a Next.js App Router Server Component without a re-export barrel.
 
+To ship only the components you use, import each one from its own path. See [One path per component](#one-path-per-component).
+
 ### As a template (to build your own design system)
 
 ```bash
@@ -74,6 +76,25 @@ import 'rudiment-ui/styles'
 ```
 
 That single import is the whole setup. There's no provider to mount. `RudiDialog` portals itself, and `useChartTheme` reads tokens from the element you pass it a ref to, or from `<html>` without one. The built-in charts pass their own root, so a `data-theme` or token override on a wrapper reaches them.
+
+### One path per component
+
+Every component, layout, typography component, and hook also has its own import path, with a stylesheet that holds only what it needs:
+
+```tsx
+import 'rudiment-ui/styles/button'
+import { RudiButton } from 'rudiment-ui/button'
+```
+
+The path is the component's name without `Rudi`, in kebab case: `RudiDatePicker` is at `rudiment-ui/date-picker`. A component's parts, functions, and types come from the same path, so `RudiCardHeader` is at `rudiment-ui/card` and `rudiToast` is at `rudiment-ui/toast`. The hooks are at `rudiment-ui/use-chart-theme` and `rudiment-ui/use-loading-button`.
+
+- **Load one stylesheet for each path you import from.** Every path has one. It includes the styles of the components it renders inside, so a dialog's close button needs nothing extra.
+- **Put them all in one place, before your own CSS**, such as `main.tsx` or the root layout. Their order among themselves doesn't matter, and they can sit beside `rudiment-ui/styles`.
+- **Add `rudiment-ui/styles/tokens` if your own CSS uses `--rudi-*` tokens.** A component's stylesheet has only the tokens that component needs.
+
+In a Next.js Server Component, the path also keeps the rest of the library's JavaScript off the page. The [Performance guide](https://rudimentui.netlify.app/docs/performance) has the sizes.
+
+`rudiment-ui` and `rudiment-ui/styles` still have everything. Use them when your app uses most of the library.
 
 ## API reference for AI agents and tooling
 

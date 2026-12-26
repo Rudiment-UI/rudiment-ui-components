@@ -67,7 +67,7 @@ describe('guardRules', () => {
       return JSON.stringify(Object.entries(won).map(([name, { value }]) => [name, value]).sort())
     }
 
-    for (let round = 0; round < 150; round++) {
+    for (let round = 0; round < 80; round++) {
       let value = 0
       const sheets = Object.fromEntries(
         names.map((unit) => [

@@ -119,6 +119,31 @@ jobs:
       - name: Storybook tests (every story in Chromium, with a11y checks)
         run: npx vitest run --project storybook
 
+  # The browser tests again, in all three engines and with input sent by Playwright. `check` runs them in
+  # Chromium only. Tests that need something an engine can't emulate are skipped there: forced colors in
+  # WebKit, and touch and the accessibility tree outside Chromium. `release` doesn't wait for this job.
+  engines:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Browser tests in ${{ matrix.browser }}
+        run: npx vitest run --config vitest.engines.config.ts --project "engines (${{ matrix.browser }})"
+
   # Tags and releases every new package.json version that reaches main. Pushes that
   # don't change the version find the release already there and do nothing. It waits for
   # react-18 too: a version that fails on React 18 breaks the peer range it publishes.

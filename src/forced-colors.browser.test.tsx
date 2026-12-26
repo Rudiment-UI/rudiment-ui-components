@@ -4,22 +4,13 @@
 import type { ReactElement, ReactNode } from 'react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
-import { addStyle, centerOf, click, contrast, emulateMedia, mount, mouse, press, settle } from '@/test-browser'
+import { addStyle, can, centerOf, click, contrast, emulateMedia, mount, mouse, press, settle, systemColor } from '@/test-browser'
 import * as Rudi from './index'
 
 const schemes = ['light', 'dark'] as const
 /** Pixels in the smallest mark there is, the 8 by 2 px dash of a mixed checkbox, less its corners. */
 const MARK = 12
 const noop = () => {}
-
-/** The color a system color keyword resolves to. */
-function systemColor(name: string) {
-  const probe = document.body.appendChild(document.createElement('div'))
-  probe.style.cssText = `forced-color-adjust: none; background-color: ${name}`
-  const color = getComputedStyle(probe).backgroundColor
-  probe.remove()
-  return color
-}
 
 /** What an element looks like, as RGBA bytes. */
 async function pixels(element: Element) {
@@ -69,7 +60,7 @@ async function paint(element: ReactNode, open?: () => Promise<void>, selector = 
   return image
 }
 
-describe.each(schemes)('in a %s contrast theme', (scheme) => {
+describe.skipIf(!can.forceColors).each(schemes)('in a %s contrast theme', (scheme) => {
   beforeEach(async () => {
     await emulateMedia({ 'forced-colors': 'active', 'prefers-color-scheme': scheme })
     // Weight and motion can't stand in for a marker, so neither may count as one.

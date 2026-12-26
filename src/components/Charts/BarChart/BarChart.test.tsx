@@ -76,7 +76,7 @@ describe('BarChart', () => {
   it('exposes the data as a hidden table captioned with the label', () => {
     render(<RudiBarChart data={sampleData} dataKeys={['sales', 'returns']} indexKey="month" label="Monthly sales" />)
     const table = screen.getByRole('table', { name: 'Monthly sales' })
-    expect(table).toHaveClass('rudi-chart__data')
+    expect(table.parentElement).toHaveClass('rudi-chart__data')
     expect(within(table).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['month', 'sales', 'returns'])
     expect(within(table).getAllByRole('row')).toHaveLength(4)
     expect(within(table).getAllByRole('rowheader')[0]).toHaveTextContent('Jan')

@@ -163,3 +163,53 @@
 .rudi-tab-panel[data-inert] {
   display: none;
 }
+
+/* Forced colors (Windows contrast themes). Shadows are dropped, so the track is a border and the selected tab's marker is a filled bar. */
+@media (forced-colors: active) {
+  .rudi-tab-list--underline[data-orientation='horizontal'] {
+    border-block-end: 1px solid CanvasText;
+  }
+
+  .rudi-tab-list--underline[data-orientation='vertical'] {
+    border-inline-end: 1px solid CanvasText;
+  }
+
+  .rudi-tab-list--underline .rudi-tab[data-selected] {
+    position: relative;
+  }
+
+  .rudi-tab-list--underline .rudi-tab[data-selected]::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 4px;
+    background-color: Highlight;
+  }
+
+  .rudi-tab-list--underline[data-orientation='vertical'] .rudi-tab[data-selected]::after {
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: 4px;
+    block-size: auto;
+  }
+
+  .rudi-tab-list--pill .rudi-tab[data-selected] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .rudi-tab-list--pill .rudi-tab[data-selected] .rudi-tab__icon {
+    color: HighlightText;
+  }
+
+  .rudi-tab-list .rudi-tab[data-disabled] {
+    color: GrayText;
+  }
+
+  .rudi-tab-list--pill .rudi-tab[data-selected][data-disabled] {
+    background-color: GrayText;
+    color: Canvas;
+  }
+}

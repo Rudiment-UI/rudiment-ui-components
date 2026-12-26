@@ -21,3 +21,11 @@
   inset-block-start: var(--box-sticky-top, 0);
   align-self: start;
 }
+
+/* Forced colors (Windows contrast themes). Only a fill sets an inverted box apart. */
+@media (forced-colors: active) {
+  .rudi-box--invert:not(.rudi-box--bordered) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

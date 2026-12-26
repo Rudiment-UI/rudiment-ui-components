@@ -42,6 +42,14 @@ Rudiment UI names its typefaces but doesn't include the font files. Until your a
 - **`roomy` themes:** Rubik
 - **`soft` themes:** Nunito
 
+Browsers give buttons and fields a typeface of their own. If your app has no CSS reset, make them use the page's:
+
+```css
+button, input, select, textarea {
+  font-family: inherit;
+}
+```
+
 ## Dark mode
 
 ### Follow the system preference
@@ -148,7 +156,7 @@ In a clone of the repository, change the JSON files under `tokens/`, then rebuil
 npm run build:tokens
 ```
 
-Commit the regenerated files in `tokens/build/` with your change. To check the result, switch themes with the theme picker in the Storybook toolbar. The [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) page lists every token and file.
+Commit the regenerated files in `tokens/build/` with your change. To check the result, run the repository's Storybook with `npm run dev` and switch themes with the theme picker in its toolbar. The [Token Architecture](?path=/docs/getting-started-theme-token-architecture--docs) page lists every token and file.
 
 ### Change the brand color
 

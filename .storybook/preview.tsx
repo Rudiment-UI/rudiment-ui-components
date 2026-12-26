@@ -4,7 +4,7 @@ import { useArgs } from 'storybook/preview-api'
 import { create } from 'storybook/theming/create'
 import '../src/app.css'
 import { brand, fonts } from './brand/brand'
-import { THEMES } from './docs/themes'
+import { colorScheme, THEMES } from './docs/themes'
 import { AutodocsPage } from './docs/AutodocsPage'
 import { VIEWPORTS } from './viewports'
 import { stripActionStubs } from './docs/sourceTransform'
@@ -113,8 +113,13 @@ const preview: Preview = {
     (Story, context) => {
       const theme = context.globals.theme || 'light'
       useEffect(() => {
-        document.documentElement.setAttribute('data-theme', theme)
-        return () => document.documentElement.removeAttribute('data-theme')
+        const root = document.documentElement
+        root.setAttribute('data-theme', theme)
+        root.style.colorScheme = colorScheme(theme)
+        return () => {
+          root.removeAttribute('data-theme')
+          root.style.colorScheme = ''
+        }
       }, [theme])
       // Full-bleed stories (AppShell, TopBar, Footer) sit flush to the frame.
       const fullscreen = context.parameters.layout === 'fullscreen'

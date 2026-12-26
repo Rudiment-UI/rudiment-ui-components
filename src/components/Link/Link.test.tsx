@@ -43,6 +43,23 @@ describe('Link', () => {
     expect(link).toHaveAttribute('rel', 'noreferrer noopener')
   })
 
+  it('says that external links open in a new tab, in text you can translate', () => {
+    const { rerender } = render(
+      <RudiLink href="https://example.com" external>
+        Example
+      </RudiLink>,
+    )
+    expect(screen.getByRole('link', { name: 'Example (opens in a new tab)' })).toBeInTheDocument()
+    rerender(
+      <RudiLink href="https://example.com" external externalLabel="öffnet in neuem Tab">
+        Beispiel
+      </RudiLink>,
+    )
+    expect(screen.getByRole('link', { name: 'Beispiel (öffnet in neuem Tab)' })).toBeInTheDocument()
+    rerender(<RudiLink href="/example">Example</RudiLink>)
+    expect(screen.getByRole('link', { name: 'Example' })).toBeInTheDocument()
+  })
+
   it('forwards arbitrary anchor attributes', () => {
     render(
       <RudiLink href="/x" aria-label="Home page">

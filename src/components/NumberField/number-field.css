@@ -120,3 +120,16 @@
   font-size: var(--rudi-component-number-field-error-font-size);
   line-height: var(--rudi-font-line-height-normal);
 }
+
+/* Forced colors (Windows contrast themes). Invalid and disabled differ only in color. */
+@media (forced-colors: active) {
+  .rudi-number-field__field[data-invalid] {
+    border-width: 2px;
+  }
+
+  .rudi-number-field__field[data-disabled],
+  .rudi-number-field__stepper[data-disabled] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

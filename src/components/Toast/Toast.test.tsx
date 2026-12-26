@@ -40,7 +40,7 @@ describe('RudiToastRegion', () => {
     act(() => {
       rudiToast.success('Shipment booked', { description: 'Pickup Tuesday' })
     })
-    const toast = screen.getByRole('alertdialog', { name: 'Shipment booked' })
+    const toast = screen.getByRole('group', { name: 'Shipment booked' })
     expect(toast).toHaveClass('rudi-toast', 'rudi-toast--success')
     expect(toast).toHaveAccessibleDescription('Pickup Tuesday')
     expect(screen.getByRole('alert')).toHaveTextContent('Shipment booked')
@@ -155,7 +155,7 @@ describe('RudiToastRegion', () => {
       })
       await user.click(screen.getByRole('button', { name: 'Undo' }))
       expect(onPress).toHaveBeenCalledTimes(1)
-      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+      expect(screen.queryByRole('group')).not.toBeInTheDocument()
     })
 
     it('renders a link when href is given and closes after it is pressed', async () => {
@@ -169,7 +169,7 @@ describe('RudiToastRegion', () => {
       expect(link).toHaveAttribute('href', '#archive')
       await user.click(link)
       expect(onPress).toHaveBeenCalledTimes(1)
-      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+      expect(screen.queryByRole('group')).not.toBeInTheDocument()
     })
 
     it('works through rudiToast.add', () => {
@@ -189,7 +189,7 @@ describe('RudiToastRegion', () => {
       act(() => {
         vi.advanceTimersByTime(60_000)
       })
-      expect(screen.getByRole('alertdialog')).toBeInTheDocument()
+      expect(screen.getByRole('group')).toBeInTheDocument()
     })
 
     it('still auto-dismisses a toast without an action', () => {
@@ -201,7 +201,7 @@ describe('RudiToastRegion', () => {
       act(() => {
         vi.advanceTimersByTime(5100)
       })
-      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+      expect(screen.queryByRole('group')).not.toBeInTheDocument()
     })
 
     it('honors an explicit timeout on a toast with an action', () => {
@@ -213,7 +213,7 @@ describe('RudiToastRegion', () => {
       act(() => {
         vi.advanceTimersByTime(2100)
       })
-      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+      expect(screen.queryByRole('group')).not.toBeInTheDocument()
     })
 
     it('rejects an action with neither onPress nor href at the type level', () => {

@@ -96,7 +96,7 @@ describe('LineChart', () => {
   it('exposes the data as a hidden table captioned with the label', () => {
     render(<RudiLineChart data={sampleData} dataKeys={['revenue', 'profit']} indexKey="month" label="Revenue trend" />)
     const table = screen.getByRole('table', { name: 'Revenue trend' })
-    expect(table).toHaveClass('rudi-chart__data')
+    expect(table.parentElement).toHaveClass('rudi-chart__data')
     expect(within(table).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['month', 'revenue', 'profit'])
     expect(within(table).getAllByRole('row')).toHaveLength(4)
     expect(within(table).getAllByRole('rowheader')[0]).toHaveTextContent('Jan')

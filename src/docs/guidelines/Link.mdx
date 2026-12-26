@@ -1,3 +1,4 @@
 - **Do** wrap a single-page app in `RudiRouterProvider` (with your router's `navigate`) so `RudiLink`, `RudiNavItem` and `RudiBreadcrumb` navigate without a page reload
 - **Do** use it for navigation to another page or resource (`href` is required)
 - **Don't** use Link for actions that don't navigate. Use [Button](?path=/docs/components-elements-button--docs) (or a ghost Button) for in-page actions.
+- **Do** set `external` on a link that opens in a new tab, and translate `externalLabel` with the rest of your text. If you name the link with `aria-label`, mention the new tab in it.

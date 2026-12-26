@@ -234,7 +234,7 @@ export const ProgressThroughSteps: Story = {
         code: `function CheckoutProgress() {
   const [current, setCurrent] = useState(1)
 
-  const steps = ['Cart', 'Shipping', 'Payment', 'Review'].map((label, i) => ({
+  const steps: RudiStepperStep[] = ['Cart', 'Shipping', 'Payment', 'Review'].map((label, i) => ({
     label,
     status: i < current ? 'complete' : i === current ? 'current' : 'upcoming',
   }))

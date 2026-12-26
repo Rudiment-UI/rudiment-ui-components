@@ -51,10 +51,10 @@ Override the semantic tier only to rebrand everything, on `:root` in a styleshee
 
 Common semantic tokens:
 - `--rudi-color-brand-primary` (with `-hover` and `-active`)
-- `--rudi-color-background-{surface,raised,sunken,overlay}`
+- `--rudi-color-background-{surface,surface-raised,surface-sunken,overlay}`
 - `--rudi-color-text-{default,subtle,disabled}`
 - `--rudi-color-border-{default,focus,error}`
-- `--rudi-color-feedback-{error,success,warning,info}`
+- `--rudi-color-feedback-{error,success,warning}`, and `--rudi-color-feedback-info-text` for information
 - `--rudi-spacing-{0,1,2,3,4,6,8,12}`
 - `--rudi-radius-{none,sm,md,lg,full}`
 - `--rudi-font-size-{xs…4xl}`

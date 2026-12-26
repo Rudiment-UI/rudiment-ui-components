@@ -176,7 +176,7 @@ export const CollapseToRail: Story = {
       source: {
         code: `<RudiAppShell defaultSidebarMode="rail">
   <RudiAppShell.Sidebar aria-label="Primary navigation">
-    <RudiBrand name="Acme" mark={<AcmeLogo />} href="/" />
+    <RudiBrand name="Acme" mark={<RudiIcon icon="lucide:hexagon" size={28} />} href="/" />
     <RudiStack space={1} as="nav" aria-label="Sections">
       <RudiNavItem label="Dashboard" icon="lucide:layout-dashboard" href="/" isActive />
       <RudiNavItem

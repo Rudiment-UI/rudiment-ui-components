@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { RudiCluster } from '@/layouts/Cluster/Cluster'
 import { RudiTag } from './Tag'
 
 const meta = {
@@ -95,13 +96,13 @@ export const RemovableTags: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+    <RudiCluster space="inline">
       <RudiTag variant="default" dismissible onDismiss={() => {}}>Default</RudiTag>
       <RudiTag variant="success" dismissible onDismiss={() => {}}>Success</RudiTag>
       <RudiTag variant="warning" dismissible onDismiss={() => {}}>Warning</RudiTag>
       <RudiTag variant="error" dismissible onDismiss={() => {}}>Error</RudiTag>
       <RudiTag variant="info" dismissible onDismiss={() => {}}>Info</RudiTag>
-    </div>
+    </RudiCluster>
   ),
 }
 

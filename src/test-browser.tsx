@@ -1,11 +1,40 @@
-// Helpers for `*.browser.test.tsx`, which run in Chromium (the `browser` project in vite.config.ts).
+// Helpers for `*.browser.test.tsx`. They run in Chromium with `vitest run` (the `browser` project in
+// vite.config.ts), and in Chromium, Firefox and WebKit with vitest.engines.config.ts.
 // React runs without `act`, and input goes through the browser's own event pipeline.
 import { createRoot, type Root } from 'react-dom/client'
 import { flushSync } from 'react-dom'
-import { afterEach } from 'vitest'
-import { cdp, userEvent } from 'vitest/browser'
+import { afterEach, inject } from 'vitest'
+import { cdp, commands, server, userEvent } from 'vitest/browser'
 import type {} from '@vitest/browser-playwright'
 import './styles.css'
+
+declare module 'vitest' {
+  export interface ProvidedContext {
+    input?: 'playwright'
+  }
+}
+
+declare module 'vitest/browser' {
+  interface BrowserCommands {
+    playwrightMedia: (features: Record<string, string>) => Promise<void>
+    playwrightMouse: (type: 'move' | 'down' | 'up', x: number, y: number) => Promise<void>
+  }
+}
+
+/** Set by vitest.engines.config.ts. Otherwise, input goes over Chromium's DevTools protocol. */
+const usesPlaywright = inject('input') === 'playwright'
+
+const isChromium = server.browser === 'chromium'
+
+/** What this engine can do in a test. Use it to skip: `it.skipIf(!can.swipe)`. */
+export const can = {
+  /** Playwright can't turn on forced colors in WebKit. */
+  forceColors: server.browser !== 'webkit',
+  /** Real touch input needs Chromium's DevTools protocol. */
+  swipe: isChromium,
+  /** So does reading names as the browser gives them to assistive technology. */
+  readAccessibilityTree: isChromium,
+}
 
 let ended = new AbortController()
 const mounted: { root: Root; container: HTMLElement }[] = []
@@ -17,7 +46,13 @@ export function mount(element: React.ReactNode) {
   mounted.push({ root, container })
   const rerender = (next: React.ReactNode) => flushSync(() => root.render(next))
   rerender(element)
-  return { container, rerender }
+  /** Before the test ends, for a test that renders twice. Afterwards everything is unmounted for you. */
+  const unmount = () => {
+    root.unmount()
+    container.remove()
+    mounted.splice(mounted.findIndex((entry) => entry.root === root), 1)
+  }
+  return { container, rerender, unmount }
 }
 
 afterEach(async () => {
@@ -84,6 +119,15 @@ export function contrast(a: string, b: string) {
   return (light + 0.05) / (dark + 0.05)
 }
 
+/** The color a system color keyword resolves to. */
+export function systemColor(name: string) {
+  const probe = document.body.appendChild(document.createElement('div'))
+  probe.style.cssText = `forced-color-adjust: none; background-color: ${name}`
+  const color = getComputedStyle(probe).backgroundColor
+  probe.remove()
+  return color
+}
+
 export const themes = [
   'default', 'dark', 'roomy', 'roomy-dark', 'soft', 'soft-dark', 'compressed', 'compressed-dark',
 ]
@@ -96,6 +140,7 @@ export async function press(keys: string) {
 
 /** Emulates media features, such as `{ 'prefers-reduced-motion': 'reduce' }`. Pass `{}` to reset. */
 export async function emulateMedia(features: Record<string, string>) {
+  if (usesPlaywright) return commands.playwrightMedia(features)
   await cdp().send('Emulation.setEmulatedMedia', {
     features: Object.entries(features).map(([name, value]) => ({ name, value })),
   })
@@ -110,6 +155,11 @@ function toPage(x: number, y: number) {
 }
 
 async function mouseEvent(type: 'mouseMoved' | 'mousePressed' | 'mouseReleased', x: number, y: number, isDown: boolean) {
+  if (usesPlaywright) {
+    const point = toPage(x, y)
+    const action = { mouseMoved: 'move', mousePressed: 'down', mouseReleased: 'up' } as const
+    return commands.playwrightMouse(action[type], point.x, point.y)
+  }
   await cdp().send('Input.dispatchMouseEvent', {
     type,
     ...toPage(x, y),
@@ -135,7 +185,7 @@ export const mouse = {
   async drag(from: { x: number; y: number }, to: { x: number; y: number }, onStep?: (x: number) => void) {
     await mouseEvent('mouseMoved', from.x, from.y, false)
     await mouseEvent('mousePressed', from.x, from.y, true)
-    const steps = Math.max(1, Math.ceil(Math.abs(to.x - from.x) / 10))
+    const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 10))
     for (let i = 1; i <= steps; i++) {
       const x = from.x + ((to.x - from.x) * i) / steps
       await mouseEvent('mouseMoved', x, from.y + ((to.y - from.y) * i) / steps, true)
@@ -147,7 +197,11 @@ export const mouse = {
   },
 }
 
-/** Swipes with one finger. The browser scrolls the page unless `touch-action` prevents it. */
+/**
+ * Swipes with one finger. The browser scrolls the page unless `touch-action` prevents it.
+ * The finger rests before it lifts, and the page comes to rest before this returns. Otherwise the
+ * page keeps coasting, and the scroll counts toward whatever the test does next.
+ */
 export async function touchSwipe(from: { x: number; y: number }, to: { x: number; y: number }) {
   const start = toPage(from.x, from.y)
   const end = toPage(to.x, to.y)
@@ -158,8 +212,31 @@ export async function touchSwipe(from: { x: number; y: number }, to: { x: number
     await send('touchMove', [{ x: start.x + ((end.x - start.x) * i) / 15, y: start.y + ((end.y - start.y) * i) / 15 }])
     await nextFrame()
   }
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  await send('touchMove', [end])
   await send('touchEnd', [])
   await settle()
+  for (let still = 0, last = window.scrollY; still < 5; last = window.scrollY) {
+    await nextFrame()
+    still = window.scrollY === last ? still + 1 : 0
+  }
+}
+
+interface FrameTree {
+  frame: { id: string; url: string }
+  childFrames?: FrameTree[]
+}
+
+/** The names of every element with a role, as Chromium gives them to assistive technology. */
+export async function accessibleNames(role: string) {
+  const send = (method: string, params?: object) => cdp().send(method as never, params as never) as Promise<unknown>
+  const { frameTree } = (await send('Page.getFrameTree')) as { frameTree: FrameTree }
+  const frames = (tree: FrameTree): FrameTree['frame'][] => [tree.frame, ...(tree.childFrames ?? []).flatMap(frames)]
+  const { id: frameId } = frames(frameTree).find((frame) => frame.url === location.href)!
+  const { nodes } = (await send('Accessibility.getFullAXTree', { frameId })) as {
+    nodes: { ignored: boolean; role?: { value: string }; name?: { value: string } }[]
+  }
+  return nodes.filter((node) => !node.ignored && node.role?.value === role).map((node) => node.name?.value)
 }
 
 /** The center of an element, for `mouse`. */

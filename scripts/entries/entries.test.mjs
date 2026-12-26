@@ -42,6 +42,7 @@ describe('import paths', () => {
     expect(names('card')).toEqual(expect.arrayContaining(['RudiCard', 'RudiCardHeader', 'RudiCardBody', 'RudiCardFooter', 'RudiCardProps']))
     expect(names('tabs')).toEqual(expect.arrayContaining(['RudiTabs', 'RudiTabList', 'RudiTab', 'RudiTabPanel']))
     expect(names('stack')).toEqual(expect.arrayContaining(['RudiStack', 'RudiSpace']))
+    expect(names('table')).toEqual(expect.arrayContaining(['RudiTable', 'Key', 'Selection', 'SortDescriptor']))
     expect(names('line-chart')).not.toContain('RudiBarChart')
     expect(names('bar-chart')).toContain('RudiChartTooltipPayload')
   })

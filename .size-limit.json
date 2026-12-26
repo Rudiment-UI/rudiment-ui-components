@@ -1,5 +1,5 @@
 [
-  { "name": "Library JS, all modules (dependencies external)", "path": ["dist/**/*.js", "!dist/entries/*.js"], "rolldown": false, "gzip": true, "limit": "84.5 kB" },
+  { "name": "Library JS, all modules (dependencies external)", "path": ["dist/**/*.js", "!dist/entries/*.js"], "rolldown": false, "gzip": true, "limit": "85.5 kB" },
   { "name": "Component paths, all of them (exports only)", "path": "dist/entries/*.js", "rolldown": false, "gzip": true, "limit": "8 kB" },
   { "name": "Library CSS (all themes)", "path": "dist/index.css", "rolldown": false, "gzip": true, "limit": "45 kB" },
   { "name": "import { RudiStack, RudiText }", "path": "dist/index.js", "import": "{ RudiStack, RudiText }", "gzip": true, "limit": "10 kB" },

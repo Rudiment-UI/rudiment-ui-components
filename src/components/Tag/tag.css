@@ -91,3 +91,12 @@
   outline: 2px solid var(--rudi-component-tag-focus-outline-color);
   outline-offset: 2px;
 }
+
+/* Forced colors (Windows contrast themes). Opacity fades the system's disabled color. */
+@media (forced-colors: active) {
+  .rudi-tag[aria-disabled='true'] {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

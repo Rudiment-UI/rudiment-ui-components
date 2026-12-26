@@ -79,3 +79,15 @@
   /* Pulled toward the text color so initials clear 4.5:1 on the wash for light and saturated tints alike. */
   color: color-mix(in srgb, var(--avatar-tint) var(--rudi-component-avatar-tint-text-amount), var(--rudi-component-avatar-tint-text-base));
 }
+
+/* Forced colors (Windows contrast themes). The circle is only a fill, and the gap around the status dot is a shadow. */
+@media (forced-colors: active) {
+  .rudi-avatar__initials {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .rudi-avatar__status {
+    box-shadow: 0 0 0 var(--rudi-component-avatar-status-border-width) Canvas;
+  }
+}

@@ -63,3 +63,17 @@
 .rudi-stacked-bar__legend-value {
   color: var(--rudi-component-stacked-bar-legend-value-color);
 }
+
+/* Forced colors (Windows contrast themes). The parts keep their colors, which the legend refers to. The outlines show them on any background. */
+@media (forced-colors: active) {
+  .rudi-stacked-bar__track {
+    outline: 1px solid CanvasText;
+  }
+
+  .rudi-stacked-bar__segment,
+  .rudi-stacked-bar__swatch {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

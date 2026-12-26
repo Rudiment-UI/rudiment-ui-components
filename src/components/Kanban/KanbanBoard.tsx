@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import {
   DndContext,
@@ -8,6 +8,7 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
+  type DragCancelEvent,
   type DragStartEvent,
   type DragEndEvent,
   type DragOverEvent,
@@ -18,7 +19,7 @@ import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { cn } from '@/utils/cn'
 import { RudiKanbanColumn } from './KanbanColumn'
 import { KanbanOverlayContext } from './KanbanOverlayContext'
-import { findColumnOfItem, previewMove, resolveDrop } from './kanbanMoves'
+import { landingPlace, previewMove, resolveDrop, type KanbanPlace } from './kanbanMoves'
 import './kanban.css'
 
 /** A card's data. Any extra fields are passed through to `renderCard`. */
@@ -80,6 +81,26 @@ function useIsClient() {
   return useSyncExternalStore(subscribeNever, () => true, () => false)
 }
 
+/** "Active, position 2 of 3" */
+const inWords = (place: KanbanPlace | null) =>
+  place ? `${place.column.title}, position ${place.index + 1} of ${place.column.items.length}` : ''
+
+/** The board has its own live region, below, so dnd-kit's stays empty. */
+const SILENT: Announcements = {
+  onDragStart: () => undefined,
+  onDragOver: () => undefined,
+  onDragEnd: () => undefined,
+  onDragCancel: () => undefined,
+}
+
+/** Not empty: Orca doesn't speak the first text in an empty live region, which is where dnd-kit put "Picked up". */
+const NOTHING_SAID = '\u00a0'
+
+const INSTRUCTIONS = {
+  draggable:
+    "To pick up this card, press Space. Then use the arrow keys to move it, Space to drop it, or Escape to cancel. If the arrow keys read the page instead, turn on your screen reader's focus mode first.",
+}
+
 function KanbanBoardRoot({
   columns,
   onCardMove,
@@ -94,6 +115,9 @@ function KanbanBoardRoot({
   // where it will land. `columns` itself is never touched; the move is reported on drop.
   const [preview, setPreview] = useState<RudiKanbanColumnData[] | null>(null)
   const view = preview ?? columns
+  // The same copy, ahead of the next render, and the last place announced.
+  const drag = useRef<{ preview: RudiKanbanColumnData[]; place: string } | null>(null)
+  const [message, setMessage] = useState(NOTHING_SAID)
   // Without an id, dnd-kit numbers its aria-describedby ids from a global counter that differs between server and client.
   const dndId = useId()
   const isClient = useIsClient()
@@ -115,80 +139,72 @@ function KanbanBoardRoot({
     [columns, getCardLabel],
   )
 
-  // Where a card would land, in words: "Active, position 2 of 3".
-  const describeOver = useCallback(
-    (activeCardId: string) => {
-      const owner = findColumnOfItem(view, activeCardId)
-      if (!owner) return undefined
-      const index = owner.items.findIndex((item) => item.id === activeCardId)
-      return `${owner.title}, position ${index + 1} of ${owner.items.length}`
-    },
-    [view],
-  )
-
-  // Screen-reader announcements go through dnd-kit's own live region so they're
-  // spoken once, with card labels and column titles instead of raw ids.
-  const announcements = useMemo<Announcements>(
-    () => ({
-      onDragStart: ({ active }) => {
-        const col = findColumnOfItem(columns, String(active.id))
-        return `Picked up ${labelOf(String(active.id))}${col ? ` from ${col.title}` : ''}.`
-      },
-      onDragOver: ({ active, over }) => {
-        const where = over ? describeOver(String(active.id)) : undefined
-        return where ? `${labelOf(String(active.id))} is over ${where}.` : `${labelOf(String(active.id))} is no longer over a column.`
-      },
-      onDragEnd: ({ active, over }) => {
-        const where = over ? describeOver(String(active.id)) : undefined
-        return where ? `Dropped ${labelOf(String(active.id))} in ${where}.` : `Dropped ${labelOf(String(active.id))}. It was not moved.`
-      },
-      onDragCancel: ({ active }) => `Cancelled. ${labelOf(String(active.id))} was not moved.`,
-    }),
-    [columns, labelOf, describeOver],
-  )
-
   const activeItem = activeId
     ? columns.flatMap((col) => col.items).find((item) => item.id === activeId)
     : null
 
   const handleDragStart = useCallback(
     (event: DragStartEvent) => {
-      setActiveId(String(event.active.id))
+      const id = String(event.active.id)
+      setActiveId(id)
       setPreview(columns)
+      const place = inWords(landingPlace(columns, id, id))
+      drag.current = { preview: columns, place }
+      setMessage(`Picked up ${labelOf(id)}${place && ` from ${place}`}.`)
     },
-    [columns],
+    [columns, labelOf],
   )
 
   // Moving into another column happens live, so the card's placeholder shows the drop
   // slot. Reordering inside a column is previewed by the sortable strategy instead.
-  const handleDragOver = useCallback((event: DragOverEvent) => {
-    const { active, over } = event
-    if (!over) return
-    const activeIdStr = String(active.id)
-    const overIdStr = String(over.id)
-    const translated = active.rect.current.translated
-    const below = translated != null && translated.top > over.rect.top + over.rect.height / 2
-    setPreview((current) => (current ? previewMove(current, activeIdStr, overIdStr, below) : current))
-  }, [])
+  const handleDragOver = useCallback(
+    (event: DragOverEvent) => {
+      const { active, over } = event
+      if (!drag.current) return
+      const id = String(active.id)
+      let place = ''
+      if (over) {
+        const translated = active.rect.current.translated
+        const below = translated != null && translated.top > over.rect.top + over.rect.height / 2
+        drag.current.preview = previewMove(drag.current.preview, id, String(over.id), below)
+        setPreview(drag.current.preview)
+        place = inWords(landingPlace(drag.current.preview, id, String(over.id)))
+      }
+      // dnd-kit also reports the starting place straight after a pick-up. Saying it would cut off "Picked up".
+      if (place === drag.current.place) return
+      drag.current.place = place
+      setMessage(`${labelOf(id)} is ${place ? `over ${place}` : 'no longer over a column'}.`)
+    },
+    [labelOf],
+  )
 
   const handleDragEnd = useCallback(
     (event: DragEndEvent) => {
       const { active, over } = event
-      const finalView = preview ?? columns
+      const id = String(active.id)
+      const finalView = drag.current?.preview ?? columns
       setActiveId(null)
       setPreview(null)
-      if (!over) return
+      if (!over) {
+        setMessage(`Dropped ${labelOf(id)}. It was not moved.`)
+        return
+      }
 
-      const move = resolveDrop(columns, finalView, String(active.id), String(over.id))
+      setMessage(`Dropped ${labelOf(id)} in ${inWords(landingPlace(finalView, id, String(over.id)))}.`)
+      const move = resolveDrop(columns, finalView, id, String(over.id))
       if (move) onCardMove(move)
     },
-    [columns, preview, onCardMove],
+    [columns, labelOf, onCardMove],
   )
 
-  const handleDragCancel = useCallback(() => {
-    setActiveId(null)
-    setPreview(null)
-  }, [])
+  const handleDragCancel = useCallback(
+    (event: DragCancelEvent) => {
+      setActiveId(null)
+      setPreview(null)
+      setMessage(`Cancelled. ${labelOf(String(event.active.id))} was not moved.`)
+    },
+    [labelOf],
+  )
 
   return (
     <DndContext
@@ -197,7 +213,7 @@ function KanbanBoardRoot({
       collisionDetection={closestCorners}
       // Cards change columns mid-drag, so droppable rects must be re-measured as they move.
       measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
-      accessibility={{ announcements }}
+      accessibility={{ announcements: SILENT, screenReaderInstructions: INSTRUCTIONS }}
       onDragStart={handleDragStart}
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
@@ -215,6 +231,9 @@ function KanbanBoardRoot({
           />
         ))}
         {columnsEnd && <div className="rudi-kanban__end">{columnsEnd}</div>}
+      </div>
+      <div className="rudi-kanban__status" role="status" aria-live="assertive" aria-atomic="true">
+        {message}
       </div>
       {/* Portalled to <body>: DragOverlay is position: fixed, and any transformed ancestor
           (a Storybook docs block, an animated panel) would otherwise offset it from the cursor. */}

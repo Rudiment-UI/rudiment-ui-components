@@ -70,3 +70,11 @@
   position: absolute;
   inset: 0;
 }
+
+/* Forced colors (Windows contrast themes). Only a fill shows where a missing image would be. */
+@media (forced-colors: active) {
+  .rudi-image:has(.rudi-image__fallback) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

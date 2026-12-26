@@ -237,6 +237,11 @@
     outline-offset: 2px;
   }
 
+  /* The error color doesn't show here. */
+  .rudi-slider--invalid .rudi-slider__axis::before {
+    border-width: 2px;
+  }
+
   .rudi-slider--disabled .rudi-slider__fill {
     background-color: GrayText;
   }

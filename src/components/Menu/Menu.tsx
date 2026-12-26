@@ -1,7 +1,9 @@
 import { useId } from 'react'
 import {
   Menu as AriaMenu,
+  PopoverContext,
   type MenuProps as AriaMenuProps,
+  useSlottedContext,
 } from 'react-aria-components'
 import { cn } from '@/utils/cn'
 import { ThemedPopover } from '@/utils/ThemedPopover'
@@ -34,6 +36,27 @@ export interface RudiMenuProps<T extends object> extends AriaMenuProps<T> {
   popoverClassName?: string
 }
 
+/** The text that names a trigger: what it's labelled by, its label, or its content. */
+function nameOf(trigger: Element): string {
+  const labels = trigger.getAttribute('aria-labelledby')?.split(/\s+/) ?? []
+  const labelled = labels.map((id) => trigger.ownerDocument.getElementById(id)?.textContent ?? '').join(' ')
+  return (labelled.trim() || trigger.getAttribute('aria-label') || trigger.textContent || '').trim()
+}
+
+/**
+ * Names the menu after its trigger. React Aria points `aria-labelledby` at the trigger itself, but the page
+ * is `inert` while the menu is open, and Chromium then drops the trigger's text and leaves the menu unnamed.
+ * A `hidden` copy inside the popover still counts.
+ */
+function TriggerName({ id }: { id: string }) {
+  const trigger = useSlottedContext(PopoverContext)?.triggerRef?.current
+  return (
+    <span id={id} hidden>
+      {trigger && nameOf(trigger)}
+    </span>
+  )
+}
+
 /**
  * The popover and item list of a menu. Place it inside `RudiMenuTrigger`, after the trigger
  * element, and fill it with `RudiMenuItem`, `RudiMenuSection` and `RudiMenuSeparator`. It renders
@@ -52,11 +75,14 @@ export function RudiMenu<T extends object>({
   ...props
 }: RudiMenuProps<T>) {
   const headerId = useId()
+  const nameId = useId()
+  const isNamed = Boolean(props['aria-label'] || props['aria-labelledby'])
   const describedBy = [props['aria-describedby'], header ? headerId : undefined]
     .filter(Boolean)
     .join(' ')
   return (
     <ThemedPopover className={cn('rudi-menu__popover', popoverClassName)}>
+      {!isNamed && <TriggerName id={nameId} />}
       {header && (
         <div id={headerId} className="rudi-menu__header">
           {header}
@@ -64,6 +90,7 @@ export function RudiMenu<T extends object>({
       )}
       <AriaMenu
         {...props}
+        aria-labelledby={isNamed ? props['aria-labelledby'] : nameId}
         aria-describedby={describedBy || undefined}
         className={cn('rudi-menu__list', className)}
       />

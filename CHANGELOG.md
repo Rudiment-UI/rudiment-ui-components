@@ -12,12 +12,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An import path for every component, layout, typography component, and hook: `import { RudiButton } from 'rudiment-ui/button'`. The path is the name without `Rudi`, in kebab case, and it includes the component's parts, functions, and types. In a Next.js Server Component built with Turbopack, a page with one Button now downloads 166 kB of JavaScript instead of 429 kB, framework included.
 - A stylesheet for every path: `rudiment-ui/styles/button`. It holds the component's styles, the styles of the components it renders inside, and only the tokens they use, in all eight themes. Button's is 3.6 kB gzipped. The full stylesheet is 43.3 kB. You can load several in any order, or beside `rudiment-ui/styles`, and nothing looks different.
 - `rudiment-ui/styles/tokens`: the primitive and semantic tokens, for your own CSS in an app that loads separate stylesheets.
+- `Key`, `Selection` and `SortDescriptor`, the types that `RudiSelect`, `RudiTabs` and `RudiTable` callbacks use. You no longer need to import them from React Aria.
+- `externalLabel` on `RudiLink`: the hidden text that says an external link opens in a new tab. It defaults to `'opens in a new tab'`.
 
-`rudiment-ui` and `rudiment-ui/styles` don't change. The npm package grows from 372 kB to 532 kB to hold the new files. Your app downloads only the ones it imports.
+`rudiment-ui` and `rudiment-ui/styles` keep working as before. The npm package grows from 372 kB to 532 kB to hold the new files. Your app downloads only the ones it imports.
 
 ### Fixed
 
 - Types under TypeScript's `node16` and `nodenext` module resolution. Every component's props were silently `any`, because the type files imported each other without a file extension.
+- Windows contrast themes (`forced-colors`): states and shapes drawn only with a fill, a shadow or a transparent border no longer disappear. This covers:
+  - Selected, checked and mixed states in switches, checkboxes, radio buttons, toggle buttons, tabs, menus, selects, combo boxes, calendars and tables, plus the current page in navigation items, link lists and pagination.
+  - The focused date segment, today, and the option under the mouse or the arrow keys.
+  - Progress bars, circular progress, stacked bars, steppers, dots, badges, avatars, dividers, and chart text, axes and lines.
+  - The edges of cards, dialogs, drawers, tooltips, kanban columns, inverted boxes, inline empty states and image placeholders.
+  - Invalid fields get a thicker border. Disabled controls use the system's disabled color at full strength.
+- `RudiRating` fills its full and half stars. They were meant to be solid, but showed as outlines that differed from the empty stars only by color.
+- `RudiKanbanBoard` announces where the card is while you move it within a column, and where it lands. Before, it always announced the position the card started in. It also says "Picked up", with the starting position, which the next message used to cut off.
+- `RudiButton` and `RudiIconButton` keep keyboard focus while `isLoading`, and ignore presses. They used to be disabled, so focus was lost and the next key press after loading did nothing. They now set `aria-disabled` and `aria-busy` instead of `disabled`, unless `isDisabled` is set too.
+- `RudiDatePicker` and `RudiDateRangePicker`: each part of the date you can press is at least 24 by 24 px. The field keeps its height. A new token, `--rudi-component-date-picker-segment-min-target`, sets the size.
+- An `external` `RudiLink` tells screen reader users that it opens in a new tab. Its name now ends with "(opens in a new tab)". Translate the text with the new `externalLabel` prop. Tests that find an external link by its exact name need the new name.
+- An open `RudiMenu` has a name in Chromium. It was meant to take its trigger's name, but Chromium drops that name while the menu is open.
+- `RudiKanbanBoard`: Orca now speaks the "Picked up" message. The instructions on each card also say to turn on the screen reader's focus mode if the arrow keys read the page instead of moving the card.
+- Orca reads a toast's text once instead of four times. The toast's outer element is now a `group` instead of an `alertdialog`. Its content is still an `alert`. Tests that find a toast by the `alertdialog` role need `group`.
+- The hidden data table in `RudiLineChart`, `RudiBarChart` and `RudiDonutChart` no longer adds empty scroll to the page.
+- `RudiCard` no longer cuts off focus rings at its edge. It stops clipping its content while the keyboard is inside, and keeps its size.
+- `RudiInput` with `start`, `end` or a reveal button shows one focus ring instead of two.
+- `RudiSegmentedControl` wraps onto more lines when its segments don't fit.
+- `useChartTheme`: the `info` tone, which a `RudiLineChart` reference line can use, read a token that doesn't exist and was always the same blue. It now follows `--rudi-component-dot-info-color`.
+- `llms.txt` and `llms-full.txt` listed three tokens that don't exist.
+- Docs: the last step of the Next.js guide kept neither the stylesheets nor `Providers`. Story samples now declare every name they use.
 
 ## [0.19.0] - 2026-12-24
 
@@ -46,7 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Three docs pages for choosing between similar components, starting from native HTML: "Dialog, drawer or popover", "Select, combobox or radios" and "Tooltip or toggletip". Each gives a short answer, what the native element or attribute does, where it falls short, which Rudiment component closes the gap, and when to use none of them. They describe expected behavior from the HTML specification, the WAI-ARIA Authoring Practices, React Aria's source and Chromium's accessibility tree, and say that it hasn't been confirmed with a screen reader yet. The Introduction and the Dialog, Drawer, Popover, Select, ComboBox, SearchSelect, RadioGroup and Tooltip guidelines link to them. Their source is in `src/docs/choosing/`, and the docs site publishes them when it updates to this release.
-- An [All of Rudiment](https://rudimentui.netlify.app/docs/all-of-rudiment) docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
+- An [All of Rudiment](https://rudimentui.com/docs/all-of-rudiment) docs page: everything you need to use Rudiment UI in 15 rules, from the one stylesheet import to `onPress`, value `onChange`, the required `label`, where token overrides take effect, and `data-theme`. The Introduction links to it.
 - `RudiSelect` and `RudiComboBox` accept a fixed list of `RudiOption` elements as children, with no `items`. This already worked at runtime, but TypeScript rejected it. `items` is now optional, and `children` takes static options or, as before, a function that renders each item, which needs `items`. Typing in a `RudiComboBox` filters static options too.
 
   ```tsx
@@ -66,7 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The documentation moved from Storybook to [rudimentui.netlify.app](https://rudimentui.netlify.app), which builds it from this repository at each release. [Storybook](https://rudiment-ui.netlify.app) keeps the live examples, controls, themes and accessibility checks, and links to the matching page on the docs site.
+- The documentation moved from Storybook to [rudimentui.com](https://rudimentui.com), which builds it from this repository at each release. [Storybook](https://storybook.rudimentui.com) keeps the live examples, controls, themes and accessibility checks, and links to the matching page on the docs site.
   - Links to the old Storybook guide and overview pages redirect to the docs site. The Guidelines page redirects to the components index, because each component's guidelines are on its own page there. The Vitrea page redirects to Projects.
   - `llms.txt`, `llms-full.txt` and `components.json` at the Storybook address redirect to the same files on the docs site. The copies in the npm package don't move.
   - Component, layout, typography and pattern pages in Storybook keep their addresses. Each now shows a summary, a link to its docs site page and the first example, plus the props table on all but the pattern pages. The other examples are in the sidebar. The guidelines and component tokens are on the docs site.

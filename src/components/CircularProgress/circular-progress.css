@@ -85,3 +85,16 @@
   font-size: var(--rudi-component-circular-progress-label-font-size);
   color: var(--rudi-component-circular-progress-label-color);
 }
+
+/* Forced colors (Windows contrast themes). SVG keeps the theme's colors, which can vanish against the contrast theme's background. A thin track
+   and a thick arc stay apart whatever the colors. */
+@media (forced-colors: active) {
+  .rudi-circular-progress__track {
+    stroke: CanvasText;
+    stroke-width: 2;
+  }
+
+  .rudi-circular-progress .rudi-circular-progress__fill {
+    stroke: Highlight;
+  }
+}

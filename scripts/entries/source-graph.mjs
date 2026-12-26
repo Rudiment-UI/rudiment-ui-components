@@ -27,8 +27,15 @@ const PATH_NAMES = {
   'components/Kanban/KanbanCard': 'kanban-board',
 }
 
-/** Exports that a path needs from another path's folder. */
-const ALSO_EXPORTS = { 'combo-box': ['RudiOption', 'RudiOptionProps'] }
+/** Exports that a path needs from another path's folder, and the React Aria types its props take. */
+const ALSO_EXPORTS = {
+  'combo-box': ['RudiOption', 'RudiOptionProps', 'Key'],
+  menu: ['Key', 'Selection'],
+  'search-select': ['Key'],
+  select: ['Key'],
+  table: ['Key', 'Selection', 'SortDescriptor'],
+  tabs: ['Key'],
+}
 
 /** Paths that already exist on their own (`rudiment-ui/cn`). */
 const HAND_WRITTEN = new Set(['utils/cn'])

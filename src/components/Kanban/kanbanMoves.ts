@@ -37,6 +37,20 @@ export function previewMove(
   })
 }
 
+export interface KanbanPlace {
+  column: RudiKanbanColumnData
+  index: number
+}
+
+/** Where the active card lands if it's dropped now. The board announces this, and `resolveDrop` reports it. */
+export function landingPlace(preview: RudiKanbanColumnData[], activeId: string, overId: string): KanbanPlace | null {
+  const column = findColumnOfItem(preview, activeId)
+  if (!column) return null
+  // Within the column the card is in, a drop on another card takes that card's slot.
+  const overIndex = column.items.findIndex((item) => item.id === overId)
+  return { column, index: overIndex >= 0 ? overIndex : column.items.findIndex((item) => item.id === activeId) }
+}
+
 /**
  * The move to report on drop, from the original `columns` and the drag `preview`.
  * `toIndex` is the card's final index, counted with it removed from its source.
@@ -49,12 +63,10 @@ export function resolveDrop(
   overId: string,
 ): RudiKanbanCardMoveEvent | null {
   const fromColumn = findColumnOfItem(columns, activeId)
-  const toColumn = findColumnOfItem(preview, activeId)
-  if (!fromColumn || !toColumn) return null
+  const place = landingPlace(preview, activeId, overId)
+  if (!fromColumn || !place) return null
+  const { column: toColumn, index: toIndex } = place
   const fromIndex = fromColumn.items.findIndex((item) => item.id === activeId)
-  // Within the column the card ended in, a drop on another card takes that card's slot.
-  const overIndex = toColumn.items.findIndex((item) => item.id === overId)
-  const toIndex = overIndex >= 0 ? overIndex : toColumn.items.findIndex((item) => item.id === activeId)
   if (fromColumn.id === toColumn.id && fromIndex === toIndex) return null
   return { cardId: activeId, fromColumnId: fromColumn.id, toColumnId: toColumn.id, fromIndex, toIndex }
 }

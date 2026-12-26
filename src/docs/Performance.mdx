@@ -58,17 +58,17 @@ What you save depends on the bundler. This is everything the browser downloads f
 
 | App | JavaScript, root import | JavaScript, own path | CSS, full stylesheet | CSS, own stylesheet |
 | --- | --- | --- | --- | --- |
-| Next.js Server Component, Turbopack | 429 kB | 166 kB | 43.2 kB | 3.5 kB |
-| Next.js Server Component, webpack | 228 kB | 163 kB | 43.2 kB | 3.5 kB |
-| Vite | 94.0 kB | 93.8 kB | 43.2 kB | 3.6 kB |
+| Next.js Server Component, Turbopack | 429 kB | 166 kB | 44.6 kB | 3.8 kB |
+| Next.js Server Component, webpack | 229 kB | 163 kB | 44.7 kB | 3.8 kB |
+| Vite | 94.1 kB | 93.9 kB | 44.8 kB | 3.8 kB |
 
 In a Server Component, use the component's own path. With Turbopack, a Server Component that imports from `rudiment-ui` sends every component in the library to the browser. With webpack, it sends every component that any Server Component in the app imports from `rudiment-ui`. The test app also imports a stack, text, and a date picker on other pages. An empty page in the same app is 137 kB with Turbopack and 134 kB with webpack. In a client file, and in Vite, the root import is already as small, and the separate stylesheet is the only saving.
 
 ## Stylesheet
 
-`rudiment-ui/styles` is one stylesheet. It is 43.3 kB gzipped, or 27.9 kB with Brotli, and holds every component's styles and the design tokens for all eight themes. Tokens with the same value in every theme are declared once. Import the stylesheet once, at the app's entry point, so the browser downloads it once and caches it.
+`rudiment-ui/styles` is one stylesheet. It is 44.9 kB gzipped, or 29.1 kB with Brotli, and holds every component's styles and the design tokens for all eight themes. Tokens with the same value in every theme are declared once. Import the stylesheet once, at the app's entry point, so the browser downloads it once and caches it.
 
-To download less, import the stylesheet of each component you use instead. Most are under 5 kB gzipped. The largest is `rudiment-ui/styles/app-shell`, at 8.8 kB. A page with a button, input, select, checkbox, dialog, stack, and text needs 19.6 kB.
+To download less, import the stylesheet of each component you use instead. Most are under 5 kB gzipped. The largest is `rudiment-ui/styles/app-shell`, at 9.1 kB. In a Vite app, a button, input, select, checkbox, dialog, stack, and text together need 16.8 kB.
 
 ```tsx
 // Once, in src/main.tsx or app/layout.tsx, before your own CSS

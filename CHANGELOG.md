@@ -10,12 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - An import path for every component, layout, typography component, and hook: `import { RudiButton } from 'rudiment-ui/button'`. The path is the name without `Rudi`, in kebab case, and it includes the component's parts, functions, and types. In a Next.js Server Component built with Turbopack, a page with one Button now downloads 166 kB of JavaScript instead of 429 kB, framework included.
-- A stylesheet for every path: `rudiment-ui/styles/button`. It holds the component's styles, the styles of the components it renders inside, and only the tokens they use, in all eight themes. Button's is 3.6 kB gzipped. The full stylesheet is 43.3 kB. You can load several in any order, or beside `rudiment-ui/styles`, and nothing looks different.
+- A stylesheet for every path: `rudiment-ui/styles/button`. It holds the component's styles, the styles of the components it renders inside, and only the tokens they use, in all eight themes. Button's is 3.8 kB gzipped. The full stylesheet is 44.9 kB. You can load several in any order, or beside `rudiment-ui/styles`, and nothing looks different.
 - `rudiment-ui/styles/tokens`: the primitive and semantic tokens, for your own CSS in an app that loads separate stylesheets.
 - `Key`, `Selection` and `SortDescriptor`, the types that `RudiSelect`, `RudiTabs` and `RudiTable` callbacks use. You no longer need to import them from React Aria.
 - `externalLabel` on `RudiLink`: the hidden text that says an external link opens in a new tab. It defaults to `'opens in a new tab'`.
 
-`rudiment-ui` and `rudiment-ui/styles` keep working as before. The npm package grows from 372 kB to 532 kB to hold the new files. Your app downloads only the ones it imports.
+`rudiment-ui` and `rudiment-ui/styles` keep working as before. The npm package grows from 372 kB to 544 kB to hold the new files. Your app downloads only the ones it imports.
 
 ### Fixed
 

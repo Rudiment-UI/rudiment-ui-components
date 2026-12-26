@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import {
   DndContext,
@@ -18,7 +18,7 @@ import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { cn } from '@/utils/cn'
 import { RudiKanbanColumn } from './KanbanColumn'
 import { KanbanOverlayContext } from './KanbanOverlayContext'
-import { findColumnOfItem, previewMove, resolveDrop } from './kanbanMoves'
+import { findColumnOfItem, landingPlace, previewMove, resolveDrop, type KanbanPlace } from './kanbanMoves'
 import './kanban.css'
 
 /** A card's data. Any extra fields are passed through to `renderCard`. */
@@ -80,6 +80,9 @@ function useIsClient() {
   return useSyncExternalStore(subscribeNever, () => true, () => false)
 }
 
+/** "Active, position 2 of 3" */
+const inWords = ({ column, index }: KanbanPlace) => `${column.title}, position ${index + 1} of ${column.items.length}`
+
 function KanbanBoardRoot({
   columns,
   onCardMove,
@@ -94,6 +97,10 @@ function KanbanBoardRoot({
   // where it will land. `columns` itself is never touched; the move is reported on drop.
   const [preview, setPreview] = useState<RudiKanbanColumnData[] | null>(null)
   const view = preview ?? columns
+  // The announcements are made before React renders the new copy, so they read these instead.
+  const drag = useRef<{ preview: RudiKanbanColumnData[]; place: string } | null>(null)
+  /** The place in the last announcement. */
+  const said = useRef<string>(undefined)
   // Without an id, dnd-kit numbers its aria-describedby ids from a global counter that differs between server and client.
   const dndId = useId()
   const isClient = useIsClient()
@@ -115,36 +122,29 @@ function KanbanBoardRoot({
     [columns, getCardLabel],
   )
 
-  // Where a card would land, in words: "Active, position 2 of 3".
-  const describeOver = useCallback(
-    (activeCardId: string) => {
-      const owner = findColumnOfItem(view, activeCardId)
-      if (!owner) return undefined
-      const index = owner.items.findIndex((item) => item.id === activeCardId)
-      return `${owner.title}, position ${index + 1} of ${owner.items.length}`
-    },
-    [view],
-  )
-
   // Screen-reader announcements go through dnd-kit's own live region so they're
-  // spoken once, with card labels and column titles instead of raw ids.
+  // spoken once, with card labels and column titles instead of raw ids. It calls these after the
+  // board's own handlers, below.
   const announcements = useMemo<Announcements>(
     () => ({
       onDragStart: ({ active }) => {
-        const col = findColumnOfItem(columns, String(active.id))
-        return `Picked up ${labelOf(String(active.id))}${col ? ` from ${col.title}` : ''}.`
+        said.current = drag.current?.place
+        return `Picked up ${labelOf(String(active.id))}${drag.current ? ` from ${drag.current.place}` : ''}.`
       },
-      onDragOver: ({ active, over }) => {
-        const where = over ? describeOver(String(active.id)) : undefined
-        return where ? `${labelOf(String(active.id))} is over ${where}.` : `${labelOf(String(active.id))} is no longer over a column.`
+      onDragOver: ({ active }) => {
+        const place = drag.current?.place
+        // Said already. Right after a pick-up, this would cut off the pick-up message.
+        if (place === undefined || place === said.current) return undefined
+        said.current = place
+        return place ? `${labelOf(String(active.id))} is over ${place}.` : `${labelOf(String(active.id))} is no longer over a column.`
       },
       onDragEnd: ({ active, over }) => {
-        const where = over ? describeOver(String(active.id)) : undefined
-        return where ? `Dropped ${labelOf(String(active.id))} in ${where}.` : `Dropped ${labelOf(String(active.id))}. It was not moved.`
+        const place = over && drag.current ? landingPlace(drag.current.preview, String(active.id), String(over.id)) : null
+        return place ? `Dropped ${labelOf(String(active.id))} in ${inWords(place)}.` : `Dropped ${labelOf(String(active.id))}. It was not moved.`
       },
       onDragCancel: ({ active }) => `Cancelled. ${labelOf(String(active.id))} was not moved.`,
     }),
-    [columns, labelOf, describeOver],
+    [labelOf],
   )
 
   const activeItem = activeId
@@ -153,8 +153,11 @@ function KanbanBoardRoot({
 
   const handleDragStart = useCallback(
     (event: DragStartEvent) => {
-      setActiveId(String(event.active.id))
+      const id = String(event.active.id)
+      setActiveId(id)
       setPreview(columns)
+      const place = landingPlace(columns, id, id)
+      drag.current = { preview: columns, place: place ? inWords(place) : '' }
     },
     [columns],
   )
@@ -163,18 +166,25 @@ function KanbanBoardRoot({
   // slot. Reordering inside a column is previewed by the sortable strategy instead.
   const handleDragOver = useCallback((event: DragOverEvent) => {
     const { active, over } = event
-    if (!over) return
+    if (!drag.current) return
+    if (!over) {
+      drag.current.place = ''
+      return
+    }
     const activeIdStr = String(active.id)
     const overIdStr = String(over.id)
     const translated = active.rect.current.translated
     const below = translated != null && translated.top > over.rect.top + over.rect.height / 2
-    setPreview((current) => (current ? previewMove(current, activeIdStr, overIdStr, below) : current))
+    const next = previewMove(drag.current.preview, activeIdStr, overIdStr, below)
+    const place = landingPlace(next, activeIdStr, overIdStr)
+    drag.current = { preview: next, place: place ? inWords(place) : '' }
+    setPreview(next)
   }, [])
 
   const handleDragEnd = useCallback(
     (event: DragEndEvent) => {
       const { active, over } = event
-      const finalView = preview ?? columns
+      const finalView = drag.current?.preview ?? columns
       setActiveId(null)
       setPreview(null)
       if (!over) return
@@ -182,7 +192,7 @@ function KanbanBoardRoot({
       const move = resolveDrop(columns, finalView, String(active.id), String(over.id))
       if (move) onCardMove(move)
     },
-    [columns, preview, onCardMove],
+    [columns, onCardMove],
   )
 
   const handleDragCancel = useCallback(() => {

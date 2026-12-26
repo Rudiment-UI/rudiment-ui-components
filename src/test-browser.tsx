@@ -17,7 +17,13 @@ export function mount(element: React.ReactNode) {
   mounted.push({ root, container })
   const rerender = (next: React.ReactNode) => flushSync(() => root.render(next))
   rerender(element)
-  return { container, rerender }
+  /** Before the test ends, for a test that renders twice. Afterwards everything is unmounted for you. */
+  const unmount = () => {
+    root.unmount()
+    container.remove()
+    mounted.splice(mounted.findIndex((entry) => entry.root === root), 1)
+  }
+  return { container, rerender, unmount }
 }
 
 afterEach(async () => {
@@ -135,7 +141,7 @@ export const mouse = {
   async drag(from: { x: number; y: number }, to: { x: number; y: number }, onStep?: (x: number) => void) {
     await mouseEvent('mouseMoved', from.x, from.y, false)
     await mouseEvent('mousePressed', from.x, from.y, true)
-    const steps = Math.max(1, Math.ceil(Math.abs(to.x - from.x) / 10))
+    const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 10))
     for (let i = 1; i <= steps; i++) {
       const x = from.x + ((to.x - from.x) * i) / steps
       await mouseEvent('mouseMoved', x, from.y + ((to.y - from.y) * i) / steps, true)

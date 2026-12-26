@@ -149,8 +149,10 @@ describe('KanbanBoard', () => {
     const handle = screen.getByRole('button', { name: 'Move Design homepage' })
     handle.focus()
     await user.keyboard(' ')
-    // dnd-kit reports the starting position straight after pick-up, replacing the pick-up message.
-    expect(await screen.findByText('Design homepage is over To Do, position 1 of 2.')).toBeInTheDocument()
+    expect(await screen.findByText('Picked up Design homepage from To Do, position 1 of 2.')).toBeInTheDocument()
+    // dnd-kit reports the starting place next. Saying it would cut off the pick-up message.
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.getByText('Picked up Design homepage from To Do, position 1 of 2.')).toBeInTheDocument()
     await user.keyboard('{Escape}')
     expect(await screen.findByText('Cancelled. Design homepage was not moved.')).toBeInTheDocument()
   })

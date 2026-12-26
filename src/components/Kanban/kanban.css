@@ -185,3 +185,15 @@
     pointer-events: none;
   }
 }
+
+/* Forced colors (Windows contrast themes). Columns are only a fill. */
+@media (forced-colors: active) {
+  .rudi-kanban__column:not(.rudi-kanban__column--over) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .rudi-kanban__column--over {
+    outline-color: Highlight;
+  }
+}

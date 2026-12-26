@@ -254,7 +254,10 @@ export const LivePreviewWhileTyping: Story = {
           'Use `onValueInput` to react to the number as people type, such as for a total. It reports the parsed text, or `null` when it is empty or incomplete. The value is not clamped until blur, when `onChange` fires with the final number. Try typing 5000.',
       },
       source: {
-        code: `<RudiNumberField
+        code: `const [live, setLive] = useState<number | null>(null)
+const [committed, setCommitted] = useState<number | null>(null)
+
+<RudiNumberField
   label="Price"
   formatOptions={{ style: 'currency', currency: 'USD' }}
   maxValue={1000}

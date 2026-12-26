@@ -266,7 +266,11 @@ export const InAForm: Story = {
   name: 'Submitting in a form',
   parameters: story(
     'Give the slider a `name` to include it in the form data, and give a range a pair of names. The raw numbers are submitted, not the formatted text.',
-    `<RudiForm aria-label="Search" onSubmit={(data) => search(Object.fromEntries(data))}>
+    `// Your own request.
+const search = (filters: object) =>
+  fetch(\`/api/search?\${new URLSearchParams(Object.entries(filters))}\`)
+
+<RudiForm aria-label="Search" onSubmit={(data) => search(Object.fromEntries(data))}>
   <RudiSlider label="Guests" name="guests" defaultValue={2} minValue={1} maxValue={12} />
   <RudiSlider label="Price" name={['minPrice', 'maxPrice']} defaultValue={[50, 200]} maxValue={500} />
   <RudiButton type="submit">Search</RudiButton>

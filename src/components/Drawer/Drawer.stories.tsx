@@ -118,7 +118,9 @@ export const Placement: Story = {
           'Open from the `end` edge for details and editing, and from the `start` edge for filters or navigation that sits on that side of the page. For an app\'s main navigation use `RudiAppShell`, which already turns its sidebar into a drawer on narrow screens.',
       },
       source: {
-        code: `<RudiDrawer isOpen={isOpen} onClose={() => setIsOpen(false)} title="Filters" placement="start" size="sm">
+        code: `const [isOpen, setIsOpen] = useState(true)
+
+<RudiDrawer isOpen={isOpen} onClose={() => setIsOpen(false)} title="Filters" placement="start" size="sm">
   <RudiStack space="content">
     <RudiInput label="Origin" />
     <RudiInput label="Destination" />

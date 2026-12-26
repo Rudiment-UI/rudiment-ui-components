@@ -167,7 +167,12 @@ export const ButtonsInsteadOfLinks: Story = {
           'Prefer `href`, so people can open a row in a new tab or share it. Use `onPress` alone when a row only changes a pane on the same page; it then renders a button. `labelHidden` suits a list that already has a heading beside it.',
       },
       source: {
-        code: `function NotePicker() {
+        code: `const notes = [
+  { id: 'meal-prep', title: 'Meal prep' },
+  { id: 'reading-list', title: 'Reading list' },
+]
+
+function NotePicker() {
   const [selected, setSelected] = useState('meal-prep')
 
   return (

@@ -110,7 +110,9 @@ export const Sizes: Story = {
           'Use `sm` for short confirmations, `md` for most tasks and `lg` for long or dense content such as terms or a table. Long bodies scroll while the title and `RudiDialog.Footer` stay in view.',
       },
       source: {
-        code: `<RudiDialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Terms of service" size="lg">
+        code: `const [isOpen, setIsOpen] = useState(true)
+
+<RudiDialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Terms of service" size="lg">
   <p>Please read the following terms carefully before proceeding.</p>
   <RudiDialog.Footer>
     <RudiButton variant="secondary" onPress={() => setIsOpen(false)}>Decline</RudiButton>
@@ -177,7 +179,9 @@ export const ConfirmationDialog: Story = {
           'Use a small dialog to confirm an action the person can\'t undo, with a destructive primary button that names the result. For passive notifications use `RudiAlert` instead, and don\'t open a dialog from inside a dialog.',
       },
       source: {
-        code: `<RudiDialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Delete item" size="sm">
+        code: `const [isOpen, setIsOpen] = useState(true)
+
+<RudiDialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Delete item" size="sm">
   <p>This item will be permanently deleted.</p>
   <RudiDialog.Footer>
     <RudiButton variant="secondary" onPress={() => setIsOpen(false)}>Cancel</RudiButton>
@@ -223,7 +227,9 @@ export const RequiredAction: Story = {
           'With `isDismissable={false}` there is no close button, and Escape and outside clicks do nothing. Use it only when the person must act before continuing, and always give the footer a way out.',
       },
       source: {
-        code: `<RudiDialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Required action" isDismissable={false}>
+        code: `const [isOpen, setIsOpen] = useState(true)
+
+<RudiDialog isOpen={isOpen} onClose={() => setIsOpen(false)} title="Required action" isDismissable={false}>
   <p>You must complete this step before continuing.</p>
   <RudiDialog.Footer>
     <RudiButton variant="primary" onPress={() => setIsOpen(false)}>Got it</RudiButton>
@@ -266,7 +272,9 @@ export const HeaderIconAndActions: Story = {
           'Use `icon` to mark the kind of dialog, and `headerActions` for a control that belongs to the dialog as a whole, such as help or a menu. Long titles wrap, and the actions keep their size. Give every action an accessible name.',
       },
       source: {
-        code: `<RudiDialog
+        code: `const [isOpen, setIsOpen] = useState(true)
+
+<RudiDialog
   isOpen={isOpen}
   onClose={() => setIsOpen(false)}
   title="Delete this note and everything linked to it permanently"

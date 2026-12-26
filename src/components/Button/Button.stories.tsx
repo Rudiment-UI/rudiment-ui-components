@@ -212,10 +212,13 @@ export const LoadingState: Story = {
     docs: {
       description: {
         story:
-          'Set `isLoading` while an async action such as a form submission runs. It shows a spinner, sets `aria-busy` and blocks a second press. Press the button to try it.',
+          'Set `isLoading` while an async action such as a form submission runs. It shows a spinner, sets `aria-busy` and ignores presses. The button keeps keyboard focus. Press the button to try it.',
       },
       source: {
-        code: `function SaveButton() {
+        code: `// Your own request.
+const saveChanges = () => new Promise((resolve) => setTimeout(resolve, 1500))
+
+function SaveButton() {
   const [isSaving, setIsSaving] = useState(false)
 
   async function save() {

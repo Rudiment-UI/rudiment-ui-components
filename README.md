@@ -92,7 +92,7 @@ The path is the component's name without `Rudi`, in kebab case: `RudiDatePicker`
 - **Put them all in one place, before your own CSS**, such as `main.tsx` or the root layout. Their order among themselves doesn't matter, and they can sit beside `rudiment-ui/styles`.
 - **Add `rudiment-ui/styles/tokens` if your own CSS uses `--rudi-*` tokens.** A component's stylesheet has only the tokens that component needs.
 
-In a Next.js Server Component, the path also keeps the rest of the library's JavaScript off the page. The [Performance guide](https://rudimentui.netlify.app/docs/performance) has the sizes.
+In a Next.js Server Component, the path also keeps the rest of the library's JavaScript off the page. The [Performance guide](https://rudimentui.com/docs/performance) has the sizes.
 
 `rudiment-ui` and `rudiment-ui/styles` still have everything. Use them when your app uses most of the library.
 

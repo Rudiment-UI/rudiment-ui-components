@@ -196,23 +196,28 @@ export function RudiIcons() {
 }
 ```
 
+This is the complete root layout, with `Providers` from step 6. If you skipped that step, leave `Providers` out.
+
 ```tsx
 // app/layout.tsx
+import 'rudiment-ui/styles'
+import './globals.css'
 import { RudiIcons } from './icons'
+import { Providers } from './providers'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
         <RudiIcons />
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )
 }
 ```
 
-If the app has `app/providers.tsx` from step 6, call `registerRudiIcons(icons)` at the top of that file instead. It's already a client file that the root layout renders.
+If you have `app/providers.tsx`, you can call `registerRudiIcons(icons)` at the top of that file instead and leave out `RudiIcons`. It's already a client file that the root layout renders.
 
 Run `rudiment-ui-icons` again after adding an icon. If your app sets a Content Security Policy and some icons still load from the API, allow `api.iconify.design` in `connect-src`. The [Performance](?path=/docs/getting-started-guides-performance--docs) page covers the command's options.
 

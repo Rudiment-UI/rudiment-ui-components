@@ -74,6 +74,41 @@ describe.each([
     expect(onForm).not.toHaveBeenCalled()
   })
 
+  // In 0.19.0 the button lost focus when loading started, so the next key press went to the page.
+  // Nothing here moves focus back to the button, because that would hide the bug.
+  describe.each<[string, (button: HTMLElement) => Promise<void>]>([
+    ['a click', (button) => click(button)],
+    ['Enter', () => press('{Enter}')],
+    ['Space', () => press('{ }')],
+    ['nothing', async () => {}],
+  ])('after %s during loading', (_what, during) => {
+    it.each([
+      ['Enter', () => press('{Enter}')],
+      ['Space', () => press('{ }')],
+      ['click', (button: HTMLElement) => click(button)],
+    ])('works on the next %s once loading ends', async (_next, next) => {
+      const onPress = vi.fn()
+      let stopLoading = () => {}
+      const Example = () => {
+        const [isLoading, setIsLoading] = useState(false)
+        stopLoading = () => setIsLoading(false)
+        return <Button isLoading={isLoading} onPress={() => { onPress(); setIsLoading(true) }} />
+      }
+      const { container } = mount(<Example />)
+      const button = container.querySelector('button')!
+      await click(button)
+      await during(button)
+      // React Aria waits 80 ms after a pointer is released, in case no click event follows.
+      await new Promise((resolve) => setTimeout(resolve, 150))
+      expect(onPress).toHaveBeenCalledTimes(1)
+
+      stopLoading()
+      await settle()
+      await next(button)
+      expect(onPress).toHaveBeenCalledTimes(2)
+    })
+  })
+
   it('still reports focus leaving it', async () => {
     const onBlur = vi.fn()
     const { container } = mount(<><Button isLoading onBlur={onBlur} /><button>Next</button></>)

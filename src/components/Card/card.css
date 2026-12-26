@@ -5,6 +5,16 @@
   overflow: hidden;
 }
 
+/* The clipping above would also cut off focus rings, so it stops while the keyboard is inside. The rest
+   keeps the card's size: `overflow: hidden` also lets a card shrink in a grid or flex parent, and keeps
+   its children's margins inside it, which `column-count` does too. */
+.rudi-card:where(:has(:focus-visible)) {
+  overflow: visible;
+  min-inline-size: 0;
+  min-block-size: 0;
+  column-count: 1;
+}
+
 /* Variants */
 .rudi-card--default {
   /* bg only, no border */

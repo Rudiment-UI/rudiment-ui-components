@@ -17,6 +17,7 @@
 
 .rudi-segmented-control__track {
   display: inline-flex;
+  flex-wrap: wrap;
   box-sizing: border-box;
   gap: var(--rudi-component-segmented-control-gap);
   padding: var(--rudi-component-segmented-control-padding);

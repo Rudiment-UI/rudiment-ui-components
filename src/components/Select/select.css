@@ -142,3 +142,38 @@
 .rudi-select__error {
   margin: 0;
 }
+
+/* Forced colors (Windows contrast themes). The selected and hovered options, and an invalid field, differ only in color. */
+@media (forced-colors: active) {
+  .rudi-select__option[data-focused='true']:not(:focus-visible) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .rudi-select__option[aria-selected='true'] {
+    position: relative;
+  }
+
+  .rudi-select__option[aria-selected='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    background-color: Highlight;
+  }
+
+  .rudi-select__option[data-disabled] {
+    color: GrayText;
+  }
+
+  .rudi-select__trigger--error {
+    border-width: 2px;
+  }
+
+  .rudi-select__trigger[aria-disabled='true'],
+  .rudi-select__trigger[disabled] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

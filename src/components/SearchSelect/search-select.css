@@ -235,3 +235,24 @@
     transition: none;
   }
 }
+
+/* Forced colors (Windows contrast themes). The hovered option and an invalid field differ only in color. The selected option has a check mark. */
+@media (forced-colors: active) {
+  .rudi-search-select__option:is([data-focused], [data-hovered]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .rudi-search-select__option[data-disabled] {
+    color: GrayText;
+  }
+
+  .rudi-search-select[data-invalid] .rudi-search-select__trigger {
+    border-width: 2px;
+  }
+
+  .rudi-search-select__trigger[data-disabled] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

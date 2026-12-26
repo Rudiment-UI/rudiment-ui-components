@@ -54,3 +54,10 @@
   gap: var(--rudi-component-top-bar-gap);
   flex-shrink: 0;
 }
+
+/* Forced colors (Windows contrast themes). Only a fill sets the announcement apart. */
+@media (forced-colors: active) {
+  .rudi-top-bar__announcement {
+    border-block-end: 1px solid CanvasText;
+  }
+}

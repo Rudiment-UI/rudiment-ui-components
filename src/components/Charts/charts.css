@@ -109,3 +109,34 @@
   color: var(--rudi-component-chart-label-color);
   font-size: var(--rudi-component-chart-label-font-size);
 }
+
+/* Forced colors (Windows contrast themes). SVG keeps the theme's colors, which can vanish against the contrast theme's background. Series keep
+   theirs, which the legend refers to, and gain an outline. Text, axes and lines use the system's. */
+@media (forced-colors: active) {
+  .rudi-chart .recharts-text,
+  .rudi-chart .recharts-label,
+  .rudi-chart .recharts-pie-label-text {
+    fill: CanvasText;
+  }
+
+  .rudi-chart .recharts-cartesian-axis-line,
+  .rudi-chart .recharts-cartesian-axis-tick-line,
+  .rudi-chart .recharts-reference-line-line,
+  .rudi-chart .recharts-pie-label-line,
+  .rudi-chart .recharts-rectangle,
+  .rudi-chart .recharts-sector {
+    stroke: CanvasText;
+  }
+
+  .rudi-chart .recharts-cartesian-grid line {
+    stroke: GrayText;
+  }
+
+  .rudi-sparkline {
+    color: CanvasText;
+  }
+
+  .rudi-sparkline__threshold {
+    stroke: CanvasText;
+  }
+}

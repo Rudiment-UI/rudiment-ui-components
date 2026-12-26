@@ -198,3 +198,38 @@
 .rudi-combo-box__error {
   margin: 0;
 }
+
+/* Forced colors (Windows contrast themes). The selected and hovered options, and an invalid field, differ only in color. */
+@media (forced-colors: active) {
+  .rudi-combo-box__option[data-focused='true'] {
+    /* Focus stays in the field, so this is the only sign of where the arrow keys are. */
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .rudi-combo-box__option[aria-selected='true'] {
+    position: relative;
+  }
+
+  .rudi-combo-box__option[aria-selected='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    background-color: Highlight;
+  }
+
+  .rudi-combo-box__option[data-disabled] {
+    color: GrayText;
+  }
+
+  .rudi-combo-box__field--error {
+    border-width: 2px;
+  }
+
+  .rudi-combo-box__field--disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

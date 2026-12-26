@@ -221,3 +221,18 @@
   color: var(--rudi-component-table-empty-text);
   text-align: center;
 }
+
+/* Forced colors (Windows contrast themes). The mixed dash is a fill, and disabled rows are only a color. */
+@media (forced-colors: active) {
+  .rudi-table__checkbox-control--indeterminate::after {
+    background-color: ButtonText;
+  }
+
+  .rudi-table__row[data-disabled] {
+    color: GrayText;
+  }
+
+  .rudi-table__row[data-disabled] .rudi-table__checkbox-control {
+    border-color: GrayText;
+  }
+}

@@ -105,3 +105,10 @@
   align-items: center;
   gap: var(--rudi-component-dialog-header-actions-gap);
 }
+
+/* Forced colors (Windows contrast themes). Only a shadow shows the edge. */
+@media (forced-colors: active) {
+  .rudi-dialog {
+    border: 1px solid CanvasText;
+  }
+}

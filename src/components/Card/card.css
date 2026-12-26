@@ -49,3 +49,11 @@
   padding: var(--card-padding);
   border-top: 1px solid var(--rudi-component-card-footer-border);
 }
+
+/* Forced colors (Windows contrast themes). Without a border, only a fill or a shadow shows the card's edge. */
+@media (forced-colors: active) {
+  .rudi-card:not(.rudi-card--outlined) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

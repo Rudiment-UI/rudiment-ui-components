@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Windows contrast themes (`forced-colors`): states and shapes drawn only with a fill, a shadow or a transparent border no longer disappear. This covers:
+  - Selected, checked and mixed states in switches, checkboxes, radio buttons, toggle buttons, tabs, menus, selects, combo boxes, calendars and tables, plus the current page in navigation items, link lists and pagination.
+  - The focused date segment, today, and the option under the mouse or the arrow keys.
+  - Progress bars, circular progress, stacked bars, steppers, dots, badges, avatars, dividers, and chart text, axes and lines.
+  - The edges of cards, dialogs, drawers, tooltips, kanban columns, inverted boxes, inline empty states and image placeholders.
+  - Invalid fields get a thicker border. Disabled controls use the system's disabled color at full strength.
+- `RudiRating` fills its full and half stars. They were meant to be solid, but showed as outlines that differed from the empty stars only by color.
+- `RudiKanbanBoard` announces where the card is while you move it within a column, and where it lands. Before, it always announced the position the card started in. It also says "Picked up", with the starting position, which the next message used to cut off.
+- `RudiButton` and `RudiIconButton` keep keyboard focus while `isLoading`, and ignore presses. They used to be disabled, so focus was lost. They now set `aria-disabled` and `aria-busy` instead of `disabled`, unless `isDisabled` is set too.
+- `RudiDatePicker` and `RudiDateRangePicker`: each part of the date you can press is at least 24 by 24 px. The field keeps its height. A new token, `--rudi-component-date-picker-segment-min-target`, sets the size.
+
 ## [0.19.0] - 2026-12-24
 
 ### Added

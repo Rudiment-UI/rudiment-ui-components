@@ -1,11 +1,10 @@
-import { parseDate } from '@internationalized/date'
 import { describe, expect, it } from 'vitest'
 import { mount, press, themes } from '@/test-browser'
 import { RudiInput } from '../Input/Input'
 import { RudiDatePicker } from './DatePicker'
 import { RudiDateRangePicker } from './DateRangePicker'
 
-const range = { start: parseDate('2026-01-01'), end: parseDate('2026-01-09') }
+const range = { start: '2026-01-01', end: '2026-01-09' }
 const all = (container: Element, selector: string) => [...container.querySelectorAll<HTMLElement>(selector)]
 
 describe('date segments', () => {
@@ -15,7 +14,7 @@ describe('date segments', () => {
       <div style={{ inlineSize: 288 }}>
         <RudiInput label="Name" />
         <RudiDatePicker label="Empty" />
-        <RudiDatePicker label="Start" defaultValue={parseDate('2026-01-01')} />
+        <RudiDatePicker label="Start" defaultValue="2026-01-01" />
         <RudiDateRangePicker label="Stay" defaultValue={range} />
       </div>,
     )

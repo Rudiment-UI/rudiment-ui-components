@@ -118,3 +118,31 @@
   background-color: var(--rudi-component-icon-button-ghost-pressed-bg);
   border-color: var(--rudi-component-icon-button-ghost-pressed-border);
 }
+
+/* Forced colors (Windows contrast themes). Pressed and disabled are drawn with fills, shadows and opacity, which contrast themes drop or fade. */
+@media (forced-colors: active) {
+  .rudi-icon-button:is(:disabled, [aria-disabled='true']) {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .rudi-icon-button[aria-pressed='true'],
+  .rudi-icon-button[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    box-shadow: none;
+    color: HighlightText;
+  }
+
+  .rudi-icon-button[aria-pressed='true']:is(:disabled, [aria-disabled='true']) {
+    border-color: GrayText;
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  .rudi-icon-button[aria-pressed='true'] .rudi-icon {
+    color: inherit;
+  }
+}

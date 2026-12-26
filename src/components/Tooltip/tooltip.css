@@ -20,3 +20,10 @@
   /* Clicks reach what's underneath. useTooltipBehavior.ts keeps it open while the pointer is over it. */
   pointer-events: none;
 }
+
+/* Forced colors (Windows contrast themes). Only a fill shows the edge. */
+@media (forced-colors: active) {
+  .rudi-tooltip {
+    outline: 1px solid CanvasText;
+  }
+}

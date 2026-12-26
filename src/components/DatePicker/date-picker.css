@@ -278,3 +278,40 @@
   background-color: var(--rudi-component-date-picker-error-border);
   color: var(--rudi-component-date-picker-cell-selected-text);
 }
+
+/* Forced colors (Windows contrast themes). The focused segment, today, the selected days and an invalid field differ only in fill or shadow. */
+@media (forced-colors: active) {
+  .rudi-date-picker__field[data-invalid] {
+    border-width: 2px;
+  }
+
+  .rudi-date-picker__field[data-disabled],
+  .rudi-date-picker__trigger[data-disabled],
+  .rudi-date-picker__nav[data-disabled],
+  .rudi-date-picker__cell:is([data-disabled], [data-unavailable]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .rudi-date-picker__segment[data-focused] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .rudi-date-picker__cell[data-today]:not([data-focus-visible]) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  /* The middle of a range, too: its own rule is this specific. */
+  .rudi-date-picker__cell[data-selected][data-selected]:not([data-disabled], [data-unavailable]):not([data-outside-month]) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .rudi-date-picker__cell[data-selected]:is([data-today], [data-focus-visible]) {
+    box-shadow: inset 0 0 0 2px HighlightText;
+  }
+}

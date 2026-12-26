@@ -109,3 +109,25 @@
   color: var(--rudi-component-link-list-description-color);
   font-size: var(--link-list-description-font-size);
 }
+
+/* Forced colors (Windows contrast themes). The current item is only a fill. */
+@media (forced-colors: active) {
+  .rudi-link-list__row--active {
+    position: relative;
+  }
+
+  .rudi-link-list__row--active::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    background-color: Highlight;
+  }
+
+  .rudi-link-list__row[aria-disabled='true'],
+  .rudi-link-list__row:disabled {
+    opacity: 1;
+    color: GrayText;
+  }
+}

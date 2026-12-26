@@ -118,6 +118,16 @@
     background-color: Highlight;
     color: HighlightText;
   }
+
+  .rudi-segment--disabled {
+    opacity: 1;
+    color: GrayText;
+  }
+
+  .rudi-segment--selected.rudi-segment--disabled {
+    background-color: GrayText;
+    color: Canvas;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -39,10 +39,10 @@ function Board() {
 async function setup() {
   mount(<Board />)
   await settle()
-  const region = document.querySelector('[id^="DndLiveRegion"]')!
+  const region = document.querySelector('.rudi-kanban__status')!
   const said: string[] = []
   new MutationObserver(() => {
-    const text = region.textContent!
+    const text = region.textContent!.trim()
     if (text && text !== said.at(-1)) said.push(text)
   }).observe(region, { childList: true, characterData: true, subtree: true })
   return said

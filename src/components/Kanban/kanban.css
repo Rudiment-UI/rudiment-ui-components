@@ -186,6 +186,18 @@
   }
 }
 
+/* What the board announces. Fixed, so it can't add a scrollbar. */
+.rudi-kanban__status {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Forced colors (Windows contrast themes). Columns are only a fill. */
 @media (forced-colors: active) {
   .rudi-kanban__column:not(.rudi-kanban__column--over) {

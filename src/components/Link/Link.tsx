@@ -1,5 +1,5 @@
 import React from 'react'
-import { mergeProps, useLink } from 'react-aria'
+import { mergeProps, useLink, VisuallyHidden } from 'react-aria'
 import { useObjectRef } from '@react-aria/utils'
 import { cn } from '@/utils/cn'
 import { RudiIcon } from '@/components/Icon/Icon'
@@ -21,10 +21,15 @@ export interface RudiLinkProps
    */
   underline?: 'always' | 'hover' | 'none'
   /**
-   * Opens in a new tab with safe `rel` and appends an external-link icon.
+   * Opens in a new tab with safe `rel`, appends an external-link icon, and tells screen reader users about the new tab with `externalLabel`.
    * @default false
    */
   external?: boolean
+  /**
+   * Added to an `external` link's name, visually hidden and in parentheses. Override it to translate. An `aria-label` replaces the whole name, so mention the new tab there too.
+   * @default 'opens in a new tab'
+   */
+  externalLabel?: string
   /** Link text or content. */
   children: React.ReactNode
   /** Extra class names, merged with the component's own classes rather than replacing them. */
@@ -33,7 +38,7 @@ export interface RudiLinkProps
 
 /**
  * Styled anchor for navigation. Use `RudiButton` for actions that do not navigate.
- * Same-tab clicks route client-side when a `RudiRouterProvider` is mounted, and behave as a plain link otherwise. With `external`, the link opens in a new tab with `rel="noreferrer noopener"` and shows an arrow icon. Forwards its ref to the `a`.
+ * Same-tab clicks route client-side when a `RudiRouterProvider` is mounted, and behave as a plain link otherwise. With `external`, the link opens in a new tab with `rel="noreferrer noopener"` and shows an arrow icon, and its name ends with "(opens in a new tab)". Forwards its ref to the `a`.
  * @example
  * ```tsx
  * <RudiLink href="https://example.com/docs" external>
@@ -48,6 +53,7 @@ export const RudiLink = React.forwardRef<HTMLAnchorElement, RudiLinkProps>(
       variant = 'default',
       underline = 'hover',
       external = false,
+      externalLabel = 'opens in a new tab',
       children,
       className,
       ...rest
@@ -77,11 +83,17 @@ export const RudiLink = React.forwardRef<HTMLAnchorElement, RudiLinkProps>(
       >
         {children}
         {external && (
-          <RudiIcon
-            icon="lucide:arrow-up-right"
-            size="sm"
-            className="rudi-link__external-icon"
-          />
+          <>
+            <RudiIcon
+              icon="lucide:arrow-up-right"
+              size="sm"
+              className="rudi-link__external-icon"
+            />
+            {/* A block, so the name has a space before it. A space in the text would show, or collapse. */}
+            <VisuallyHidden elementType="span" style={{ display: 'block' }}>
+              ({externalLabel})
+            </VisuallyHidden>
+          </>
         )}
       </a>
     )

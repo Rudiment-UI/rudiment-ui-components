@@ -40,7 +40,7 @@ describe('RouterProvider', () => {
         <Links />
       </RudiRouterProvider>,
     )
-    const docs = screen.getByRole('link', { name: 'Docs' })
+    const docs = screen.getByRole('link', { name: 'Docs (opens in a new tab)' })
     docs.addEventListener('click', (e) => e.preventDefault()) // keep jsdom from navigating
     await userEvent.click(docs)
     expect(navigate).not.toHaveBeenCalled()

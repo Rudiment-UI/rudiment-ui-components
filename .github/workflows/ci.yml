@@ -105,7 +105,7 @@ jobs:
 
       # A consumer file compiled against the built dist/*.d.ts with @types/react 18.
       - name: Consumer type check
-        run: npx tsc -p scripts/consumer-types
+        run: npx tsc -p scripts/consumer-types && npx tsc -p scripts/consumer-types/tsconfig.node16.json
 
       - name: Install Chromium for the browser and storybook tests
         run: npx playwright install --with-deps chromium

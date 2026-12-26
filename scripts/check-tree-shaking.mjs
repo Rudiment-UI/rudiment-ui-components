@@ -8,9 +8,11 @@
 //
 // Run after `npm run build`. Sizes are tracked separately by size-limit (`.size-limit.json`);
 // this guards *what* ends up in the bundle, with a message that names the leak.
+// It also checks that each component's own path (`rudiment-ui/button`) reaches only its own files.
 import { build } from 'esbuild'
 import { globSync, readFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve } from 'node:path'
+import { collectEntries } from './entries/source-graph.mjs'
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const entry = resolve(process.argv[2] ?? pkg.module)
@@ -80,6 +82,33 @@ if (failed) {
   )
   process.exit(1)
 }
+
+// A path must not reach a file its component doesn't import. A Next.js Server Component sends every
+// file the path reaches to the browser, used or not, so nothing is tree-shaken here.
+const dist = dirname(entry)
+const strays = []
+for (const { path, modules } of collectEntries()) {
+  const { metafile } = await build({
+    entryPoints: [resolve(dist, 'entries', `${path}.js`)],
+    bundle: true,
+    write: false,
+    metafile: true,
+    treeShaking: false,
+    format: 'esm',
+    outdir: 'out',
+    logLevel: 'silent',
+    packages: 'external',
+  })
+  const own = new Set(modules.map((file) => file.replace(/^src\//, '').replace(/\.tsx?$/, '.js')))
+  const reached = Object.keys(metafile.inputs).map((file) => relative(dist, resolve(file)).replaceAll('\\', '/'))
+  const extra = reached.filter((file) => file !== `entries/${path}.js` && !own.has(file))
+  if (extra.length) strays.push(`rudiment-ui/${path}: ${extra.join(', ')}`)
+}
+if (strays.length) {
+  console.error(`✖ Paths that reach files of other components:\n    ${strays.join('\n    ')}`)
+  process.exit(1)
+}
+console.log('✔ One path per component')
 
 // Every file is a client module except `cn`, published as `rudiment-ui/cn` for Server Components.
 // The entry needs the directive too: without it, Next.js sends every component to every page.

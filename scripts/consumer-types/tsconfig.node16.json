@@ -1,0 +1,7 @@
+{
+  // The same files under Node's own resolution, which needs a file extension on every relative
+  // import in dist/*.d.ts. Without one, a type silently becomes `any`:
+  //   npx tsc -p scripts/consumer-types/tsconfig.node16.json
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "module": "node16", "moduleResolution": "node16" }
+}

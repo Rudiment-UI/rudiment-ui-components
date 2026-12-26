@@ -1,9 +1,17 @@
 [
-  { "name": "Library JS, all modules (dependencies external)", "path": "dist/**/*.js", "rolldown": false, "gzip": true, "limit": "84.5 kB" },
+  { "name": "Library JS, all modules (dependencies external)", "path": ["dist/**/*.js", "!dist/entries/*.js"], "rolldown": false, "gzip": true, "limit": "84.5 kB" },
+  { "name": "Component paths, all of them (exports only)", "path": "dist/entries/*.js", "rolldown": false, "gzip": true, "limit": "8 kB" },
   { "name": "Library CSS (all themes)", "path": "dist/index.css", "rolldown": false, "gzip": true, "limit": "45 kB" },
   { "name": "import { RudiStack, RudiText }", "path": "dist/index.js", "import": "{ RudiStack, RudiText }", "gzip": true, "limit": "10 kB" },
   { "name": "import { RudiButton }", "path": "dist/index.js", "import": "{ RudiButton }", "gzip": true, "limit": "26 kB" },
   { "name": "import { RudiLineChart }", "path": "dist/index.js", "import": "{ RudiLineChart }", "gzip": true, "limit": "124 kB" },
   { "name": "import { RudiKanbanBoard }", "path": "dist/index.js", "import": "{ RudiKanbanBoard }", "gzip": true, "limit": "26 kB" },
-  { "name": "import * (everything)", "path": "dist/index.js", "import": "*", "gzip": true, "limit": "360 kB" }
+  { "name": "import * (everything)", "path": "dist/index.js", "import": "*", "gzip": true, "limit": "360 kB" },
+  { "name": "rudiment-ui/button", "path": "dist/entries/button.js", "gzip": true, "limit": "26 kB" },
+  { "name": "rudiment-ui/stack", "path": "dist/entries/stack.js", "gzip": true, "limit": "10 kB" },
+  { "name": "rudiment-ui/line-chart", "path": "dist/entries/line-chart.js", "gzip": true, "limit": "124 kB" },
+  { "name": "rudiment-ui/styles/button", "path": "dist/entries/button.css", "rolldown": false, "gzip": true, "limit": "5 kB" },
+  { "name": "rudiment-ui/styles/stack", "path": "dist/entries/stack.css", "rolldown": false, "gzip": true, "limit": "1.6 kB" },
+  { "name": "rudiment-ui/styles/app-shell (the largest)", "path": "dist/entries/app-shell.css", "rolldown": false, "gzip": true, "limit": "9.5 kB" },
+  { "name": "rudiment-ui/styles/tokens", "path": "dist/entries/tokens.css", "rolldown": false, "gzip": true, "limit": "3 kB" }
 ]

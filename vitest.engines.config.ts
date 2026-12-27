@@ -31,6 +31,10 @@ const playwrightMouse: BrowserCommand<[type: 'move' | 'down' | 'up', x: number, 
   if (type !== 'move') await page.mouse[type]()
 }
 
+// Firefox emulates forced colors with its ordinary palette, whose Highlight has a contrast of 2.9:1 with the
+// page. These are the colors of a Windows contrast theme.
+const contrastPalette = { 'ui.use_standins_for_native_colors': false, 'ui.highlight': '#1a3b8c', 'ui.highlighttext': '#ffffff', 'ui.selecteditem': '#1a3b8c', 'ui.selecteditemtext': '#ffffff' }
+
 export default defineConfig({
   ...base,
   plugins: [...(base.plugins ?? []), componentStylesPlugin()],
@@ -45,7 +49,7 @@ export default defineConfig({
       screenshotFailures: false,
       viewport: { width: 1000, height: 720 },
       provider: playwright({}),
-      instances: [{ browser: 'chromium' }, { browser: 'firefox' }, { browser: 'webkit' }],
+      instances: [{ browser: 'chromium' }, { browser: 'firefox', provider: playwright({ launchOptions: { firefoxUserPrefs: contrastPalette } }) }, { browser: 'webkit' }],
       commands: { playwrightMedia, playwrightMouse },
     },
   },

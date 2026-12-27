@@ -64,7 +64,8 @@ afterEach(async () => {
   }
   document.head.querySelectorAll('style[data-test]').forEach((style) => style.remove())
   document.documentElement.removeAttribute('data-theme')
-  history.replaceState(null, '', location.pathname + location.search)
+  // Only when a test left one: WebKit allows 100 calls in 10 seconds, and then throws.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search)
   window.scrollTo({ top: 0, behavior: 'instant' })
   await emulateMedia({})
   // Off the test's frame, so nothing in the next test starts out hovered.

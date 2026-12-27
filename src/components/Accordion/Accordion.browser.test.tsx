@@ -360,6 +360,8 @@ describe('single mode keeps the pressed header in place (A22)', () => {
     })
 
     it('leaves the page alone when the header is below what they can see', async () => {
+      // The browser may move the page itself, to hold what's on screen in place. This is about our scrolling.
+      addStyle('* { overflow-anchor: none !important }')
       const { before, scrollTop } = await scrollThenUpdate(where === 'window' ? -500 : -350)
       expect(scrollTop).toBe(before.scrollTop)
     })

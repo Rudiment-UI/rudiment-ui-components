@@ -42,6 +42,8 @@ function shuffle<T>(items: T[], seed: number) {
 const properties = () => [...getComputedStyle(document.body)].filter((name) => !name.startsWith('--'))
 
 const pseudos = [null, '::before', '::after']
+// Browsers skip the layout of a closed accordion panel. Firefox then reports its grid tracks only some of the time.
+const laidOut = sheet("[hidden='until-found'] { content-visibility: visible !important }")
 const noTransitions = sheet('*, ::before, ::after { transition: none !important }')
 
 /** Every element's computed styles, with animations at their start. */
@@ -82,7 +84,7 @@ function differences(expected: Snapshot, actual: Snapshot, names: string[]) {
 /** Compares the page under the full stylesheet with several ways to load the separate ones. */
 function compare({ paths, tokens }: { paths: string[]; tokens: string }, theme: string, seed: number) {
   // A story's own CSS and tokens stand in for the app's, which load last.
-  const app = [...appSheets, sheet(tokens)]
+  const app = [...appSheets, sheet(tokens), laidOut]
   const names = properties()
   const found: string[] = []
   const check = (state: keyof typeof variants, inTheme: string, loads: Record<string, (from: (typeof variants)[typeof state]) => CSSStyleSheet[]>) => {
@@ -110,6 +112,9 @@ beforeAll(() => {
   const isLibrary = ({ dataset }: HTMLStyleElement) => !/\/src\/stories\//.test(dataset.viteDevId ?? '')
   appSheets = imported.filter((style) => !isLibrary(style)).map((style) => sheet(style.textContent ?? ''))
   for (const style of imported) style.disabled = true
+  // Toasts slide in with a view transition. In a frame, like the one tests run in, that crashes Chromium
+  // 159.0.8154.6, which Playwright 1.65 installs. 159.0.8154.112 is fixed. Styles don't depend on the slide.
+  if ('startViewTransition' in document) Object.defineProperty(document, 'startViewTransition', { configurable: true, value: (update: () => void) => update() })
 })
 
 describe('separate stylesheets', () => {

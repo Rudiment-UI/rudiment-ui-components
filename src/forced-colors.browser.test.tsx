@@ -232,15 +232,20 @@ describe.skipIf(!can.forceColors).each(schemes)('in a %s contrast theme', (schem
     ['NavItem button', <Rudi.RudiNavItem label="Home" isDisabled />],
     ['NavItem link', <Rudi.RudiNavItem label="Home" href="#" isDisabled />],
     ['LinkListItem button', <Rudi.RudiLinkList label="Notes"><Rudi.RudiLinkListItem title="Plan" onPress={noop} isDisabled /></Rudi.RudiLinkList>],
-    ['LinkListItem link', <Rudi.RudiLinkList label="Notes"><Rudi.RudiLinkListItem title="Plan" href="#" isDisabled /></Rudi.RudiLinkList>],
+    ['LinkListItem link', <Rudi.RudiLinkList label="Notes"><Rudi.RudiLinkListItem title="Plan" description="Draft" end="New" href="#" isDisabled /></Rudi.RudiLinkList>],
     ['Tag', <Rudi.RudiTag isDisabled onPress={noop}>Tea</Rudi.RudiTag>],
     ['Pagination control', <Rudi.RudiPagination page={1} pageCount={4} onPageChange={noop} />],
     ['Accordion', <Rudi.RudiAccordion><Rudi.RudiAccordionItem id="a" title="Plan" isDisabled>Text</Rudi.RudiAccordionItem></Rudi.RudiAccordion>],
   ]
 
   it.each(disabled)('%s uses the system color for disabled, at full strength', async (_name, element) => {
-    expect(countColor(await paint(element), systemColor('GrayText'))).toBeGreaterThan(4)
+    // Large, because small letters can be so thin that no pixel has their full color. That depends on the font.
+    addStyle('[data-stage] { zoom: 2.5 }')
+    expect(countColor(await paint(element), systemColor('GrayText'))).toBeGreaterThan(50)
     const { container } = mount(element)
+    // Text in a link gets the color of a working link when the theme gives it a color of its own.
+    const inLink = [...container.querySelectorAll('a[aria-disabled] *')].filter((el) => el.textContent)
+    for (const el of inLink) expect(getComputedStyle(el).color, el.className).toBe(systemColor('GrayText'))
     const label = container.querySelector('.rudi-checkbox, .rudi-radio')
     if (label) expect(getComputedStyle(label).color).toBe(systemColor('GrayText'))
     const faded = [...container.querySelectorAll('*')].filter((el) => !el.matches('input') && getComputedStyle(el).opacity !== '1')
@@ -377,7 +382,14 @@ describe.skipIf(!can.forceColors).each(schemes)('in a %s contrast theme', (schem
   })
 
   it('shows a tooltip\'s edge', async () => {
-    mount(<Rudi.RudiTooltipTrigger delay={0}><Rudi.RudiButton>Save</Rudi.RudiButton><Rudi.RudiTooltip>Draft</Rudi.RudiTooltip></Rudi.RudiTooltipTrigger>)
+    const { container } = mount(
+      <>
+        <button>Before</button>
+        <Rudi.RudiTooltipTrigger delay={0}><Rudi.RudiButton>Save</Rudi.RudiButton><Rudi.RudiTooltip>Draft</Rudi.RudiTooltip></Rudi.RudiTooltipTrigger>
+      </>,
+    )
+    // Where Tab starts depends on what the last test left behind, and differs between browsers.
+    container.querySelector('button')!.focus()
     await press('{Tab}')
     expect(getComputedStyle(document.querySelector('.rudi-tooltip')!).outlineStyle).toBe('solid')
   })

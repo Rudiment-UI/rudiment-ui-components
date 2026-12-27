@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-27
+
 ### Added
 
 - An import path for every component, layout, typography component, and hook: `import { RudiButton } from 'rudiment-ui/button'`. The path is the name without `Rudi`, in kebab case, and it includes the component's parts, functions, and types. In a Next.js Server Component built with Turbopack, a page with one Button now downloads 166 kB of JavaScript instead of 429 kB, framework included.

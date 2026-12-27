@@ -78,3 +78,15 @@
 .rudi-badge--dot.rudi-badge--info {
   background-color: var(--rudi-color-blue-500);
 }
+
+/* Forced colors (Windows contrast themes). The pill and the dot are only fills. The dot keeps its color, because the color is its meaning. */
+@media (forced-colors: active) {
+  .rudi-badge {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .rudi-badge--dot {
+    forced-color-adjust: none;
+  }
+}

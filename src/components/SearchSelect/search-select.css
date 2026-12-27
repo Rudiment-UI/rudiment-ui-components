@@ -92,7 +92,8 @@
   z-index: var(--rudi-z-popover);
   display: flex;
   flex-direction: column;
-  min-inline-size: var(--trigger-width, 12rem);
+  /* React Aria keeps the list 12px from each edge of the page. Wider than that, it would scroll the page sideways. */
+  min-inline-size: min(var(--trigger-width, 12rem), 100% - 24px);
   background-color: var(--rudi-component-search-select-popover-bg);
   color: var(--rudi-component-search-select-trigger-text);
   border: 1px solid var(--rudi-component-search-select-popover-border);
@@ -233,5 +234,26 @@
 @media (prefers-reduced-motion: reduce) {
   .rudi-search-select__trigger {
     transition: none;
+  }
+}
+
+/* Forced colors (Windows contrast themes). The hovered option and an invalid field differ only in color. The selected option has a check mark. */
+@media (forced-colors: active) {
+  .rudi-search-select__option:is([data-focused], [data-hovered]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .rudi-search-select__option[data-disabled] {
+    color: GrayText;
+  }
+
+  .rudi-search-select[data-invalid] .rudi-search-select__trigger {
+    border-width: 2px;
+  }
+
+  .rudi-search-select__trigger[data-disabled] {
+    border-color: GrayText;
+    color: GrayText;
   }
 }

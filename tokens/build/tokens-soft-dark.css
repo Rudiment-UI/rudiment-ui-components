@@ -190,6 +190,7 @@
   --rudi-component-toast-action-min-size: 1.5rem;
   --rudi-component-toast-region-z: 70;
   --rudi-component-table-selection-column-width: 2.5rem;
+  --rudi-component-date-picker-segment-min-target: 1.5rem;
   --rudi-component-image-fallback-min-size: 4rem;
   --rudi-component-rating-star-gap: 0.0625rem;
   --rudi-component-stepper-node-size-sm: 1.75rem;

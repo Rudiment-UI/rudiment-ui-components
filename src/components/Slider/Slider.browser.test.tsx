@@ -5,6 +5,7 @@ import {
   addStyle,
   centerOf,
   click,
+  can,
   contrast,
   emulateMedia,
   mount,
@@ -13,6 +14,7 @@ import {
   press,
   recordTransitions,
   settle,
+  systemColor,
   themes,
   touchSwipe,
 } from '@/test-browser'
@@ -195,16 +197,7 @@ describe('focus ring', () => {
   })
 })
 
-describe('forced colors (S19)', () => {
-  /** The color a system color keyword resolves to. */
-  const systemColor = (name: string) => {
-    const probe = document.body.appendChild(document.createElement('div'))
-    probe.style.cssText = `forced-color-adjust: none; background-color: ${name}`
-    const color = getComputedStyle(probe).backgroundColor
-    probe.remove()
-    return color
-  }
-
+describe.skipIf(!can.forceColors)('forced colors (S19)', () => {
   it('keeps the fill, rail and thumbs visible', async () => {
     await emulateMedia({ 'forced-colors': 'active' })
     mount(range([20, 80]))
@@ -371,7 +364,7 @@ describe('callbacks (S28)', () => {
   })
 })
 
-describe('touch', () => {
+describe.skipIf(!can.swipe)('touch', () => {
   /** Swipes up from the middle of an element and returns how far the page scrolled. */
   async function swipe(selector = '.rudi-slider__axis') {
     window.scrollTo({ top: 0, behavior: 'instant' })

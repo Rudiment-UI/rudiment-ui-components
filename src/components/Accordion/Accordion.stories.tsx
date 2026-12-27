@@ -119,7 +119,9 @@ export const ExpandAndCollapseAll: Story = {
   name: 'Expand and collapse all',
   parameters: story(
     'Control the open sections with `expandedKeys` and `onExpandedChange`. A button that opens everything helps people who want to read or print the whole page.',
-    `function ExpandAll() {
+    `const topics = ['shipping', 'returns']
+
+function ExpandAll() {
   const [open, setOpen] = useState<string[]>([])
   const isAllOpen = open.length === topics.length
   return (

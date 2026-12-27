@@ -163,3 +163,44 @@
   /* Stays whole above the scrolling list. */
   flex-shrink: 0;
 }
+
+/* Forced colors (Windows contrast themes). Focus with a mouse, checked items, separators and the submenu arrow are drawn with fills. */
+@media (forced-colors: active) {
+  .rudi-menu__item[data-focused]:not([data-focus-visible]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .rudi-menu__item[aria-checked='true'] {
+    position: relative;
+  }
+
+  .rudi-menu__item[aria-checked='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    background-color: Highlight;
+  }
+
+  .rudi-menu__item[aria-disabled='true'],
+  .rudi-menu__item[data-disabled] {
+    color: GrayText;
+  }
+
+  .rudi-menu__separator {
+    background-color: CanvasText;
+  }
+
+  /* The arrow is made of transparent borders, which would be drawn as a square. */
+  .rudi-menu__item[data-has-submenu]::after {
+    forced-color-adjust: none;
+    border-left-color: CanvasText;
+    opacity: 1;
+  }
+
+  .rudi-menu__item[data-has-submenu][data-disabled]::after {
+    border-left-color: GrayText;
+  }
+}

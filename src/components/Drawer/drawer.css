@@ -136,3 +136,10 @@
   justify-content: flex-end;
   gap: var(--rudi-component-drawer-footer-gap);
 }
+
+/* Forced colors (Windows contrast themes). Only a shadow shows the edge. */
+@media (forced-colors: active) {
+  .rudi-drawer {
+    border: 1px solid CanvasText;
+  }
+}

@@ -231,7 +231,13 @@ export const Controlled: Story = {
           'Pass `selectedKey` and `onSelectionChange` when other parts of the page depend on the choice. Use `defaultSelectedKey` instead when you only need an initial value.',
       },
       source: {
-        code: `function ColorSelect() {
+        code: `const colors = [
+  { id: 'red', label: 'Red' },
+  { id: 'green', label: 'Green' },
+  { id: 'blue', label: 'Blue' },
+]
+
+function ColorSelect() {
   const [selectedKey, setSelectedKey] = useState<Key | null>('green')
 
   return (

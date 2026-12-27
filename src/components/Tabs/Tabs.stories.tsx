@@ -286,9 +286,8 @@ export const LinkTabs: Story = {
           'When each tab is its own URL, give the tab an `href`, which navigates through `RudiRouterProvider`, and take `selectedKey` from the current route. Render the routed content in one `RudiTabPanel` whose `id` is that route, so the selected tab\'s `aria-controls` points to the panel. The panel\'s content remounts on every route change, so put content that must persist outside it.',
       },
       source: {
-        code: `function ShipmentLinkTabs() {
-  const { pathname, navigate } = useYourRouter()
-
+        code: `// Take both from your router.
+function ShipmentLinkTabs({ pathname, navigate }: { pathname: string; navigate: (path: string) => void }) {
   return (
     <RudiRouterProvider navigate={navigate}>
       <RudiTabs selectedKey={pathname}>

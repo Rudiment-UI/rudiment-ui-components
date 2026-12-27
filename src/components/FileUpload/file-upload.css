@@ -89,3 +89,19 @@
     transition: none;
   }
 }
+
+/* Forced colors (Windows contrast themes). Invalid, disabled and the drop state differ mostly in color. */
+@media (forced-colors: active) {
+  .rudi-file-upload[data-invalid] .rudi-file-upload__zone:not([data-drop-target]) {
+    border-width: 2px;
+  }
+
+  .rudi-file-upload__zone[data-drop-target] {
+    border: 2px solid Highlight;
+  }
+
+  .rudi-file-upload__zone[data-disabled] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

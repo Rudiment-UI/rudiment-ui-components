@@ -47,6 +47,10 @@ Interactive elements show a focus ring when you reach them with the keyboard. Th
 
 There is one exception. In a `RudiPopover` with `padding="none"`, the panel cuts off the ring of a control that touches its edge. Leave at least 4px around fields and buttons.
 
+A `RudiCard` normally clips its content to its rounded corners. It stops while the keyboard is inside, so a ring at the edge of the card shows in full.
+
+While `isLoading` is set, a button keeps keyboard focus and ignores presses. It has `aria-disabled` instead of `disabled`, because browsers take focus away from a disabled button.
+
 In a `RudiComboBox` or `RudiSearchSelect` list, focus stays in the text field while you move through the options, and the active option shows a ring of its own.
 
 To change the ring in a custom theme, see [Theming](?path=/docs/getting-started-theme-theming--docs).
@@ -66,13 +70,25 @@ These are below the minimums:
 
 When you override a token, check the contrast of the new pair.
 
+## Contrast themes
+
+Windows contrast themes replace a page's colors with a few that the person chose. In CSS this is `forced-colors: active`. Browsers then drop background colors and shadows, so components also use borders, outlines, and system colors to show their edges and their states: selected, checked, current, focused, invalid, and disabled.
+
+Tone, such as success or error, has no color of its own in these themes. Toasts also show an icon. For badges, tags, and alerts, say the tone in words.
+
+If you style your own state with only a background color or a shadow, add a border or an outline inside `@media (forced-colors: active)`.
+
+## Target size
+
+In `RudiDatePicker` and `RudiDateRangePicker`, each part of the date is at least 24 by 24 px, the minimum in WCAG 2.2 AA.
+
 ## Live regions
 
 These components announce changes that appear dynamically, so screen reader users don't miss them:
 
 - **Alert** uses `role="alert"` for urgent messages (the default) and `role="status"` for polite, non-urgent updates (the `isPolite` prop).
 - **Toast**: `RudiToastRegion` is a landmark (`F6` moves focus into it), and each toast is announced when it appears.
-- **KanbanBoard** announces drag progress with card labels and column titles, for example "Design homepage is over In Progress, position 2 of 3."
+- **KanbanBoard** announces drag progress with card labels and column titles, for example "Design homepage is over In Progress, position 2 of 3." Some screen readers use the arrow keys to read the page. The instructions on each card's handle say to turn on focus mode first in that case.
 
 ## Meaning beyond color
 
@@ -85,7 +101,7 @@ These components pair color with text or an icon:
 
 ## Localizable labels
 
-Most built-in control labels are props, so you can translate them. Examples are `closeLabel` on `RudiDialog` and `RudiToastRegion`, and `trendLabel` on `RudiStatCard`. Components that render their own navigation landmark, such as Breadcrumb, Pagination and BottomNav, take a `label` prop. Pagination's buttons take `previousLabel`, `nextLabel` and `getPageLabel`.
+Most built-in control labels are props, so you can translate them. Examples are `closeLabel` on `RudiDialog` and `RudiToastRegion`, `trendLabel` on `RudiStatCard`, and `externalLabel` on `RudiLink`, which says that an external link opens in a new tab. Components that render their own navigation landmark, such as Breadcrumb, Pagination and BottomNav, take a `label` prop. Pagination's buttons take `previousLabel`, `nextLabel` and `getPageLabel`.
 
 These labels are fixed in English:
 
@@ -110,10 +126,13 @@ Label an icon that conveys meaning on its own. Leave the label off when visible 
 
 ## Testing
 
-Continuous integration runs two sets of automated checks, and a violation in either one fails the build:
+Continuous integration runs these automated checks:
 
 - **Story audits:** every story renders in Chromium and is checked with axe, including color contrast. The audit covers each story as it first renders, in the default theme. It doesn't cover states that appear only after you interact with a story, such as an open list. The contrast check skips one sample, the `disabled` tone of `RudiText`. That tone is low contrast by design and is only for text that belongs to an inactive control, which WCAG exempts.
 - **Unit tests:** most component tests also run [vitest-axe](https://github.com/chaance/vitest-axe), which catches problems such as missing labels and invalid ARIA. It can't check contrast, because the test environment doesn't draw the page.
+- **Browser tests:** these cover what the unit tests can't, such as focus, target size, and contrast themes. They are set up for Chromium, Firefox, and WebKit. Contrast themes aren't tested in WebKit, because the tools can't turn them on there.
+
+A failed story audit or unit test stops a release. So does a failed browser test in Chromium.
 
 To see the audit for a story, open it in Storybook and select the **Accessibility** tab.
 

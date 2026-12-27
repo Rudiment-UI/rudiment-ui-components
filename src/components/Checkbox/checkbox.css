@@ -203,3 +203,29 @@
 .rudi-checkbox-group__label--xl {
   font-size: var(--rudi-component-checkbox-group-label-font-size-xl);
 }
+
+/* Forced colors (Windows contrast themes). The check mark is a border, so it stays. The mixed dash is a fill. */
+@media (forced-colors: active) {
+  .rudi-checkbox .rudi-checkbox__control--indeterminate::after {
+    background-color: ButtonText;
+  }
+
+  .rudi-checkbox.rudi-checkbox--disabled {
+    opacity: 1;
+    color: GrayText;
+  }
+
+  .rudi-checkbox.rudi-checkbox--disabled,
+  .rudi-checkbox--disabled .rudi-checkbox__control,
+  .rudi-checkbox--disabled .rudi-checkbox__control::after {
+    border-color: GrayText;
+  }
+
+  .rudi-checkbox--disabled .rudi-checkbox__control--indeterminate::after {
+    background-color: GrayText;
+  }
+
+  .rudi-checkbox--chip.rudi-checkbox--invalid {
+    border-width: 2px;
+  }
+}

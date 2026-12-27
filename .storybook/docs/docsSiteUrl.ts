@@ -1,4 +1,4 @@
-const DOCS_SITE = 'https://rudimentui.netlify.app'
+const DOCS_SITE = 'https://rudimentui.com'
 
 /**
  * The docs site page for a story title, e.g. `Components/Elements/IconButton`

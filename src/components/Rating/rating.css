@@ -22,8 +22,9 @@
   color: var(--rudi-component-rating-active-color);
 }
 
-.rudi-rating__star--full svg,
-.rudi-rating__star--half svg {
+/* On the path: the icon's own `fill="none"` is there, so a fill on the svg changes nothing. */
+.rudi-rating__star--full svg path,
+.rudi-rating__star--half svg path {
   fill: currentColor;
 }
 

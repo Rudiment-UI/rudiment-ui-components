@@ -161,3 +161,42 @@
   inset-inline-start: calc(50% + var(--rudi-component-nav-item-icon-size) / 4);
   margin: 0;
 }
+
+/* Forced colors (Windows contrast themes). The current page, the tooltip and the rail's badge are only fills. */
+@media (forced-colors: active) {
+  .rudi-nav-item--active {
+    position: relative;
+  }
+
+  .rudi-nav-item--active::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4px;
+    background-color: Highlight;
+  }
+
+  .rudi-nav-item--stacked.rudi-nav-item--active::before {
+    inset-block: 0 auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: 4px;
+  }
+
+  .rudi-nav-item[aria-disabled='true'],
+  .rudi-nav-item:disabled {
+    opacity: 1;
+    color: GrayText;
+  }
+
+  .rudi-nav-item-tooltip {
+    outline: 1px solid CanvasText;
+  }
+
+  @container rudi-app-shell-rail (width >= 0) {
+    .rudi-nav-item__badge {
+      background-color: Highlight;
+    }
+  }
+}

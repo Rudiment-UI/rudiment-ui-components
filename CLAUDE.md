@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev              # Storybook on :6006 — the primary dev environment
 npm run build:tokens     # Regenerate tokens/build/*.css from the token JSON (8 separate style-dictionary runs)
-npm run build            # Vite library build, theme CSS merge and API reference → dist/ (run build:tokens first if tokens changed)
+npm run build            # Vite library build, theme CSS merge, per-component paths and API reference → dist/ (run build:tokens first if tokens changed)
 npm run build-storybook  # Static Storybook
 npm run test             # All vitest projects: unit + browser + storybook
 npm run size             # After build: size budgets (.size-limit.json) + scripts/check-tree-shaking.mjs
@@ -24,9 +24,9 @@ npx vitest run --project storybook          # Renders every story in headless Ch
 npx tsc --noEmit                            # Type check (no lint tooling is configured in this repo)
 ```
 
-CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit, browser and storybook vitest projects as separate steps, and `npm run size`. A second job, `react-18`, installs React 18 and runs the type checks and the same three projects. When both jobs pass on `main`, CI releases a new version (see Releases below).
+CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit, browser and storybook vitest projects as separate steps, and `npm run size`. A second job, `react-18`, installs React 18 and runs the type checks and the same three projects. A third, `engines`, runs the browser tests in Chromium, Firefox and WebKit, and doesn't hold up a release. When the first two pass on `main`, CI releases a new version (see Releases below).
 
-The `unit` project is jsdom + Testing Library + vitest-axe. The `browser` and `storybook` projects run in Playwright Chromium, which must be installed (`npx playwright install chromium`). The `browser` project runs `src/**/*.browser.test.tsx`, for behavior jsdom can't show: layout, scrolling, focus, forced colors, and real mouse, touch and keyboard input. It loads the library's own CSS without Tailwind, and its helpers are in `src/test-browser.tsx`. The `storybook` project uses `@storybook/addon-vitest`; it smoke-renders every `*.stories.tsx` and runs the a11y addon against it, which is why stories carry no `play` functions.
+The `unit` project is jsdom + Testing Library + vitest-axe. The `browser` and `storybook` projects run in Playwright Chromium, which must be installed (`npx playwright install chromium`). The `browser` project runs `src/**/*.browser.test.tsx`, for behavior jsdom can't show: layout, scrolling, focus, forced colors, and real mouse, touch and keyboard input. It loads the library's own CSS without Tailwind, and its helpers are in `src/test-browser.tsx`. `npx vitest run --config vitest.engines.config.ts` runs the same files in Chromium, Firefox and WebKit, with input sent by Playwright. Skip what an engine can't do with `can` from the helpers, such as `it.skipIf(!can.swipe)`. The `storybook` project uses `@storybook/addon-vitest`; it smoke-renders every `*.stories.tsx` and runs the a11y addon against it, which is why stories carry no `play` functions.
 
 ## Architecture
 
@@ -61,6 +61,18 @@ Class names are BEM: `rudi-button`, `rudi-button--primary`, `rudi-button__icon`.
 ### Library build
 
 `vite.config.ts` externalizes every bare specifier (only relative and `@/` imports stay bundled), so consumers resolve their own React Aria copy — duplicates break React Aria's context. Output is one ES module per source file (`preserveModules`), each with a `'use client'` banner, so the package drops into a Next.js App Router Server Component and bundlers drop whole files a consumer doesn't import. A single file defeated tree-shaking in Vite/Rollup/esbuild because top-level `forwardRef`/`Object.assign`/`createContext` calls look like side effects; `npm run size` (`.size-limit.json` budgets + `scripts/check-tree-shaking.mjs`) guards it after a build. A Server Component can't dot into a compound part (`RudiCard.Header`), so each part is also exported by name (`RudiCardHeader`). `vite-plugin-dts` emits types from `src`, excluding tests, stories, and `src/stories/**`.
+
+### Per-component paths and stylesheets
+
+Every value export of `src/index.ts` also has a path of its own (`rudiment-ui/button`) with a stylesheet (`rudiment-ui/styles/button`). `scripts/build-entries.mjs` writes them to `dist/entries/`, and `package.json` exports that folder with the patterns `./*` and `./styles/*`. Nothing lists the paths by hand. A component's folder decides its path, and `scripts/entries/source-graph.mjs` holds the few exceptions, such as `date-range-picker`.
+
+Separate stylesheets can load in any order, so no rule may win by coming later. `scripts/entries/cascade.mjs` finds each pair of rules from different stylesheets that have the same specificity, set the same property, and can match the same element. It makes the earlier rule step aside with `:not(:where(…))`, which adds no specificity, or repeats the later declaration after it. It reads which classes can share an element from the TSX: `className` passed to another component, and `as`. The component stylesheets themselves stay ordinary CSS. Three limits apply to them:
+
+- No nested rules, and no at-rules other than `@media`, `@container`, `@supports` and `@keyframes`. The build fails on the rest.
+- Every `@keyframes` name is unique across the library.
+- A token name that TSX builds at runtime must start with a literal `--rudi-…-` prefix, such as `` `--rudi-spacing-${step}` ``, so the build knows which tokens to include.
+
+The token rules in separate stylesheets use `:where()`, so an app's `:root` override wins whichever loads last. The build fails if the component stylesheets don't add up to `dist/index.css`. `scripts/entries/*.test.mjs` cover the paths and the cascade. `src/component-styles.browser.test.tsx` renders every story and compares its computed styles under the full stylesheet with those under the separate ones, in shuffled order.
 
 ### Agent-facing API reference
 
@@ -123,7 +135,7 @@ Don't hand-edit `../rudiment-docs/content/generated/`. If a change has no docs i
 - `src/stories/patterns/` — the Storybook **Patterns** recipes. Each recipe is one consumer-style file importing from `../../index`, and its story shows the whole file as the source (`?raw`, with the import rewritten to `'rudiment-ui'` by `recipeStory.tsx`). Recipes use only the public API; when one has to reach outside it, log the gap in `DEPARTURES.md`. `src/stories/**` is excluded from the type declarations and the library build. `patterns.test.tsx` covers their behavior. A recipe with its own stylesheet (the responsive spacing recipes) passes it to `recipeParameters` so the docs page shows the CSS too; those stylesheets scope their rules to a class so they don't leak into other stories. Viewport presets live in `.storybook/viewports.ts`, named by spacing breakpoint.
 
 - `src/docs/*.mdx`, `src/docs/installation/`, `src/docs/ai/`, `src/docs/choosing/` — source for the documentation site, which reads them at the release tag. **Storybook does not load them**; its only MDX page is `.storybook/Welcome.mdx`. `.storybook/docs/mdxCompile.test.ts` compiles every file, and `docLinks.test.ts` fails on any `?path=` link to a page that doesn't exist. Keep the `?path=` links and the `<Meta>` and `<Canvas>` syntax: the site's sync converts them. A page's `?path=` id comes from its `<Meta>` title. An old or linked page id also needs an entry in the redirect list in `.storybook/manager-head.html`, which `docsRedirect.test.ts` checks.
-- Storybook (https://rudiment-ui.netlify.app) is the workbench and hosts the examples the docs site embeds, so story ids and `autodocs` tags must not disappear. Component, layout, typography, and pattern docs pages (template: `.storybook/docs/AutodocsPage.tsx`) show the summary, a docs site link, the first story, and its controls. The sidebar order lives in `storySort` in `.storybook/preview.tsx`: Welcome, Components (by category), Layouts, Typography, and Patterns.
+- Storybook (https://storybook.rudimentui.com) is the workbench and hosts the examples the docs site embeds, so story ids and `autodocs` tags must not disappear. Component, layout, typography, and pattern docs pages (template: `.storybook/docs/AutodocsPage.tsx`) show the summary, a docs site link, the first story, and its controls. The sidebar order lives in `storySort` in `.storybook/preview.tsx`: Welcome, Components (by category), Layouts, Typography, and Patterns.
 - Component-level do/don't guidance lives in `src/docs/guidelines/<Name>.mdx` (body only, no heading). The docs site shows each file on its component's page. When you add a component, add its file. Components that share a section are mapped in `.storybook/docs/guidelineKeys.ts`, and `guidelineKeys.test.ts` fails if a component story has no file.
 - Vitrea is the app that stress-tests the library (separate repo, live demo at https://vitrea-rudiment.netlify.app).
 - `DEPARTURES.md` — a gap analysis cataloguing every place real screens had to reach outside the components (inline styles, raw HTML, missing primitives), from the former Storybook example pages and from Vitrea. Read it before designing new component APIs; it is the current backlog signal.

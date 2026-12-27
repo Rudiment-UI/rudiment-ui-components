@@ -71,3 +71,11 @@
 .rudi-empty-state--inline .rudi-empty-state__action {
   margin-top: 0;
 }
+
+/* Forced colors (Windows contrast themes). Only a fill shows the edge. */
+@media (forced-colors: active) {
+  .rudi-empty-state--inline {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

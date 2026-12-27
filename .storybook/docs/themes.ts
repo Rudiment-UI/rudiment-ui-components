@@ -16,6 +16,10 @@ export const THEMES = [
 
 export type ThemeName = (typeof THEMES)[number]['value']
 
+/** The `color-scheme` that goes with a theme. An embedded story needs it to match the page around it. */
+export const colorScheme = (theme: string) =>
+  theme === 'auto' ? 'light dark' : /(^|-)dark$/.test(theme) ? 'dark' : 'light'
+
 /**
  * The `data-theme` attribute a docs block sets for a theme. `light` gets one
  * too (scoped by lightScope.ts) so it overrides a dark toolbar theme.

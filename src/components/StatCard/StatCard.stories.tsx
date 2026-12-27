@@ -146,7 +146,7 @@ export const WithContext: Story = {
       <span
         style={{
           fontSize: '0.75rem',
-          color: 'var(--rudi-color-text-secondary, #6b7280)',
+          color: 'var(--rudi-color-text-subtle)',
         }}
       >
         vs. last 30 days

@@ -25,7 +25,7 @@ export function WelcomeHero() {
             This is the workbench for trying components. The documentation has its own site.
           </p>
           <div className="sbb-actions">
-            <a className="sbb-btn sbb-btn--primary" href="https://rudimentui.netlify.app" target="_top">
+            <a className="sbb-btn sbb-btn--primary" href="https://rudimentui.com" target="_top">
               <span>Read the docs</span>
               <ButtonIcon path="M5 11 11 5M6 5h5v5" />
             </a>

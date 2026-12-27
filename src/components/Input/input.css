@@ -56,7 +56,7 @@
   border-color: var(--rudi-component-input-hover-border);
 }
 
-.rudi-input__field:focus-visible {
+.rudi-input__field:not(.rudi-input__field--bare):focus-visible {
   outline: 2px solid var(--rudi-component-input-focus-outline-color);
   outline-offset: 2px;
 }
@@ -181,4 +181,19 @@
 .rudi-input__description,
 .rudi-input__error {
   margin: 0;
+}
+
+/* Forced colors (Windows contrast themes). Invalid and disabled differ only in color. */
+@media (forced-colors: active) {
+  .rudi-input__field--error:not(.rudi-input__field--bare),
+  .rudi-input__control--error {
+    border-width: 2px;
+  }
+
+  .rudi-input__field[disabled],
+  .rudi-input__control--disabled,
+  .rudi-input__control--disabled .rudi-input__slot {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }

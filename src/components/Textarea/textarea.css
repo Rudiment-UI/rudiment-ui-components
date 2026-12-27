@@ -115,3 +115,15 @@
 .rudi-textarea__error {
   margin: 0;
 }
+
+/* Forced colors (Windows contrast themes). Invalid and disabled differ only in color. */
+@media (forced-colors: active) {
+  .rudi-textarea__field--error {
+    border-width: 2px;
+  }
+
+  .rudi-textarea__field[disabled] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

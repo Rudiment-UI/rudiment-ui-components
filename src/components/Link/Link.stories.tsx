@@ -32,6 +32,7 @@ const meta = {
       table: { category: 'Appearance' },
     },
     external: { control: 'boolean', table: { category: 'State' } },
+    externalLabel: { control: 'text', table: { category: 'Content' } },
   },
 } satisfies Meta<typeof RudiLink>
 
@@ -124,7 +125,7 @@ export const ExternalLinks: Story = {
     docs: {
       description: {
         story:
-          'Set `external` for links that leave your site. The link opens in a new tab with a safe `rel` and shows an external-link icon automatically.',
+          'Set `external` for links that leave your site. The link opens in a new tab with a safe `rel` and shows an external-link icon. Screen reader users hear "(opens in a new tab)" after the link text. Translate it with `externalLabel`.',
       },
     },
   },

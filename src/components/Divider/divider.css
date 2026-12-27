@@ -64,3 +64,12 @@
 .rudi-divider--vertical.rudi-divider--spacing-lg {
   margin-inline: var(--rudi-component-divider-spacing-lg);
 }
+
+/* Forced colors (Windows contrast themes). The line is only a fill. */
+@media (forced-colors: active) {
+  .rudi-divider--horizontal:not(.rudi-divider--labeled),
+  .rudi-divider--vertical,
+  .rudi-divider__line {
+    background-color: CanvasText;
+  }
+}

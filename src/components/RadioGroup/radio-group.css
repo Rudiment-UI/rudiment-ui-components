@@ -184,3 +184,29 @@
 .rudi-radio-group__label--xl {
   font-size: var(--rudi-component-radio-group-label-font-size-xl);
 }
+
+/* Forced colors (Windows contrast themes). The dot is a fill. */
+@media (forced-colors: active) {
+  .rudi-radio__control--selected::after {
+    background-color: ButtonText;
+  }
+
+  .rudi-radio.rudi-radio--disabled {
+    opacity: 1;
+    color: GrayText;
+  }
+
+  .rudi-radio.rudi-radio--disabled,
+  .rudi-radio--disabled .rudi-radio__control {
+    border-color: GrayText;
+  }
+
+  .rudi-radio--disabled .rudi-radio__control--selected::after {
+    background-color: GrayText;
+  }
+
+  .rudi-radio--card.rudi-radio--invalid,
+  .rudi-radio--card.rudi-radio--selected {
+    border-width: 2px;
+  }
+}

@@ -47,3 +47,12 @@
   width: var(--rudi-component-floating-action-button-icon-size);
   height: var(--rudi-component-floating-action-button-icon-size);
 }
+
+/* Forced colors (Windows contrast themes). Opacity fades the system's disabled color. */
+@media (forced-colors: active) {
+  .rudi-floating-action-button:disabled {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

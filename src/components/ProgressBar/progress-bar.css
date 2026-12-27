@@ -56,3 +56,15 @@
 .rudi-progress__bar--error {
   background-color: var(--rudi-component-progress-error-bar-bg);
 }
+
+/* Forced colors (Windows contrast themes). The track and bar are only fills. */
+@media (forced-colors: active) {
+  .rudi-progress__track {
+    border: 1px solid ButtonBorder;
+  }
+
+  /* Beats the inline `color`, too. */
+  .rudi-progress__track .rudi-progress__bar {
+    background-color: Highlight !important;
+  }
+}

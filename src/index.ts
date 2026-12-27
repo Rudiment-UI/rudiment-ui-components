@@ -4,6 +4,7 @@ import './styles.css'
 // Utils
 export { cn } from './utils/cn'
 export type { RudiSpace, RudiSpaceStep, RudiSpaceScale } from './utils/space'
+export type { Key, Selection, SortDescriptor } from './utils/collection'
 
 // Hooks
 export { useLoadingButton } from './hooks/useLoadingButton'

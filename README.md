@@ -6,7 +6,7 @@
 
 An accessible component library for React 18 and 19, built on [React Aria](https://react-spectrum.adobe.com/react-aria/), and styled with BEM classes and `--rudi-*` design-token custom properties.
 
-**Documentation:** [rudimentui.netlify.app](https://rudimentui.netlify.app). To try components and change their props, use the [Storybook](https://rudiment-ui.netlify.app).
+**Documentation:** [rudimentui.com](https://rudimentui.com). To try components and change their props, use the [Storybook](https://storybook.rudimentui.com).
 
 Install it as a package, or clone it, swap the tokens, and ship your own design system.
 
@@ -46,6 +46,8 @@ This ships the component styles plus all eight themes. It does **not** include T
 
 Every export is marked `"use client"`, so the package can be imported directly into a Next.js App Router Server Component without a re-export barrel.
 
+To ship only the components you use, import each one from its own path. See [One path per component](#one-path-per-component).
+
 ### As a template (to build your own design system)
 
 ```bash
@@ -74,6 +76,25 @@ import 'rudiment-ui/styles'
 ```
 
 That single import is the whole setup. There's no provider to mount. `RudiDialog` portals itself, and `useChartTheme` reads tokens from the element you pass it a ref to, or from `<html>` without one. The built-in charts pass their own root, so a `data-theme` or token override on a wrapper reaches them.
+
+### One path per component
+
+Every component, layout, typography component, and hook also has its own import path, with a stylesheet that holds only what it needs:
+
+```tsx
+import 'rudiment-ui/styles/button'
+import { RudiButton } from 'rudiment-ui/button'
+```
+
+The path is the component's name without `Rudi`, in kebab case: `RudiDatePicker` is at `rudiment-ui/date-picker`. A component's parts, functions, and types come from the same path, so `RudiCardHeader` is at `rudiment-ui/card` and `rudiToast` is at `rudiment-ui/toast`. The hooks are at `rudiment-ui/use-chart-theme` and `rudiment-ui/use-loading-button`.
+
+- **Load one stylesheet for each path you import from.** Every path has one. It includes the styles of the components it renders inside, so a dialog's close button needs nothing extra.
+- **Put them all in one place, before your own CSS**, such as `main.tsx` or the root layout. Their order among themselves doesn't matter, and they can sit beside `rudiment-ui/styles`.
+- **Add `rudiment-ui/styles/tokens` if your own CSS uses `--rudi-*` tokens.** A component's stylesheet has only the tokens that component needs.
+
+In a Next.js Server Component, the path also keeps the rest of the library's JavaScript off the page. The [Performance guide](https://rudimentui.com/docs/performance) has the sizes.
+
+`rudiment-ui` and `rudiment-ui/styles` still have everything. Use them when your app uses most of the library.
 
 ## API reference for AI agents and tooling
 
@@ -249,7 +270,7 @@ The tokens worth reaching for most often:
 | **Motion**   | `--rudi-motion-duration-{fast,base,slow}`, `--rudi-motion-easing-standard`                                                         |
 | **Layout**   | `--rudi-layout-sidebar-width`, `--rudi-layout-grid-min-cell`, `--rudi-layout-center-max-width`, `--rudi-layout-switcher-threshold` |
 
-Component tokens (`--rudi-component-*`), such as `--rudi-component-button-primary-bg`, `--rudi-component-card-bg` and `--rudi-component-input-bg`, change one component and leave the rest alone. The **Customizing** section of each component's page on the [docs site](https://rudimentui.netlify.app/components) lists its tokens.
+Component tokens (`--rudi-component-*`), such as `--rudi-component-button-primary-bg`, `--rudi-component-card-bg` and `--rudi-component-input-bg`, change one component and leave the rest alone. The **Customizing** section of each component's page on the [docs site](https://rudimentui.com/components) lists its tokens.
 
 ## Components
 
@@ -512,7 +533,7 @@ import { RudiKanbanBoard, RudiKanbanCard, type RudiKanbanCardMoveEvent } from 'r
 
 **`useChartTheme()`** returns the resolved chart palette for the active theme — `{ colors, axisColor, gridColor, labelColor, legendColor, tooltipBg, tooltipText, tooltipBorder, chartBg }`. Use it to style custom Recharts compositions so they match the built-in charts. It's SSR-safe and re-resolves on theme change.
 
-**`useLoadingButton(ariaProps, isLoading, ref)`** returns `{ buttonProps }` with disabled and `aria-busy` handled. Useful if you're building a custom button rather than using `RudiButton`.
+**`useLoadingButton(ariaProps, isLoading, ref)`** returns `{ buttonProps }` for a custom button. While loading, the button ignores presses, keeps keyboard focus, and sets `aria-busy` and `aria-disabled`. Style it with `[aria-disabled='true']`, because it isn't `disabled`.
 
 ## Customizing the tokens at source
 

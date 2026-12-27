@@ -13,6 +13,10 @@ import 'rudiment-ui/styles'
 import { RudiButton, RudiInput, RudiStack } from 'rudiment-ui'
 ```
 
+- **Every component also has its own path and stylesheet**: `import { RudiButton } from 'rudiment-ui/button'` with `import 'rudiment-ui/styles/button'`. The path is the name without `Rudi`, in kebab case (`RudiDatePicker` → `date-picker`). Parts, functions and types come from their component's path: `RudiCardHeader` from `card`, `RudiOption` from `select` or `combo-box`, `RudiTableRow` from `table`, `RudiKanbanCard` from `kanban-board`, `rudiToast` from `toast`, `registerRudiIcons` from `icon`. The hooks are at `use-chart-theme` and `use-loading-button`.
+  - In a Next.js Server Component, import from the component's path. With Turbopack, importing from `rudiment-ui` there sends the whole library to the browser.
+  - For styles, load either `rudiment-ui/styles` or one `rudiment-ui/styles/<path>` for each path you import from. Load them in one place, before the app's own CSS. Their order among themselves doesn't matter. Follow what the app already does. If it loads separate stylesheets, add one with each new component, or that component renders unstyled.
+  - Add `rudiment-ui/styles/tokens` when the app's own CSS uses `--rudi-*` tokens beside separate stylesheets.
 - No provider is required. `RudiDialog` portals itself. Mount `RudiToastRegion` once if you use `rudiToast`. Wrap the app in `RudiRouterProvider` for client-side routing with links.
 - Every export is marked `'use client'`, so you can import it directly from a Next.js App Router Server Component. Exception: write `RudiSelect` and `RudiComboBox` with their options in a `'use client'` file. Static `RudiOption` children written in a Server Component fail the build with `Unknown element <[object Object]> in collection`, and a Server Component can't pass a `children` function. The dotted form of a compound part (`RudiCard.Header`) works only inside a `'use client'` file. In a Server Component import the part by name (`RudiCardHeader`, `RudiAppShellMain`, …), which is the same component. In a Server Component, import `cn` from `rudiment-ui/cn`, not from `rudiment-ui`.
 - The stylesheet has no CSS reset and no bare-element selectors, so it won't change your app's own styles.
@@ -47,10 +51,10 @@ Override the semantic tier only to rebrand everything, on `:root` in a styleshee
 
 Common semantic tokens:
 - `--rudi-color-brand-primary` (with `-hover` and `-active`)
-- `--rudi-color-background-{surface,raised,sunken,overlay}`
+- `--rudi-color-background-{surface,surface-raised,surface-sunken,overlay}`
 - `--rudi-color-text-{default,subtle,disabled}`
 - `--rudi-color-border-{default,focus,error}`
-- `--rudi-color-feedback-{error,success,warning,info}`
+- `--rudi-color-feedback-{error,success,warning}`, and `--rudi-color-feedback-info-text` for information
 - `--rudi-spacing-{0,1,2,3,4,6,8,12}`
 - `--rudi-radius-{none,sm,md,lg,full}`
 - `--rudi-font-size-{xs…4xl}`

@@ -65,6 +65,8 @@
 .rudi-date-picker__input {
   display: inline-flex;
   align-items: center;
+  /* The segments may use the field's padding, so their target size doesn't make a compact field taller. */
+  margin-block: calc(-1 * var(--rudi-component-date-picker-field-padding-y));
   font-variant-numeric: tabular-nums;
 }
 
@@ -75,6 +77,15 @@
 .rudi-date-picker__segment {
   border-radius: var(--rudi-component-date-picker-segment-radius);
   outline: none;
+}
+
+/* WCAG 2.5.8 target size. The slashes between the segments can't be pressed, so they stay narrow. */
+.rudi-date-picker__segment:not([data-type='literal']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--rudi-component-date-picker-segment-min-target);
+  min-block-size: var(--rudi-component-date-picker-segment-min-target);
 }
 
 .rudi-date-picker__segment[data-placeholder] {
@@ -266,4 +277,41 @@
 .rudi-date-picker__cell[data-invalid][data-selected] {
   background-color: var(--rudi-component-date-picker-error-border);
   color: var(--rudi-component-date-picker-cell-selected-text);
+}
+
+/* Forced colors (Windows contrast themes). The focused segment, today, the selected days and an invalid field differ only in fill or shadow. */
+@media (forced-colors: active) {
+  .rudi-date-picker__field[data-invalid] {
+    border-width: 2px;
+  }
+
+  .rudi-date-picker__field[data-disabled],
+  .rudi-date-picker__trigger[data-disabled],
+  .rudi-date-picker__nav[data-disabled],
+  .rudi-date-picker__cell:is([data-disabled], [data-unavailable]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .rudi-date-picker__segment[data-focused] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .rudi-date-picker__cell[data-today]:not([data-focus-visible]) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  /* The middle of a range, too: its own rule is this specific. */
+  .rudi-date-picker__cell[data-selected][data-selected]:not([data-disabled], [data-unavailable]):not([data-outside-month]) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .rudi-date-picker__cell[data-selected]:is([data-today], [data-focus-visible]) {
+    box-shadow: inset 0 0 0 2px HighlightText;
+  }
 }

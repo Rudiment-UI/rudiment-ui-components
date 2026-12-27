@@ -144,3 +144,34 @@
     transform: rotate(360deg);
   }
 }
+
+/* Forced colors (Windows contrast themes). Pressed and disabled are drawn with fills, shadows and opacity, which contrast themes drop or fade. */
+@media (forced-colors: active) {
+  .rudi-button:is(:disabled, [aria-disabled='true']) {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .rudi-button[aria-pressed='true'],
+  .rudi-button[aria-pressed='true']:hover:not(:is(:disabled, [aria-disabled='true'])) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    box-shadow: none;
+    color: HighlightText;
+  }
+
+  .rudi-button[aria-pressed='true']:is(:disabled, [aria-disabled='true']) {
+    border-color: GrayText;
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  /* Without this, the spinner's transparent gap is drawn too, and it looks like a still circle. */
+  .rudi-button__spinner {
+    forced-color-adjust: none;
+    border-color: GrayText;
+    border-right-color: transparent;
+  }
+}

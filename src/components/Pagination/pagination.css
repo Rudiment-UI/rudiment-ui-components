@@ -65,3 +65,13 @@
   block-size: var(--rudi-component-pagination-size);
   color: var(--rudi-component-pagination-color);
 }
+
+/* Forced colors (Windows contrast themes). The current page is only a fill. */
+@media (forced-colors: active) {
+  .rudi-pagination__page--active {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

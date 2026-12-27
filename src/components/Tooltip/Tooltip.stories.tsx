@@ -1,25 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { RudiTooltip, RudiTooltipTrigger, type RudiTooltipTriggerProps } from './Tooltip'
 import { RudiButton } from '../Button/Button'
+import { RudiIcon } from '../Icon/Icon'
 import { RudiIconButton } from '../IconButton/IconButton'
-
-const InfoIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 16 16"
-    fill="none"
-    aria-hidden="true"
-  >
-    <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5" />
-    <path
-      d="M8 7v4M8 5.5v.5"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
-  </svg>
-)
 
 type TooltipStoryArgs = Omit<RudiTooltipTriggerProps, 'children'>
 
@@ -97,7 +80,7 @@ export const IconOnlyButton: Story = {
       source: {
         code: `<RudiTooltipTrigger>
   <RudiIconButton aria-label="More information" variant="ghost">
-    <InfoIcon />
+    <RudiIcon icon="lucide:info" />
   </RudiIconButton>
   <RudiTooltip>Additional context about this field</RudiTooltip>
 </RudiTooltipTrigger>`,
@@ -107,7 +90,7 @@ export const IconOnlyButton: Story = {
   render: ({}) => (
     <RudiTooltipTrigger>
       <RudiIconButton aria-label="More information" variant="ghost">
-        <InfoIcon />
+        <RudiIcon icon="lucide:info" />
       </RudiIconButton>
       <RudiTooltip>Additional context about this field</RudiTooltip>
     </RudiTooltipTrigger>
@@ -194,6 +177,7 @@ export const ActionToolbar: Story = {
         style={{
           padding: '4rem',
           display: 'flex',
+          flexWrap: 'wrap',
           gap: '1rem',
           justifyContent: 'center',
         }}

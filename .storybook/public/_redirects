@@ -1,5 +1,5 @@
 # The agent reference is served by the docs site. Netlify serves an existing file
 # before a redirect, so Storybook must not also emit these.
-/llms.txt         https://rudimentui.netlify.app/llms.txt         301
-/llms-full.txt    https://rudimentui.netlify.app/llms-full.txt    301
-/components.json  https://rudimentui.netlify.app/components.json  301
+/llms.txt         https://rudimentui.com/llms.txt         301
+/llms-full.txt    https://rudimentui.com/llms-full.txt    301
+/components.json  https://rudimentui.com/components.json  301

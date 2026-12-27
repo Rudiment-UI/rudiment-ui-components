@@ -161,15 +161,15 @@ Use these values for a campaign site, a patient education portal, or a product t
 }
 ```
 
-## Device previews in Storybook
+## Device previews
 
-Breakpoint rules respond to the width of the page that renders a story. Storybook shows the toolbar's **viewport** tool only in story view, not on docs pages. On a docs page, use the device buttons on the example. They render the story in a frame at the chosen width. The same switcher appears on each pattern's docs page.
+Breakpoint rules respond to the width of the page that renders the example. The buttons above this example show it in a frame at the width of a tablet or a phone. The examples of the responsive spacing patterns have the same buttons.
 
 <DevicePreview storyId="patterns-product-landing--default" />
 
-In story view, the toolbar's viewport tool has the same presets. Each preset names the breakpoint that applies at its width:
+These are common device widths and the breakpoint that applies at each one:
 
-| Preset | Width | Breakpoint |
+| Device | Width | Breakpoint |
 |---|---|---|
 | Phone | 375px | base |
 | Large phone | 430px | base |
@@ -178,8 +178,6 @@ In story view, the toolbar's viewport tool has the same presets. Each preset nam
 | Tablet landscape | 1024px | `lg` |
 | Laptop | 1280px | `xl` |
 | Desktop | 1440px | `xl` |
-
-Each pattern also has **Phone** and **Tablet** stories locked to those presets.
 
 ## Layout primitive defaults
 

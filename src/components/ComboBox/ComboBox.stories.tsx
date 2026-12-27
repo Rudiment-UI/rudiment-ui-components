@@ -292,7 +292,13 @@ export const Controlled: Story = {
           'Pass `selectedKey` and `onSelectionChange` when other parts of the page depend on the choice. Use `defaultSelectedKey` for an initial value only.',
       },
       source: {
-        code: `function ClinicPicker() {
+        code: `const clinics = [
+  { id: 'abq', name: 'Albuquerque Fertility Center' },
+  { id: 'bos', name: 'Boston IVF Partners' },
+  { id: 'sea', name: 'Seattle Fertility Associates' },
+]
+
+function ClinicPicker() {
   const [selectedKey, setSelectedKey] = useState<Key | null>('sea')
 
   return (

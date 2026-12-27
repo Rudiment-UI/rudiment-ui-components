@@ -7,7 +7,7 @@ import {
   FocusScope,
 } from 'react-aria'
 import { useObjectRef } from '@react-aria/utils'
-import type { OverlayTriggerState } from 'react-stately'
+import { useOverlayTriggerState } from 'react-stately'
 import { cn } from '@/utils/cn'
 import { splitFooter } from '@/utils/splitFooter'
 import { RudiIconButton } from '@/components/IconButton/IconButton'
@@ -108,14 +108,8 @@ function RudiDialogPanel({
 
   usePreventScroll()
 
-  // Create a state object compatible with useModalOverlay
-  const state: OverlayTriggerState = {
-    isOpen: true,
-    close: onClose,
-    open: () => {},
-    toggle: () => {},
-    setOpen: () => {},
-  }
+  // Always open: the parent decides when to stop rendering it.
+  const state = useOverlayTriggerState({ isOpen: true, onOpenChange: (isOpen) => !isOpen && onClose() })
 
   // dialogRef must point to the modal element (not the underlay) so that
   // useModalOverlay can correctly detect clicks outside the dialog panel.

@@ -27,7 +27,7 @@ function load(url: string) {
   return { replace, history, go, listeners }
 }
 
-const site = 'https://rudimentui.netlify.app'
+const site = 'https://rudimentui.com'
 const spacing = '/?path=/docs/getting-started-theme-responsive-spacing--docs'
 
 // Every page in src/docs, so a `?path=` link to any of them has somewhere to go.
@@ -49,6 +49,15 @@ describe('old Storybook docs URLs', () => {
       expect(replace).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(`^${site}/`))
     },
   )
+
+  it.each([
+    ['dialog-drawer-or-popover', 'dialog-drawer-popover'],
+    ['select-combobox-or-radios', 'select-combobox-radios'],
+    ['tooltip-or-toggletip', 'tooltip-toggletip'],
+  ])('sends "Choosing components: %s" to its own page', (id, slug) => {
+    const { replace } = load(`/?path=/docs/components-choosing-components-${id}--docs`)
+    expect(replace).toHaveBeenCalledWith(`${site}/docs/choosing/${slug}`)
+  })
 
   it('keeps the heading anchor', () => {
     expect(load(`${spacing}#device-previews`).replace).toHaveBeenCalledWith(

@@ -55,7 +55,7 @@ describe('DonutChart', () => {
   it('exposes the data as a hidden table captioned with the label', () => {
     render(<RudiDonutChart data={sampleData} label="Device breakdown" />)
     const table = screen.getByRole('table', { name: 'Device breakdown' })
-    expect(table).toHaveClass('rudi-chart__data')
+    expect(table.parentElement).toHaveClass('rudi-chart__data')
     expect(within(table).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['Name', 'Value'])
     expect(within(table).getAllByRole('row')).toHaveLength(4)
     expect(within(table).getAllByRole('rowheader')[0]).toHaveTextContent('Desktop')

@@ -46,7 +46,7 @@ function resolveTokens(element?: Element | null): ChartTheme {
       tooltipText: '#111827',
       tooltipBorder: '#e5e7eb',
       chartBg: '#ffffff',
-      tones: { default: '#6b7280', success: '#16a34a', warning: '#d97706', error: '#dc2626', info: '#2563eb' },
+      tones: { default: '#6b7280', success: '#16a34a', warning: '#d97706', error: '#dc2626', info: '#3b82f6' },
     }
   }
 
@@ -75,7 +75,7 @@ function resolveTokens(element?: Element | null): ChartTheme {
       success: resolve('--rudi-color-feedback-success') || '#16a34a',
       warning: resolve('--rudi-color-feedback-warning') || '#d97706',
       error: resolve('--rudi-color-feedback-error') || '#dc2626',
-      info: resolve('--rudi-color-feedback-info') || '#2563eb',
+      info: resolve('--rudi-component-dot-info-color') || '#3b82f6',
     },
   }
 }

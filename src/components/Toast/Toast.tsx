@@ -61,6 +61,9 @@ function RudiToast({
       className={cn('rudi-toast', `rudi-toast--${variant}`)}
       // Unique name per toast lets the View Transitions API animate each one.
       style={{ viewTransitionName: toast.key } as CSSProperties}
+      // React Aria uses `alertdialog`, which browsers report as a second alert around the one in the
+      // content: Orca then read each toast four times. The content's own `alert` still announces it.
+      render={(domProps) => <div {...domProps} role="group" aria-modal={undefined} />}
     >
       <RudiIcon icon={VARIANT_ICON[variant]} size="md" className="rudi-toast__icon" />
       <ToastContent className="rudi-toast__content">

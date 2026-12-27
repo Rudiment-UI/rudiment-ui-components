@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { RudiCluster } from '@/layouts/Cluster/Cluster'
 import { RudiDot } from './Dot'
 
 const meta = {
@@ -59,13 +60,13 @@ export const Tones: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-      <RudiDot tone="default" /> Default
-      <RudiDot tone="success" /> Success
-      <RudiDot tone="warning" /> Warning
-      <RudiDot tone="error" /> Error
-      <RudiDot tone="info" /> Info
-    </div>
+    <RudiCluster space="content">
+      <span><RudiDot tone="default" /> Default</span>
+      <span><RudiDot tone="success" /> Success</span>
+      <span><RudiDot tone="warning" /> Warning</span>
+      <span><RudiDot tone="error" /> Error</span>
+      <span><RudiDot tone="info" /> Info</span>
+    </RudiCluster>
   ),
 }
 

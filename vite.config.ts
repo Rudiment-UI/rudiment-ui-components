@@ -8,6 +8,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
+// @ts-expect-error: untyped build script
+import { componentStylesPlugin } from './scripts/entries/vitest-plugin.mjs'
 const dirname =
   typeof __dirname !== 'undefined'
     ? __dirname
@@ -20,7 +22,13 @@ export default defineConfig({
     tailwindcss(),
     dts({
       include: ['src'],
-      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.stories.{ts,tsx}', 'src/test-setup.ts', 'src/test-global-setup.ts', 'src/test-icons.d.ts', 'src/test-browser.tsx', 'src/stories/**'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.stories.{ts,tsx}', 'src/test-setup.ts', 'src/test-global-setup.ts', 'src/test-icons.d.ts', 'src/component-styles.d.ts', 'src/test-browser.tsx', 'src/stories/**'],
+      // TypeScript's `node16` and `nodenext` need the file extension in relative imports. Without
+      // it, every type silently becomes `any`.
+      beforeWriteFile: (filePath, content) => ({
+        filePath,
+        content: content.replace(/(\bfrom |\bimport\(|\bimport )(['"])(\.{1,2}\/[^'"]+?)(?:\.js)?\2/g, '$1$2$3.js$2'),
+      }),
     }),
   ],
   resolve: {
@@ -77,6 +85,7 @@ export default defineConfig({
         // Behavior that needs layout, real focus or real input, which jsdom doesn't have. The page
         // loads only the library's own CSS, so nothing here depends on Tailwind's reset.
         extends: true,
+        plugins: [componentStylesPlugin()],
         test: {
           name: 'browser',
           include: ['src/**/*.browser.test.tsx'],

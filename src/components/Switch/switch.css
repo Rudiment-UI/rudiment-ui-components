@@ -52,3 +52,42 @@
 .rudi-switch__label {
   color: inherit;
 }
+
+/* Forced colors (Windows contrast themes). The track and thumb are only fills. The padding gives up the border's width, so the size stays. */
+@media (forced-colors: active) {
+  .rudi-switch__track {
+    padding: calc(var(--rudi-component-switch-track-padding) - 1px);
+    border: 1px solid ButtonBorder;
+  }
+
+  .rudi-switch__thumb {
+    background-color: ButtonText;
+  }
+
+  .rudi-switch__track--on {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .rudi-switch__track--on .rudi-switch__thumb {
+    background-color: HighlightText;
+  }
+
+  .rudi-switch--disabled {
+    opacity: 1;
+    color: GrayText;
+  }
+
+  .rudi-switch--disabled .rudi-switch__track {
+    border-color: GrayText;
+  }
+
+  .rudi-switch--disabled .rudi-switch__track--on,
+  .rudi-switch--disabled .rudi-switch__thumb {
+    background-color: GrayText;
+  }
+
+  .rudi-switch--disabled .rudi-switch__track--on .rudi-switch__thumb {
+    background-color: Canvas;
+  }
+}

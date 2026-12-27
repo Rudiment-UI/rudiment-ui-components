@@ -130,4 +130,9 @@
     opacity: 1;
     color: GrayText;
   }
+
+  /* These have their own colors, which would become the color of a working link. */
+  .rudi-link-list__row[aria-disabled='true'] :is(.rudi-link-list__title, .rudi-link-list__description, .rudi-link-list__end) {
+    color: GrayText;
+  }
 }

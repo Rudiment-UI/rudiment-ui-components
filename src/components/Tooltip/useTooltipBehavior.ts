@@ -30,6 +30,22 @@ function isOnTooltipPath(x: number, y: number, trigger: DOMRect, tooltip: DOMRec
  */
 export function TrackFocusVisible({ isFocusVisibleRef }: { isFocusVisibleRef: { current: boolean } }) {
   isFocusVisibleRef.current = useFocusVisible().isFocusVisible
+  // In Firefox, Tab moves focus before React renders the change from mouse to keyboard. Without this,
+  // the first Tab after a click opens no tooltip.
+  useEffect(() => {
+    const onKeyDown = ({ key }: KeyboardEvent) => {
+      if (key === 'Tab') isFocusVisibleRef.current = true
+    }
+    const onPointerDown = () => {
+      isFocusVisibleRef.current = false
+    }
+    document.addEventListener('keydown', onKeyDown, true)
+    document.addEventListener('pointerdown', onPointerDown, true)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown, true)
+      document.removeEventListener('pointerdown', onPointerDown, true)
+    }
+  }, [isFocusVisibleRef])
   return null
 }
 

@@ -8,6 +8,8 @@ import { defineConfig } from 'vitest/config'
 import { playwright } from '@vitest/browser-playwright'
 import type { BrowserCommand } from 'vitest/node'
 import base from './vite.config'
+// @ts-expect-error: untyped build script
+import { componentStylesPlugin } from './scripts/entries/vitest-plugin.mjs'
 
 /** What `page.emulateMedia` takes, by the CSS name of the media feature. */
 const FEATURES = {
@@ -31,6 +33,7 @@ const playwrightMouse: BrowserCommand<[type: 'move' | 'down' | 'up', x: number, 
 
 export default defineConfig({
   ...base,
+  plugins: [...(base.plugins ?? []), componentStylesPlugin()],
   test: {
     name: 'engines',
     include: ['src/**/*.browser.test.tsx'],

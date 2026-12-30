@@ -40,7 +40,12 @@
   border-radius: var(--rudi-component-switch-track-radius);
   background-color: var(--rudi-component-switch-thumb-bg);
   box-shadow: var(--rudi-component-switch-thumb-shadow);
-  transition: transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-switch__thumb {
+    transition: transform var(--rudi-motion-duration-base) var(--rudi-motion-easing-standard);
+  }
 }
 
 .rudi-switch__track--on .rudi-switch__thumb {

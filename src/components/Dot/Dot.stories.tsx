@@ -102,7 +102,7 @@ export const LiveIndicator: Story = {
     docs: {
       description: {
         story:
-          '`pulse` animates the dot. Reserve it for live or active states, not static ones.',
+          '`pulse` sends a halo out twice and then stops. Reserve it for a live or active state that has just appeared or changed, and keep the label, which still says so once the dot is still.',
       },
     },
   },

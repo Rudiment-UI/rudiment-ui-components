@@ -1,2 +1,3 @@
 - **Do** use a button for an action on the page and a link for navigation to another page. Screen readers announce them differently, and only a link can be opened in a new tab or bookmarked.
 - **Do** label a button with the result of the action ("Save changes", "Delete account"), not "OK" or "Submit".
+- **Do** keep `isLoading` for an action the person started. A spinner that starts by itself, runs for more than five seconds, and sits beside other content needs a way to pause, stop, or hide it, unless the movement is essential (WCAG 2.2.2).

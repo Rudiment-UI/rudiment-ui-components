@@ -50,7 +50,16 @@
   inset: 0;
   border-radius: var(--rudi-radius-full);
   background-color: inherit;
-  animation: rudi-dot-pulse 1.8s ease-out infinite;
+  /* Out of sight except while it pulses. */
+  opacity: 0;
+}
+
+/* Twice, then still. Motion that starts by itself has to stop within five seconds (WCAG 2.2.2), so one
+   pulse is never longer than 2.5s. */
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-dot--pulse::after {
+    animation: rudi-dot-pulse min(var(--_rudi-dot-pulse-duration, 1.8s), 2.5s) ease-out 2;
+  }
 }
 
 @keyframes rudi-dot-pulse {
@@ -61,12 +70,6 @@
   100% {
     transform: scale(2.4);
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rudi-dot--pulse::after {
-    content: none;
   }
 }
 

@@ -80,7 +80,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Brief notifications that appear in a corner of the viewport. Mount one `RudiToastRegion` near the app root, then call `rudiToast.success()`, `.info()`, `.warning()`, `.error()`, or `.add()` from anywhere; each returns a key for `rudiToast.close(key)`. Toasts are announced to screen readers, the region is a landmark reachable with F6, and timers pause while the pointer or focus is in the region. Enter and exit animations are skipped when the user prefers reduced motion.',
+          'Brief notifications that appear in a corner of the viewport. Mount one `RudiToastRegion` near the app root, then call `rudiToast.success()`, `.info()`, `.warning()`, `.error()`, or `.add()` from anywhere; each returns a key for `rudiToast.close(key)`. Toasts are announced to screen readers, the region is a landmark reachable with F6, and timers pause while the pointer or focus is in the region. A new toast slides into place, unless the user prefers reduced motion.',
       },
     },
   },

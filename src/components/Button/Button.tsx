@@ -24,6 +24,8 @@ export interface RudiButtonProps
   size?: 'sm' | 'md' | 'lg'
   /**
    * Replaces the icons with a spinner, sets `aria-busy` and `aria-disabled`, and ignores presses. The button keeps keyboard focus.
+   * For people who ask for less motion, the spinner fades in place instead of turning.
+   * Use it for an action the person started.
    * @default false
    */
   isLoading?: boolean

@@ -3,6 +3,7 @@ import { useButton, type PressEvent } from 'react-aria'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { cn } from '@/utils/cn'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { KanbanOverlayContext } from './KanbanOverlayContext'
 
 /** Props for `RudiKanbanCard`. */
@@ -130,8 +131,11 @@ function KanbanCardView({
 const CONTROLS = 'a, button, input, select, textarea, label, summary, [role="button"], [contenteditable]'
 
 function SortableKanbanCard({ onPress, ...props }: RudiKanbanCardProps) {
+  const isReducedMotion = useReducedMotion()
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: props.id,
+    // `null` turns sliding off. Undefined keeps dnd-kit's own transition.
+    transition: isReducedMotion ? null : undefined,
   })
   const wasDragged = useRef(false)
   useEffect(() => {

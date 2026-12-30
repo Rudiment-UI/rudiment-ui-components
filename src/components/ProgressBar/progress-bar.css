@@ -38,7 +38,12 @@
 .rudi-progress__bar {
   height: 100%;
   border-radius: var(--rudi-component-progress-bar-radius);
-  transition: width var(--rudi-motion-duration-slow) var(--rudi-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-progress__bar {
+    transition: width var(--rudi-motion-duration-slow) var(--rudi-motion-easing-standard);
+  }
 }
 
 .rudi-progress__bar--default {

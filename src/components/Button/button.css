@@ -136,12 +136,35 @@
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
-  animation: rudi-spin var(--rudi-motion-duration-spinner) linear infinite;
+}
+
+/* It spins. For people who ask for less motion it keeps still and fades between full and 75% instead,
+   so that it doesn't read as frozen. */
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-button__spinner {
+    animation: rudi-spin var(--rudi-motion-duration-spinner) linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rudi-button__spinner {
+    animation: rudi-busy-fade 2s var(--rudi-motion-easing-standard) infinite;
+  }
 }
 
 @keyframes rudi-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes rudi-busy-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
   }
 }
 

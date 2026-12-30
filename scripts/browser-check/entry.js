@@ -12,10 +12,14 @@ async function main() {
   const theme = params.get('theme')
   await (params.has('tailwind') ? import('/src/app.css') : import('/src/styles.css'))
 
-  const load = files[`/${params.get('file')}`]
-  if (!load) throw new Error(`Only story files under src/ can be checked, not ${params.get('file')}`)
-  const Story = composeStories(await load())[params.get('story')]
-  if (!Story) throw new Error(`${params.get('file')} has no story named ${params.get('story')}`)
+  // Both names come from the URL, so only an object's own functions are called.
+  const path = `/${params.get('file')}`
+  const load = Object.hasOwn(files, path) ? files[path] : undefined
+  if (typeof load !== 'function') throw new Error(`Only story files under src/ can be checked, not ${params.get('file')}`)
+  const stories = composeStories(await load())
+  const name = params.get('story')
+  const Story = Object.hasOwn(stories, name) ? stories[name] : undefined
+  if (typeof Story !== 'function') throw new Error(`${params.get('file')} has no story named ${name}`)
 
   const root = document.documentElement
   if (theme !== 'default') root.setAttribute('data-theme', theme)

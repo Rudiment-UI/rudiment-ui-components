@@ -31,7 +31,12 @@
 
 .rudi-circular-progress__fill {
   fill: none;
-  transition: stroke-dashoffset var(--rudi-motion-duration-slow) var(--rudi-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-circular-progress__fill {
+    transition: stroke-dashoffset var(--rudi-motion-duration-slow) var(--rudi-motion-easing-standard);
+  }
 }
 
 .rudi-circular-progress__fill--default {

@@ -65,6 +65,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Agents and people share one machine, so a local run leaves cores free.
+    maxWorkers: process.env.CI ? undefined : 4,
     projects: [
       {
         extends: true,

@@ -17,7 +17,10 @@ export interface RudiDotProps {
    */
   size?: 'sm' | 'md' | 'lg'
   /**
-   * Renders an animated halo to draw attention, for example for a "live" state.
+   * Sends a halo out twice, over about 3.6 seconds, to draw attention, for example to a state that has
+   * just changed. Then the dot keeps still, as it does throughout for people who ask for less motion.
+   * The halo pulses again each time the dot mounts, so don't remount it on a timer or mount many one
+   * after another: together they could move for more than five seconds (WCAG 2.2.2).
    * @default false
    */
   pulse?: boolean

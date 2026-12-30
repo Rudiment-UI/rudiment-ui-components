@@ -17,6 +17,7 @@ import {
 } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { cn } from '@/utils/cn'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { RudiKanbanColumn } from './KanbanColumn'
 import { KanbanOverlayContext } from './KanbanOverlayContext'
 import { landingPlace, previewMove, resolveDrop, type KanbanPlace } from './kanbanMoves'
@@ -121,6 +122,7 @@ function KanbanBoardRoot({
   // Without an id, dnd-kit numbers its aria-describedby ids from a global counter that differs between server and client.
   const dndId = useId()
   const isClient = useIsClient()
+  const isReducedMotion = useReducedMotion()
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -128,6 +130,7 @@ function KanbanBoardRoot({
     }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
+      scrollBehavior: isReducedMotion ? 'instant' : 'smooth',
     }),
   )
 
@@ -239,7 +242,8 @@ function KanbanBoardRoot({
           (a Storybook docs block, an animated panel) would otherwise offset it from the cursor. */}
       {isClient &&
         createPortal(
-          <DragOverlay>
+          // With no transition and no drop animation, the dragged copy goes straight where it's going.
+          <DragOverlay {...(isReducedMotion && { transition: '', dropAnimation: null })}>
             {activeItem ? (
               <KanbanOverlayContext.Provider value>
                 {renderCard(activeItem)}

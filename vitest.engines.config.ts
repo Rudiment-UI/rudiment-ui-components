@@ -40,6 +40,7 @@ export default defineConfig({
   plugins: [...(base.plugins ?? []), componentStylesPlugin()],
   test: {
     name: 'engines',
+    maxWorkers: process.env.CI ? undefined : 4,
     include: ['src/**/*.browser.test.tsx'],
     testTimeout: 30_000,
     provide: { input: 'playwright' },

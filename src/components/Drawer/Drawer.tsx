@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useRef } from 'react'
 import {
   useDialog,
   useModalOverlay,
@@ -117,9 +117,29 @@ function RudiDrawerPanel({
 
   const { body, footer } = splitFooter(children, RudiDrawerFooter)
 
+  // A closing drawer keeps focus until it unmounts, so it has to ignore a repeat press itself.
+  // Escape and Tab still go through, and so does every keyup: Space clicks right after it, which
+  // is how a submit or reset button finishes the press that closed the drawer. An ignored keydown
+  // gets no such click. The ref lets a click in only until the keyup's task ends. Keys don't read
+  // it, because on a busy page the next one can be handled before that timer runs.
+  const keyUpTask = useRef<unknown>(0)
+  const ignorePress = (event: React.SyntheticEvent) => {
+    const { key } = event as React.KeyboardEvent
+    // Only a click has no key.
+    if (!isExiting || (key ? key !== 'Enter' && key !== ' ' : keyUpTask.current)) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
+  const allowKeyUpClick = () => {
+    keyUpTask.current = setTimeout(() => (keyUpTask.current = 0))
+  }
+
   return (
     <div
       {...underlayProps}
+      onKeyDownCapture={ignorePress}
+      onKeyUpCapture={allowKeyUpClick}
+      onClickCapture={ignorePress}
       className={cn('rudi-drawer__overlay', `rudi-drawer__overlay--${placement}`)}
       data-exiting={isExiting || undefined}
     >
@@ -160,9 +180,11 @@ function RudiDrawerPanel({
  * title, scrolling body and optional pinned footer. Use it for detail views, filters and edit
  * forms that need more room than a `RudiDialog` but should keep the page in view. It traps focus,
  * restores focus on close, locks page scroll, and slides out before unmounting (no motion under
- * `prefers-reduced-motion`). It is controlled: you own `isOpen` and must clear it in `onClose`.
- * `title` is required and is the accessible name. Put action buttons in `RudiDrawer.Footer`,
- * primary action last. The forwarded ref points at the drawer panel element.
+ * `prefers-reduced-motion`). While it slides out it ignores further clicks, Enter and Space, so a
+ * second press on the button that closed it doesn't run the action again. It is controlled: you
+ * own `isOpen` and must clear it in `onClose`. `title` is required and is the accessible name. Put
+ * action buttons in `RudiDrawer.Footer`, primary action last. The forwarded ref points at the
+ * drawer panel element.
  *
  * @example
  * <RudiDrawer isOpen={open} onClose={() => setOpen(false)} title="Edit shipment">

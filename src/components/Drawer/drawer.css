@@ -50,6 +50,7 @@
    only its direction changes. useExitAnimation unmounts when the panel's ends;
    `forwards` holds the off-canvas frame until then. */
 .rudi-drawer__overlay[data-exiting] {
+  pointer-events: none;
   animation: rudi-drawer-fade-out var(--rudi-component-drawer-duration) var(--rudi-motion-easing-standard) forwards;
 }
 

@@ -1,4 +1,3 @@
-import { flushSync } from 'react-dom'
 import { UNSTABLE_ToastQueue as ToastQueue } from 'react-aria-components'
 
 /** Severity of a toast. Sets its icon and colors, and its default timeout (`error` stays until closed). */
@@ -68,38 +67,8 @@ const DEFAULT_TIMEOUT: Record<RudiToastVariant, number | undefined> = {
   error: undefined,
 }
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
-
-/**
- * Animate toast enter/exit with the View Transitions API where it exists.
- * Skipped entirely under prefers-reduced-motion, so toasts appear and
- * disappear instantly.
- */
-function wrapUpdate(fn: () => void) {
-  if (
-    typeof document !== 'undefined' &&
-    'startViewTransition' in document &&
-    !prefersReducedMotion()
-  ) {
-    document.startViewTransition(() => {
-      flushSync(fn)
-    })
-  } else {
-    fn()
-  }
-}
-
 /** The single queue rendered by `RudiToastRegion`. */
-export const toastQueue = new ToastQueue<RudiToastContent>({
-  maxVisibleToasts: 5,
-  wrapUpdate,
-})
+export const toastQueue = new ToastQueue<RudiToastContent>({ maxVisibleToasts: 5 })
 
 function add({
   title,

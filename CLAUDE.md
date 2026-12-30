@@ -24,9 +24,35 @@ npx vitest run --project storybook          # Renders every story in headless Ch
 npx tsc --noEmit                            # Type check (no lint tooling is configured in this repo)
 ```
 
-CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit, browser and storybook vitest projects as separate steps, and `npm run size`. A second job, `react-18`, installs React 18 and runs the type checks and the same three projects. A third, `engines`, runs the browser tests in Chromium, Firefox and WebKit, and doesn't hold up a release. When the first two pass on `main`, CI releases a new version (see Releases below).
+CI (`.github/workflows/ci.yml`, on pushes to main/develop and on PRs) runs `npm ci` (whose `prepare` builds tokens and the library), fails if `tokens/build` differs from what's committed, then runs tsc, the unit, browser and storybook vitest projects as separate steps, and `npm run size`. A second job, `react-18`, installs React 18 and runs the type checks and the same three projects. A third, `latest-react-aria`, installs the newest React Aria the version ranges allow, runs the type check and the same three projects, and reports `npm run size` without failing on it. A weekly schedule also runs this job, and no other. A fourth, `engines`, runs the browser tests in Chromium, Firefox and WebKit, and doesn't hold up a release. When the first three pass on `main`, CI releases a new version (see Releases below).
 
 The `unit` project is jsdom + Testing Library + vitest-axe. The `browser` and `storybook` projects run in Playwright Chromium, which must be installed (`npx playwright install chromium`). The `browser` project runs `src/**/*.browser.test.tsx`, for behavior jsdom can't show: layout, scrolling, focus, forced colors, and real mouse, touch and keyboard input. It loads the library's own CSS without Tailwind, and its helpers are in `src/test-browser.tsx`. `npx vitest run --config vitest.engines.config.ts` runs the same files in Chromium, Firefox and WebKit, with input sent by Playwright. Skip what an engine can't do with `can` from the helpers, such as `it.skipIf(!can.swipe)`. The `storybook` project uses `@storybook/addon-vitest`; it smoke-renders every `*.stories.tsx` and runs the a11y addon against it, which is why stories carry no `play` functions.
+
+### Browser checks
+
+Use this before writing a one-off Playwright script:
+
+```bash
+node scripts/browser-check.mjs Button                           # first story, all 8 themes
+node scripts/browser-check.mjs Drawer --open "Edit shipment"    # press Enter on a button, check the overlay
+node scripts/browser-check.mjs components-forms-input--description-and-errors --themes default,dark --checks focus,reflow
+```
+
+It reports text contrast and focus indicators per theme, focus order, reflow at 320px, and Chromium's accessibility tree, failures first. It renders one story with the library's own CSS, not Storybook's preview, and starts and stops its own server. `--help` lists the options, such as `--press`, `--args`, `--tailwind` (for stories that use utility classes) and `--list`. After changing the harness, run `node --test scripts/browser-check/selftest.mjs`, which holds a known-bad case for every check.
+
+It passing isn't a sign-off. It doesn't check:
+
+- Hover, pressed or forced-colors states, motion, or 200% text.
+- Text contrast in focused or selected states. Contrast is read once, as the page first shows.
+- Placeholder or non-text contrast (icons, borders).
+- Arrow-key movement, except through an open menu or a `RudiSelect` list. `RudiComboBox` and `RudiSearchSelect` options aren't walked, because focus stays on the input.
+- Where focus starts in an overlay, whether it stays inside, or where it returns on close.
+- What a screen reader says, console warnings (only errors fail), or anything after an interaction beyond `--open` and `--press`. Story `play` functions don't run.
+- The published package. It tests the source and its CSS, not `dist/`.
+
+It also passes, without a word, a button with `tabindex="-1"`, a `tree` or `application` with no name, and an `iframe` with no title. The arrow-key items of tabs, radio groups and tables aren't walked or listed. Reflow looks at controls only, at 320×640, and a control hidden under another one passes.
+
+Exit code 0 doesn't mean everything was checked. Read the "NOT CHECKED" list: if a button or field "never had focus", check it by hand. The indicator ratio compares the focused and unfocused pixels, which is stricter than 1.4.11 where a border only changes color.
 
 ## Architecture
 

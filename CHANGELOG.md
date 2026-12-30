@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-29
+
+### Fixed
+
+- A toast no longer blocks clicks on the rest of the page while it appears or leaves, including when it dismisses itself. The library no longer uses the View Transitions API for toasts, because a view transition captures the whole document. A new toast still slides in, unless the user prefers reduced motion. For now, a closed toast disappears at once, and the remaining toasts move into place without sliding. If your CSS targets `view-transition-class: rudi-toast`, remove those rules, because they no longer match anything.
+- Closing one of several toasts from the keyboard no longer drops focus to the page. Focus moves to another toast, and timers resume once focus leaves the toasts. With a mouse or touch, focus returns to where it was before. This broke in 0.20.0.
+- Pressing a button twice to close a `RudiDrawer`, such as **Save**, no longer runs its action twice. While the drawer slides out, it ignores further clicks, Enter and Space. As before, focus returns to the trigger once the drawer has gone.
+- For people who prefer reduced motion (`prefers-reduced-motion`), the `RudiSwitch` thumb, `RudiProgressBar` and `RudiCircularProgress` now change without animating. In `RudiKanbanBoard`, cards no longer slide into place, the dragged copy has no transition or drop animation, and keyboard drags scroll instantly. A loading `RudiButton` shows a spinner that fades instead of turning.
+- The `pulse` halo on `RudiDot` now pulses twice and stops, instead of repeating for as long as the dot is shown. It pulses again each time the dot mounts. If you use it to show that something is still live, keep a text label that says so.
+- A press on an icon is no longer lost when the component re-renders as the press begins. To fix this, the `svg` inside `RudiIcon` no longer takes pointer events, so a press's target is the `.rudi-icon` element around it. If a test clicks the `svg`, click `.rudi-icon` or the control around it instead.
+
 ## [0.20.0] - 2026-12-27
 
 ### Added

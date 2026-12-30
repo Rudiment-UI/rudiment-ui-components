@@ -112,9 +112,6 @@ beforeAll(() => {
   const isLibrary = ({ dataset }: HTMLStyleElement) => !/\/src\/stories\//.test(dataset.viteDevId ?? '')
   appSheets = imported.filter((style) => !isLibrary(style)).map((style) => sheet(style.textContent ?? ''))
   for (const style of imported) style.disabled = true
-  // Toasts slide in with a view transition. In a frame, like the one tests run in, that crashes Chromium
-  // 159.0.8154.6, which Playwright 1.65 installs. 159.0.8154.112 is fixed. Styles don't depend on the slide.
-  if ('startViewTransition' in document) Object.defineProperty(document, 'startViewTransition', { configurable: true, value: (update: () => void) => update() })
 })
 
 describe('separate stylesheets', () => {

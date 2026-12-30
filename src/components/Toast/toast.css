@@ -45,7 +45,6 @@
   box-shadow: var(--rudi-component-toast-shadow);
   font-size: var(--rudi-component-toast-font-size);
   line-height: var(--rudi-component-toast-line-height);
-  view-transition-class: rudi-toast;
 }
 
 .rudi-toast[data-focus-visible] {
@@ -102,39 +101,20 @@
 }
 
 /*
- * Enter/exit animation via the View Transitions API (see toastQueue.ts).
- * toastQueue skips the transition entirely under prefers-reduced-motion;
- * the media query below is a second guard for the CSS side.
+ * Entrance only. A toast leaves at once. This is a CSS animation on the toast itself, so the rest
+ * of the page takes input while it runs. A View Transition would block it.
  */
-::view-transition-new(.rudi-toast):only-child {
-  animation: rudi-toast-enter var(--rudi-component-toast-motion-duration)
-    var(--rudi-component-toast-motion-easing);
-}
-
-::view-transition-old(.rudi-toast):only-child {
-  animation: rudi-toast-exit var(--rudi-component-toast-motion-duration)
-    var(--rudi-component-toast-motion-easing) forwards;
+@media (prefers-reduced-motion: no-preference) {
+  .rudi-toast {
+    animation: rudi-toast-enter var(--rudi-component-toast-motion-duration)
+      var(--rudi-component-toast-motion-easing);
+  }
 }
 
 @keyframes rudi-toast-enter {
   from {
     opacity: 0;
     transform: translateY(0.5rem);
-  }
-}
-
-@keyframes rudi-toast-exit {
-  to {
-    opacity: 0;
-    transform: translateX(1rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(.rudi-toast),
-  ::view-transition-new(.rudi-toast),
-  ::view-transition-old(.rudi-toast) {
-    animation: none;
   }
 }
 
